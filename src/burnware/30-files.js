@@ -10,6 +10,7 @@ const Files = {
     if (n.kind === 'img') return WM.open('paint', { path });
     if (n.kind === 'snd') return WM.open('music', { track: n.track });
     if (n.kind === 'vid') return WM.open('video', { src: n.src, title: n.name });
+    if (n.kind === 'bas' || /\.bas$/i.test(n.name)) return WM.open('basic', { path });
     if (n.kind === 'song') return WM.open('studio', { hash: n.hash });
     if (n.kind === 'bat') return WM.alert(n.name, `${n.name} is an MS-DOS batch file.\n\nTo run it, open the Command Prompt, go to its folder and type its name.`, 'terminal');
     if (n.kind === 'sys') return WM.ask('Open System File', `${n.name} is a system file. Burnware needs it to keep running.\nOpening it is fine. Editing it is how blue screens are made.`, ['Open anyway', 'Cancel'], 'warn').then(r => { if (r === 'Open anyway') WM.open('notepad', { path }); });
@@ -121,6 +122,7 @@ APPS.help = {
       <li><b>Dream Machine:</b> walk around an endless dream world that is worked out as you go: hills, a moving sea, clouds, and strange monuments (rings, spires, floating islands, lighthouses, stairs to nowhere). WASD or the arrow keys to walk, drag to look, Space to jump; on a phone, left thumb walks and right thumb looks. Generate makes a new world. The rules (gravity, time, scale, geometry, colour, physics) change it while you stand in it.</li>
       <li><b>Burn Studio:</b> make a song. Tap out drums, draw bass and chords on a grid, drop in loops from the library, play live on the keyboard (A to K on a computer) and record it. Song ☰ exports a WAV.</li>
       <li><b>Kaiju Rampage:</b> you are Tuko, 40 metres tall, in a city made of blocks. WASD to walk, drag to look, Space to stomp, E to spin the tail, R to roar, hold F (or the right mouse button) for the beam. Buildings fall when you knock out a floor. Three minutes; the army will have opinions. Nobody gets hurt: everyone makes it to the subway.</li></ul>
+      <li><b>BurnBASIC:</b> a real BASIC, like the QBasic that came with every 90s PC. Type a program, press F5. SCREEN 13 graphics, SOUND and PLAY for the PC speaker, INKEY$ for games. Example programs are in C:\\BASIC; type QBASIC at the Command Prompt.</li>
       <li><b>Games folder:</b> Number Place (sudoku), Blockfall (falling blocks), Pinball (Z and / flip, Space launches), Five Letters (a word a day), Typing Racer and Spider Solitaire, alongside Minesweeper, Solitaire and Snake. On the desktop and in Start, Programs.</li>
       <p>Each of the big ones runs in its own window. Use <b>Full screen</b> or <b>New tab</b> in its toolbar to give it the whole screen.</p>
       <h3>The time machine</h3>
