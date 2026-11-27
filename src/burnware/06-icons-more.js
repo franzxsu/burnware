@@ -2,6 +2,7 @@
    More pixel icons: the flame logo and the new programs.
    ============================================================ */
 Object.assign(SPR, {
+  basic: ['................', 'kkkkkkkkkkkkkkkk', 'kgggggggggggggdk', 'kgkgkkgkkgggggdk', 'kBBBBBBBBBBBBBBk', 'kBwwwBwwwwBBBBBk', 'kBBBBBBBBBBBBBBk', 'kBBywwBwwwBBBBBk', 'kBBBBBBBBBBBBBBk', 'kBBwwwwBwwBBBBBk', 'kBBBBBBBBBBBBBBk', 'kBwwBlBBBBBBBBBk', 'kBBBBBBBBBBBBBBk', 'kcccccccccccccck', 'kkkkkkkkkkkkkkkk', '................'],
   flame: ['................', '........r.......', '.......rr.......', '.......ror......', '......rooor.....', '..r...rooor.....', '..rr.roooyor....', '..ror.rooyyor...', '..roorooyyyor...', '..rooooyylyor...', '..royooyllyyor..', '..royyyylllyor..', '...ryyllwwlyr...', '...royllwwlyr...', '....rrryyyrr....', '......rrrr......'],
   gacha: ['................', '.....kkkkkk.....', '...kkcccccwkk...', '..kcpcccyccwck..', '..kcppcyyccrrk..', '..kcccbbcGcrrk..', '..kcrrcbbcGGck..', '...kcrrcyycck...', '....kkkkkkkk....', '...kRrrrrrrrk...', '...krrrwwrrrk...', '...krrwwwwrrk...', '...krrrwwrrrk...', '...krkkkkkkrk...', '...krkppyykrk...', '...kkkkkkkkkk...'],
   car: ['................', '................', '................', '.....kkkkkk.....', '....kcwcckrk....', '...kccwcckrrk...', '.kkrrrrrrrrrrkk.', 'krrrrrrrrrrrrrrk', 'krwwrrrrrrrrryyk', 'krrrrrrrrrrrrrrk', 'kkDDkkkkkkkDDkkk', '.kDgDk.....kDgDk', '.kDDDk.....kDDDk', '..kkk.......kkk.', 'NN.N............', '.NNnN...........'],

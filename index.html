@@ -552,6 +552,7 @@ const Icons = {
    More pixel icons: the flame logo and the new programs.
    ============================================================ */
 Object.assign(SPR, {
+  basic: ['................', 'kkkkkkkkkkkkkkkk', 'kgggggggggggggdk', 'kgkgkkgkkgggggdk', 'kBBBBBBBBBBBBBBk', 'kBwwwBwwwwBBBBBk', 'kBBBBBBBBBBBBBBk', 'kBBywwBwwwBBBBBk', 'kBBBBBBBBBBBBBBk', 'kBBwwwwBwwBBBBBk', 'kBBBBBBBBBBBBBBk', 'kBwwBlBBBBBBBBBk', 'kBBBBBBBBBBBBBBk', 'kcccccccccccccck', 'kkkkkkkkkkkkkkkk', '................'],
   flame: ['................', '........r.......', '.......rr.......', '.......ror......', '......rooor.....', '..r...rooor.....', '..rr.roooyor....', '..ror.rooyyor...', '..roorooyyyor...', '..rooooyylyor...', '..royooyllyyor..', '..royyyylllyor..', '...ryyllwwlyr...', '...royllwwlyr...', '....rrryyyrr....', '......rrrr......'],
   gacha: ['................', '.....kkkkkk.....', '...kkcccccwkk...', '..kcpcccyccwck..', '..kcppcyyccrrk..', '..kcccbbcGcrrk..', '..kcrrcbbcGGck..', '...kcrrcyycck...', '....kkkkkkkk....', '...kRrrrrrrrk...', '...krrrwwrrrk...', '...krrwwwwrrk...', '...krrrwwrrrk...', '...krkkkkkkrk...', '...krkppyykrk...', '...kkkkkkkkkk...'],
   car: ['................', '................', '................', '.....kkkkkk.....', '....kcwcckrk....', '...kccwcckrrk...', '.kkrrrrrrrrrrkk.', 'krrrrrrrrrrrrrrk', 'krwwrrrrrrrrryyk', 'krrrrrrrrrrrrrrk', 'kkDDkkkkkkkDDkkk', '.kDgDk.....kDgDk', '.kDDDk.....kDDDk', '..kkk.......kkk.', 'NN.N............', '.NNnN...........'],
@@ -759,7 +760,7 @@ const FS = {
   iconFor(n) {
     if (n.type === 'dir') return n.locked ? 'folderlock' : n.icon || 'folder';
     if (n.kind === 'app') { const a = APPS[n.app]; return a ? a.icon : 'app'; }
-    return { txt: 'txt', img: 'img', sys: 'sys', snd: 'music', vid: 'video', song: 'studio', bat: 'terminal' }[n.kind] || 'txt';
+    return { txt: 'txt', img: 'img', sys: 'sys', snd: 'music', vid: 'video', song: 'studio', bat: 'terminal', bas: 'basic' }[n.kind] || 'txt';
   },
 };
 const README = `Welcome to Burnware!\r\n====================\r\n\r\nYou are using the only operating system built entirely\r\nout of burnt tokens.\r\n\r\nOn the desktop:\r\n  * Omnigacha: a gacha machine that pulls for everything.\r\n    Tap it for tokens. The rates are what they are.\r\n  * WRC 1988: rallying the way it looked in 1988.\r\n  * Sizzle Sand: a kitchen where every grain is simulated.\r\n    Things will catch fire. Water makes it worse.\r\n  * Rain.wav: a lo-fi music video, made from code.\r\n  * Burn Studio: make a song. Drums, bass, keys, synths.\r\n  * Kaiju Rampage: Tuko, 40 metres tall, loose in a city of\r\n    blocks. Stomp, spin, roar and beam. The army objects.\r\n\r\nThings to try:\r\n  * Drag windows around by their title bar. Resize them\r\n    from the bottom-right corner.\r\n  * Paint something, then use File > Set as Wallpaper.\r\n  * Beat Minesweeper on Expert. (Nobody has. Be the first.)\r\n  * Open Smoke Signals and say hi to DialUpDan.\r\n  * Open Command Prompt and type HELP.\r\n  * Surf the World Wide Web with Torch.\r\n  * There is a locked folder somewhere. Tuko knows things.\r\n\r\nEverything you save stays in this browser.\r\nWhen you are done, use Start > Shut Down like a civilised person.\r\n`;
@@ -1012,7 +1013,7 @@ const Start = {
   async run() {
     const v = await WM.prompt('Run', 'Type the name of a program, folder or web page, and Burnware will open it for you.', 'burn://home');
     if (!v) return;
-    const s = v.trim().toLowerCase(), alias = { notepad: 'notepad', paint: 'paint', mspaint: 'paint', minesweeper: 'mines', mines: 'mines', winmine: 'mines', solitaire: 'solitaire', sol: 'solitaire', snake: 'snake', cmd: 'terminal', command: 'terminal', terminal: 'terminal', prompt: 'terminal', browser: 'browser', navigator: 'browser', torch: 'browser', music: 'music', mixburner: 'music', kuboamp: 'music', amp: 'music', chat: 'chat', smoke: 'chat', signals: 'chat', studio: 'studio', burnstudio: 'studio', garageband: 'studio', sudoku: 'sudoku', numberplace: 'sudoku', tetris: 'blocks', dream: 'dream', dreammachine: 'dream', dreams: 'dream', pinball: 'pinball', spacecadet: 'pinball', '3dpinball': 'pinball', blockfall: 'blocks', blocks: 'blocks', wordle: 'words', fiveletters: 'words', words: 'words', typing: 'typing', typingracer: 'typing', typeracer: 'typing', mavis: 'typing', spider: 'spider', spidersolitaire: 'spider', time: 'datetime', date: 'datetime', clock: 'datetime', timemachine: 'datetime', news: 'browser', kubochat: 'chat', omnigacha: 'omni', gacha: 'omni', pebble: 'pebble', pebbledash: 'pebble', rally: 'pebble', wrc: 'pebble', wrc1988: 'pebble', 'wrc 1988': 'pebble', sizzle: 'sizzle', sizzlesand: 'sizzle', sand: 'sizzle', video: 'video', mediaplayer: 'video', 'rain.wav': 'rainwav', rainwav: 'rainwav', kaiju: 'kaiju', settings: 'settings', control: 'settings', help: 'help', explorer: 'explorer' };
+    const s = v.trim().toLowerCase(), alias = { notepad: 'notepad', paint: 'paint', mspaint: 'paint', minesweeper: 'mines', mines: 'mines', winmine: 'mines', solitaire: 'solitaire', sol: 'solitaire', snake: 'snake', cmd: 'terminal', command: 'terminal', terminal: 'terminal', prompt: 'terminal', browser: 'browser', navigator: 'browser', torch: 'browser', music: 'music', mixburner: 'music', kuboamp: 'music', amp: 'music', chat: 'chat', smoke: 'chat', signals: 'chat', studio: 'studio', burnstudio: 'studio', garageband: 'studio', sudoku: 'sudoku', numberplace: 'sudoku', tetris: 'blocks', qbasic: 'basic', basic: 'basic', burnbasic: 'basic', gwbasic: 'basic', dream: 'dream', dreammachine: 'dream', dreams: 'dream', pinball: 'pinball', spacecadet: 'pinball', '3dpinball': 'pinball', blockfall: 'blocks', blocks: 'blocks', wordle: 'words', fiveletters: 'words', words: 'words', typing: 'typing', typingracer: 'typing', typeracer: 'typing', mavis: 'typing', spider: 'spider', spidersolitaire: 'spider', time: 'datetime', date: 'datetime', clock: 'datetime', timemachine: 'datetime', news: 'browser', kubochat: 'chat', omnigacha: 'omni', gacha: 'omni', pebble: 'pebble', pebbledash: 'pebble', rally: 'pebble', wrc: 'pebble', wrc1988: 'pebble', 'wrc 1988': 'pebble', sizzle: 'sizzle', sizzlesand: 'sizzle', sand: 'sizzle', video: 'video', mediaplayer: 'video', 'rain.wav': 'rainwav', rainwav: 'rainwav', kaiju: 'kaiju', settings: 'settings', control: 'settings', help: 'help', explorer: 'explorer' };
     if (alias[s]) WM.open(alias[s]);
     else if (/^(c:|c:\\)/i.test(s)) { const n = FS.resolve(v.trim()); if (n && n.type === 'dir') WM.open('explorer', { path: v.trim() }); else if (n) Files.openFile(v.trim()); else WM.alert('Run', `Cannot find the file '${v}'. Make sure you typed the name correctly, and then try again.`, 'err'); }
     else if (/^(https?:|www\.|burn:)/.test(s) || s.includes('.')) WM.open('browser', { url: v.trim() });
@@ -1045,6 +1046,7 @@ const Files = {
     if (n.kind === 'img') return WM.open('paint', { path });
     if (n.kind === 'snd') return WM.open('music', { track: n.track });
     if (n.kind === 'vid') return WM.open('video', { src: n.src, title: n.name });
+    if (n.kind === 'bas' || /\.bas$/i.test(n.name)) return WM.open('basic', { path });
     if (n.kind === 'song') return WM.open('studio', { hash: n.hash });
     if (n.kind === 'bat') return WM.alert(n.name, `${n.name} is an MS-DOS batch file.\n\nTo run it, open the Command Prompt, go to its folder and type its name.`, 'terminal');
     if (n.kind === 'sys') return WM.ask('Open System File', `${n.name} is a system file. Burnware needs it to keep running.\nOpening it is fine. Editing it is how blue screens are made.`, ['Open anyway', 'Cancel'], 'warn').then(r => { if (r === 'Open anyway') WM.open('notepad', { path }); });
@@ -1156,6 +1158,7 @@ APPS.help = {
       <li><b>Dream Machine:</b> walk around an endless dream world that is worked out as you go: hills, a moving sea, clouds, and strange monuments (rings, spires, floating islands, lighthouses, stairs to nowhere). WASD or the arrow keys to walk, drag to look, Space to jump; on a phone, left thumb walks and right thumb looks. Generate makes a new world. The rules (gravity, time, scale, geometry, colour, physics) change it while you stand in it.</li>
       <li><b>Burn Studio:</b> make a song. Tap out drums, draw bass and chords on a grid, drop in loops from the library, play live on the keyboard (A to K on a computer) and record it. Song ☰ exports a WAV.</li>
       <li><b>Kaiju Rampage:</b> you are Tuko, 40 metres tall, in a city made of blocks. WASD to walk, drag to look, Space to stomp, E to spin the tail, R to roar, hold F (or the right mouse button) for the beam. Buildings fall when you knock out a floor. Three minutes; the army will have opinions. Nobody gets hurt: everyone makes it to the subway.</li></ul>
+      <li><b>BurnBASIC:</b> a real BASIC, like the QBasic that came with every 90s PC. Type a program, press F5. SCREEN 13 graphics, SOUND and PLAY for the PC speaker, INKEY$ for games. Example programs are in C:\\BASIC; type QBASIC at the Command Prompt.</li>
       <li><b>Games folder:</b> Number Place (sudoku), Blockfall (falling blocks), Pinball (Z and / flip, Space launches), Five Letters (a word a day), Typing Racer and Spider Solitaire, alongside Minesweeper, Solitaire and Snake. On the desktop and in Start, Programs.</li>
       <p>Each of the big ones runs in its own window. Use <b>Full screen</b> or <b>New tab</b> in its toolbar to give it the whole screen.</p>
       <h3>The time machine</h3>
@@ -1737,7 +1740,7 @@ APPS.terminal = {
       exit: () => WM.close(win),
       color: (a) => { const s = { a: ['#0c0c0c', '#b9f5c4'], b: ['#140c00', '#ffb547'], c: ['#000033', '#e6e6ff'], d: ['#0c0c0c', '#d0d0d0'] }[(a[0] || '').toLowerCase()]; if (!s) return print('COLOR a (green), b (amber), c (blue), d (grey)'); out.style.background = s[0]; out.style.color = s[1]; },
       tree: () => { const walk = (n, pre) => n.children.forEach((c, i) => { const lastOne = i === n.children.length - 1; if (c.type === 'dir') { print(pre + (lastOne ? '└── ' : '├── ') + c.name + (c.locked ? '  [locked]' : '')); if (!c.locked) walk(c, pre + (lastOne ? '    ' : '│   ')); } }); print('C:\\'); walk(FS.root, ''); },
-      start: (a) => { const s = a.join(' '); if (!s) return print('START what? Try: start paint', 'err'); const n = FS.resolve(abs(s)); if (n && n.type === 'file') return Files.openFile(abs(s)); const alias = { paint: 'paint', notepad: 'notepad', mines: 'mines', minesweeper: 'mines', solitaire: 'solitaire', snake: 'snake', browser: 'browser', torch: 'browser', music: 'music', amp: 'music', mixburner: 'music', chat: 'chat', smoke: 'chat', omnigacha: 'omni', gacha: 'omni', pebble: 'pebble', pebbledash: 'pebble', rally: 'pebble', wrc: 'pebble', wrc1988: 'pebble', sizzle: 'sizzle', sizzlesand: 'sizzle', video: 'video', rainwav: 'rainwav', kaiju: 'kaiju', sudoku: 'sudoku', numberplace: 'sudoku', tetris: 'blocks', dream: 'dream', dreammachine: 'dream', dreams: 'dream', pinball: 'pinball', spacecadet: 'pinball', '3dpinball': 'pinball', blockfall: 'blocks', blocks: 'blocks', wordle: 'words', fiveletters: 'words', words: 'words', typing: 'typing', typingracer: 'typing', typeracer: 'typing', mavis: 'typing', spider: 'spider', spidersolitaire: 'spider', settings: 'settings', help: 'help', explorer: 'explorer', terminal: 'terminal' }[s.toLowerCase()]; if (alias) return WM.open(alias); if (/^(www\.|https?:|burn:)/i.test(s)) return WM.open('browser', { url: s }); print(`'${s}' is not recognized as a program.`, 'err'); },
+      start: (a) => { const s = a.join(' '); if (!s) return print('START what? Try: start paint', 'err'); const n = FS.resolve(abs(s)); if (n && n.type === 'file') return Files.openFile(abs(s)); const alias = { paint: 'paint', notepad: 'notepad', mines: 'mines', minesweeper: 'mines', solitaire: 'solitaire', snake: 'snake', browser: 'browser', torch: 'browser', music: 'music', amp: 'music', mixburner: 'music', chat: 'chat', smoke: 'chat', omnigacha: 'omni', gacha: 'omni', pebble: 'pebble', pebbledash: 'pebble', rally: 'pebble', wrc: 'pebble', wrc1988: 'pebble', sizzle: 'sizzle', sizzlesand: 'sizzle', video: 'video', rainwav: 'rainwav', kaiju: 'kaiju', sudoku: 'sudoku', numberplace: 'sudoku', tetris: 'blocks', qbasic: 'basic', basic: 'basic', burnbasic: 'basic', dream: 'dream', dreammachine: 'dream', dreams: 'dream', pinball: 'pinball', spacecadet: 'pinball', '3dpinball': 'pinball', blockfall: 'blocks', blocks: 'blocks', wordle: 'words', fiveletters: 'words', words: 'words', typing: 'typing', typingracer: 'typing', typeracer: 'typing', mavis: 'typing', spider: 'spider', spidersolitaire: 'spider', settings: 'settings', help: 'help', explorer: 'explorer', terminal: 'terminal' }[s.toLowerCase()]; if (alias) return WM.open(alias); if (/^(www\.|https?:|burn:)/i.test(s)) return WM.open('browser', { url: s }); print(`'${s}' is not recognized as a program.`, 'err'); },
       calc: (a) => { const e = a.join(''); if (!/^[\d+\-*/().%\s]+$/.test(e)) return print('CALC only does numbers and + - * / ( ) %', 'err'); try { const v = Function('"use strict";return (' + e + ')')(); print(String(Math.round(v * 1e10) / 1e10)); } catch (x) { print('That does not compute.', 'err'); } },
       ping: (a) => {
         const host = a[0] || 'sparknet.com'; print(`Pinging ${host} with 32 bytes of data:`); let k = 0;
@@ -1765,15 +1768,19 @@ APPS.terminal = {
     };
     /* hidden files: DIR /A lists them, ATTRIB shows which ones they are */
     cmds.attrib = (a) => { const p = abs(a.join(' ')), n = FS.resolve(p); if (!n) return print('File not found', 'err'); for (const c of (n.type === 'dir' ? n.children : [n])) if (c.type === 'file') print(`  ${c.hidden ? 'H' : ' '}${c.system || c.kind === 'sys' ? 'S' : ' '}    ${FS.join(n.type === 'dir' ? p : FS.parentPath(p), c.name)}`); };
-    const help0 = cmds.help; cmds.help = () => { help0(); print('  DIR /A         also list hidden files   ATTRIB       show file attributes\n  To run a .BAT or .EXE file, go to its folder and type its name.'); };
+    const help0 = cmds.help; cmds.help = () => { help0(); print('  DIR /A         also list hidden files   ATTRIB       show file attributes\n  To run a .BAT, .EXE or .BAS file, go to its folder and type its name.\n  QBASIC [file]  the BASIC editor        QBASIC /RUN file   run a BASIC program'); };
     /* typing a file's name runs it, the way DOS does */
     const runFile = (name, args) => {
       const dir = FS.resolve(cwd), want = name.toLowerCase(); if (!dir) return false;
-      const n = dir.children.find(c => c.type === 'file' && [want, want + '.bat', want + '.exe'].includes(c.name.toLowerCase())); if (!n) return false;
+      const n = dir.children.find(c => c.type === 'file' && [want, want + '.bat', want + '.exe', want + '.bas'].includes(c.name.toLowerCase())); if (!n) return false;
       if (n.kind === 'bat' && typeof TermProgs !== 'undefined' && TermProgs[n.prog]) { TermProgs[n.prog]({ print, ask, args }); return true; }
       if (n.kind === 'app') { WM.open(n.app); return true; }
+      if (n.kind === 'bas' || /\.bas$/i.test(n.name)) { print(`Running ${n.name} in BurnBASIC...`); WM.open('basic', { path: FS.join(cwd, n.name), run: true }); return true; }
       return false;
     };
+    /* QBASIC [file] opens the editor; QBASIC /RUN file runs it straight away, as it did in DOS */
+    cmds.qbasic = (a) => { const run = a.some(x => /^\/run$/i.test(x)), f = a.filter(x => !/^\//.test(x)).join(' '); if (!f) return WM.open('basic'); let p = abs(f); if (!FS.resolve(p) && FS.resolve(p + '.bas')) p += '.bas'; if (!FS.resolve(p)) return print('File not found', 'err'); WM.open('basic', { path: p, run }); };
+    cmds.basic = cmds.qbasic;
     Object.assign(cmds, { ls: cmds.dir, cat: cmds.type, mkdir: cmds.md, rm: cmds.del, erase: cmds.del, clear: cmds.cls, '?': cmds.help, quit: cmds.exit, format: () => nuke(true), 'cd..': () => cmds.cd(['..']), 'cd\\': () => cmds.cd(['\\']) });
     function nuke(fmt) {
       print(fmt ? 'WARNING, ALL DATA ON NON-REMOVABLE DISK DRIVE C: WILL BE LOST!\nProceed with Format (Y/N)?' : 'Deleting everything...', 'err');
@@ -4718,6 +4725,1481 @@ APPS.jar = {
     requestAnimationFrame(() => { fit(); raf = requestAnimationFrame(loop); });
   },
 };
+/* ---- 70-basic-lang.js ---- */
+/* ============================================================
+   BurnBASIC, part 1 of 4: reading a program.
+   Source text becomes tokens, tokens become a tree of statements,
+   and the tree is compiled into a flat list of steps the machine
+   (part 2) can run one at a time. Loops and IFs turn into jumps.
+   The dialect is QBasic's (1991): line numbers optional, labels,
+   block IF, SELECT CASE, SUB and FUNCTION, DATA, and so on.
+   ============================================================ */
+class BasicError extends Error { constructor(msg, line) { super(msg); this.line = line; } }
+const BASIC_KW = new Set(('PRINT INPUT LINE IF THEN ELSE ELSEIF END FOR TO STEP NEXT WHILE WEND DO LOOP UNTIL GOTO GOSUB RETURN CLS COLOR LOCATE SCREEN PSET PRESET CIRCLE PAINT SOUND BEEP PLAY SLEEP RANDOMIZE DIM REDIM SHARED AS CONST SUB FUNCTION CALL DECLARE DATA READ RESTORE SWAP SELECT CASE IS EXIT STOP SYSTEM LET AND OR NOT XOR MOD WIDTH DEF SEG DEFINT DEFSNG DEFDBL DEFLNG DEFSTR WAIT KEY ON OFF INTEGER STRING SINGLE DOUBLE LONG STATIC _LIMIT _DISPLAY VIEW REM IMP EQV OPTION BASE').split(' '));
+/* CP437, the PC's character set: what CHR$(1) to CHR$(255) look like */
+const CP437 = '\0☺☻♥♦♣♠•◘○◙♂♀♪♫☼►◄↕‼¶§▬↨↑↓→←∟↔▲▼' + Array.from({ length: 95 }, (_, i) => String.fromCharCode(32 + i)).join('') + '⌂ÇüéâäàåçêëèïîìÄÅÉæÆôöòûùÿÖÜ¢£¥₧ƒáíóúñÑªº¿⌐¬½¼¡«»░▒▓│┤╡╢╖╕╣║╗╝╜╛┐└┴┬├─┼╞╟╚╔╩╦╠═╬╧╨╤╥╙╘╒╓╫╪┘┌█▄▌▐▀αßΓπΣσµτΦΘΩδ∞φε∩≡±≥≤⌠⌡÷≈°∙·√ⁿ²■ ';
+
+/* ---- 1. tokens ---- */
+function basicLex(src) {
+  const out = [], lines = src.replace(/\r\n?/g, '\n').split('\n');
+  lines.forEach((text, ln) => {
+    let i = 0, first = true;
+    const push = (t, v) => { out.push({ t, v, ln }); first = false; };
+    while (i < text.length) {
+      const c = text[i];
+      if (c === ' ' || c === '\t') { i++; continue; }
+      if (c === "'") break;
+      if (first && /[0-9]/.test(c)) { let j = i; while (j < text.length && /[0-9]/.test(text[j])) j++; push('LABEL', text.slice(i, j)); i = j; continue; }
+      if (/[0-9.]/.test(c) && (c !== '.' || /[0-9]/.test(text[i + 1] || ''))) {
+        const m = text.slice(i).match(/^(\d*\.?\d*)([ED][+-]?\d+)?[!#%&]?/i); push('NUM', parseFloat(m[1] + (m[2] ? m[2].replace(/d/i, 'e') : ''))); i += m[0].length; continue;
+      }
+      if (c === '&' && /[HO]/i.test(text[i + 1] || '')) { const m = text.slice(i).match(/^&([HO])([0-9A-F]+)&?/i); if (m) { push('NUM', parseInt(m[2], m[1].toUpperCase() === 'H' ? 16 : 8)); i += m[0].length; continue; } }
+      if (c === '"') { let j = i + 1; while (j < text.length && text[j] !== '"') j++; push('STR', text.slice(i + 1, j)); i = j + 1; continue; }
+      if (/[A-Za-z_]/.test(c)) {
+        const m = text.slice(i).match(/^[A-Za-z_][A-Za-z0-9_.]*[$%!#&]?/); let w = m[0].toUpperCase(); i += m[0].length;
+        if (w === 'REM') break;
+        if (w === 'DATA') { push('KW', w); push('RAW', text.slice(i)); i = text.length; continue; }   // DATA keeps its text exactly as typed
+        if (first && !BASIC_KW.has(w) && text[i] === ':' ) { push('LABEL', w); i++; continue; }
+        if (BASIC_KW.has(w)) push('KW', w); else push('ID', w);
+        continue;
+      }
+      const two = text.substr(i, 2);
+      if (two === '<>' || two === '<=' || two === '>=' || two === '=<' || two === '=>' || two === '><') { push('OP', { '=<': '<=', '=>': '>=', '><': '<>' }[two] || two); i += 2; continue; }
+      if ('+-*/\\^=<>(),;:?#'.includes(c)) { push(c === '?' ? 'KW' : 'OP', c === '?' ? 'PRINT' : c); i++; continue; }
+      throw new BasicError('Syntax error: unexpected "' + c + '"', ln);
+    }
+    out.push({ t: 'NL', v: '', ln });
+  });
+  out.push({ t: 'EOF', v: '', ln: lines.length - 1 });
+  return out;
+}
+
+/* ---- 2. a tree of statements ---- */
+function basicParse(tokens) {
+  let p = 0;
+  const peek = (o = 0) => tokens[p + o], next = () => tokens[p++];
+  const is = (t, v) => { const k = tokens[p]; return k.t === t && (v === undefined || k.v === v); };
+  const kw = (v) => is('KW', v), op = (v) => is('OP', v);
+  const eat = (t, v) => { if (is(t, v)) return next(); const k = tokens[p]; throw new BasicError(`Expected ${v || t}${k.t === 'NL' ? ' before the end of the line' : ' but found ' + (k.v || k.t)}`, k.ln); };
+  const ln = () => tokens[p].ln;
+  const endOfStmt = () => is('NL') || is('EOF') || op(':') || kw('ELSE');
+  const subs = new Set(), funcs = new Set();
+  /* look ahead for SUB and FUNCTION names, so "Name args" can be recognised as a call */
+  for (let i = 0; i < tokens.length - 1; i++) if (tokens[i].t === 'KW' && (tokens[i].v === 'SUB' || tokens[i].v === 'FUNCTION') && tokens[i + 1].t === 'ID' && !(i > 0 && (tokens[i - 1].v === 'END' || tokens[i - 1].v === 'EXIT' || tokens[i - 1].v === 'DECLARE'))) (tokens[i].v === 'SUB' ? subs : funcs).add(tokens[i + 1].v);
+  /* expressions, by QBasic precedence: ^, unary -, * /, \, MOD, + -, comparisons, NOT, AND, OR, XOR */
+  const LEVELS = [['XOR', 'EQV', 'IMP'], ['OR'], ['AND'], null /* NOT */, ['=', '<>', '<', '>', '<=', '>='], ['+', '-'], ['MOD'], ['\\'], ['*', '/'], null /* unary - */, ['^']];
+  const isOp = (set) => { const k = tokens[p]; return (k.t === 'OP' || k.t === 'KW') && set.includes(k.v); };
+  function expr(level = 0) {
+    if (level === 3) { if (kw('NOT')) { next(); return { k: 'un', op: 'NOT', a: expr(3) }; } return expr(4); }
+    if (level === 9) { if (op('-')) { next(); return { k: 'un', op: '-', a: expr(9) }; } if (op('+')) { next(); return expr(9); } return expr(10); }
+    if (level === 10) { let a = primary(); while (op('^')) { next(); a = { k: 'bin', op: '^', a, b: expr(9) }; } return a; }
+    let a = expr(level + 1);
+    while (isOp(LEVELS[level])) { const o = next().v; a = { k: 'bin', op: o, a, b: expr(level + 1) }; }
+    return a;
+  }
+  function args() { const list = []; eat('OP', '('); if (!op(')')) { do list.push(expr()); while (op(',') && next()); } eat('OP', ')'); return list; }
+  function primary() {
+    const k = tokens[p];
+    if (k.t === 'NUM') { next(); return { k: 'num', v: k.v }; }
+    if (k.t === 'STR') { next(); return { k: 'str', v: k.v }; }
+    if (op('(')) { next(); const e = expr(); eat('OP', ')'); return e; }
+    if (k.t === 'ID') { next(); if (op('(')) return { k: 'idx', name: k.v, args: args(), ln: k.ln }; return { k: 'var', name: k.v, ln: k.ln }; }
+    if (k.t === 'KW' && (k.v === 'SCREEN' || k.v === 'TIMER')) { next(); return { k: 'idx', name: k.v, args: op('(') ? args() : [], ln: k.ln }; }
+    throw new BasicError(k.t === 'NL' || k.t === 'EOF' ? 'Expected an expression' : 'Syntax error near ' + (k.v || k.t), k.ln);
+  }
+  const lvalue = () => { const k = eat('ID'); if (op('(')) return { k: 'idx', name: k.v, args: args(), ln: k.ln }; return { k: 'var', name: k.v, ln: k.ln }; };
+  const point = () => { let step = false; if (kw('STEP')) { next(); step = true; } eat('OP', '('); const x = expr(); eat('OP', ','); const y = expr(); eat('OP', ')'); return { x, y, step }; };
+  const opt = () => { if (op(',')) { next(); if (op(',') || endOfStmt()) return null; return expr(); } return undefined; };
+  /* one statement */
+  function statement() {
+    const L = ln(), k = tokens[p];
+    if (k.t === 'LABEL') { next(); return { s: 'label', name: k.v, ln: L }; }
+    if (k.t === 'ID') {
+      const name = k.v;
+      if (subs.has(name) && !(peek(1).t === 'OP' && peek(1).v === '=')) { next(); const a = []; if (!endOfStmt()) do a.push(expr()); while (op(',') && next()); return { s: 'call', name, args: a, ln: L }; }
+      const target = lvalue(); eat('OP', '='); return { s: 'let', target, e: expr(), ln: L };
+    }
+    if (k.t !== 'KW') throw new BasicError('Syntax error near ' + (k.v || k.t), L);
+    next();
+    switch (k.v) {
+      case 'LET': { const target = lvalue(); eat('OP', '='); return { s: 'let', target, e: expr(), ln: L }; }
+      case 'PRINT': {
+        if (op('#')) throw new BasicError('Files are not supported here (PRINT #)', L);
+        const items = [];
+        while (!endOfStmt()) {
+          if (op(';') || op(',')) { items.push({ sep: next().v }); continue; }
+          if (is('ID', 'TAB') || is('ID', 'SPC')) { const f = next().v; const a = args(); items.push({ f, e: a[0] }); continue; }
+          items.push({ e: expr() });
+        }
+        return { s: 'print', items, ln: L };
+      }
+      case 'INPUT': case 'LINE': {
+        if (k.v === 'LINE' && !kw('INPUT')) {   // LINE (x1,y1)-(x2,y2), colour, B/BF
+          let a = null; if (op('(') || kw('STEP')) a = point(); eat('OP', '-'); const b = point(); const c = opt(); let box = '';
+          if (op(',')) { next(); if (is('ID', 'B') || is('ID', 'BF')) box = next().v; }
+          if (op(',')) { next(); expr(); }   // line style: ignored
+          return { s: 'line', a, b, c, box, ln: L };
+        }
+        const line = k.v === 'LINE'; if (line) next();
+        let prompt = null, q = true; if (op(';')) next();
+        if (is('STR')) { prompt = next().v; if (op(';')) { next(); } else { eat('OP', ','); q = false; } }
+        const vars = []; do vars.push(lvalue()); while (op(',') && next());
+        return { s: 'input', line, prompt, q, vars, ln: L };
+      }
+      case 'IF': {
+        const c = expr(); if (kw('GOTO')) { next(); return { s: 'if', arms: [{ c, body: [{ s: 'goto', to: String(next().v), ln: L }] }], els: null, ln: L }; }
+        eat('KW', 'THEN');
+        if (!is('NL') && !is('EOF')) {   // the one-line IF
+          const body = is('NUM') ? [{ s: 'goto', to: String(next().v), ln: L }] : stmts(true);
+          let els = null; if (kw('ELSE')) { next(); els = is('NUM') ? [{ s: 'goto', to: String(next().v), ln: L }] : stmts(true); }
+          return { s: 'if', arms: [{ c, body }], els, ln: L };
+        }
+        const arms = [{ c, body: block(['ELSEIF', 'ELSE', 'END IF']) }]; let els = null;
+        for (;;) {
+          if (kw('ELSEIF')) { next(); const c2 = expr(); eat('KW', 'THEN'); arms.push({ c: c2, body: block(['ELSEIF', 'ELSE', 'END IF']) }); continue; }
+          if (kw('ELSE')) { next(); els = block(['END IF']); continue; }
+          eat('KW', 'END'); eat('KW', 'IF'); break;
+        }
+        return { s: 'if', arms, els, ln: L };
+      }
+      case 'FOR': { const v = eat('ID').v; eat('OP', '='); const from = expr(); eat('KW', 'TO'); const to = expr(); let step = null; if (kw('STEP')) { next(); step = expr(); } const body = block(['NEXT']); next(); if (is('ID')) { eat('ID'); if (op(',')) tokens[p] = { t: 'KW', v: 'NEXT', ln: tokens[p].ln }; }   /* NEXT j, i closes this loop, then hands "NEXT i" to the one outside */
+        return { s: 'for', v, from, to, step, body, ln: L }; }
+      case 'WHILE': { const c = expr(); const body = block(['WEND']); next(); return { s: 'do', pre: { u: false, c }, post: null, body, ln: L }; }
+      case 'DO': { let pre = null; if (kw('WHILE') || kw('UNTIL')) { const u = next().v === 'UNTIL'; pre = { u, c: expr() }; } const body = block(['LOOP']); next(); let post = null; if (kw('WHILE') || kw('UNTIL')) { const u = next().v === 'UNTIL'; post = { u, c: expr() }; } return { s: 'do', pre, post, body, ln: L }; }
+      case 'SELECT': {
+        eat('KW', 'CASE'); const e = expr(); while (is('NL')) next(); const cases = []; let els = null;
+        while (kw('CASE')) {
+          next(); if (kw('ELSE')) { next(); els = block(['CASE', 'END SELECT']); continue; }
+          const tests = []; do { if (kw('IS')) { next(); const o = next().v; tests.push({ is: o, e: expr() }); } else { const a = expr(); if (kw('TO')) { next(); tests.push({ lo: a, hi: expr() }); } else tests.push({ eq: a }); } } while (op(',') && next());
+          cases.push({ tests, body: block(['CASE', 'END SELECT']) });
+        }
+        eat('KW', 'END'); eat('KW', 'SELECT'); return { s: 'select', e, cases, els, ln: L };
+      }
+      case 'GOTO': return { s: 'goto', to: String(next().v), ln: L };
+      case 'GOSUB': return { s: 'gosub', to: String(next().v), ln: L };
+      case 'RETURN': return { s: 'return', ln: L };
+      case 'ON': { if (is('KW', 'ERROR') || is('ID', 'ERROR')) { while (!endOfStmt()) next(); return { s: 'nop' }; } const e = expr(); const g = next().v; const to = []; do to.push(String(next().v)); while (op(',') && next()); return { s: 'on', e, gosub: g === 'GOSUB', to, ln: L }; }
+      case 'END': {
+        if (kw('IF') || kw('SELECT') || kw('SUB') || kw('FUNCTION')) throw new BasicError(`END ${tokens[p].v} without ${tokens[p].v === 'IF' ? 'block IF' : tokens[p].v}`, L);
+        return { s: 'end', ln: L };
+      }
+      case 'STOP': case 'SYSTEM': return { s: 'end', ln: L };
+      case 'CLS': if (!endOfStmt()) expr(); return { s: 'cls', ln: L };
+      case 'COLOR': { const f = endOfStmt() || op(',') ? null : expr(); const b = opt(); if (op(',')) { next(); expr(); } return { s: 'color', f, b: b || null, ln: L }; }
+      case 'LOCATE': { const r = endOfStmt() || op(',') ? null : expr(); const c = opt(); while (op(',')) { next(); if (!endOfStmt() && !op(',')) expr(); } return { s: 'locate', r, c: c || null, ln: L }; }
+      case 'SCREEN': { const m = expr(); while (op(',')) { next(); if (!endOfStmt() && !op(',')) expr(); } return { s: 'screen', m, ln: L }; }
+      case 'WIDTH': case 'KEY': case 'DEF': case 'DECLARE': case 'OPTION': case 'VIEW': case '_DISPLAY': while (!endOfStmt()) next(); return { s: 'nop' };
+      case 'PSET': case 'PRESET': { const a = point(); const c = opt(); return { s: 'pset', a, c: c || null, pre: k.v === 'PRESET', ln: L }; }
+      case 'CIRCLE': { const a = point(); eat('OP', ','); const r = expr(); const c = opt(); const st = opt(), en = opt(), asp = opt(); return { s: 'circle', a, r, c: c || null, st: st || null, en: en || null, asp: asp || null, ln: L }; }
+      case 'PAINT': { const a = point(); const c = opt(); const b = opt(); return { s: 'paint', a, c: c || null, b: b || null, ln: L }; }
+      case 'SOUND': { const f = expr(); eat('OP', ','); return { s: 'sound', f, d: expr(), ln: L }; }
+      case 'BEEP': return { s: 'beep', ln: L };
+      case 'PLAY': return { s: 'play', e: expr(), ln: L };
+      case 'SLEEP': return { s: 'sleep', e: endOfStmt() ? null : expr(), ln: L };
+      case '_LIMIT': return { s: 'limit', e: expr(), ln: L };
+      case 'WAIT': while (!endOfStmt()) next(); return { s: 'limit', e: null, ln: L };
+      case 'RANDOMIZE': return { s: 'randomize', e: endOfStmt() ? null : expr(), ln: L };
+      case 'DIM': case 'REDIM': case 'STATIC': {
+        let shared = false; if (kw('SHARED')) { next(); shared = true; }
+        const list = [];
+        do {
+          const name = eat('ID').v; let dims = null;
+          if (op('(')) { next(); dims = []; if (!op(')')) do { const a = expr(); if (kw('TO')) { next(); dims.push([a, expr()]); } else dims.push([null, a]); } while (op(',') && next()); eat('OP', ')'); }
+          let type = null; if (kw('AS')) { next(); type = next().v; if (op('*')) { next(); expr(); } }
+          list.push({ name: type === 'STRING' && !name.endsWith('$') ? name + '$' : name, dims, type, intish: type === 'INTEGER' || type === 'LONG' });
+        } while (op(',') && next());
+        return { s: 'dim', list, shared, redim: k.v === 'REDIM', ln: L };
+      }
+      case 'SHARED': { const list = []; do { list.push(eat('ID').v); if (op('(')) { next(); eat('OP', ')'); } if (kw('AS')) { next(); next(); } } while (op(',') && next()); return { s: 'shared', list, ln: L }; }
+      case 'CONST': { const list = []; do { const n = eat('ID').v; eat('OP', '='); list.push({ n, e: expr() }); } while (op(',') && next()); return { s: 'const', list, ln: L }; }
+      case 'DEFINT': case 'DEFLNG': case 'DEFSNG': case 'DEFDBL': case 'DEFSTR': { const ranges = []; do { const a = eat('ID').v; let b = a; if (op('-')) { next(); b = eat('ID').v; } ranges.push([a[0], b[0]]); } while (op(',') && next()); return { s: 'deftype', int: k.v === 'DEFINT' || k.v === 'DEFLNG', ranges, ln: L }; }
+      case 'CALL': { const name = eat('ID').v; const a = op('(') ? args() : []; return { s: 'call', name, args: a, ln: L }; }
+      case 'DATA': {
+        const raw = is('RAW') ? next().v : '', vals = []; let cur = '', q = false, quoted = false;
+        for (const ch of raw + ',') { if (ch === '"') { q = !q; quoted = true; continue; } if (ch === ',' && !q) { vals.push(quoted ? { str: cur.trim() === cur ? cur : cur } : cur.trim()); cur = ''; quoted = false; continue; } cur += ch; }
+        return { s: 'data', vals: vals.map(v => typeof v === 'object' ? { str: v.str.replace(/^\s+|\s+$/g, '') } : v), ln: L };
+      }
+      case 'READ': { const vars = []; do vars.push(lvalue()); while (op(',') && next()); return { s: 'read', vars, ln: L }; }
+      case 'RESTORE': return { s: 'restore', to: endOfStmt() ? null : String(next().v), ln: L };
+      case 'SWAP': { const a = lvalue(); eat('OP', ','); return { s: 'swap', a, b: lvalue(), ln: L }; }
+      case 'EXIT': { const what = next().v; return { s: 'exit', what, ln: L }; }
+      case 'SUB': case 'FUNCTION': {
+        const name = eat('ID').v, params = [];
+        if (op('(')) { next(); if (!op(')')) do { const n = eat('ID').v; let arr = false; if (op('(')) { next(); eat('OP', ')'); arr = true; } let t = null; if (kw('AS')) { next(); t = next().v; } params.push({ n: t === 'STRING' && !n.endsWith('$') ? n + '$' : n, arr }); } while (op(',') && next()); eat('OP', ')'); }
+        if (kw('STATIC')) next();
+        const body = block(['END ' + k.v]); next(); next();
+        return { s: 'proc', fn: k.v === 'FUNCTION', name, params, body, ln: L };
+      }
+      case 'ELSE': case 'ELSEIF': throw new BasicError(k.v + ' without IF', L);
+      case 'NEXT': throw new BasicError('NEXT without FOR', L);
+      case 'WEND': throw new BasicError('WEND without WHILE', L);
+      case 'LOOP': throw new BasicError('LOOP without DO', L);
+      case 'CASE': throw new BasicError('CASE without SELECT CASE', L);
+    }
+    throw new BasicError(`${k.v} is not supported here`, L);
+  }
+  /* statements on one line, for the one-line IF */
+  function stmts(inline) { const list = []; for (;;) { if (is('NL') || is('EOF') || kw('ELSE')) break; if (op(':')) { next(); continue; } list.push(statement()); } return list; }
+  /* statements over several lines, until one of the closing words */
+  function block(ends) {
+    const list = [];
+    const atEnd = () => ends.some(e => { const w = e.split(' '); return w.every((x, i) => tokens[p + i] && tokens[p + i].t === 'KW' && tokens[p + i].v === x); });
+    for (;;) {
+      if (is('EOF')) { const want = ends[ends.length - 1]; throw new BasicError({ NEXT: 'FOR without NEXT', WEND: 'WHILE without WEND', LOOP: 'DO without LOOP', 'END IF': 'Block IF without END IF', 'END SELECT': 'SELECT without END SELECT', 'END SUB': 'SUB without END SUB', 'END FUNCTION': 'FUNCTION without END FUNCTION' }[want] || 'Unexpected end of program', tokens[p].ln); }
+      if (is('NL') || op(':')) { next(); continue; }
+      if (atEnd()) return list;
+      list.push(statement());
+    }
+  }
+  const prog = [];
+  for (;;) { if (is('EOF')) break; if (is('NL') || op(':')) { next(); continue; } prog.push(statement()); }
+  return { prog, subs, funcs };
+}
+/* ---- 71-basic-vm.js ---- */
+/* ============================================================
+   BurnBASIC, part 2 of 4: the machine.
+   Compiles the statement tree (part 1) into a flat list of steps,
+   each one a small JavaScript function, then runs them a slice at
+   a time so the window never freezes: a few milliseconds of your
+   program every frame, then the screen is drawn. INPUT, SLEEP,
+   PLAY and _LIMIT pause the program without pausing Burnware.
+   ============================================================ */
+const BASIC_FN = new Set(('ABS INT FIX SGN SQR SIN COS TAN ATN EXP LOG RND TIMER LEN LEFT$ RIGHT$ MID$ CHR$ ASC STR$ VAL UCASE$ LCASE$ LTRIM$ RTRIM$ INSTR SPACE$ STRING$ INKEY$ POINT HEX$ OCT$ CINT CLNG CSNG CDBL DATE$ TIME$ CSRLIN POS SCREEN LBOUND UBOUND _RGB _PI').split(' '));
+function basicNum(n) {   // how QBasic writes a number: 7 significant digits, ".5" not "0.5", exponent for big ones
+  if (!isFinite(n)) return n > 0 ? '1.701412E+38' : n < 0 ? '-1.701412E+38' : '0';
+  if (Number.isInteger(n) && Math.abs(n) < 1e15) return String(n);
+  const a = Math.abs(n);
+  if (a >= 1e7 || a < 1e-7) { const [m, e] = n.toExponential(6).split('e'); const ex = parseInt(e, 10); return m.replace(/\.?0+$/, '') + 'E' + (ex < 0 ? '-' : '+') + String(Math.abs(ex)).padStart(2, '0'); }
+  return String(parseFloat(n.toPrecision(7))).replace(/^(-?)0\./, '$1.');
+}
+const cint = (v) => { const f = Math.floor(v), d = v - f; return d > 0.5 || (d === 0.5 && f % 2 !== 0) ? f + 1 : f; };
+class BasicVM {
+  constructor(io) { this.io = io; }
+  /* ---------- compiling ---------- */
+  load(src) {
+    const { prog, funcs } = basicParse(basicLex(src));
+    this.code = []; this.labels = Object.create(null); this.labelData = Object.create(null); this.data = []; this.procs = Object.create(null);
+    this.shared = new Set(); this.consts = new Set(); this.intLetters = new Set(); this.intNames = new Set(); this.fixups = []; this.funcs = funcs; this.slot = 0;
+    const procs = [];
+    const hoist = (list) => list.forEach(st => { if (st.s === 'proc') procs.push(st); });
+    hoist(prog);
+    /* names that live in the main program but are visible inside SUBs */
+    const scan = (list) => list.forEach(st => { if (!st) return; if (st.s === 'dim' && st.shared) st.list.forEach(d => this.shared.add(d.name)); if (st.s === 'const') st.list.forEach(c => this.consts.add(c.n)); if (st.s === 'deftype' && st.int) st.ranges.forEach(([a, b]) => { for (let c = a.charCodeAt(0); c <= b.charCodeAt(0); c++) this.intLetters.add(String.fromCharCode(c)); }); for (const k of ['body', 'els']) if (Array.isArray(st[k])) scan(st[k]); if (st.arms) st.arms.forEach(a => scan(a.body)); if (st.cases) st.cases.forEach(c => scan(c.body)); });
+    scan(prog);
+    this.block(prog.filter(st => st.s !== 'proc'), { proc: null, loops: [] });
+    this.emit(() => { throw new BasicEnd(); }, 0);
+    for (const pr of procs) {
+      const info = { name: pr.name, fn: pr.fn, params: pr.params, entry: this.code.length, local: new Set() };
+      this.procs[pr.name] = info;
+      const ctx = { proc: info, loops: [] };
+      scan(pr.body); pr.body.forEach(st => { if (st.s === 'shared') st.list.forEach(n => info.local.add('!' + n)); });
+      this.block(pr.body, ctx);
+      this.emit((vm) => vm.leave(), pr.ln);
+    }
+    /* labels (and line numbers) to step numbers */
+    for (const f of this.fixups) { const at = this.labels[f.to]; if (at === undefined) throw new BasicError('Label not defined: ' + f.to, f.ln); f.op.to = at; }
+    this.fixups = [];
+    this.reset();
+  }
+  emit(f, ln) { const op = { f, ln }; this.code.push(op); return op; }
+  fix(op, to, ln) { (this.fixups = this.fixups || []).push({ op, to, ln }); }
+  isStr(name) { return name.endsWith('$'); }
+  isInt(name) { return name.endsWith('%') || name.endsWith('&') || this.intNames.has(name) || (!/[$!#]$/.test(name) && this.intLetters.has(name[0])); }
+  /* where a variable lives: the main program, or the SUB/FUNCTION we are in */
+  scopeOf(name, ctx) { if (!ctx.proc) return 'G'; if (this.consts.has(name) || this.shared.has(name) || ctx.proc.local.has('!' + name)) return 'G'; return 'L'; }
+  getter(name, ctx) {
+    const sc = this.scopeOf(name, ctx), def = this.isStr(name) ? '' : 0;
+    if (sc === 'G') return (vm) => { const v = vm.G[name]; return v === undefined ? def : v; };
+    return (vm) => { const v = vm.F.L[name]; return v === undefined ? def : v; };
+  }
+  setter(name, ctx, ln) {
+    const sc = this.scopeOf(name, ctx), str = this.isStr(name), int = this.isInt(name);
+    return (vm, v) => {
+      if (str !== (typeof v === 'string')) throw new BasicError('Type mismatch', ln);
+      if (int) { v = cint(v); if (v < -2147483648 || v > 2147483647) throw new BasicError('Overflow', ln); }
+      if (sc === 'G') vm.G[name] = v; else vm.F.L[name] = v;
+    };
+  }
+  arrayRef(name, ctx) { const key = name + '()', sc = this.scopeOf(name, ctx) === 'G' || !ctx.proc ? 'G' : 'L'; return (vm) => { const tbl = sc === 'G' ? vm.G : vm.F.L; let a = tbl[key]; if (!a && sc === 'L' && vm.G[key]) a = vm.G[key]; if (!a) a = tbl[key] = vm.makeArray(name, null); return a; }; }
+  /* ---------- expressions become small functions ---------- */
+  expr(n, ctx) {
+    const E = (x) => this.expr(x, ctx), ln = n.ln;
+    switch (n.k) {
+      case 'num': { const v = n.v; return () => v; }
+      case 'str': { const v = n.v; return () => v; }
+      case 'var': {
+        if (this.funcs.has(n.name)) return this.callFn(n.name, [], ctx, ln);
+        if (BASIC_FN.has(n.name)) return this.builtin(n.name, [], ln);
+        return this.getter(n.name, ctx);
+      }
+      case 'idx': {
+        if (this.funcs.has(n.name)) return this.callFn(n.name, n.args, ctx, ln);
+        if (BASIC_FN.has(n.name)) return this.builtin(n.name, n.args.map(E), ln, n.args, ctx);
+        if (!n.args.length) return this.arrayRef(n.name, ctx);   // name(): the whole array, passed to a SUB
+        const ref = this.arrayRef(n.name, ctx), ix = n.args.map(E), def = this.isStr(n.name) ? '' : 0;
+        return (vm) => { const a = ref(vm), i = vm.offset(a, ix.map(f => f(vm)), ln), v = a.data[i]; return v === undefined ? def : v; };
+      }
+      case 'un': {
+        const a = E(n.a);
+        if (n.op === '-') return (vm) => { const v = a(vm); if (typeof v === 'string') throw new BasicError('Type mismatch', ln); return -v; };
+        return (vm) => ~cint(a(vm));
+      }
+      case 'bin': {
+        const a = E(n.a), b = E(n.b), o = n.op;
+        const num = (v) => { if (typeof v === 'string') throw new BasicError('Type mismatch', ln); return v; };
+        switch (o) {
+          case '+': return (vm) => { const x = a(vm), y = b(vm); if ((typeof x === 'string') !== (typeof y === 'string')) throw new BasicError('Type mismatch', ln); return x + y; };
+          case '-': return (vm) => num(a(vm)) - num(b(vm));
+          case '*': return (vm) => num(a(vm)) * num(b(vm));
+          case '/': return (vm) => { const y = num(b(vm)); if (y === 0) throw new BasicError('Division by zero', ln); return num(a(vm)) / y; };
+          case '\\': return (vm) => { const y = cint(num(b(vm))); if (y === 0) throw new BasicError('Division by zero', ln); return Math.trunc(cint(num(a(vm))) / y); };
+          case 'MOD': return (vm) => { const y = cint(num(b(vm))); if (y === 0) throw new BasicError('Division by zero', ln); return cint(num(a(vm))) % y; };
+          case '^': return (vm) => Math.pow(num(a(vm)), num(b(vm)));
+          case 'AND': return (vm) => cint(num(a(vm))) & cint(num(b(vm)));
+          case 'OR': return (vm) => cint(num(a(vm))) | cint(num(b(vm)));
+          case 'XOR': return (vm) => cint(num(a(vm))) ^ cint(num(b(vm)));
+          case 'EQV': return (vm) => ~(cint(num(a(vm))) ^ cint(num(b(vm))));
+          case 'IMP': return (vm) => (~cint(num(a(vm)))) | cint(num(b(vm)));
+        }
+        const cmp = { '=': (x, y) => x === y, '<>': (x, y) => x !== y, '<': (x, y) => x < y, '>': (x, y) => x > y, '<=': (x, y) => x <= y, '>=': (x, y) => x >= y }[o];
+        return (vm) => { const x = a(vm), y = b(vm); if ((typeof x === 'string') !== (typeof y === 'string')) throw new BasicError('Type mismatch', ln); return cmp(x, y) ? -1 : 0; };
+      }
+    }
+    throw new BasicError('Syntax error', ln);
+  }
+  callFn(name, argNodes, ctx, ln) {
+    const args = argNodes.map(a => this.expr(a, ctx)), refs = argNodes.map(a => a.k === 'var' && !this.funcs.has(a.name) ? this.setter(a.name, ctx, ln) : null);
+    return (vm) => vm.callFunction(name, args.map(f => f(vm)), refs, ln);
+  }
+  builtin(name, A, ln, raw, ctx) {
+    const io = this.io, n = (vm, i) => { const v = A[i](vm); if (typeof v === 'string') throw new BasicError('Type mismatch', ln); return v; };
+    const s = (vm, i) => { const v = A[i](vm); if (typeof v !== 'string') throw new BasicError('Type mismatch', ln); return v; };
+    const need = (k) => { if (A.length < k) throw new BasicError(`${name} needs ${k} argument${k > 1 ? 's' : ''}`, ln); };
+    switch (name) {
+      case 'ABS': need(1); return (vm) => Math.abs(n(vm, 0));
+      case 'INT': need(1); return (vm) => Math.floor(n(vm, 0));
+      case 'FIX': need(1); return (vm) => Math.trunc(n(vm, 0));
+      case 'CINT': case 'CLNG': need(1); return (vm) => cint(n(vm, 0));
+      case 'CSNG': case 'CDBL': need(1); return (vm) => n(vm, 0);
+      case 'SGN': need(1); return (vm) => Math.sign(n(vm, 0));
+      case 'SQR': need(1); return (vm) => { const v = n(vm, 0); if (v < 0) throw new BasicError('Illegal function call (SQR of a negative number)', ln); return Math.sqrt(v); };
+      case 'SIN': need(1); return (vm) => Math.sin(n(vm, 0));
+      case 'COS': need(1); return (vm) => Math.cos(n(vm, 0));
+      case 'TAN': need(1); return (vm) => Math.tan(n(vm, 0));
+      case 'ATN': need(1); return (vm) => Math.atan(n(vm, 0));
+      case 'EXP': need(1); return (vm) => Math.exp(n(vm, 0));
+      case 'LOG': need(1); return (vm) => { const v = n(vm, 0); if (v <= 0) throw new BasicError('Illegal function call (LOG of zero or less)', ln); return Math.log(v); };
+      case '_PI': return () => Math.PI;
+      case 'RND': return (vm) => vm.rnd(A.length ? n(vm, 0) : 1);
+      case 'TIMER': return () => { const d = new Date(); return (d - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 1000; };
+      case 'LEN': need(1); return (vm) => { const v = A[0](vm); return typeof v === 'string' ? v.length : 4; };
+      case 'LEFT$': need(2); return (vm) => s(vm, 0).slice(0, Math.max(0, cint(n(vm, 1))));
+      case 'RIGHT$': need(2); return (vm) => { const t = s(vm, 0), k = Math.max(0, cint(n(vm, 1))); return k ? t.slice(-k) : ''; };
+      case 'MID$': need(2); return (vm) => { const t = s(vm, 0), st = cint(n(vm, 1)); if (st < 1) throw new BasicError('Illegal function call (MID$ start must be 1 or more)', ln); return A.length > 2 ? t.substr(st - 1, Math.max(0, cint(n(vm, 2)))) : t.slice(st - 1); };
+      case 'CHR$': need(1); return (vm) => { const c = cint(n(vm, 0)); if (c < 0 || c > 255) throw new BasicError('Illegal function call (CHR$ needs 0 to 255)', ln); return String.fromCharCode(c); };
+      case 'ASC': need(1); return (vm) => { const t = s(vm, 0); if (!t) throw new BasicError('Illegal function call (ASC of an empty string)', ln); return t.charCodeAt(0) & 255; };
+      case 'STR$': need(1); return (vm) => { const v = n(vm, 0); return (v >= 0 ? ' ' : '') + basicNum(v); };
+      case 'VAL': need(1); return (vm) => { const t = s(vm, 0).trim(); const h = t.match(/^&H([0-9A-F]+)/i); if (h) return parseInt(h[1], 16); const m = t.replace(/\s+/g, '').match(/^[+-]?(\d+\.?\d*|\.\d+)([ED][+-]?\d+)?/i); return m ? parseFloat(m[0].replace(/d/i, 'e')) : 0; };
+      case 'UCASE$': need(1); return (vm) => s(vm, 0).toUpperCase();
+      case 'LCASE$': need(1); return (vm) => s(vm, 0).toLowerCase();
+      case 'LTRIM$': need(1); return (vm) => s(vm, 0).replace(/^ +/, '');
+      case 'RTRIM$': need(1); return (vm) => s(vm, 0).replace(/ +$/, '');
+      case 'SPACE$': need(1); return (vm) => ' '.repeat(Math.max(0, cint(n(vm, 0))));
+      case 'STRING$': need(2); return (vm) => { const k = Math.max(0, cint(n(vm, 0))), c = A[1](vm); return (typeof c === 'string' ? c[0] || '' : String.fromCharCode(cint(c))).repeat(k); };
+      case 'INSTR': need(2); return (vm) => { if (A.length > 2) { const st = cint(n(vm, 0)); return s(vm, 1).indexOf(s(vm, 2), st - 1) + 1; } return s(vm, 0).indexOf(s(vm, 1)) + 1; };
+      case 'HEX$': need(1); return (vm) => (cint(n(vm, 0)) >>> 0).toString(16).toUpperCase().replace(/^F{4}(?=[0-9A-F]{4}$)/, '');
+      case 'OCT$': need(1); return (vm) => (cint(n(vm, 0)) >>> 0).toString(8);
+      case 'INKEY$': return () => io.inkey();
+      case 'DATE$': return () => { const d = new Date(); return `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}-${d.getFullYear()}`; };
+      case 'TIME$': return () => new Date().toTimeString().slice(0, 8);
+      case 'CSRLIN': return () => io.row + 1;
+      case 'POS': return () => io.col + 1;
+      case 'POINT': need(2); return (vm) => io.point(n(vm, 0), n(vm, 1));
+      case 'SCREEN': need(2); return (vm) => io.charAt(cint(n(vm, 0)), cint(n(vm, 1)));
+      case '_RGB': need(3); return (vm) => io.nearest(n(vm, 0), n(vm, 1), n(vm, 2));
+      case 'LBOUND': case 'UBOUND': { need(1); const ref = raw[0].k === 'var' || raw[0].k === 'idx' ? this.arrayRef(raw[0].name, ctx) : null; if (!ref) throw new BasicError(name + ' needs an array', ln); return (vm) => { const a = ref(vm), d = A.length > 1 ? cint(n(vm, 1)) - 1 : 0; if (!a.dims[d]) throw new BasicError('Subscript out of range', ln); return name === 'LBOUND' ? a.dims[d][0] : a.dims[d][1]; }; }
+    }
+    throw new BasicError(name + ' is not supported', ln);
+  }
+  /* ---------- statements become steps ---------- */
+  block(list, ctx) { for (const st of list) this.stmt(st, ctx); }
+  stmt(st, ctx) {
+    const ln = st.ln, E = (x) => this.expr(x, ctx), io = this.io, emit = (f) => this.emit(f, ln);
+    const num = (f) => (vm) => { const v = f(vm); if (typeof v === 'string') throw new BasicError('Type mismatch', ln); return v; };
+    const opt = (x) => x ? num(E(x)) : null;
+    const assignTo = (target) => {
+      if (target.k === 'var') return this.setter(target.name, ctx, ln);
+      const ref = this.arrayRef(target.name, ctx), ix = target.args.map(E), str = this.isStr(target.name), int = this.isInt(target.name);
+      return (vm, v) => { if (str !== (typeof v === 'string')) throw new BasicError('Type mismatch', ln); const a = ref(vm); a.data[vm.offset(a, ix.map(f => f(vm)), ln)] = int ? cint(v) : v; };
+    };
+    const pt = (p) => { const x = num(E(p.x)), y = num(E(p.y)); return (vm) => p.step ? [io.lastX + x(vm), io.lastY + y(vm)] : [x(vm), y(vm)]; };
+    switch (st.s) {
+      case 'nop': return;
+      case 'label': { if (this.labels[st.name] !== undefined) throw new BasicError('Duplicate label: ' + st.name, ln); this.labels[st.name] = this.code.length; this.labelData[st.name] = this.data.length; return; }
+      case 'let': { const set = assignTo(st.target), e = E(st.e); emit((vm) => set(vm, e(vm))); return; }
+      case 'print': {
+        const parts = st.items.map(it => it.sep ? { sep: it.sep } : it.f ? { f: it.f, e: num(E(it.e)) } : { e: E(it.e) }), last = st.items[st.items.length - 1], nl = !last || !last.sep;
+        emit((vm) => { for (const p of parts) { if (p.sep === ',') io.tab(); else if (p.sep) continue; else if (p.f === 'TAB') io.tabTo(cint(p.e(vm))); else if (p.f === 'SPC') io.print(' '.repeat(Math.max(0, cint(p.e(vm))))); else { const v = p.e(vm); io.print(typeof v === 'string' ? v : (v >= 0 ? ' ' : '') + basicNum(v) + ' '); } } if (nl) io.newline(); });
+        return;
+      }
+      case 'input': {
+        const sets = st.vars.map(v => ({ set: assignTo(v), str: this.isStr(v.name) })), prompt = (st.prompt || '') + (st.q && !st.line ? '? ' : '');
+        emit((vm) => {
+          const ask = () => vm.wait(io.input(prompt).then(txt => {
+            if (st.line) { sets[0].set(vm, txt); return; }
+            const parts = sets.length > 1 ? txt.split(',') : [txt];
+            if (parts.length !== sets.length || sets.some((x, i) => !x.str && !/^\s*[+-]?(\d+\.?\d*|\.\d+)([ED][+-]?\d+)?\s*$/i.test(parts[i]) && parts[i].trim() !== '')) { io.print('Redo from start'); io.newline(); return ask(); }
+            sets.forEach((x, i) => x.set(vm, x.str ? parts[i].replace(/^\s+|\s+$/g, '').replace(/^"(.*)"$/, '$1') : parseFloat(parts[i]) || 0));
+          }));
+          ask();
+        });
+        return;
+      }
+      case 'if': {
+        const ends = [];
+        for (const arm of st.arms) { const c = E(arm.c), jf = emit((vm) => { if (!c(vm)) vm.pc = jf.to; }); this.block(arm.body, ctx); ends.push(emit((vm) => { vm.pc = ends.at; })); jf.to = this.code.length; }
+        if (st.els) this.block(st.els, ctx);
+        const end = this.code.length; ends.forEach(o => { o.f = (vm) => { vm.pc = end; }; });
+        return;
+      }
+      case 'for': {
+        const id = '\u0000f' + (this.slot++), set = this.setter(st.v, ctx, ln), get = this.getter(st.v, ctx), from = num(E(st.from)), to = num(E(st.to)), step = st.step ? num(E(st.step)) : () => 1;
+        emit((vm) => { set(vm, from(vm)); vm.F.L[id] = [to(vm), step(vm)]; });
+        const test = this.code.length, t = emit((vm) => { const [lim, s] = vm.F.L[id], v = get(vm); if (s >= 0 ? v > lim : v < lim) vm.pc = t.to; });
+        const loop = { exit: [], kind: 'FOR' }; ctx.loops.push(loop); this.block(st.body, ctx); ctx.loops.pop();
+        emit((vm) => { set(vm, get(vm) + vm.F.L[id][1]); vm.pc = test; });
+        t.to = this.code.length; loop.exit.forEach(o => { o.to = t.to; });
+        return;
+      }
+      case 'do': {
+        const top = this.code.length, loop = { exit: [], kind: 'DO' };
+        let pre = null; if (st.pre) { const c = E(st.pre.c), u = st.pre.u; pre = emit((vm) => { const v = c(vm); if (u ? v : !v) vm.pc = pre.to; }); }
+        ctx.loops.push(loop); this.block(st.body, ctx); ctx.loops.pop();
+        if (st.post) { const c = E(st.post.c), u = st.post.u; emit((vm) => { const v = c(vm); if (u ? !v : v) vm.pc = top; }); } else emit((vm) => { vm.pc = top; });
+        const end = this.code.length; if (pre) pre.to = end; loop.exit.forEach(o => { o.to = end; });
+        return;
+      }
+      case 'select': {
+        const id = '\u0000s' + (this.slot++), e = E(st.e); emit((vm) => { vm.F.L[id] = e(vm); });
+        const ends = [];
+        const testOf = (t) => { if (t.eq) { const v = E(t.eq); return (vm) => vm.F.L[id] === v(vm); } if (t.lo) { const lo = E(t.lo), hi = E(t.hi); return (vm) => { const x = vm.F.L[id]; return x >= lo(vm) && x <= hi(vm); }; } const v = E(t.e), cmp = { '=': (x, y) => x === y, '<>': (x, y) => x !== y, '<': (x, y) => x < y, '>': (x, y) => x > y, '<=': (x, y) => x <= y, '>=': (x, y) => x >= y }[t.is]; return (vm) => cmp(vm.F.L[id], v(vm)); };
+        for (const cs of st.cases) { const tests = cs.tests.map(testOf), jf = emit((vm) => { if (!tests.some(f => f(vm))) vm.pc = jf.to; }); this.block(cs.body, ctx); ends.push(emit(null)); jf.to = this.code.length; }
+        if (st.els) this.block(st.els, ctx);
+        const end = this.code.length; ends.forEach(o => { o.f = (vm) => { vm.pc = end; }; });
+        return;
+      }
+      case 'exit': {
+        if (st.what === 'SUB' || st.what === 'FUNCTION') { emit((vm) => vm.leave()); return; }
+        const loop = [...ctx.loops].reverse().find(l => l.kind === st.what); if (!loop) throw new BasicError(`EXIT ${st.what} not inside a ${st.what} loop`, ln);
+        const o = emit((vm) => { vm.pc = o.to; }); loop.exit.push(o); return;
+      }
+      case 'goto': { const o = emit((vm) => { vm.pc = o.to; }); this.fix(o, st.to, ln); return; }
+      case 'gosub': { const o = emit((vm) => { vm.F.gs.push(vm.pc); vm.pc = o.to; }); this.fix(o, st.to, ln); return; }
+      case 'return': emit((vm) => { if (!vm.F.gs.length) throw new BasicError('RETURN without GOSUB', ln); vm.pc = vm.F.gs.pop(); }); return;
+      case 'on': { const e = num(E(st.e)), targets = st.to.map(() => ({})); const o = emit((vm) => { const k = cint(e(vm)); if (k >= 1 && k <= targets.length) { if (st.gosub) vm.F.gs.push(vm.pc); vm.pc = targets[k - 1].to; } }); targets.forEach((t, i) => this.fix(t, st.to[i], ln)); return; }
+      case 'end': emit(() => { throw new BasicEnd(); }); return;
+      case 'cls': emit(() => io.cls()); return;
+      case 'color': { const f = opt(st.f), b = opt(st.b); emit((vm) => io.color(f ? cint(f(vm)) : null, b ? cint(b(vm)) : null)); return; }
+      case 'locate': { const r = opt(st.r), c = opt(st.c); emit((vm) => io.locate(r ? cint(r(vm)) : null, c ? cint(c(vm)) : null, ln)); return; }
+      case 'screen': { const m = num(E(st.m)); emit((vm) => io.screen(cint(m(vm)), ln)); return; }
+      case 'pset': { const a = pt(st.a), c = opt(st.c); emit((vm) => { const [x, y] = a(vm); io.pset(x, y, c ? cint(c(vm)) : st.pre ? io.bg : io.fg); }); return; }
+      case 'line': { const a = st.a ? pt(st.a) : null, b = pt(st.b), c = opt(st.c); emit((vm) => { const p1 = a ? a(vm) : [io.lastX, io.lastY], p2 = b(vm); io.line(p1[0], p1[1], p2[0], p2[1], c ? cint(c(vm)) : io.fg, st.box); }); return; }
+      case 'circle': { const a = pt(st.a), r = num(E(st.r)), c = opt(st.c), s0 = opt(st.st), s1 = opt(st.en), asp = opt(st.asp); emit((vm) => { const [x, y] = a(vm); io.circle(x, y, r(vm), c ? cint(c(vm)) : io.fg, s0 ? s0(vm) : null, s1 ? s1(vm) : null, asp ? asp(vm) : null); }); return; }
+      case 'paint': { const a = pt(st.a), c = opt(st.c), b = opt(st.b); emit((vm) => { const [x, y] = a(vm), col = c ? cint(c(vm)) : io.fg; io.paint(x, y, col, b ? cint(b(vm)) : col); }); return; }
+      case 'sound': { const f = num(E(st.f)), d = num(E(st.d)); emit((vm) => vm.waitUntil(io.sound(f(vm), d(vm), ln))); return; }
+      case 'beep': emit((vm) => vm.waitUntil(io.sound(880, 4))); return;
+      case 'play': { const e = E(st.e); emit((vm) => { const v = e(vm); if (typeof v !== 'string') throw new BasicError('Type mismatch', ln); vm.waitUntil(io.play(v, ln)); }); return; }
+      case 'sleep': { const e = st.e ? num(E(st.e)) : null; emit((vm) => vm.sleep(e ? e(vm) : 0)); return; }
+      case 'limit': { const e = st.e ? num(E(st.e)) : null; emit((vm) => vm.limit(e ? e(vm) : 0)); return; }
+      case 'randomize': { const e = st.e ? num(E(st.e)) : null; emit((vm) => vm.seed(e ? e(vm) : Date.now() % 65536)); return; }
+      case 'dim': {
+        for (const d of st.list) {
+          if (d.intish) this.intNames.add(d.name);   // AS INTEGER: whole numbers only
+          if (!d.dims) continue;
+          const dims = d.dims.map(([lo, hi]) => [lo ? num(E(lo)) : () => 0, num(E(hi))]), key = d.name + '()', sc = d.shared || !ctx.proc || this.scopeOf(d.name, ctx) === 'G' ? 'G' : 'L', redim = st.redim, name = d.name;
+          emit((vm) => { const tbl = sc === 'G' ? vm.G : vm.F.L; if (tbl[key] && !redim) throw new BasicError('Array already dimensioned: ' + name, ln); tbl[key] = vm.makeArray(name, dims.map(([lo, hi]) => [cint(lo(vm)), cint(hi(vm))]), ln); });
+        }
+        return;
+      }
+      case 'shared': return;
+      case 'const': for (const c of st.list) { const e = E(c.e), set = (vm, v) => { vm.G[c.n] = v; }; emit((vm) => set(vm, e(vm))); } return;
+      case 'deftype': return;
+      case 'call': {
+        if (BASIC_FN.has(st.name)) throw new BasicError(st.name + ' is a function, not a SUB', ln);
+        const args = st.args.map(E), refs = st.args.map(a => a.k === 'var' ? this.setter(a.name, ctx, ln) : null), name = st.name;
+        emit((vm) => vm.enter(name, args.map(f => f(vm)), refs, false, ln)); return;
+      }
+      case 'data': { this.data.push(...st.vals); return; }
+      case 'read': { const sets = st.vars.map(v => ({ set: assignTo(v), str: this.isStr(v.name) })); emit((vm) => { for (const x of sets) { if (vm.dp >= this.data.length) throw new BasicError('Out of DATA', ln); const raw = this.data[vm.dp++]; if (x.str) x.set(vm, typeof raw === 'object' ? raw.str : raw); else { if (typeof raw === 'object' || (raw !== '' && isNaN(parseFloat(raw)))) throw new BasicError('Syntax error in DATA: ' + (raw.str || raw), ln); x.set(vm, parseFloat(raw) || 0); } } }); return; }
+      case 'restore': { const to = st.to; emit((vm) => { if (to === null) vm.dp = 0; else { if (this.labelData[to] === undefined) throw new BasicError('Label not defined: ' + to, ln); vm.dp = this.labelData[to]; } }); return; }
+      case 'swap': { const ga = this.expr(st.a, ctx), gb = this.expr(st.b, ctx), sa = assignTo(st.a), sb = assignTo(st.b); emit((vm) => { const x = ga(vm), y = gb(vm); sa(vm, y); sb(vm, x); }); return; }
+      case 'proc': throw new BasicError('SUB and FUNCTION must be outside other blocks', ln);
+    }
+    throw new BasicError('Not supported: ' + st.s, ln);
+  }
+  /* ---------- running ---------- */
+  reset() { this.pc = 0; this.G = Object.create(null); this.F = { L: this.G, gs: [], ret: -1, proc: null }; this.stack = []; this.dp = 0; this.paused = null; this.wakeAt = 0; this.nextLimit = 0; this.done = false; this.seed(0); this.lastRnd = 0; this.ops = 0; }
+  seed(n) { let a = (Math.floor(n * 1000) ^ 0x2545F491) >>> 0; this.rng = () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  rnd(n) { if (n < 0) this.seed(n); if (n === 0) return this.lastRnd; return (this.lastRnd = this.rng()); }
+  makeArray(name, dims, ln) {
+    dims = dims || [[0, 10]]; let size = 1;
+    for (const [lo, hi] of dims) { if (hi < lo) throw new BasicError('Subscript out of range', ln); size *= hi - lo + 1; }
+    if (size > 4e6) throw new BasicError('Out of memory (array too big)', ln);
+    return { name, dims, data: new Array(size) };
+  }
+  offset(a, ix, ln) {
+    if (ix.length !== a.dims.length) { if (a.dims.length === 1 && a.data.length === 11 && ix.length > 1) { a.dims = ix.map(() => [0, 10]); a.data = new Array(Math.pow(11, ix.length)); } else throw new BasicError('Wrong number of dimensions', ln); }
+    let off = 0;
+    for (let d = 0; d < ix.length; d++) { const [lo, hi] = a.dims[d], i = cint(ix[d]); if (i < lo || i > hi) throw new BasicError(`Subscript out of range (${a.name}(${ix.map(cint).join(', ')}))`, ln); off = off * (hi - lo + 1) + (i - lo); }
+    return off;
+  }
+  /* SUBs run inside the normal flow (so they can INPUT, SLEEP, PLAY) */
+  enter(name, vals, refs, isFn, ln) {
+    const p = this.procs[name]; if (!p) throw new BasicError('Subprogram not defined: ' + name, ln);
+    if (vals.length !== p.params.length) throw new BasicError(`Argument-count mismatch calling ${name}`, ln);
+    if (this.stack.length > 400) throw new BasicError('Out of stack space (too much recursion)', ln);
+    const L = Object.create(null);
+    p.params.forEach((pr, i) => { const v = vals[i]; if (pr.arr) { L[pr.n + '()'] = v; return; } if (pr.n.endsWith('$') !== (typeof v === 'string')) throw new BasicError('Parameter type mismatch calling ' + name, ln); L[pr.n] = v; });
+    this.stack.push(this.F); this.F = { L, gs: [], ret: this.pc, proc: p, refs, params: p.params };
+    this.pc = p.entry;
+  }
+  leave() {
+    const F = this.F; if (!this.stack.length) throw new BasicEnd();
+    const back = this.stack.pop(), result = F.proc.fn ? (F.L[F.proc.name] !== undefined ? F.L[F.proc.name] : F.proc.name.endsWith('$') ? '' : 0) : undefined;
+    this.F = back;
+    if (F.refs) F.params.forEach((pr, i) => { const r = F.refs[i]; if (r && !pr.arr && F.L[pr.n] !== undefined) r(this, F.L[pr.n]); });   // arguments go back by reference, like QBasic
+    this.pc = F.ret; this.result = result;
+  }
+  /* FUNCTIONs return a value in the middle of an expression, so they run to the end right away */
+  callFunction(name, vals, refs, ln) {
+    const p = this.procs[name]; if (!p) throw new BasicError('Function not defined: ' + name, ln);
+    const depth = this.stack.length, keep = this.pc; this.enter(name, vals, refs, true, ln);
+    let guard = 0;
+    while (this.stack.length > depth) {
+      const op = this.code[this.pc++]; op.f(this);
+      if (this.paused) throw new BasicError('A FUNCTION cannot wait (INPUT, SLEEP or PLAY): use a SUB', op.ln);
+      if (++guard > 3e6) throw new BasicError('This FUNCTION ran for too long', ln);
+    }
+    this.pc = keep; return this.result;
+  }
+  wait(promise) { this.paused = promise; promise.then(() => { if (this.paused === promise) this.paused = null; }, () => {}); }
+  waitUntil(t) { if (t > performance.now() + 4) this.wakeAt = Math.max(this.wakeAt, t); }
+  sleep(secs) { const io = this.io; io.clearKeys(); this.wait(new Promise(res => { const until = secs > 0 ? performance.now() + secs * 1000 : Infinity; const tick = () => { if (this.done || io.keyWaiting() || performance.now() >= until) { io.keyWaiting(true); res(); } else setTimeout(tick, 15); }; tick(); })); }
+  limit(fps) { const now = performance.now(); this.nextLimit = Math.max(now, this.nextLimit + (fps > 0 ? 1000 / fps : 16)); if (fps <= 0) this.nextLimit = now + 1; this.wakeAt = Math.max(this.wakeAt, this.nextLimit); this.yieldNow = true; }
+  /* run for about `ms` milliseconds; returns 'run', 'end' or throws a BasicError */
+  run(ms) {
+    if (this.done) return 'end';
+    const stop = performance.now() + ms; let k = 0;
+    try {
+      for (;;) {
+        if (this.paused) return 'run';
+        if (this.wakeAt) { if (performance.now() < this.wakeAt) return 'run'; this.wakeAt = 0; }
+        const op = this.code[this.pc++]; if (!op) throw new BasicEnd();
+        this.cur = op; op.f(this); this.ops++;
+        if (this.yieldNow) { this.yieldNow = false; return 'run'; }
+        if ((++k & 1023) === 0 && performance.now() > stop) return 'run';
+      }
+    } catch (e) {
+      if (e instanceof BasicEnd) { this.done = true; return 'end'; }
+      this.done = true;
+      if (e instanceof BasicError) { if (e.line === undefined) e.line = this.cur ? this.cur.ln : 0; throw e; }
+      const be = new BasicError(e instanceof RangeError ? 'Out of stack space' : 'Internal error: ' + e.message, this.cur ? this.cur.ln : 0); throw be;
+    }
+  }
+}
+class BasicEnd extends Error {}
+/* ---- 72-basic-screen.js ---- */
+/* ============================================================
+   BurnBASIC, part 3 of 4: the screen, the keyboard and the speaker.
+   Every SCREEN mode is a grid of palette numbers (like real VGA
+   memory): text is drawn into it with a built-in 8-pixel font, and
+   the whole thing is painted onto a canvas each frame.
+   SCREEN 0: 80x25 text   SCREEN 12: 640x480, 16 colours
+   SCREEN 13: 320x200, 256 colours   (1, 2, 7, 9 work too)
+   ============================================================ */
+const EGA = ['000000', '0000AA', '00AA00', '00AAAA', 'AA0000', 'AA00AA', 'AA5500', 'AAAAAA', '555555', '5555FF', '55FF55', '55FFFF', 'FF5555', 'FF55FF', 'FFFF55', 'FFFFFF'].map(x => [0, 2, 4].map(i => parseInt(x.substr(i, 2), 16)));
+/* the default VGA 256-colour palette: 16 EGA colours, 16 greys, then 9 rings of 24 hues, then black */
+const VGA = (() => {
+  const p = EGA.slice(); [0, 5, 8, 11, 14, 17, 20, 24, 28, 32, 36, 40, 45, 50, 56, 63].forEach(v => p.push([v * 4, v * 4, v * 4]));
+  for (const [hi, lows] of [[63, [0, 31, 45]], [28, [0, 14, 20]], [16, [0, 8, 11]]]) for (const lo of lows) {
+    const steps = [lo, lo + (hi - lo) / 4, lo + (hi - lo) / 2, lo + 3 * (hi - lo) / 4], seq = [];
+    for (const v of steps) seq.push([v, lo, hi]); for (const v of steps) seq.push([hi, lo, hi - (v - lo)]); for (const v of steps) seq.push([hi, v, lo]);
+    for (const v of steps) seq.push([hi - (v - lo), hi, lo]); for (const v of steps) seq.push([lo, hi, v]); for (const v of steps) seq.push([lo, hi - (v - lo), hi]);
+    seq.forEach(c => p.push(c.map(v => Math.round(v * 4.05))));
+  }
+  while (p.length < 256) p.push([0, 0, 0]);
+  return p;
+})();
+const SCREEN_MODES = { 0: [640, 400, 16, 16], 1: [320, 200, 8, 4], 2: [640, 200, 8, 2], 7: [320, 200, 8, 16], 9: [640, 350, 14, 16], 12: [640, 480, 16, 16], 13: [320, 200, 8, 256] };
+/* box-drawing characters 179 to 218: which way the lines go (up, down, left, right; 1 single, 2 double) */
+const BOX = '1100 1110 1120 2210 0210 0120 2220 2200 0220 2020 2010 1020 0110 1001 1011 0111 1101 0011 1111 1102 2201 2002 0202 2022 0222 2202 0022 2222 1022 2011 0122 0211 2001 1002 0102 0201 2211 1122 1010 0101'.split(' ');
+class BasicScreen {
+  constructor(canvas) {
+    this.cv = canvas; this.g = canvas.getContext('2d'); this.glyphs = {}; this.keys = []; this.audioEnd = 0; this.inputState = null;
+    this.screen(0);
+  }
+  /* ---- modes ---- */
+  screen(m, ln) {
+    const M = SCREEN_MODES[m]; if (!M) throw new BasicError(`Illegal function call: SCREEN ${m} is not available (try 0, 12 or 13)`, ln);
+    this.mode = m; [this.w, this.h, this.ch, this.ncol] = M; this.cw = 8;
+    this.cols = Math.floor(this.w / 8); this.rows = Math.floor(this.h / this.ch);
+    this.buf = new Uint8Array(this.w * this.h); this.chars = new Uint8Array(this.cols * this.rows).fill(32);
+    this.pal = m === 13 ? VGA.map(c => c.slice()) : m === 1 ? [EGA[0], EGA[11], EGA[13], EGA[15]] : m === 2 ? [EGA[0], EGA[15]] : EGA.map(c => c.slice());
+    this.fg = m === 0 ? 7 : this.ncol - 1; this.bg = 0; this.row = 0; this.col = 0; this.lastX = this.w / 2; this.lastY = this.h / 2;
+    this.cv.width = this.w; this.cv.height = this.h; this.img = this.g.createImageData(this.w, this.h); this.px = new Uint32Array(this.img.data.buffer);
+    this.lut = new Uint32Array(256); this.relut(); this.dirty = true;
+  }
+  relut() { for (let i = 0; i < 256; i++) { const c = this.pal[i % this.pal.length] || [0, 0, 0]; this.lut[i] = 0xff000000 | (c[2] << 16) | (c[1] << 8) | c[0]; } }
+  nearest(r, g, b) { let best = 0, bd = 1e9; this.pal.forEach((c, i) => { const d = (c[0] - r) ** 2 + (c[1] - g) ** 2 + (c[2] - b) ** 2; if (d < bd) { bd = d; best = i; } }); return best; }
+  cls() { this.buf.fill(this.mode === 0 ? this.bg : 0); this.chars.fill(32); this.row = 0; this.col = 0; this.lastX = this.w / 2; this.lastY = this.h / 2; this.dirty = true; }
+  color(f, b) {
+    if (f !== null) { if (f < 0 || f > 255) throw new BasicError('Illegal function call: COLOR ' + f); this.fg = this.mode === 0 ? f & 15 : f % this.ncol; }
+    if (b !== null && this.mode === 0) this.bg = b & 15;
+  }
+  locate(r, c, ln) {
+    if (r !== null) { if (r < 1 || r > this.rows) throw new BasicError(`Illegal function call: LOCATE row must be 1 to ${this.rows}`, ln); this.row = r - 1; }
+    if (c !== null) { if (c < 1 || c > this.cols) throw new BasicError(`Illegal function call: LOCATE column must be 1 to ${this.cols}`, ln); this.col = c - 1; }
+  }
+  charAt(r, c) { if (r < 1 || r > this.rows || c < 1 || c > this.cols) return 0; return this.chars[(r - 1) * this.cols + c - 1]; }
+  /* ---- the font: drawn once per character from the system's monospace font, plus hand-made blocks and box lines ---- */
+  glyph(code) {
+    const key = code + ':' + this.ch; if (this.glyphs[key]) return this.glyphs[key];
+    const W = 8, H = this.ch, m = new Uint8Array(W * H), set = (x, y) => { if (x >= 0 && x < W && y >= 0 && y < H) m[y * W + x] = 1; };
+    if (code >= 176 && code <= 178) { for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const k = code === 176 ? (x % 2 === 0 && y % 2 === 0) || (x % 4 === 2 && y % 2 === 1 && false) : code === 177 ? (x + y) % 2 === 0 : !((x % 2 === 1) && (y % 2 === 0)); if (k) set(x, y); } }
+    else if (code === 219) m.fill(1);
+    else if (code === 220) for (let y = H >> 1; y < H; y++) for (let x = 0; x < W; x++) set(x, y);
+    else if (code === 223) for (let y = 0; y < H >> 1; y++) for (let x = 0; x < W; x++) set(x, y);
+    else if (code === 221) for (let y = 0; y < H; y++) for (let x = 0; x < 4; x++) set(x, y);
+    else if (code === 222) for (let y = 0; y < H; y++) for (let x = 4; x < 8; x++) set(x, y);
+    else if (code === 254) for (let y = (H >> 2) + 1; y < H - (H >> 2) - 1; y++) for (let x = 2; x < 6; x++) set(x, y);
+    else if (code >= 179 && code <= 218) {
+      const [u, d, l, r] = BOX[code - 179].split('').map(Number), cx = 3, cy = H >> 1;
+      const v = (n, y0, y1) => { const xs = n === 2 ? [cx - 1, cx + 2] : [cx]; for (const x of xs) for (let y = y0; y <= y1; y++) set(x, y); };
+      const hz = (n, x0, x1) => { const ys = n === 2 ? [cy - 1, cy + 1] : [cy]; for (const y of ys) for (let x = x0; x <= x1; x++) set(x, y); };
+      if (u) v(u, 0, cy + (l || r ? (u === 2 ? 1 : 0) : 0)); if (d) v(d, cy - (l || r ? (d === 2 ? 1 : 0) : 0), H - 1);
+      if (l) hz(l, 0, cx + (u || d ? (l === 2 ? 2 : 0) : 0)); if (r) hz(r, cx - (u || d ? (r === 2 ? 1 : 0) : 0), W - 1);
+    } else if (code > 32) {
+      const c = BasicScreen.tmp || (BasicScreen.tmp = document.createElement('canvas')), S = 4; c.width = W * S; c.height = H * S;
+      const t = c.getContext('2d', { willReadFrequently: true }); t.clearRect(0, 0, c.width, c.height); t.fillStyle = '#fff'; t.textAlign = 'center'; t.textBaseline = 'middle';
+      t.font = `bold ${H === 8 ? 34 : 54}px "Courier New", Courier, monospace`; t.fillText(CP437[code] || '?', W * S / 2, H * S / 2 + (H === 8 ? 1 : 3));
+      const d = t.getImageData(0, 0, c.width, c.height).data;
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { let a = 0; for (let j = 0; j < S; j++) for (let i = 0; i < S; i++) a += d[((y * S + j) * c.width + x * S + i) * 4 + 3]; if (a / (S * S) > 92) set(x, y); }
+    }
+    return (this.glyphs[key] = m);
+  }
+  putChar(code) {
+    const m = this.glyph(code), x0 = this.col * 8, y0 = this.row * this.ch, fg = this.fg, bg = this.mode === 0 ? this.bg : 0;
+    for (let y = 0; y < this.ch; y++) { const o = (y0 + y) * this.w + x0; for (let x = 0; x < 8; x++) this.buf[o + x] = m[y * 8 + x] ? fg : bg; }
+    this.chars[this.row * this.cols + this.col] = code; this.dirty = true;
+  }
+  print(s) {
+    for (let i = 0; i < s.length; i++) {
+      const code = s.charCodeAt(i) & 255;
+      if (code === 13) { this.newline(); continue; } if (code === 10) continue; if (code === 7) { this.sound(880, 3); continue; }
+      if (this.col >= this.cols) this.newline();
+      this.putChar(code); this.col++;
+    }
+  }
+  newline() { this.col = 0; this.row++; if (this.row >= this.rows) { this.scroll(); this.row = this.rows - 1; } }
+  scroll() {
+    const line = this.w * this.ch; this.buf.copyWithin(0, line); this.buf.fill(this.mode === 0 ? this.bg : 0, this.buf.length - line);
+    this.chars.copyWithin(0, this.cols); this.chars.fill(32, this.chars.length - this.cols); this.dirty = true;
+  }
+  tab() { const next = (Math.floor(this.col / 14) + 1) * 14; if (next >= this.cols) this.newline(); else this.col = next; }
+  tabTo(c) { c = Math.max(1, c) - 1; if (c < this.col) this.newline(); this.col = Math.min(c, this.cols - 1); }
+  /* ---- drawing ---- */
+  needGfx(what) { if (this.mode === 0) throw new BasicError(`Illegal function call: ${what} needs a graphics screen. Put SCREEN 13 (or 12) first.`); }
+  plot(x, y, c) { x = Math.round(x); y = Math.round(y); if (x >= 0 && y >= 0 && x < this.w && y < this.h) this.buf[y * this.w + x] = c; }
+  pset(x, y, c) { this.needGfx('PSET'); this.plot(x, y, c % this.ncol); this.lastX = x; this.lastY = y; this.dirty = true; }
+  point(x, y) { x = Math.round(x); y = Math.round(y); if (x < 0 || y < 0 || x >= this.w || y >= this.h) return -1; return this.buf[y * this.w + x]; }
+  line(x1, y1, x2, y2, c, box) {
+    this.needGfx('LINE'); c %= this.ncol; x1 = Math.round(x1); y1 = Math.round(y1); x2 = Math.round(x2); y2 = Math.round(y2);
+    if (box) {
+      const [a, b] = [Math.max(0, Math.min(x1, x2)), Math.min(this.w - 1, Math.max(x1, x2))], [t, u] = [Math.max(0, Math.min(y1, y2)), Math.min(this.h - 1, Math.max(y1, y2))];
+      if (box === 'BF') { for (let y = t; y <= u; y++) this.buf.fill(c, y * this.w + a, y * this.w + b + 1); }
+      else { this.line(x1, y1, x2, y1, c); this.line(x2, y1, x2, y2, c); this.line(x2, y2, x1, y2, c); this.line(x1, y2, x1, y1, c); }
+    } else {
+      let dx = Math.abs(x2 - x1), dy = -Math.abs(y2 - y1), sx = x1 < x2 ? 1 : -1, sy = y1 < y2 ? 1 : -1, err = dx + dy, x = x1, y = y1, n = 0;
+      for (;;) { this.plot(x, y, c); if ((x === x2 && y === y2) || ++n > 4000) break; const e2 = 2 * err; if (e2 >= dy) { err += dy; x += sx; } if (e2 <= dx) { err += dx; y += sy; } }
+    }
+    this.lastX = x2; this.lastY = y2; this.dirty = true;
+  }
+  circle(cx, cy, r, c, a0, a1, asp) {
+    this.needGfx('CIRCLE'); c %= this.ncol; asp = asp || (this.mode === 13 || this.mode === 1 || this.mode === 7 ? 5 / 6 : this.mode === 2 ? 5 / 12 : 1);
+    const rx = asp > 1 ? r / asp : r, ry = asp > 1 ? r : r * asp, full = a0 === null && a1 === null, s = full ? 0 : Math.abs(a0 || 0), e = full ? Math.PI * 2 : Math.abs(a1 === null ? Math.PI * 2 : a1);
+    const steps = Math.max(24, Math.ceil(Math.max(rx, ry) * 7)); let px = null, py = null;
+    for (let i = 0; i <= steps; i++) {
+      let a = full ? i / steps * Math.PI * 2 : s + (((e - s) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) || Math.PI * 2) * i / steps;
+      const x = Math.round(cx + Math.cos(a) * rx), y = Math.round(cy - Math.sin(a) * ry);
+      if (px !== null && (Math.abs(x - px) > 1 || Math.abs(y - py) > 1)) this.line(px, py, x, y, c); else this.plot(x, y, c);
+      px = x; py = y;
+    }
+    if (!full) { if (a0 < 0) this.line(cx, cy, cx + Math.cos(s) * rx, cy - Math.sin(s) * ry, c); if (a1 < 0) this.line(cx, cy, cx + Math.cos(e) * rx, cy - Math.sin(e) * ry, c); }
+    this.lastX = cx; this.lastY = cy; this.dirty = true;
+  }
+  /* PAINT: flood outward until the border colour (scanline fill, so big areas are quick) */
+  paint(x, y, c, border) {
+    this.needGfx('PAINT'); x = Math.round(x); y = Math.round(y); c %= this.ncol; border %= this.ncol;
+    const W = this.w, H = this.h, b = this.buf; if (x < 0 || y < 0 || x >= W || y >= H) return;
+    const target = b[y * W + x], stopAt = border === c ? (v) => v === c || (border === c && v !== target) : (v) => v === border || v === c;
+    if (stopAt(target)) return;
+    const stack = [[x, y]]; let guard = 0;
+    while (stack.length && guard++ < 2e6) {
+      let [sx, sy] = stack.pop(); let i = sy * W + sx; if (stopAt(b[i])) continue;
+      while (sx > 0 && !stopAt(b[i - 1])) { sx--; i--; }
+      let up = false, down = false;
+      while (sx < W && !stopAt(b[i])) {
+        b[i] = c;
+        if (sy > 0) { const s2 = !stopAt(b[i - W]); if (s2 && !up) { stack.push([sx, sy - 1]); up = true; } else if (!s2) up = false; }
+        if (sy < H - 1) { const s2 = !stopAt(b[i + W]); if (s2 && !down) { stack.push([sx, sy + 1]); down = true; } else if (!s2) down = false; }
+        sx++; i++;
+      }
+    }
+    this.dirty = true;
+  }
+  /* ---- painting it onto the canvas ---- */
+  render(caret) {
+    if (!this.dirty && !caret && !this.hadCaret) return;
+    const px = this.px, lut = this.lut, b = this.buf; for (let i = 0; i < b.length; i++) px[i] = lut[b[i]];
+    if (caret && this.col < this.cols) { const x0 = this.col * 8, y0 = this.row * this.ch + this.ch - 2, col = lut[this.mode === 0 ? this.fg : this.ncol - 1]; for (let y = y0; y < y0 + 2; y++) for (let x = x0; x < x0 + 8; x++) px[y * this.w + x] = col; }
+    this.g.putImageData(this.img, 0, 0); this.dirty = false; this.hadCaret = caret;
+  }
+  /* ---- keyboard: INKEY$ reads from a small buffer; arrows come back as CHR$(0) + a scan code, like on a PC ---- */
+  keyString(e) {
+    const ext = { ArrowUp: 'H', ArrowDown: 'P', ArrowLeft: 'K', ArrowRight: 'M', Home: 'G', End: 'O', PageUp: 'I', PageDown: 'Q', Insert: 'R', Delete: 'S', F1: ';', F2: '<', F3: '=', F4: '>', F5: '?', F6: '@', F7: 'A', F8: 'B', F9: 'C', F10: 'D' }[e.key];
+    if (ext) return '\0' + ext;
+    if (e.key === 'Enter') return '\r'; if (e.key === 'Escape') return '\x1b'; if (e.key === 'Backspace') return '\b'; if (e.key === 'Tab') return '\t';
+    if (e.key.length === 1) { const c = e.key.charCodeAt(0); if (e.ctrlKey && /[a-z]/i.test(e.key)) return String.fromCharCode(e.key.toUpperCase().charCodeAt(0) - 64); return c < 256 ? e.key : (CP437.indexOf(e.key) > 0 ? String.fromCharCode(CP437.indexOf(e.key)) : '?'); }
+    return null;
+  }
+  key(k) {
+    if (this.inputState) return this.inputKey(k);
+    if (this.keys.length < 16) this.keys.push(k);
+  }
+  inkey() { return this.keys.length ? this.keys.shift() : ''; }
+  clearKeys() { this.keys.length = 0; }
+  keyWaiting(consume) { if (consume) { this.keys.shift(); return false; } return this.keys.length > 0; }
+  /* INPUT: type on the screen itself, Backspace to fix, Enter to finish */
+  input(prompt) {
+    this.print(prompt); this.clearKeys();
+    return new Promise(res => { this.inputState = { buf: '', res, row0: this.row, col0: this.col }; if (this.onInput) this.onInput(true); });
+  }
+  inputKey(k) {
+    const st = this.inputState;
+    if (k === '\r') { this.inputState = null; this.newline(); if (this.onInput) this.onInput(false); st.res(st.buf); return; }
+    if (k === '\b') { if (!st.buf.length) return; st.buf = st.buf.slice(0, -1); if (this.col === 0) { if (this.row > 0) { this.row--; this.col = this.cols - 1; } } else this.col--; const keep = this.col; this.putChar(32); this.col = keep; return; }
+    if (k.length !== 1 || k.charCodeAt(0) < 32 || st.buf.length > 250) return;
+    st.buf += k; this.print(k);
+  }
+  /* ---- the PC speaker: SOUND, BEEP and PLAY (square waves, scheduled so the timing is exact) ---- */
+  audio() { if (!this.ac) { try { this.ac = new (window.AudioContext || window.webkitAudioContext)(); this.out = this.ac.createGain(); this.out.gain.value = 0.06; this.out.connect(this.ac.destination); } catch (e) { return null; } } if (this.ac.state === 'suspended') this.ac.resume(); return this.ac; }
+  tone(f, start, dur, gap) {
+    const ac = this.audio(); if (!ac || f <= 0) return;
+    const t = ac.currentTime + Math.max(0, (start - performance.now()) / 1000), o = ac.createOscillator(), g = ac.createGain(), len = dur * (gap || 1);
+    o.type = 'square'; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + 0.004); g.gain.setValueAtTime(1, t + Math.max(0.005, len - 0.008)); g.gain.linearRampToValueAtTime(0, t + len);
+    o.connect(g); g.connect(this.out); o.start(t); o.stop(t + len + 0.02);
+  }
+  sound(f, ticks, ln) {
+    if (ticks < 0 || ticks > 65535) throw new BasicError('Illegal function call: SOUND duration', ln);
+    if (f !== 32767 && f !== 0 && (f < 37 || f > 32767)) throw new BasicError('Illegal function call: SOUND frequency must be 37 to 32767', ln);
+    const start = Math.max(performance.now(), this.audioEnd), dur = ticks / 18.2;
+    if (f >= 37 && f < 32767) this.tone(f, start, dur);
+    this.audioEnd = start + dur * 1000; return this.audioEnd - 30;
+  }
+  /* PLAY's little music language: notes A to G (# + - for sharps and flats), O octave, < >, L length, T tempo, P pause, N note number, MS ML MN, MB MF */
+  play(mml, ln) {
+    const s = mml.toUpperCase().replace(/\s+/g, ''); let i = 0, oct = this.pOct ?? 4, len = this.pLen ?? 4, tempo = this.pTempo ?? 120, art = this.pArt ?? 7 / 8, bg = this.pBg ?? false;
+    let t = Math.max(performance.now(), this.audioEnd);
+    const num = () => { const m = s.slice(i).match(/^\d+/); if (!m) return null; i += m[0].length; return parseInt(m[0], 10); };
+    const dots = () => { let d = 1, add = 0.5; while (s[i] === '.') { d += add; add /= 2; i++; } return d; };
+    const dur = (l) => 4 / l * 60 / tempo * 1000;
+    const bad = (what) => { throw new BasicError('Illegal function call in PLAY string: ' + what, ln); };
+    while (i < s.length) {
+      const c = s[i++];
+      if ('ABCDEFG'.includes(c)) {
+        let n = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[c]; if (s[i] === '#' || s[i] === '+') { n++; i++; } else if (s[i] === '-') { n--; i++; }
+        const l = num() || len, d = dur(l) * dots(), f = 440 * Math.pow(2, (oct * 12 + n - 57) / 12);
+        this.tone(f, t, d / 1000, art); t += d;
+      } else if (c === 'N') { const n = num(); if (n === null || n > 84) bad('N'); const d = dur(len) * dots(); if (n > 0) this.tone(440 * Math.pow(2, (n - 1 - 57) / 12), t, d / 1000, art); t += d; }
+      else if (c === 'O') { const n = num(); if (n === null || n > 6) bad('O'); oct = n; }
+      else if (c === '<') oct = Math.max(0, oct - 1); else if (c === '>') oct = Math.min(6, oct + 1);
+      else if (c === 'L') { const n = num(); if (!n || n > 64) bad('L'); len = n; }
+      else if (c === 'T') { const n = num(); if (!n || n < 32 || n > 255) bad('T'); tempo = n; }
+      else if (c === 'P' || c === 'R') { const n = num() || len; t += dur(n) * dots(); }
+      else if (c === 'M') { const k = s[i++]; if (k === 'S') art = 3 / 4; else if (k === 'N') art = 7 / 8; else if (k === 'L') art = 1; else if (k === 'B') bg = true; else if (k === 'F') bg = false; else bad('M' + (k || '')); }
+      else if (c === 'X' || c === ';') { /* not supported, skip */ }
+      else bad(c);
+    }
+    this.pOct = oct; this.pLen = len; this.pTempo = tempo; this.pArt = art; this.pBg = bg; this.audioEnd = t;
+    return bg ? 0 : t - 30;
+  }
+  silence() { this.audioEnd = 0; if (this.ac) { try { this.out.disconnect(); } catch (e) {} this.out = this.ac.createGain(); this.out.gain.value = 0.06; this.out.connect(this.ac.destination); } this.pOct = this.pLen = this.pTempo = this.pArt = this.pBg = undefined; }
+}
+/* ---- 73-basic-help.js ---- */
+/* ============================================================
+   BurnBASIC, part 4a: how it looks (the blue screen everyone's
+   first program was typed into) and the quick reference.
+   ============================================================ */
+const BASIC_CSS = `
+.bb { flex: 1; min-height: 0; display: flex; flex-direction: column; background: #0000aa; position: relative; overflow: hidden; }
+.bb-name { flex: none; text-align: center; color: #aaaaaa; font: 15px/18px var(--mono); border-bottom: 1px solid #aaaaaa; position: relative; }
+.bb-name span { background: #aaaaaa; color: #0000aa; padding: 0 8px; }
+.bb-ta { flex: 1; min-height: 0; resize: none; border: 0; outline: 0; margin: 0; padding: 4px 8px; background: #0000aa; color: #dddddd; caret-color: #ffffff; font: 18px/20px var(--mono); white-space: pre; overflow: auto; tab-size: 4; }
+.bb-ta::selection { background: #aaaaaa; color: #0000aa; }
+.bb-ta::-webkit-scrollbar { width: 14px; height: 14px; background: #00aaaa; } .bb-ta::-webkit-scrollbar-thumb { background: #000; border: 3px solid #00aaaa; }
+.bb-status { flex: none; display: flex; gap: 10px; background: #00aaaa; color: #000; font: 16px/20px var(--mono); padding: 0 8px; white-space: nowrap; overflow: hidden; }
+.bb-status .msg { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.bb-status button { font: inherit; background: none; border: 0; padding: 0; color: inherit; cursor: pointer; }
+.bb-status button:hover { color: #fff; }
+.bb-status .err { color: #aa0000; }
+.bb-out { position: absolute; inset: 0; background: #000; display: none; flex-direction: column; z-index: 2; }
+.bb.running .bb-out { display: flex; }
+.bb-view { flex: 1; min-height: 0; display: grid; place-items: center; overflow: hidden; touch-action: none; }
+.bb-view canvas { image-rendering: pixelated; image-rendering: crisp-edges; display: block; background: #000; }
+.bb-pad { flex: none; display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; padding: 4px; background: #202020; }
+.bb-pad button { min-width: 40px; height: 34px; padding: 0 8px; font: 15px var(--mono); background: #c0c0c0; color: #000; border: 0; box-shadow: inset 1px 1px #fff, inset -1px -1px #404040; touch-action: none; }
+.bb-pad button:active, .bb-pad button.held { box-shadow: inset 1px 1px #404040, inset -1px -1px #fff; background: #a8a8a8; }
+.bb-pad .k { display: none; } .bb-pad .stop { background: #c03030; color: #fff; }
+.bb-pad .hint { color: #aaa; font: 14px/34px var(--mono); padding: 0 6px; }
+@media (max-width: 600px) { .bb-ta { font-size: 15px; line-height: 17px; } .bb-status { font-size: 13px; } .bb-box { font-size: 15px; } }
+@media (pointer: coarse) { .bb-pad .k { display: inline-block; } .bb-pad .hint { display: none; } }
+.bb-kbd { position: absolute; left: -9999px; top: 0; width: 10px; height: 10px; opacity: 0; }
+.bb-dlg { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; background: rgba(0, 0, 0, .35); padding: 12px; }
+.bb-box { background: #aaaaaa; color: #000; font: 17px/21px var(--mono); box-shadow: 8px 8px 0 #000; border: 2px solid #fff; outline: 2px solid #aaaaaa; max-width: 100%; max-height: 100%; display: flex; flex-direction: column; min-width: min(380px, 100%); }
+.bb-box h3 { margin: 0; text-align: center; font: inherit; padding: 2px 0; border-bottom: 2px solid #fff; }
+.bb-box .body { overflow: auto; padding: 8px 12px; white-space: pre-wrap; flex: 1; min-height: 0; }
+.bb-box .row { display: block; width: 100%; text-align: left; font: inherit; background: none; border: 0; padding: 1px 6px; cursor: pointer; color: #000; white-space: nowrap; }
+.bb-box .row:hover, .bb-box .row:focus { background: #000; color: #aaaaaa; outline: 0; }
+.bb-box .row small { color: #444; font: inherit; } .bb-box .row:hover small { color: #888; }
+.bb-box .btns { display: flex; justify-content: center; gap: 14px; padding: 6px; border-top: 2px solid #fff; }
+.bb-box .btns button { font: inherit; background: none; border: 0; cursor: pointer; color: #000; } .bb-box .btns button:hover { color: #fff; }
+.bb-box b { color: #fff; font-weight: normal; } .bb-box i { color: #0000aa; font-style: normal; }
+`;
+const BASIC_HELP = `<b>Running</b>
+  F5 runs the program.  Ctrl+Break (or Ctrl+C, or Stop) stops it.
+  Programs are saved in C:\\BASIC. Double-click a .BAS file to open it.
+
+<b>Text</b>
+  <i>PRINT</i> "Hi"; x       ; keeps going on the same line, , jumps to the next column
+  <i>INPUT</i> "Name"; n$    asks a question and waits for Enter
+  <i>CLS</i>  <i>COLOR</i> fg, bg  <i>LOCATE</i> row, col   (80 x 25 in SCREEN 0)
+  <i>INKEY$</i>             the key being pressed now, or "" (arrows: CHR$(0) + "H" "P" "K" "M")
+
+<b>Variables</b>
+  x = 5   name$ = "Luz"   score% = 0   <i>DIM</i> a(100)   <i>CONST</i> PI = 3.14159
+  $ is text, % a whole number. Arrays start at 0. <i>DIM SHARED</i> lets SUBs see them.
+
+<b>Deciding and looping</b>
+  <i>IF</i> x > 5 <i>THEN</i> ... <i>ELSEIF</i> ... <i>ELSE</i> ... <i>END IF</i>
+  <i>FOR</i> i = 1 <i>TO</i> 10 <i>STEP</i> 2 ... <i>NEXT</i> i
+  <i>DO</i> ... <i>LOOP UNTIL</i> x = 0       <i>WHILE</i> x < 9 ... <i>WEND</i>
+  <i>SELECT CASE</i> k$ / <i>CASE</i> "a", "b" / <i>CASE IS</i> > 3 / <i>CASE ELSE</i> / <i>END SELECT</i>
+  <i>GOTO</i> label   <i>GOSUB</i> label ... <i>RETURN</i>   <i>EXIT FOR</i>  <i>EXIT DO</i>  <i>END</i>
+
+<b>SUBs and FUNCTIONs</b>
+  <i>SUB</i> Hello (who$) ... <i>END SUB</i>          call it with:  Hello "Migs"
+  <i>FUNCTION</i> Twice (n) : Twice = n * 2 : <i>END FUNCTION</i>
+
+<b>Graphics</b>   (start with <i>SCREEN 13</i>: 320 x 200, 256 colours; or SCREEN 12: 640 x 480)
+  <i>PSET</i> (x, y), c         <i>LINE</i> (x1, y1)-(x2, y2), c, BF    (B = box, BF = filled)
+  <i>CIRCLE</i> (x, y), r, c    <i>PAINT</i> (x, y), c, border    <i>POINT</i>(x, y) reads a pixel
+  <i>WAIT</i> &H3DA, 8          waits for the next frame (smooth animation)
+
+<b>Sound</b>
+  <i>SOUND</i> 440, 18        a note: frequency, then length (18 is about a second)
+  <i>PLAY</i> "T120 O4 L8 CDEFG>C"    notes A-G, # sharp, O octave, L length, T tempo, P rest
+  <i>BEEP</i>
+
+<b>Maths and text</b>
+  ABS INT FIX SGN SQR SIN COS TAN ATN EXP LOG RND TIMER  \\ (whole divide)  MOD  ^
+  LEN LEFT$ RIGHT$ MID$ INSTR UCASE$ LCASE$ LTRIM$ RTRIM$ STR$ VAL CHR$ ASC
+  SPACE$ STRING$ HEX$  <i>DATA</i> / <i>READ</i> / <i>RESTORE</i>  <i>SWAP</i> a, b  <i>SLEEP</i> [secs]  <i>RANDOMIZE TIMER</i>`;
+/* ---- 73-basic-ide.js ---- */
+/* ============================================================
+   BurnBASIC, part 4b: the editor. Type a program, press F5, watch
+   it run full-window, press a key to come back. Keywords turn to
+   capitals as you finish each line, the way QBasic did it.
+   ============================================================ */
+/* capitalise keywords on one line, leaving strings and comments alone (the length never changes, so the cursor stays put) */
+const basicPretty = (line) => {
+  let out = '', i = 0;
+  while (i < line.length) {
+    const c = line[i];
+    if (c === '"') { const j = line.indexOf('"', i + 1); const e = j < 0 ? line.length : j + 1; out += line.slice(i, e); i = e; continue; }
+    if (c === "'") { out += line.slice(i); break; }
+    const m = /^[A-Za-z_][A-Za-z0-9_.]*[$%&!#]?/.exec(line.slice(i));
+    if (m) {
+      const w = m[0], u = w.toUpperCase();
+      if (u === 'REM') { out += 'REM' + line.slice(i + 3); break; }
+      out += BASIC_KW.has(u) || BASIC_FN.has(u) ? u : w; i += w.length; continue;
+    }
+    out += c; i++;
+  }
+  return out;
+};
+const basicFiles = () => {
+  const out = [], walk = (n, p) => { for (const c of n.children || []) { const q = p + '\\' + c.name; if (c.type === 'dir') { if (!c.locked) walk(c, q); } else if (c.kind === 'bas' || /\.bas$/i.test(c.name)) out.push(q); } };
+  walk(FS.root, 'C:'); return out;
+};
+APPS.basic = {
+  title: 'BurnBASIC', icon: 'basic', w: 720, h: 500,
+  open(win, args) {
+    gameCSS('css-basic', BASIC_CSS); gameFocus(win);
+    let path = null, dirty = false, vm = null, running = false, ending = false, raf = 0, lastErr = '';
+    const scr = new BasicScreen(h('canvas'));
+    const ta = h('textarea.bb-ta', { spellcheck: false, autocapitalize: 'off', autocomplete: 'off', 'aria-label': 'Program' });
+    const nameEl = h('span', 'Untitled'), pos = h('span', '00001:001'), msg = h('span.msg');
+    const view = h('div.bb-view', scr.cv), kbd = h('input.bb-kbd', { 'aria-label': 'Keyboard', autocapitalize: 'off', autocomplete: 'off' });
+    const padKey = (label, k, cls) => { const b = h('button' + (cls ? '.' + cls : '.k'), label); b.addEventListener('pointerdown', (e) => { e.preventDefault(); press(k); b.classList.add('held'); setTimeout(() => b.classList.remove('held'), 120); }); return b; };
+    const stopB = h('button.stop', 'Stop'); stopB.onclick = () => stop();
+    const kbdB = h('button.k', '⌨'); kbdB.onclick = () => { kbd.value = '  '; kbd.focus(); };
+    const pad = h('div.bb-pad', padKey('←', '\0K'), padKey('↑', '\0H'), padKey('↓', '\0P'), padKey('→', '\0M'), padKey('Space', ' '), padKey('Enter', '\r'), padKey('Esc', '\x1b'), padKey('Y', 'y'), padKey('N', 'n'), kbdB, h('span.hint', 'Ctrl+Break stops the program'), stopB);
+    const out = h('div.bb-out', view, pad, kbd);
+    const root = h('div.bb', h('div.bb-name', nameEl), ta, h('div.bb-status', msg, h('button', { text: '<F5=Run>', on: { click: () => run() } }), h('button', { text: '<F1=Help>', on: { click: () => help() } }), pos), out);
+    win.body.append(root);
+    const setMsg = (s, err) => { msg.textContent = s; msg.className = 'msg' + (err ? ' err' : ''); };
+    const title = () => { const n = path ? FS.split(path).pop() : 'Untitled'; nameEl.textContent = n.toUpperCase(); WM.setTitle(win, (dirty ? '*' : '') + n + ' - BurnBASIC'); };
+    const where = () => { const v = ta.value, p = ta.selectionStart, ln = v.slice(0, p).split('\n').length, col = p - v.lastIndexOf('\n', p - 1); pos.textContent = String(ln).padStart(5, '0') + ':' + String(col).padStart(3, '0'); };
+    const prettyAll = () => { const p = ta.selectionStart, q = ta.selectionEnd, v = ta.value.split('\n').map(basicPretty).join('\n'); if (v !== ta.value) { ta.value = v; ta.setSelectionRange(p, q); } };
+    const prettyLineAt = (p) => { const v = ta.value, a = v.lastIndexOf('\n', p - 1) + 1, b = v.indexOf('\n', p), e = b < 0 ? v.length : b, s = basicPretty(v.slice(a, e)); if (s !== v.slice(a, e)) { const x = ta.selectionStart, y = ta.selectionEnd, d = ta.selectionDirection; ta.setRangeText(s, a, e); ta.setSelectionRange(x, y, d); } };
+    /* ---- files ---- */
+    const load = (p) => { const n = FS.resolve(p); if (!n) { WM.alert('BurnBASIC', `File not found: ${p}`, 'err'); return false; } path = p; ta.value = (n.text || '').replace(/\r\n/g, '\n'); dirty = false; title(); ta.setSelectionRange(0, 0); ta.scrollTop = 0; where(); setMsg(''); return true; };
+    const saveTo = (p) => { prettyAll(); FS.write(p, { kind: 'bas', text: ta.value.replace(/\n/g, '\r\n') }); path = p; dirty = false; title(); setMsg('Saved ' + p); if (window.Desktop && Desktop.render) Desktop.render(); return true; };
+    const saveAs = async () => {
+      const v = await WM.prompt('Save As', 'File name (it goes in C:\\BASIC unless you type a path):', path ? FS.split(path).pop() : 'MYPROG.BAS');
+      if (!v || !v.trim()) return false;
+      let p = v.trim(); if (!/^c:/i.test(p)) p = 'C:\\BASIC\\' + p; if (!/\.[a-z0-9]+$/i.test(p)) p += '.BAS';
+      if (!FS.resolve(FS.parentPath(p))) { if (/^c:\\basic$/i.test(FS.parentPath(p))) FS.mkdir('C:\\BASIC'); else { WM.alert('Save As', 'That folder does not exist.', 'err'); return false; } }
+      return saveTo(p);
+    };
+    const save = () => path && !/\\Burnware\\System/i.test(path) ? saveTo(path) : saveAs();
+    const askSave = async () => {
+      if (!dirty) return true;
+      const r = await WM.ask('BurnBASIC', `${path ? FS.split(path).pop() : 'Your program'} has changed.\nSave it first?`, ['Yes', 'No', 'Cancel'], 'warn');
+      if (r === 'Cancel') return false; if (r === 'Yes') return await save(); return true;
+    };
+    const openFile = async (p) => { if (running) stop(); if (!(await askSave())) return; if (load(p)) ta.focus(); };
+    /* ---- a dialog drawn the QBasic way: grey box, white border, black shadow ---- */
+    const dialog = (heading, body, buttons = ['OK']) => new Promise(res => {
+      const close = (v) => { d.remove(); ta.focus(); res(v); };
+      const box = h('div.bb-box', h('h3', heading), body, h('div.btns', buttons.map(b => h('button', { text: `< ${b} >`, on: { click: () => close(b) } }))));
+      const d = h('div.bb-dlg', { on: { pointerdown: (e) => { if (e.target === d) close(null); } } }, box);
+      d.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); close(null); } });
+      root.append(d); setTimeout(() => (box.querySelector('.row') || box.querySelector('.btns button')).focus(), 20);
+    });
+    const openDialog = () => {
+      const list = basicFiles(), body = h('div.body', { style: { whiteSpace: 'normal', padding: '6px' } });
+      if (!list.length) body.append(h('div', 'No .BAS files yet. Write one and use File > Save.'));
+      let pick = null;
+      for (const p of list) body.append(h('button.row', { on: { click: () => { pick = p; body.closest('.bb-dlg').remove(); openFile(p); } } }, FS.split(p).pop(), h('small', '  ' + FS.parentPath(p))));
+      return dialog('Open Program', body, ['Cancel']).then(() => pick);
+    };
+    const help = () => dialog('BurnBASIC Quick Reference', h('div.body', { html: BASIC_HELP, style: { fontSize: '15px', lineHeight: '19px' } }), ['OK']);
+    /* ---- running ---- */
+    const press = (k) => { if (!k) return; if (ending) { leave(); return; } scr.key(k); };
+    const fit = () => {
+      const r = view.getBoundingClientRect(); if (!r.width || !r.height) return;
+      const aspect = 4 / 3, w = Math.min(r.width, r.height * aspect), sc = w / scr.w, k = Math.max(1, Math.floor(sc * 100) / 100);
+      scr.cv.style.width = Math.floor(w) + 'px'; scr.cv.style.height = Math.floor(w / aspect) + 'px'; void k;
+    };
+    scr.onInput = (on) => { if (on && matchMedia('(pointer: coarse)').matches) { kbd.value = '  '; kbd.focus({ preventScroll: true }); } };
+    win.onResize = () => { if (running) fit(); };
+    const frame = () => {
+      raf = 0; if (!running) return;
+      let r;
+      try { r = ending ? 'end' : vm.run(14); } catch (e) { fail(e); return; }
+      if (scr.w !== scr.cv.width || scr.cv.dataset.mode !== String(scr.mode)) { scr.cv.dataset.mode = scr.mode; fit(); }
+      scr.render(!!scr.inputState && (performance.now() % 500 < 280));
+      if (r === 'end' && !ending) {
+        ending = true; scr.clearKeys();
+        scr.color(scr.mode === 0 ? 15 : scr.ncol - 1, null); scr.locate(scr.rows, 1); scr.print('Press any key to continue'.slice(0, scr.cols)); scr.render(false);
+        setMsg('Program ended');
+      }
+      raf = requestAnimationFrame(frame);
+    };
+    const run = () => {
+      if (running) return;
+      prettyAll(); setMsg('');
+      vm = new BasicVM(scr);
+      try { vm.load(ta.value); } catch (e) { fail(e); return; }
+      scr.silence(); scr.audio(); scr.screen(0); scr.inputState = null; scr.clearKeys();
+      running = true; ending = false; root.classList.add('running'); scr.cv.dataset.mode = ''; fit();
+      win.el.focus({ preventScroll: true });
+      raf = requestAnimationFrame(frame);
+    };
+    const leave = () => { running = false; ending = false; if (raf) cancelAnimationFrame(raf); raf = 0; scr.inputState = null; root.classList.remove('running'); kbd.blur(); setTimeout(() => ta.focus(), 30); };
+    const stop = () => { if (!running) return; if (vm) vm.done = true; scr.silence(); setMsg('Stopped' + (vm && vm.cur ? ' at line ' + (vm.cur.ln + 1) : '')); leave(); };
+    const fail = (e) => {
+      if (vm) vm.done = true; scr.silence(); if (running) leave();
+      if (!(e instanceof BasicError)) { console.error(e); e = new BasicError('Internal error: ' + e.message, 0); }
+      const ln = e.line || 0, lines = ta.value.split('\n'); let a = 0; for (let i = 0; i < ln && i < lines.length; i++) a += lines[i].length + 1;
+      const b = a + (lines[ln] || '').length;
+      lastErr = e.message; setMsg(`Line ${ln + 1}: ${e.message}`, true); Sound.ding();
+      setTimeout(() => { ta.focus(); ta.setSelectionRange(a, b); const lh = 20; ta.scrollTop = Math.max(0, ln * lh - ta.clientHeight / 2); where(); }, 40);
+      dialog('Error', h('div.body', `${e.message}\n\nLine ${ln + 1}:  ${(lines[ln] || '').trim().slice(0, 60)}`), ['OK']);
+    };
+    /* keys: while running they all go to the program; in the editor, F5 runs and Tab indents */
+    win.el.addEventListener('keydown', (e) => {
+      if (!running) return;
+      if (e.target === kbd && e.key.length === 1 && !e.ctrlKey) return;   // the phone keyboard's letters arrive as input events
+      if ((e.ctrlKey && (e.key === 'c' || e.key === 'C' || e.key === 'Pause' || e.key === 'Cancel')) || e.key === 'Pause' || e.key === 'Cancel') { e.preventDefault(); stop(); return; }
+      const k = scr.keyString(e); if (k === null) return;
+      e.preventDefault(); e.stopPropagation(); press(k);
+    }, true);
+    kbd.addEventListener('input', () => { const v = kbd.value; if (v.length < 2) press('\b'); else for (const ch of v.slice(2)) press(ch); kbd.value = '  '; });
+    view.addEventListener('pointerdown', () => { if (ending) leave(); else win.el.focus({ preventScroll: true }); });
+    ta.addEventListener('keydown', (e) => {
+      if (e.key === 'F5') { e.preventDefault(); run(); return; }
+      if (e.key === 'F1') { e.preventDefault(); help(); return; }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); save(); return; }
+      if (e.key === 'Tab' && !e.ctrlKey) { e.preventDefault(); ta.setRangeText('    ', ta.selectionStart, ta.selectionEnd, 'end'); dirty = true; title(); return; }
+      if (e.key === 'Enter') {
+        /* finish the line: capitals, then keep the indent going */
+        prettyLineAt(ta.selectionStart); const v = ta.value, a = v.lastIndexOf('\n', ta.selectionStart - 1) + 1, ind = /^[ \t]*/.exec(v.slice(a))[0];
+        e.preventDefault(); ta.setRangeText('\n' + ind, ta.selectionStart, ta.selectionEnd, 'end'); dirty = true; title(); where(); return;
+      }
+      if (e.key === 'ArrowUp' || e.key === 'ArrowDown') prettyLineAt(ta.selectionStart);
+    });
+    ta.addEventListener('input', () => { if (!dirty) { dirty = true; title(); } where(); if (lastErr) { lastErr = ''; setMsg(''); } });
+    ta.addEventListener('keyup', where); ta.addEventListener('click', where);
+    ta.addEventListener('blur', () => prettyLineAt(ta.selectionStart));
+    /* ---- menus ---- */
+    const examples = () => { const l = basicFiles(); return l.length ? l.slice(0, 18).map(p => ({ label: (/\\LUZ\\/i.test(p) ? 'Luz: ' : '') + FS.split(p).pop(), action: () => openFile(p) })) : [{ label: '(none: C:\\BASIC is empty)', disabled: true }]; };
+    WM.menubar(win, [
+      { label: 'File', items: () => [
+        { label: 'New Program', action: async () => { if (running) stop(); if (await askSave()) { path = null; ta.value = ''; dirty = false; title(); where(); ta.focus(); } } },
+        { label: 'Open Program...', action: openDialog },
+        { label: 'Save', key: 'Ctrl+S', action: save },
+        { label: 'Save As...', action: saveAs },
+        '-', { label: 'Exit', action: () => WM.tryClose(win) },
+      ] },
+      { label: 'Run', items: () => [
+        { label: 'Start', key: 'F5', disabled: running, action: run },
+        { label: 'Stop', key: 'Ctrl+Break', disabled: !running, action: stop },
+      ] },
+      { label: 'Examples', items: examples },
+      { label: 'Help', items: [
+        { label: 'Quick Reference', key: 'F1', action: help },
+        { label: 'About BurnBASIC', action: () => dialog('About', h('div.body', 'BurnBASIC 1.1\nA BASIC for Burnware, in the style of\nMS-DOS QBasic (1991).\n\n640K ought to be enough for anybody.\nThis has rather more.'), ['OK']) },
+      ] },
+    ]);
+    win.beforeClose = async () => { if (running) stop(); return askSave(); };
+    win.onClose = () => { running = false; if (raf) cancelAnimationFrame(raf); if (vm) vm.done = true; scr.silence(); };
+    if (args && args.path && load(args.path)) { if (args.run) setTimeout(run, 150); }
+    else { ta.value = `' Type a program here and press F5 to run it.\n' Open Examples (above) to see what BASIC can do.\n\nCLS\nPRINT "Hello, world!"\n`; dirty = false; title(); }
+    setTimeout(() => { ta.focus(); where(); }, 60);
+  },
+};
+/* ---- 74-basic-samples.js ---- */
+/* ============================================================
+   BurnBASIC, part 5: the programs that come with it, in C:\BASIC.
+   Open any of them, press F5, then change things and run it again.
+   ============================================================ */
+const BASIC_SAMPLES = {
+  'HELLO.BAS': `' HELLO.BAS - your first BurnBASIC program
+' Press F5 to run it. Then change something and run it again.
+CLS
+COLOR 14: PRINT "Hello from BurnBASIC!"
+COLOR 7
+PRINT
+INPUT "What is your name"; nm$
+PRINT
+FOR i = 1 TO 15
+  COLOR i
+  PRINT TAB(i); "Hello, "; nm$; "!"
+NEXT i
+COLOR 7
+PRINT
+PRINT "That was a FOR loop. Try changing the 15 to 5."
+`,
+  'STARS.BAS': `' STARS.BAS - flying through space. Press any key to land.
+SCREEN 13
+RANDOMIZE TIMER
+CONST N = 220
+DIM x(N), y(N), z(N)
+FOR i = 1 TO N
+  x(i) = RND * 640 - 320: y(i) = RND * 400 - 200: z(i) = RND * 255 + 1
+NEXT i
+DO
+  FOR i = 1 TO N
+    PSET (160 + x(i) * 48 / z(i), 100 + y(i) * 48 / z(i)), 0
+    z(i) = z(i) - 3
+    IF z(i) < 1 THEN z(i) = 255: x(i) = RND * 640 - 320: y(i) = RND * 400 - 200
+    c = 31 - z(i) \\ 16
+    PSET (160 + x(i) * 48 / z(i), 100 + y(i) * 48 / z(i)), c
+  NEXT i
+  WAIT &H3DA, 8
+LOOP WHILE INKEY$ = ""
+SCREEN 0
+PRINT "Back on Earth."
+`,
+  'FIREWORK.BAS': `' FIREWORK.BAS - happy new year, 1998. Press any key to stop.
+SCREEN 13
+RANDOMIZE TIMER
+CONST P = 90
+DIM px(P), py(P), vx(P), vy(P)
+DO
+  CLS
+  ' a rocket goes up
+  x = 60 + RND * 200: y = 199: top = 40 + RND * 60
+  SOUND 300, 1
+  DO WHILE y > top
+    PSET (x, y), 14
+    WAIT &H3DA, 8
+    PSET (x, y), 6
+    y = y - 3
+  LOOP
+  ' and bursts
+  hue = 32 + INT(RND * 24)
+  FOR i = 1 TO P
+    a = RND * 6.2832: s = RND * 2.5 + .4
+    px(i) = x: py(i) = y: vx(i) = COS(a) * s: vy(i) = SIN(a) * s
+  NEXT i
+  SOUND 80, 2: SOUND 60, 3
+  FOR t = 1 TO 70
+    FOR i = 1 TO P
+      PSET (px(i), py(i)), 0
+      px(i) = px(i) + vx(i): py(i) = py(i) + vy(i): vy(i) = vy(i) + .04
+      IF t < 45 THEN c = hue ELSE c = hue + 72
+      IF t < 68 THEN PSET (px(i), py(i)), c
+    NEXT i
+    WAIT &H3DA, 8
+  NEXT t
+LOOP WHILE INKEY$ = ""
+`,
+  'SNAKE.BAS': `' SNAKE.BAS - eat the stars. Arrow keys steer. Esc quits.
+DEFINT A-Z
+DIM sx(800), sy(800)
+RANDOMIZE TIMER
+start:
+COLOR 7, 0: CLS
+COLOR 9
+FOR i = 2 TO 79: LOCATE 2, i: PRINT CHR$(205);: LOCATE 25, i: PRINT CHR$(205);: NEXT i
+FOR i = 3 TO 24: LOCATE i, 1: PRINT CHR$(186);: LOCATE i, 80: PRINT CHR$(186);: NEXT i
+LOCATE 2, 1: PRINT CHR$(201);: LOCATE 2, 80: PRINT CHR$(187);
+LOCATE 25, 1: PRINT CHR$(200);: LOCATE 25, 80: PRINT CHR$(188);
+n = 5: dx = 1: dy = 0: score = 0
+FOR i = 1 TO n: sx(i) = 40 - i: sy(i) = 13: NEXT i
+GOSUB food
+DO
+  k$ = INKEY$
+  SELECT CASE k$
+    CASE CHR$(0) + "H"
+      IF dy = 0 THEN dx = 0: dy = -1
+    CASE CHR$(0) + "P"
+      IF dy = 0 THEN dx = 0: dy = 1
+    CASE CHR$(0) + "K"
+      IF dx = 0 THEN dx = -1: dy = 0
+    CASE CHR$(0) + "M"
+      IF dx = 0 THEN dx = 1: dy = 0
+    CASE CHR$(27)
+      COLOR 7, 0: CLS: END
+  END SELECT
+  ' the tail end is rubbed out, everything shuffles up, a new head is drawn
+  LOCATE sy(n), sx(n): PRINT " ";
+  FOR i = n TO 2 STEP -1: sx(i) = sx(i - 1): sy(i) = sy(i - 1): NEXT i
+  sx(1) = sx(1) + dx: sy(1) = sy(1) + dy
+  hx = sx(1): hy = sy(1)
+  IF hx < 2 OR hx > 79 OR hy < 3 OR hy > 24 THEN GOTO dead
+  FOR i = 2 TO n
+    IF sx(i) = hx AND sy(i) = hy THEN GOTO dead
+  NEXT i
+  IF hx = fx AND hy = fy THEN
+    score = score + 10
+    FOR i = n + 1 TO n + 3: sx(i) = sx(n): sy(i) = sy(n): NEXT i
+    n = n + 3
+    SOUND 1200, 1
+    GOSUB food
+  END IF
+  COLOR 2: LOCATE sy(2), sx(2): PRINT CHR$(219);
+  COLOR 10: LOCATE hy, hx: PRINT CHR$(219);
+  COLOR 15: LOCATE 1, 2: PRINT "SNAKE    Score:"; score;
+  ' wait a moment (a bit longer going up and down: the rows are taller)
+  w! = .075: IF dy <> 0 THEN w! = .11
+  t! = TIMER: DO: LOOP WHILE TIMER - t! < w!
+LOOP
+
+dead:
+SOUND 150, 4: SOUND 100, 8
+COLOR 12: LOCATE 12, 31: PRINT "  G A M E   O V E R  ";
+COLOR 7: LOCATE 14, 30: PRINT " Score:"; score; "  Again? (Y/N) ";
+DO: k$ = UCASE$(INKEY$): LOOP UNTIL k$ = "Y" OR k$ = "N" OR k$ = CHR$(27)
+IF k$ = "Y" THEN GOTO start
+COLOR 7, 0: CLS
+END
+
+food:
+DO
+  fx = INT(RND * 78) + 2: fy = INT(RND * 22) + 3
+  ok = 1
+  FOR i = 1 TO n
+    IF sx(i) = fx AND sy(i) = fy THEN ok = 0
+  NEXT i
+LOOP UNTIL ok
+COLOR 14: LOCATE fy, fx: PRINT "*";
+RETURN
+`,
+  'MUSIC.BAS': `' MUSIC.BAS - "Rain on the Roof", a tune for the PC speaker
+' PLAY reads a little music language:
+'   A to G are notes (# is sharp), O sets the octave, < and > go down and up
+'   L is note length (4 = quarter, 8 = eighth), T is tempo, P is a pause
+CLS
+COLOR 11: PRINT
+PRINT "   ~ Rain on the Roof ~"
+COLOR 8: PRINT "   a tune for the PC speaker": PRINT
+RESTORE song
+DO
+  READ ph$
+  IF ph$ = "END" THEN EXIT DO
+  READ col
+  COLOR col: PRINT "   "; ph$
+  PLAY ph$
+LOOP
+COLOR 7: PRINT
+PRINT "   Change the DATA lines below to write your own song."
+END
+
+song:
+DATA "T150 MN O4 L8 E D E G A4 G E", 10
+DATA "D C D E G4 E4", 2
+DATA "E D E G A > C < A G", 10
+DATA "E G A G E D C4", 2
+DATA "L16 C D E G A G E D L8 C D E4 P8", 11
+DATA "O4 L8 A G A > C D4 C < A", 3
+DATA "G E G A G4 E D", 11
+DATA "C D E G E D L4 C. P4", 3
+DATA "END", 0
+`,
+  'MANDEL.BAS': `' MANDEL.BAS - the Mandelbrot set, worked out one pixel at a time.
+' On a 1997 computer this took all lunch. Change maxit to see more detail.
+SCREEN 13
+maxit = 48
+FOR py = 0 TO 199
+  FOR px = 0 TO 319
+    x0 = (px - 215) / 92: y0 = (py - 100) / 77
+    x = 0: y = 0: i = 0
+    DO WHILE x * x + y * y < 4 AND i < maxit
+      xt = x * x - y * y + x0
+      y = 2 * x * y + y0
+      x = xt
+      i = i + 1
+    LOOP
+    IF i = maxit THEN PSET (px, py), 0 ELSE PSET (px, py), 32 + (i * 3) MOD 72
+  NEXT px
+NEXT py
+SOUND 880, 2
+SLEEP
+`,
+  'CASTLES.BAS': `' CASTLES.BAS - two castles, some hills and a lot of gunpowder.
+' For two players. Type an angle and a power. Mind the wind.
+DECLARE SUB DrawCastle (x, y, c)
+DECLARE SUB Boom (x, y, r)
+SCREEN 13
+RANDOMIZE TIMER
+DIM SHARED h(319)
+newgame:
+CLS
+CIRCLE (290, 28), 10, 14: PAINT (290, 28), 14, 14
+FOR i = 1 TO 40: PSET (RND * 320, RND * 90), 24: NEXT i
+b = 135 + RND * 25: ph = RND * 6: f = RND * .02 + .012
+FOR x = 0 TO 319
+  h(x) = b - SIN(x * f + ph) * 32 - SIN(x * .09) * 5
+NEXT x
+x1 = 22 + INT(RND * 40): x2 = 258 + INT(RND * 40)
+FOR x = x1 - 11 TO x1 + 11: h(x) = h(x1): NEXT x
+FOR x = x2 - 11 TO x2 + 11: h(x) = h(x2): NEXT x
+FOR x = 0 TO 319
+  LINE (x, h(x))-(x, 199), 120
+  PSET (x, h(x)), 10
+NEXT x
+DrawCastle x1, h(x1), 9
+DrawCastle x2, h(x2), 12
+p = 1
+DO
+  w = (RND - .5) * .03
+  LINE (0, 0)-(319, 25), 0, BF
+  IF p = 1 THEN COLOR 9 ELSE COLOR 12
+  LOCATE 1, 1: PRINT "Player"; p;
+  COLOR 7: PRINT "  wind ";
+  IF w < 0 THEN PRINT "<"; ELSE PRINT ">";
+  PRINT INT(ABS(w) * 1000)
+  INPUT "Angle (0-90)"; ang
+  INPUT "Power (1-100)"; pw
+  LINE (0, 0)-(319, 25), 0, BF
+  IF p = 1 THEN cx = x1: dir = 1 ELSE cx = x2: dir = -1
+  x = cx: y = h(cx) - 16
+  vx = COS(ang * 3.14159 / 180) * pw / 11 * dir
+  vy = -SIN(ang * 3.14159 / 180) * pw / 11
+  SOUND 120, 1
+  hit = 0
+  DO
+    x = x + vx: y = y + vy: vy = vy + .06: vx = vx + w
+    IF x < 0 OR x > 319 OR y > 199 THEN EXIT DO
+    IF ABS(x - x1) < 10 AND y > h(x1) - 15 THEN hit = 1: EXIT DO
+    IF ABS(x - x2) < 10 AND y > h(x2) - 15 THEN hit = 2: EXIT DO
+    IF y >= h(INT(x)) THEN Boom x, y, 9: EXIT DO
+    IF y >= 0 THEN
+      under = POINT(x, y)
+      PSET (x, y), 15
+      WAIT &H3DA, 8
+      PSET (x, y), under
+    END IF
+  LOOP
+  IF hit THEN
+    IF hit = 1 THEN Boom x1, h(x1) - 6, 18 ELSE Boom x2, h(x2) - 6, 18
+    winner = 3 - hit
+    COLOR 14: LOCATE 2, 8: PRINT "Player"; winner; "wins!"
+    IF winner = p THEN PLAY "T180 O4 L8 C E G > C4" ELSE PLAY "T120 O3 L4 G E C"
+    LOCATE 4, 8: PRINT "Again? (Y/N)"
+    DO: k$ = UCASE$(INKEY$): LOOP UNTIL k$ = "Y" OR k$ = "N"
+    IF k$ = "Y" THEN GOTO newgame
+    SCREEN 0: END
+  END IF
+  p = 3 - p
+LOOP
+
+SUB Boom (x, y, r)
+  FOR k = 1 TO r STEP 2
+    CIRCLE (x, y), k, 40 + (k MOD 3) * 2
+    SOUND 60 + RND * 80, .3
+  NEXT k
+  ' blow a hole in the hill
+  FOR dy = -r TO r
+    dx = SQR(r * r - dy * dy)
+    LINE (x - dx, y + dy)-(x + dx, y + dy), 0
+  NEXT dy
+  FOR xx = INT(x - r) TO INT(x + r)
+    IF xx >= 0 AND xx <= 319 THEN
+      d = SQR(ABS(r * r - (xx - x) ^ 2))
+      IF h(xx) < y + d AND h(xx) > y - d THEN h(xx) = y + d
+    END IF
+  NEXT xx
+END SUB
+
+SUB DrawCastle (x, y, c)
+  LINE (x - 8, y - 10)-(x + 8, y), c, BF
+  LINE (x - 8, y - 14)-(x - 5, y - 10), c, BF
+  LINE (x - 1, y - 14)-(x + 1, y - 10), c, BF
+  LINE (x + 5, y - 14)-(x + 8, y - 10), c, BF
+  LINE (x - 2, y - 5)-(x + 2, y), 0, BF
+END SUB
+`,
+};
+/* found on a floppy disk with STATION 7 written on it in marker */
+const BASIC_LUZ = {
+  'GUESS.BAS': `' GUESS.BAS - by Luz, 1997
+' Migs says he can beat any game I make. ok Migs. try this one.
+' (it cheats. if you are reading this you looked at the code. hi.)
+RANDOMIZE TIMER
+CLS
+COLOR 14: PRINT "  G U E S S   M Y   N U M B E R": COLOR 7
+PRINT
+PRINT "  I am thinking of a number from 1 to 100."
+PRINT "  You get 7 tries. I will say higher or lower."
+PRINT
+lo = 1: hi = 100
+FOR try = 1 TO 7
+  COLOR 8: PRINT "  try"; try; "of 7": COLOR 7
+  INPUT "  Your guess"; g
+  ' the number is not picked yet. it is whatever makes you wrong.
+  IF g < lo THEN
+    PRINT "  Higher."
+  ELSEIF g > hi THEN
+    PRINT "  Lower."
+  ELSEIF lo = hi THEN
+    COLOR 10: PRINT "  ...fine. It was"; g; ". You win.": COLOR 7
+    PRINT "  (I will make a harder one.)"
+    END
+  ELSEIF g - lo >= hi - g THEN
+    hi = g - 1: PRINT "  Lower."
+  ELSE
+    lo = g + 1: PRINT "  Higher."
+  END IF
+  PRINT
+NEXT try
+n = lo + INT(RND * (hi - lo + 1))
+COLOR 12: PRINT "  HA! It was"; n; ". Better luck next time, Migs.": COLOR 7
+`,
+  'FIREFLY.BAS': `' FIREFLY.BAS
+' by Luz N. - Station 7, Kubo Net Cafe, 1997
+' Ate Bing says I can stay until 6 if I am quiet.
+' this is the field behind our house, at night.
+SCREEN 13
+RANDOMIZE TIMER
+CONST F = 45
+DIM fx(F), fy(F), ph(F), un(F)
+FOR i = 1 TO 70: PSET (RND * 320, RND * 110), 20 + INT(RND * 6): NEXT i
+CIRCLE (60, 34), 12, 15: PAINT (60, 34), 15, 15
+CIRCLE (66, 31), 11, 0: PAINT (66, 31), 0, 0
+FOR x = 0 TO 319
+  y = 150 + SIN(x / 40) * 8 + SIN(x / 13) * 3
+  LINE (x, y)-(x, 199), 192
+  PSET (x, y), 120
+NEXT x
+FOR i = 1 TO F
+  fx(i) = RND * 320: fy(i) = 70 + RND * 125: ph(i) = RND * 6.28
+  un(i) = POINT(fx(i), fy(i))
+NEXT i
+DO
+  FOR i = 1 TO F
+    PSET (fx(i), fy(i)), un(i)
+    fx(i) = fx(i) + (RND - .5) * 1.4: fy(i) = fy(i) + (RND - .5) * .9
+    IF fy(i) < 60 THEN fy(i) = 60
+    IF fy(i) > 196 THEN fy(i) = 196
+    IF fx(i) < 0 THEN fx(i) = 319
+    IF fx(i) > 319 THEN fx(i) = 0
+    un(i) = POINT(fx(i), fy(i))
+    ph(i) = ph(i) + .04 + RND * .04
+    s = SIN(ph(i))
+    IF s > .75 THEN
+      c = 46
+    ELSEIF s > .35 THEN
+      c = 118
+    ELSE
+      c = un(i)
+    END IF
+    PSET (fx(i), fy(i)), c
+  NEXT i
+  WAIT &H3DA, 8
+LOOP WHILE INKEY$ = ""
+`,
+};
+const BASIC_README = `BurnBASIC
+=========
+
+These are BASIC programs. Double-click one to open it in BurnBASIC,
+then press F5 (or Run > Start) to run it.
+
+  HELLO.BAS     start here
+  STARS.BAS     a starfield (SCREEN 13 graphics)
+  FIREWORK.BAS  fireworks, with sound
+  SNAKE.BAS     the game. arrow keys
+  MUSIC.BAS     the PC speaker plays a song
+  MANDEL.BAS    the Mandelbrot set, slowly
+  CASTLES.BAS   artillery for two players
+
+The LUZ folder was on a floppy disk with "STATION 7" written on it.
+
+You can also run them from the Command Prompt:
+  C:\\> cd basic
+  C:\\BASIC> stars
+`;
+const basicSeed = (force) => {
+  const crlf = (s) => s.replace(/\r?\n/g, '\r\n');
+  if (FS.resolve('C:\\BASIC') && !force) return;
+  const d = FS.mkdir('C:\\BASIC'); if (!d) return; d.icon = d.icon || 'folder';
+  for (const [n, t] of Object.entries(BASIC_SAMPLES)) if (force || !FS.resolve('C:\\BASIC\\' + n)) FS.write('C:\\BASIC\\' + n, { kind: 'bas', text: crlf(t) });
+  FS.write('C:\\BASIC\\README.TXT', { kind: 'txt', text: crlf(BASIC_README) });
+  FS.mkdir('C:\\BASIC\\LUZ');
+  for (const [n, t] of Object.entries(BASIC_LUZ)) FS.write('C:\\BASIC\\LUZ\\' + n, { kind: 'bas', text: crlf(t) });
+};
+{
+  const load0 = FS.load.bind(FS); FS.load = function () { load0(); basicSeed(); };
+  const reset0 = FS.reset.bind(FS); FS.reset = function () { reset0(); basicSeed(true); };
+}
+/* on the desktop next to Burn Studio, and in Start, Programs */
+APP_ORDER.splice(Math.max(0, APP_ORDER.indexOf('studio') + 1), 0, 'basic');
+{ const at = Desktop.items.findIndex(it => it.label === 'Burn Studio'); Desktop.items.splice(at >= 0 ? at + 1 : Desktop.items.length, 0, { label: 'BurnBASIC', icon: 'basic', open: () => WM.open('basic') }); }
 /* ---- 89-desktop.js ---- */
 /* ============================================================
    The desktop, take two: icons sit on a grid you can rearrange,
