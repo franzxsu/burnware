@@ -1,0 +1,1740 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Genesis: type any seed and it writes a whole new world program, then lets you walk, fly, carve and play in it.">
+<meta name="theme-color" content="#5c1408">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>[hidden]{display:none!important}body{margin:0}</style>
+<title>Genesis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,600;0,800;1,400&display=swap">
+<style>
+/* Genesis: a world compiler. The look is a terminal that writes worlds: monospace, hard edges, and an
+   accent colour that is not chosen by me but taken from each world's own palette. */
+:root {
+  color-scheme: dark;
+  --acc: #ffd27a; --acc2: #7ad7ff; --ink: #05060a; --panel: rgba(8, 9, 14, .78); --line: rgba(255, 255, 255, .14); --txt: #eceef5; --mute: #9298ad;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --gl: max(14px, env(safe-area-inset-left, 0px)); --gr: max(14px, env(safe-area-inset-right, 0px)); --gt: max(12px, env(safe-area-inset-top, 0px)); --gb: max(12px, env(safe-area-inset-bottom, 0px));
+}
+html, body { height: 100%; }
+body { margin: 0; background: var(--ink); color: var(--txt); font: 400 12.5px/1.4 var(--mono); overflow: hidden; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+button { font: inherit; color: inherit; }
+#cv { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+#cv.pix { image-rendering: pixelated; }
+.locked #cv { cursor: none; }
+
+/* top left: what this world is */
+#hud { position: fixed; left: var(--gl); top: var(--gt); right: 190px; pointer-events: none; text-shadow: 0 1px 10px rgba(0,0,0,.85), 0 0 2px rgba(0,0,0,.9); }
+#hud h1 { margin: 0; font: 800 clamp(19px, 3.4vw, 30px)/1.05 var(--mono); letter-spacing: -.02em; color: #fff; overflow-wrap: anywhere; }
+#hud .kick { color: var(--acc); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; font-size: 10.5px; margin-bottom: 6px; display: block; }
+#hud p { margin: 6px 0 0; color: #d7dae6; max-width: 46em; }
+#hud p b { color: var(--acc); font-weight: 600; }
+
+/* top right: sparks and the compass */
+#goal { position: fixed; right: var(--gr); top: var(--gt); display: flex; align-items: center; gap: 10px; background: var(--panel); border: 1px solid var(--line); padding: 7px 10px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+#goal .n { font-weight: 800; font-size: 15px; color: var(--acc); white-space: nowrap; }
+#compass { width: 30px; height: 30px; border: 1px solid var(--line); border-radius: 50%; display: grid; place-items: center; }
+#compass i { display: block; width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-bottom: 13px solid var(--acc); transform-origin: 50% 60%; }
+#goal small { color: var(--mute); display: block; font-size: 10.5px; }
+
+#cross { position: fixed; left: 50%; top: 50%; width: 18px; height: 18px; margin: -9px; pointer-events: none; opacity: .75; }
+#cross:before, #cross:after { content: ''; position: absolute; background: #fff; box-shadow: 0 0 3px #000; }
+#cross:before { left: 8px; top: 2px; width: 2px; height: 14px; } #cross:after { top: 8px; left: 2px; height: 2px; width: 14px; }
+
+/* the build log: the world being written */
+#log { position: fixed; left: var(--gl); top: 50%; transform: translateY(-50%); max-width: min(560px, calc(100vw - 28px)); pointer-events: none; font-size: 12.5px; text-shadow: 0 1px 6px #000; }
+#log div { white-space: pre-wrap; opacity: 0; animation: in .25s forwards; }
+#log div b { color: var(--acc); font-weight: 600; } #log div.err { color: #ff8a8a; }
+#log.out { opacity: 0; transition: opacity 1.2s 1.6s; }
+@keyframes in { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
+
+/* the bottom: seed, tools, buttons */
+#dock { position: fixed; left: 50%; transform: translateX(-50%); bottom: var(--gb); width: min(820px, calc(100vw - 28px)); display: flex; flex-direction: column; gap: 6px; }
+#bar { display: flex; align-items: stretch; background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+#bar label { padding: 0 4px 0 12px; display: flex; align-items: center; color: var(--acc); font-weight: 600; white-space: nowrap; }
+#seed { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: #fff; font: 600 14px var(--mono); padding: 11px 6px; }
+#seed::placeholder { color: #6d7286; font-weight: 400; }
+#grow { border: 0; background: var(--acc); color: #111; font-weight: 800; padding: 0 18px; cursor: pointer; letter-spacing: .06em; }
+#grow:hover { filter: brightness(1.1); }
+#row { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.b { height: 34px; padding: 0 11px; background: var(--panel); border: 1px solid var(--line); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.b:hover { border-color: var(--acc); }
+.b[aria-pressed="true"] { background: var(--acc); color: #111; border-color: var(--acc); font-weight: 600; }
+.b kbd { font: inherit; opacity: .55; font-size: 10.5px; }
+.b:focus-visible, #grow:focus-visible, #seed:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.tools { display: inline-flex; }
+.tools .b + .b { border-left: 0; }
+
+/* the program, for reading */
+#code { position: fixed; top: 0; right: 0; bottom: 0; width: min(620px, 100vw); background: rgba(6, 7, 11, .94); border-left: 1px solid var(--line); display: flex; flex-direction: column; transform: translateX(100%); transition: transform .3s cubic-bezier(.2,.8,.2,1); z-index: 5; user-select: text; -webkit-user-select: text; }
+#code.open { transform: none; }
+#code header { display: flex; align-items: center; gap: 8px; padding: calc(var(--gt) + 2px) 12px 10px; border-bottom: 1px solid var(--line); }
+#code header h2 { margin: 0; font: 800 13px var(--mono); flex: 1; }
+#code header h2 small { display: block; font-weight: 400; color: var(--mute); margin-top: 3px; font-size: 11px; }
+#code nav { display: flex; gap: 4px; padding: 8px 12px 0; }
+#code pre { flex: 1; margin: 0; overflow: auto; padding: 10px 12px calc(var(--gb) + 10px); font: 400 11.5px/1.55 var(--mono); color: #cfd3e1; tab-size: 2; white-space: pre; counter-reset: ln; }
+#code pre .ln { display: block; } #code pre .ln:before { counter-increment: ln; content: counter(ln); display: inline-block; width: 3.2em; color: #4b5064; text-align: right; margin-right: 1.2em; }
+.k { color: #c792ea; } .t { color: #82aaff; } .n { color: #f78c6c; } .c { color: #697098; font-style: italic; } .f { color: #ffcb6b; }
+
+/* help card */
+#help { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(0,0,0,.45); z-index: 6; padding: 16px; }
+#help .card { background: rgba(9, 10, 16, .96); border: 1px solid var(--line); max-width: 560px; width: 100%; padding: 18px 20px; max-height: 100%; overflow: auto; }
+#help h2 { margin: 0 0 6px; font: 800 20px var(--mono); }
+#help h2 b { color: var(--acc); }
+#help p { color: #c9ccd8; margin: 8px 0; }
+#help table { border-collapse: collapse; width: 100%; margin: 10px 0 4px; }
+#help td { padding: 4px 0; vertical-align: top; } #help td:first-child { color: var(--acc); padding-right: 14px; white-space: nowrap; }
+#help .go { margin-top: 12px; width: 100%; height: 40px; border: 0; background: var(--acc); color: #111; font-weight: 800; cursor: pointer; }
+.touch .desk, body:not(.touch) .tch { display: none; }
+
+#toast { position: fixed; left: 50%; top: calc(var(--gt) + 56px); transform: translateX(-50%); background: var(--panel); border: 1px solid var(--line); padding: 7px 12px; opacity: 0; transition: opacity .3s; pointer-events: none; max-width: calc(100vw - 28px); text-align: center; z-index: 4; }
+#toast.show { opacity: 1; }
+#veil { position: fixed; inset: 0; background: #000; opacity: 1; pointer-events: none; transition: opacity .6s; }
+#veil.off { opacity: 0; }
+
+/* phones: a thumb-stick on the left, buttons on the right */
+#stick { position: fixed; width: 112px; height: 112px; margin: -56px 0 0 -56px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.35); background: rgba(0,0,0,.2); display: grid; place-items: center; opacity: 0; pointer-events: none; }
+#stick.on { opacity: 1; } #stick i { width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.5); }
+#pad { position: fixed; right: var(--gr); top: 40%; display: none; flex-direction: column; gap: 8px; }
+.touch #pad { display: flex; }
+#pad button { width: 58px; height: 58px; border-radius: 50%; background: var(--panel); border: 1px solid var(--line); font-weight: 800; touch-action: none; }
+#pad button:active, #pad button.on { background: var(--acc); color: #111; }
+.hideui #hud, .hideui #dock, .hideui #goal, .hideui #pad { opacity: 0; pointer-events: none; }
+#hud, #dock, #goal, #pad { transition: opacity .3s; }
+
+@media (max-width: 640px) {
+  #hud { right: 120px; } #hud p { font-size: 11px; }
+  #goal { padding: 5px 8px; gap: 6px; } #goal small { display: none; }
+  .b { height: 32px; padding: 0 8px; font-size: 11.5px; } .b kbd, .b .lbl { display: none; }
+  #grow { padding: 0 12px; }
+  #code { width: 100vw; }
+}
+@media (prefers-reduced-motion: reduce) { #code, #veil, #log div { transition: none; animation: none; opacity: 1; } }
+</style>
+</head>
+<body>
+<canvas id="cv" aria-label="The world. Click to step in; WASD to move, mouse to look, left click carves, right click builds, E throws a ball."></canvas>
+<div id="cross" hidden></div>
+<header id="hud" aria-live="polite"><span class="kick" id="kick">Genesis</span><h1 id="name">…</h1><p id="meta"></p></header>
+<div id="goal" title="Sparks found. The arrow points to the nearest one."><div id="compass"><i id="arrow"></i></div><div><span class="n" id="count">✦ 0/0</span><small id="dist"></small></div></div>
+<div id="log" aria-live="polite"></div>
+<div id="toast" role="status"></div>
+<div id="stick"><i></i></div>
+<div id="pad"><button id="pJump" aria-label="Jump or rise">⤒</button><button id="pDown" aria-label="Sink" hidden>⤓</button></div>
+<section id="dock" aria-label="Controls">
+  <form id="bar" autocomplete="off"><label for="seed">seed ›</label><input id="seed" maxlength="60" spellcheck="false" placeholder="type anything, press Enter"><button id="grow" type="submit">GROW</button></form>
+  <div id="row">
+    <span class="tools" role="group" aria-label="Your tool (keys 1, 2, 3): what a click or a tap does">
+      <button class="b" id="tCarve" aria-pressed="true">⛏<span class="lbl"> Carve</span></button><button class="b" id="tBuild" aria-pressed="false">✚<span class="lbl"> Build</span></button><button class="b" id="tThrow" aria-pressed="false">●<span class="lbl"> Throw</span></button>
+    </span>
+    <button class="b" id="bRandom" title="A random seed (R)">🎲<span class="lbl"> Random</span> <kbd>R</kbd></button>
+    <button class="b" id="bMutate" title="A child of this world: change one thing (M)">🧬<span class="lbl"> Mutate</span> <kbd>M</kbd></button>
+    <button class="b" id="bBack" title="Back to the last world (B)">↶<span class="lbl"> Back</span></button>
+    <button class="b" id="bFly" title="Walk or fly (G)" aria-pressed="false">✈<span class="lbl"> Fly</span> <kbd>G</kbd></button>
+    <button class="b" id="bCode" title="Read this world's program (C)">&lt;/&gt;<span class="lbl"> Code</span></button>
+    <button class="b" id="bSound" title="Sound" aria-pressed="false">♪<span class="lbl"> Sound</span></button>
+    <button class="b" id="bHelp" title="How to play (H)">?</button>
+  </div>
+</section>
+<aside id="code" aria-label="This world's program">
+  <header><h2 id="codeTitle">This world's program<small id="codeSub"></small></h2><button class="b" id="bCopy">Copy link</button><button class="b" id="bShot">Save picture</button><button class="b" id="bCodeX" aria-label="Close">✕</button></header>
+  <nav><button class="b" id="vGLSL" aria-pressed="true">GLSL (what you see)</button><button class="b" id="vJS" aria-pressed="false">JavaScript (what you touch)</button><button class="b" id="vAll" aria-pressed="false">Everything</button></nav>
+  <pre id="src"></pre>
+</aside>
+<div id="help" hidden>
+  <div class="card" role="dialog" aria-label="How Genesis works">
+    <h2>GENESIS<b>.</b></h2>
+    <p>Type any seed. Genesis <b>writes a new program</b> from it (the shapes, how they fold and repeat, the light, the creatures, the music), compiles it, and drops you in. The same seed is always the same world. No two seeds share a template: press <b>Code</b> to read what was written.</p>
+    <p>Find the glowing <b>sparks</b> ✦. When you have them all, a gate opens to the next world of the same realm. <b>♪</b> plays the world's own music.</p>
+    <table class="desk">
+      <tr><td>Click</td><td>step in (the mouse looks around). Esc lets go.</td></tr>
+      <tr><td>W A S D</td><td>move. Shift runs. Space jumps (or rises when flying), Ctrl sinks.</td></tr>
+      <tr><td>Left click</td><td>use your tool: <b>1</b> carve a hole, <b>2</b> build a lump, <b>3</b> throw a ball</td></tr>
+      <tr><td>Right click</td><td>build (or carve, when building is your tool)</td></tr>
+      <tr><td>E</td><td>throw a ball any time. Balls bounce off anything, and catch sparks for you.</td></tr>
+      <tr><td>G · M · R · C</td><td>fly or walk · mutate · random world · read the code</td></tr>
+    </table>
+    <table class="tch">
+      <tr><td>Left thumb</td><td>move</td></tr>
+      <tr><td>Drag right</td><td>look around</td></tr>
+      <tr><td>Tap</td><td>use the tool: Carve, Build or Throw</td></tr>
+      <tr><td>⤒</td><td>jump, or rise when flying</td></tr>
+    </table>
+    <button class="go" id="helpGo">Step in</button>
+  </div>
+</div>
+<div id="veil"></div>
+<script>
+/* ---- 10-rng.js ---- */
+/* ============================================================
+   Genesis, part 1: seeded chance, and a made-up language.
+   The same seed always rolls the same dice, so a seed IS a world:
+   type it on any computer and you get the same one. Every seed
+   also gets its own language (its own sounds and syllables), which
+   names the world and the worlds that follow it.
+   ============================================================ */
+const TAU = Math.PI * 2;
+const clamp = (x, a, b) => (x < a ? a : x > b ? b : x);
+const lerp = (a, b, t) => a + (b - a) * t;
+const q4 = (x) => Math.round(x * 1e4) / 1e4;   // numbers are rounded the same way for both programs
+
+function xmur3(str) {
+  let h = 1779033703 ^ str.length;
+  for (let i = 0; i < str.length; i++) { h = Math.imul(h ^ str.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); }
+  return () => { h = Math.imul(h ^ (h >>> 16), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return (h ^= h >>> 16) >>> 0; };
+}
+function Rng(seed) {
+  seed = String(seed);
+  const s = xmur3(seed); let a = s(), b = s(), c = s(), d = s();
+  const next = () => {   // sfc32
+    a >>>= 0; b >>>= 0; c >>>= 0; d >>>= 0;
+    let t = (a + b) | 0; a = b ^ (b >>> 9); b = (c + (c << 3)) | 0; c = (c << 21) | (c >>> 11); d = (d + 1) | 0; t = (t + d) | 0; c = (c + t) | 0;
+    return (t >>> 0) / 4294967296;
+  };
+  for (let i = 0; i < 12; i++) next();
+  const r = next;
+  r.seed = seed;
+  r.range = (lo, hi) => lo + (hi - lo) * next();
+  r.int = (lo, hi) => lo + Math.floor(next() * (hi - lo + 1));
+  r.pick = (arr) => arr[Math.floor(next() * arr.length)];
+  r.chance = (p) => next() < p;
+  r.sign = () => (next() < 0.5 ? -1 : 1);
+  r.weighted = (obj) => {
+    let tot = 0; for (const k in obj) tot += Math.max(0, obj[k]);
+    let x = next() * tot; for (const k in obj) { x -= Math.max(0, obj[k]); if (x <= 0 && obj[k] > 0) return k; }
+    for (const k in obj) if (obj[k] > 0) return k;
+    return Object.keys(obj)[0];
+  };
+  r.unit = () => { const z = r.range(-1, 1), t = r.range(0, TAU), k = Math.sqrt(1 - z * z); return [k * Math.cos(t), k * Math.sin(t), z]; };
+  r.shuffle = (arr) => { const o = arr.slice(); for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(next() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } return o; };
+  r.fork = (tag) => Rng(seed + '\u0001' + tag);   // an independent stream: changing the shapes never changes the colours
+  return r;
+}
+
+/* ---- every seed speaks its own language ---- */
+const PHON = {
+  C: ['b', 'd', 'f', 'g', 'h', 'j', 'k', 'l', 'm', 'n', 'p', 'r', 's', 't', 'v', 'w', 'z', 'th', 'sh', 'kh', 'ch', 'zh', 'gh', 'q', 'x', 'ng', 'tl', 'mb', 'nd', 'rr', 'll', 'dr', 'tr', 'sk', 'st', 'y'],
+  V: ['a', 'e', 'i', 'o', 'u', 'y', 'aa', 'ae', 'ai', 'au', 'ei', 'ia', 'io', 'oa', 'ou', 'uu', 'ii', 'eo', 'ue', 'ö', 'å'],
+};
+function Language(r) {
+  const C = r.shuffle(PHON.C).slice(0, r.int(5, 12)), V = r.shuffle(PHON.V.filter(v => r.chance(0.8) || v.length === 1)).slice(0, r.int(3, 6));
+  if (!V.length) V.push('a');
+  const shapes = r.shuffle(['CV', 'CVC', 'V', 'VC', 'CVV', 'CV', 'CVC', 'CV']).slice(0, r.int(2, 4));
+  const finals = r.chance(0.55) ? r.shuffle(C).slice(0, r.int(1, 3)) : null;
+  const apos = r.chance(0.14), dash = !apos && r.chance(0.08), longW = r.chance(0.3);
+  /* words can be rolled from another stream (rr): same sounds, different words */
+  const zipf = (arr, rr) => arr[Math.min(arr.length - 1, Math.floor(arr.length * Math.pow(rr(), 1.7)))];   // a few sounds are common, most are rare, like real languages
+  const syl = (rr) => zipf(shapes, rr).split('').map(ch => (ch === 'C' ? zipf(C, rr) : zipf(V, rr))).join('');
+  const word = (min = 1, max = 3, rr = r) => {
+    const n = rr.int(min, max + (longW ? 1 : 0)); let w = '';
+    for (let i = 0; i < n; i++) { w += syl(rr); if (i < n - 1 && apos && rr.chance(0.35)) w += "'"; if (i < n - 1 && dash && rr.chance(0.4)) w += '-'; }
+    if (finals && rr.chance(0.6)) w += zipf(finals, rr);
+    /* keep it sayable: no pile-ups of three consonants or three vowels */
+    w = w.replace(/(.)\1\1+/g, '$1$1').replace(/([^aeiouyöå'-]{2})[^aeiouyöå'-]+/g, '$1').replace(/([aeiouyöå]{2})[aeiouyöå]+/g, '$1').replace(/^['-]+|['-]+$/g, '');
+    if (w.length > 11) w = w.slice(0, 11).replace(/['-]+$/, '');
+    if (w.length < 3) w += zipf(V, rr) + zipf(C, rr);
+    return w[0].toUpperCase() + w.slice(1);
+  };
+  return { word, sounds: C.length + V.length, C, V };
+}
+/* a seed nobody typed: a word from a random language, for the Random button */
+function randomSeed() {
+  const r = Rng(String(Math.random()) + Date.now());
+  const L = Language(r), w = L.word(2, 3).toLowerCase();
+  return r.chance(0.3) ? w + ' ' + L.word(1, 2).toLowerCase() : r.chance(0.25) ? w + r.int(2, 99) : w;
+}
+/* ---- 20-lib.js ---- */
+/* ============================================================
+   Genesis, part 2: the building blocks both programs share.
+   GLSL for the graphics card, and the same maths in JavaScript so
+   the computer can feel the world (walking, carving, bouncing).
+   Each function here is a shape or an operation; the generated
+   code is made of calls to these.
+   ============================================================ */
+const LIB_GLSL = `
+float sdBox(vec3 p, vec3 b) { vec3 q = abs(p) - b; return length(max(q, 0.0)) + min(max(q.x, max(q.y, q.z)), 0.0); }
+float sdCyl(vec3 p, float r, float h) { vec2 d = abs(vec2(length(p.xz), p.y)) - vec2(r, h); return min(max(d.x, d.y), 0.0) + length(max(d, 0.0)); }
+float sdTor(vec3 p, float R, float r) { return length(vec2(length(p.xz) - R, p.y)) - r; }
+float sdHex(vec3 p, float r, float h) { const vec3 k = vec3(-0.8660254, 0.5, 0.57735027); p = abs(p); p.xy -= 2.0 * min(dot(k.xy, p.xy), 0.0) * k.xy; vec2 d = vec2(length(p.xy - vec2(clamp(p.x, -k.z * r, k.z * r), r)) * sign(p.y - r), p.z - h); return min(max(d.x, d.y), 0.0) + length(max(d, 0.0)); }
+float sdCross(vec3 p, float w) { vec3 a = abs(p); return min(max(a.x, a.y), min(max(a.y, a.z), max(a.z, a.x))) - w; }
+float smin(float a, float b, float k) { float h = max(k - abs(a - b), 0.0) / k; return min(a, b) - h * h * k * 0.25; }
+float smax(float a, float b, float k) { return -smin(-a, -b, k); }
+vec2 opU(vec2 a, vec2 b) { return a.x < b.x ? a : b; }
+vec2 opSU(vec2 a, vec2 b, float k) { float h = clamp(0.5 + 0.5 * (b.x - a.x) / k, 0.0, 1.0); return vec2(smin(a.x, b.x, k), mix(b.y, a.y, h)); }
+float stairs(float a, float b, float r, float n) { float s = r / n; float u = b - r; return min(min(a, b), 0.5 * (u + a + abs(mod(u - a + s, 2.0 * s) - s))); }
+vec3 rotAx(vec3 p, vec3 k, float a) { float c = cos(a), s = sin(a); return p * c + cross(k, p) * s + k * dot(k, p) * (1.0 - c); }
+mat2 rot2(float a) { float c = cos(a), s = sin(a); return mat2(c, s, -s, c); }
+float hash3(vec3 p) { p = fract(p * 0.1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
+float hash2(vec2 p) { vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+float vnoise2(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(hash2(i), hash2(i + vec2(1.0, 0.0)), f.x), mix(hash2(i + vec2(0.0, 1.0)), hash2(i + vec2(1.0, 1.0)), f.x), f.y); }
+float vnoise3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(hash3(i), hash3(i + vec3(1.0, 0.0, 0.0)), f.x), mix(hash3(i + vec3(0.0, 1.0, 0.0)), hash3(i + vec3(1.0, 1.0, 0.0)), f.x), f.y),
+             mix(mix(hash3(i + vec3(0.0, 0.0, 1.0)), hash3(i + vec3(1.0, 0.0, 1.0)), f.x), mix(hash3(i + vec3(0.0, 1.0, 1.0)), hash3(i + vec3(1.0, 1.0, 1.0)), f.x), f.y), f.z); }
+`;
+
+/* the same, for JavaScript. Points are [x, y, z]. */
+const S = {
+  fract: (x) => x - Math.floor(x),
+  clamp: (x, a, b) => (x < a ? a : x > b ? b : x),
+  mix: (a, b, t) => a + (b - a) * t,
+  len: (p) => Math.sqrt(p[0] * p[0] + p[1] * p[1] + p[2] * p[2]),
+  box(p, b) {
+    const qx = Math.abs(p[0]) - b[0], qy = Math.abs(p[1]) - b[1], qz = Math.abs(p[2]) - b[2];
+    const ox = Math.max(qx, 0), oy = Math.max(qy, 0), oz = Math.max(qz, 0);
+    return Math.sqrt(ox * ox + oy * oy + oz * oz) + Math.min(Math.max(qx, qy, qz), 0);
+  },
+  cyl(p, r, h) { const dx = Math.abs(Math.sqrt(p[0] * p[0] + p[2] * p[2])) - r, dy = Math.abs(p[1]) - h; const ox = Math.max(dx, 0), oy = Math.max(dy, 0); return Math.min(Math.max(dx, dy), 0) + Math.sqrt(ox * ox + oy * oy); },
+  tor(p, R, r) { const a = Math.sqrt(p[0] * p[0] + p[2] * p[2]) - R; return Math.sqrt(a * a + p[1] * p[1]) - r; },
+  hex(p, r, h) {
+    const kx = -0.8660254, ky = 0.5, kz = 0.57735027;
+    let x = Math.abs(p[0]), y = Math.abs(p[1]); const z = Math.abs(p[2]);
+    const t = 2 * Math.min(kx * x + ky * y, 0); x -= t * kx; y -= t * ky;
+    const cx = S.clamp(x, -kz * r, kz * r), ex = x - cx, ey = y - r;
+    const dx = Math.sqrt(ex * ex + ey * ey) * Math.sign(y - r), dy = z - h;
+    const ox = Math.max(dx, 0), oy = Math.max(dy, 0);
+    return Math.min(Math.max(dx, dy), 0) + Math.sqrt(ox * ox + oy * oy);
+  },
+  cross(p, w) { const a = Math.abs(p[0]), b = Math.abs(p[1]), c = Math.abs(p[2]); return Math.min(Math.max(a, b), Math.min(Math.max(b, c), Math.max(c, a))) - w; },
+  cap(p, h, r) { const y = p[1] - S.clamp(p[1], -h, h); return Math.sqrt(p[0] * p[0] + y * y + p[2] * p[2]) - r; },
+  gyr(p, f, th) { return Math.abs(Math.sin(p[0] * f) * Math.cos(p[1] * f) + Math.sin(p[1] * f) * Math.cos(p[2] * f) + Math.sin(p[2] * f) * Math.cos(p[0] * f)) / f * 0.5 - th; },
+  gyrS(p, f, th) { return (Math.sin(p[0] * f) * Math.cos(p[1] * f) + Math.sin(p[1] * f) * Math.cos(p[2] * f) + Math.sin(p[2] * f) * Math.cos(p[0] * f)) / f * 0.5 - th; },
+  swz(p, f, th) { return Math.abs(Math.cos(p[0] * f) + Math.cos(p[1] * f) + Math.cos(p[2] * f)) / f * 0.55 - th; },
+  smin(a, b, k) { const h = Math.max(k - Math.abs(a - b), 0) / k; return Math.min(a, b) - h * h * k * 0.25; },
+  smax(a, b, k) { return -S.smin(-a, -b, k); },
+  stairs(a, b, r, n) { const s = r / n, u = b - r, m = u - a + s, md = m - 2 * s * Math.floor(m / (2 * s)); return Math.min(Math.min(a, b), 0.5 * (u + a + Math.abs(md - s))); },
+  rotAx(p, k, a) {
+    const c = Math.cos(a), s = Math.sin(a), d = (k[0] * p[0] + k[1] * p[1] + k[2] * p[2]) * (1 - c);
+    return [p[0] * c + (k[1] * p[2] - k[2] * p[1]) * s + k[0] * d, p[1] * c + (k[2] * p[0] - k[0] * p[2]) * s + k[1] * d, p[2] * c + (k[0] * p[1] - k[1] * p[0]) * s + k[2] * d];
+  },
+  mul(M, p) { return [M[0] * p[0] + M[1] * p[1] + M[2] * p[2], M[3] * p[0] + M[4] * p[1] + M[5] * p[2], M[6] * p[0] + M[7] * p[1] + M[8] * p[2]]; },
+  hash3(x, y, z) {
+    x = S.fract(x * 0.1031); y = S.fract(y * 0.1031); z = S.fract(z * 0.1031);
+    const d = x * (z + 31.32) + y * (y + 31.32) + z * (x + 31.32); x += d; y += d; z += d;
+    return S.fract((x + y) * z);
+  },
+  hash2(x, y) {
+    let a = S.fract(x * 0.1031), b = S.fract(y * 0.1031), c = S.fract(x * 0.1031);
+    const d = a * (b + 33.33) + b * (c + 33.33) + c * (a + 33.33); a += d; b += d; c += d;
+    return S.fract((a + b) * c);
+  },
+  vn2(x, y) {
+    const ix = Math.floor(x), iy = Math.floor(y); let fx = x - ix, fy = y - iy; fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy);
+    const a = S.hash2(ix, iy), b = S.hash2(ix + 1, iy), c = S.hash2(ix, iy + 1), d = S.hash2(ix + 1, iy + 1);
+    return S.mix(S.mix(a, b, fx), S.mix(c, d, fx), fy);
+  },
+  vn3(x, y, z) {
+    const ix = Math.floor(x), iy = Math.floor(y), iz = Math.floor(z); let fx = x - ix, fy = y - iy, fz = z - iz;
+    fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy); fz = fz * fz * (3 - 2 * fz);
+    const h = S.hash3, m = S.mix;
+    return m(m(m(h(ix, iy, iz), h(ix + 1, iy, iz), fx), m(h(ix, iy + 1, iz), h(ix + 1, iy + 1, iz), fx), fy),
+      m(m(h(ix, iy, iz + 1), h(ix + 1, iy, iz + 1), fx), m(h(ix, iy + 1, iz + 1), h(ix + 1, iy + 1, iz + 1), fx), fy), fz);
+  },
+};
+/* a rotation as a 3x3 matrix (rows), from an axis and an angle */
+function axisAngle(k, a) {
+  const l = Math.hypot(k[0], k[1], k[2]) || 1, x = k[0] / l, y = k[1] / l, z = k[2] / l, c = Math.cos(a), s = Math.sin(a), t = 1 - c;
+  return [t * x * x + c, t * x * y - s * z, t * x * z + s * y, t * x * y + s * z, t * y * y + c, t * y * z - s * x, t * x * z - s * y, t * y * z + s * x, t * z * z + c].map(q4);
+}
+const norm3 = (k) => { const l = Math.hypot(k[0], k[1], k[2]) || 1; return k.map(v => q4(v / l)); };
+/* ---- 21-emit.js ---- */
+/* ============================================================
+   Genesis, part 3: the writer. A world is a tree of small ideas
+   (a box, a mirror, a fold, a twist, a loop...). This walks the
+   tree and writes it out twice: GLSL for the graphics card to
+   draw, and JavaScript so you can stand on it, carve it and bounce
+   things off it. Both get the same numbers, so they agree.
+   Shapes give back (distance, colour); points are vec3.
+   ============================================================ */
+const F = (x) => { x = Math.round(+x * 1e4) / 1e4; if (!isFinite(x)) x = 0; let s = String(x); if (s.indexOf('.') < 0 && s.indexOf('e') < 0) s += '.0'; return s; };
+const J = (x) => { x = Math.round(+x * 1e4) / 1e4; return isFinite(x) ? String(x) : '0'; };
+const G3 = (a) => `vec3(${F(a[0])}, ${F(a[1])}, ${F(a[2])})`;
+const J3 = (a) => `[${J(a[0])}, ${J(a[1])}, ${J(a[2])}]`;
+const AX = 'xyz';
+const vlen = (a) => Math.hypot(a[0], a[1], a[2]);
+
+class Prog {
+  constructor() { this.g = []; this.j = []; this.preG = []; this.preJ = []; this.n = 1; this.ind = 1; this.lip = 1; this.nodes = 0; this.kinds = new Set(); }
+  id(s) { return s + (this.n++); }
+  line(g, j) { const pad = '  '.repeat(this.ind); if (g != null) this.g.push(pad + g); if (j != null) this.j.push(pad + j); }
+  note(s) { this.g.push('  '.repeat(this.ind) + '// ' + s); }
+  out(gd, jd, m, what) { const v = this.id('d'); if (what) this.note(what); this.line(`vec2 ${v} = vec2(${gd}, ${F(m)});`, `const ${v} = ${jd};`); return v; }
+  more(f) { this.lip = Math.min(6, this.lip * f); }
+}
+
+const Emit = {
+  shape(n, p, E) { E.nodes++; E.kinds.add(n.t); const f = this[n.t]; if (!f) throw new Error('Genesis: no writer for ' + n.t); return f.call(this, n, p, E); },
+
+  /* ---------- shapes ---------- */
+  sph(n, p, E) { return E.out(`length(${p}) - ${F(n.r)}`, `S.len(${p}) - ${J(n.r)}`, n.m, `a ball, radius ${F(n.r)}`); },
+  box(n, p, E) { return E.out(`sdBox(${p}, ${G3(n.b)}) - ${F(n.rr || 0)}`, `S.box(${p}, ${J3(n.b)}) - ${J(n.rr || 0)}`, n.m, n.rr ? 'a box with soft edges' : 'a box'); },
+  tor(n, p, E) { return E.out(`sdTor(${p}, ${F(n.R)}, ${F(n.r)})`, `S.tor(${p}, ${J(n.R)}, ${J(n.r)})`, n.m, 'a ring'); },
+  cyl(n, p, E) { return E.out(`sdCyl(${p}, ${F(n.r)}, ${F(n.h)})`, `S.cyl(${p}, ${J(n.r)}, ${J(n.h)})`, n.m, 'a drum'); },
+  oct(n, p, E) { return E.out(`(abs(${p}.x) + abs(${p}.y) + abs(${p}.z) - ${F(n.s)}) * 0.57735`, `(Math.abs(${p}[0]) + Math.abs(${p}[1]) + Math.abs(${p}[2]) - ${J(n.s)}) * 0.57735`, n.m, 'a diamond'); },
+  cap(n, p, E) { return E.out(`length(vec3(${p}.x, ${p}.y - clamp(${p}.y, ${F(-n.h)}, ${F(n.h)}), ${p}.z)) - ${F(n.r)}`, `S.cap(${p}, ${J(n.h)}, ${J(n.r)})`, n.m, 'a pill'); },
+  hex(n, p, E) { return E.out(`sdHex(${p}, ${F(n.r)}, ${F(n.h)})`, `S.hex(${p}, ${J(n.r)}, ${J(n.h)})`, n.m, 'a hexagon'); },
+  crs(n, p, E) { return E.out(`sdCross(${p}, ${F(n.w)})`, `S.cross(${p}, ${J(n.w)})`, n.m, 'three endless beams'); },
+  pil(n, p, E) { return E.out(`length(${p}.xz) - ${F(n.r)}`, `Math.sqrt(${p}[0] * ${p}[0] + ${p}[2] * ${p}[2]) - ${J(n.r)}`, n.m, 'an endless pillar'); },
+  gyr(n, p, E) {
+    E.more(1.25);
+    return n.solid ? E.out(`(dot(sin(${p} * ${F(n.f)}), cos(${p}.yzx * ${F(n.f)})) / ${F(n.f)} * 0.5 - ${F(n.th)})`, `S.gyrS(${p}, ${J(n.f)}, ${J(n.th)})`, n.m, 'a gyroid: one surface that fills all of space')
+      : E.out(`(abs(dot(sin(${p} * ${F(n.f)}), cos(${p}.yzx * ${F(n.f)}))) / ${F(n.f)} * 0.5 - ${F(n.th)})`, `S.gyr(${p}, ${J(n.f)}, ${J(n.th)})`, n.m, 'a gyroid sheet');
+  },
+  swz(n, p, E) { E.more(1.2); return E.out(`(abs(cos(${p}.x * ${F(n.f)}) + cos(${p}.y * ${F(n.f)}) + cos(${p}.z * ${F(n.f)})) / ${F(n.f)} * 0.55 - ${F(n.th)})`, `S.swz(${p}, ${J(n.f)}, ${J(n.th)})`, n.m, 'a Schwarz surface'); },
+  pln(n, p, E) { return E.out(`${p}.y - ${F(n.h)}`, `${p}[1] - ${J(n.h)}`, n.m, 'the ground'); },
+  wat(n, p, E) { return E.out(`${p}.y - ${F(n.h)}`, `${p}[1] - ${J(n.h)}`, -1, 'the sea'); },
+  ter(n, p, E) { return E.out(`(${p}.y - hgt(${p}.xz)) * ${F(n.k)}`, `(${p}[1] - hgt(${p}[0], ${p}[2])) * ${J(n.k)}`, n.m, 'the land'); },
+  tube(n, p, E) {
+    if (n.sides) { E.note(`inside a ${n.sides}-sided tunnel`); const a = E.id('a'), s = TAU / n.sides;
+      E.line(`float ${a} = mod(atan(${p}.y, ${p}.x) + ${F(s / 2)}, ${F(s)}) - ${F(s / 2)};`, `const ${a} = (() => { const v = Math.atan2(${p}[1], ${p}[0]) + ${J(s / 2)}; return v - ${J(s)} * Math.floor(v / ${J(s)}) - ${J(s / 2)}; })();`);
+      return E.out(`${F(n.R)} - cos(${a}) * length(${p}.xy)`, `${J(n.R)} - Math.cos(${a}) * Math.sqrt(${p}[0] * ${p}[0] + ${p}[1] * ${p}[1])`, n.m);
+    }
+    return E.out(`${F(n.R)} - length(${p}.xy)`, `${J(n.R)} - Math.sqrt(${p}[0] * ${p}[0] + ${p}[1] * ${p}[1])`, n.m, 'inside a round tunnel');
+  },
+
+  /* ---------- putting two shapes together ---------- */
+  two(n, p, E, word) { E.note(word); const a = this.shape(n.a, p, E), b = this.shape(n.b, p, E); return [a, b, E.id('d')]; },
+  un(n, p, E) { const [a, b, v] = this.two(n, p, E, 'both of these:'); E.line(`vec2 ${v} = opU(${a}, ${b});`, `const ${v} = Math.min(${a}, ${b});`); return v; },
+  su(n, p, E) { const [a, b, v] = this.two(n, p, E, 'these two, melted together:'); E.line(`vec2 ${v} = opSU(${a}, ${b}, ${F(n.k)});`, `const ${v} = S.smin(${a}, ${b}, ${J(n.k)});`); return v; },
+  sub(n, p, E) { const [a, b, v] = this.two(n, p, E, 'the first, with the second cut out of it:'); E.line(`vec2 ${v} = -${b}.x > ${a}.x ? vec2(-${b}.x, ${b}.y) : ${a};`, `const ${v} = Math.max(${a}, -${b});`); return v; },
+  ssub(n, p, E) { const [a, b, v] = this.two(n, p, E, 'the first, with the second scooped out:'); E.line(`vec2 ${v} = vec2(smax(${a}.x, -${b}.x, ${F(n.k)}), -${b}.x > ${a}.x ? ${b}.y : ${a}.y);`, `const ${v} = S.smax(${a}, -${b}, ${J(n.k)});`); return v; },
+  int(n, p, E) { const [a, b, v] = this.two(n, p, E, 'only where these two overlap:'); E.line(`vec2 ${v} = ${a}.x > ${b}.x ? ${a} : ${b};`, `const ${v} = Math.max(${a}, ${b});`); return v; },
+  sint(n, p, E) { const [a, b, v] = this.two(n, p, E, 'the soft overlap of these two:'); E.line(`vec2 ${v} = vec2(smax(${a}.x, ${b}.x, ${F(n.k)}), ${a}.x > ${b}.x ? ${a}.y : ${b}.y);`, `const ${v} = S.smax(${a}, ${b}, ${J(n.k)});`); return v; },
+  stair(n, p, E) { const [a, b, v] = this.two(n, p, E, `these two, joined by ${n.nn} steps:`); E.line(`vec2 ${v} = vec2(stairs(${a}.x, ${b}.x, ${F(n.k)}, ${F(n.nn)}), ${a}.x < ${b}.x ? ${a}.y : ${b}.y);`, `const ${v} = S.stairs(${a}, ${b}, ${J(n.k)}, ${J(n.nn)});`); return v; },
+  cham(n, p, E) { const [a, b, v] = this.two(n, p, E, 'these two, with a bevelled join:'); E.line(`vec2 ${v} = vec2(min(min(${a}.x, ${b}.x), (${a}.x + ${b}.x - ${F(n.k)}) * 0.7071), ${a}.x < ${b}.x ? ${a}.y : ${b}.y);`, `const ${v} = Math.min(Math.min(${a}, ${b}), (${a} + ${b} - ${J(n.k)}) * 0.7071);`); return v; },
+
+  /* ---------- changing a shape ---------- */
+  rnd(n, p, E) { const c = this.shape(n.c, p, E), v = E.id('d'); E.note('rounded off'); E.line(`vec2 ${v} = vec2(${c}.x - ${F(n.r)}, ${c}.y);`, `const ${v} = ${c} - ${J(n.r)};`); return v; },
+  shl(n, p, E) { const c = this.shape(n.c, p, E), v = E.id('d'); E.note('hollowed into a thin shell'); E.line(`vec2 ${v} = vec2(abs(${c}.x) - ${F(n.w)}, ${c}.y);`, `const ${v} = Math.abs(${c}) - ${J(n.w)};`); return v; },
+  dsp(n, p, E) {
+    const c = this.shape(n.c, p, E), v = E.id('d'); E.more(1 + n.a * n.f * 1.3); E.note(n.w ? 'rippling bumps' : 'bumps');
+    E.line(`vec2 ${v} = vec2(${c}.x + ${F(n.a)} * sin(${p}.x * ${F(n.f)} + ${F(n.ph)}) * sin(${p}.y * ${F(n.f)} + T * ${F(n.w)}) * sin(${p}.z * ${F(n.f)}), ${c}.y);`,
+      `const ${v} = ${c} + ${J(n.a)} * Math.sin(${p}[0] * ${J(n.f)} + ${J(n.ph)}) * Math.sin(${p}[1] * ${J(n.f)} + T * ${J(n.w)}) * Math.sin(${p}[2] * ${J(n.f)});`);
+    return v;
+  },
+  nz(n, p, E) {
+    const c = this.shape(n.c, p, E), v = E.id('d'); E.more(1 + n.a * n.f * 1.6); E.note('weathered with noise');
+    E.line(`vec2 ${v} = vec2(${c}.x + ${F(n.a)} * (vnoise3(${p} * ${F(n.f)}) - 0.5) * 2.0, ${c}.y);`, `const ${v} = ${c} + ${J(n.a)} * (S.vn3(${p}[0] * ${J(n.f)}, ${p}[1] * ${J(n.f)}, ${p}[2] * ${J(n.f)}) - 0.5) * 2;`);
+    return v;
+  },
+  pnt(n, p, E) {
+    const c = this.shape(n.c, p, E), v = E.id('d');
+    const pat = { band: [`dot(${p}, ${G3(n.dir)}) * ${F(n.f)}`, 'painted in stripes'], cell: [`hash3(floor(${p} * ${F(n.f)})) * ${F(n.k)}`, 'painted in blocks'], rad: [`length(${p}) * ${F(n.f)}`, 'painted in rings'], noise: [`vnoise3(${p} * ${F(n.f)}) * ${F(n.k)}`, 'painted in blotches'] }[n.kind];
+    E.note(pat[1]); E.line(`vec2 ${v} = vec2(${c}.x, fract(${F(n.m0)} + ${pat[0]}));`, `const ${v} = ${c};`); return v;
+  },
+
+  /* ---------- moving space around (the shape inside sees a changed world) ---------- */
+  tr(n, p, E) { const q = E.id('p'); E.note('moved'); E.line(`vec3 ${q} = ${p} - ${G3(n.o)};`, `const ${q} = [${p}[0] - ${J(n.o[0])}, ${p}[1] - ${J(n.o[1])}, ${p}[2] - ${J(n.o[2])}];`); return this.shape(n.c, q, E); },
+  rot(n, p, E) {
+    const q = E.id('p'), k = norm3(n.k);
+    if (n.w) { E.note('slowly turning'); E.line(`vec3 ${q} = rotAx(${p}, ${G3(k)}, ${F(n.a)} + T * ${F(n.w)});`, `const ${q} = S.rotAx(${p}, ${J3(k)}, ${J(n.a)} + T * ${J(n.w)});`); }
+    else { const M = axisAngle(k, n.a); E.note('turned'); E.line(`vec3 ${q} = mat3(${[0, 3, 6, 1, 4, 7, 2, 5, 8].map(i => F(M[i])).join(', ')}) * ${p};`, `const ${q} = S.mul([${M.map(J).join(', ')}], ${p});`); }
+    return this.shape(n.c, q, E);
+  },
+  mir(n, p, E) {
+    const q = E.id('p'), ax = [0, 1, 2].filter(i => n.ax[i]);
+    E.note('mirrored across ' + ax.map(i => AX[i]).join(' and '));
+    const gs = [0, 1, 2].map(i => n.ax[i] ? `abs(${p}.${AX[i]})` : `${p}.${AX[i]}`), js = [0, 1, 2].map(i => n.ax[i] ? `Math.abs(${p}[${i}]) - ${J(n.o[i])}` : `${p}[${i}]`);
+    E.line(`vec3 ${q} = vec3(${gs.join(', ')}) - ${G3(n.o.map((o, i) => (n.ax[i] ? o : 0)))};`, `const ${q} = [${js.join(', ')}];`);
+    return this.shape(n.c, q, E);
+  },
+  rep(n, p, E) {
+    const q = E.id('p'), id = E.id('id'), reps = [0, 1, 2].filter(i => n.cell[i]);
+    E.note('repeated' + (n.lim ? ' a few times' : ' forever') + ' along ' + reps.map(i => AX[i]).join(', '));
+    E.line(`vec3 ${id} = vec3(0.0); vec3 ${q} = ${p};`, `const ${id} = [0, 0, 0], ${q} = [${p}[0], ${p}[1], ${p}[2]];`);
+    for (const i of reps) {
+      const c = n.cell[i], L = n.lim && n.lim[i];
+      const gk = L ? `clamp(floor(${p}.${AX[i]} / ${F(c)} + 0.5), ${F(-L)}, ${F(L)})` : `floor(${p}.${AX[i]} / ${F(c)} + 0.5)`;
+      const jk = L ? `S.clamp(Math.floor(${p}[${i}] / ${J(c)} + 0.5), ${J(-L)}, ${J(L)})` : `Math.floor(${p}[${i}] / ${J(c)} + 0.5)`;
+      E.line(`${id}.${AX[i]} = ${gk}; ${q}.${AX[i]} -= ${F(c)} * ${id}.${AX[i]};`, `${id}[${i}] = ${jk}; ${q}[${i}] -= ${J(c)} * ${id}[${i}];`);
+    }
+    const V = n.vary; let h = null, sc = null, edge = null;
+    if (V) {
+      h = E.id('h'); E.note('every copy a little different');
+      E.line(`float ${h} = hash3(${id} + ${F(V.salt)});`, `const ${h} = S.hash3(${id}[0] + ${J(V.salt)}, ${id}[1] + ${J(V.salt)}, ${id}[2] + ${J(V.salt)});`);
+      if (V.snap) E.line(`${q}.y -= hgt(vec2(${id}.x * ${F(n.cell[0])}, ${id}.z * ${F(n.cell[2])}));`, `${q}[1] -= hgt(${id}[0] * ${J(n.cell[0])}, ${id}[2] * ${J(n.cell[2])});`);
+      if (V.rot) E.line(`${q}.xz = rot2(${h} * ${F(TAU * V.rot)}) * ${q}.xz;`, `{ const a = ${h} * ${J(TAU * V.rot)}, c = Math.cos(a), s = Math.sin(a), x = ${q}[0], z = ${q}[2]; ${q}[0] = c * x - s * z; ${q}[2] = s * x + c * z; }`);
+      if (V.scl) { sc = E.id('k'); E.line(`float ${sc} = 1.0 - ${F(V.scl)} * fract(${h} * 7.13); ${q} /= ${sc};`, `const ${sc} = 1 - ${J(V.scl)} * S.fract(${h} * 7.13); ${q}[0] /= ${sc}; ${q}[1] /= ${sc}; ${q}[2] /= ${sc};`); }
+      if (!n.lim) {   // how far to the edge of this cell: rays never step further than that, so they can't jump past a neighbour that differs
+        edge = E.id('e'); const c = reps.map(i => n.cell[i]);
+        const ge = reps.map(i => `${F(n.cell[i] / 2)} - abs(${p}.${AX[i]} - ${F(n.cell[i])} * ${id}.${AX[i]})`), je = reps.map(i => `${J(n.cell[i] / 2)} - Math.abs(${p}[${i}] - ${J(n.cell[i])} * ${id}[${i}])`);
+        E.line(`float ${edge} = ${ge.reduce((a, b) => `min(${a}, ${b})`)} + ${F(Math.min(...c) * 0.08)};`, `const ${edge} = Math.min(${je.join(', ')}) + ${J(Math.min(...c) * 0.08)};`);
+      }
+    }
+    const c = this.shape(n.c, q, E), v = E.id('d');
+    const gd = sc ? `${c}.x * ${sc}` : `${c}.x`, jd = sc ? `${c} * ${sc}` : `${c}`;
+    const gm = V && V.mat ? `fract(${c}.y + ${h} * ${F(V.mat)})` : `${c}.y`;
+    if (edge && V.skip) E.line(`vec2 ${v} = ${h} < ${F(V.skip)} ? vec2(${edge}, 0.0) : vec2(min(${gd}, ${edge}), ${gm});`, `const ${v} = ${h} < ${J(V.skip)} ? ${edge} : Math.min(${jd}, ${edge});`);
+    else if (edge) E.line(`vec2 ${v} = vec2(min(${gd}, ${edge}), ${gm});`, `const ${v} = Math.min(${jd}, ${edge});`);
+    else E.line(`vec2 ${v} = vec2(${gd}, ${gm});`, `const ${v} = ${jd};`);
+    return v;
+  },
+  pol(n, p, E) {
+    const a = E.id('a'), r = E.id('r'), q = E.id('p'), s = TAU / n.n;
+    E.note(`${n.n} copies around a circle`);
+    E.line(`float ${a} = mod(atan(${p}.z, ${p}.x) + ${F(s / 2)}, ${F(s)}) - ${F(s / 2)}; float ${r} = length(${p}.xz); vec3 ${q} = vec3(cos(${a}) * ${r}, ${p}.y, sin(${a}) * ${r});`,
+      `let ${a} = Math.atan2(${p}[2], ${p}[0]) + ${J(s / 2)}; ${a} = ${a} - ${J(s)} * Math.floor(${a} / ${J(s)}) - ${J(s / 2)}; const ${r} = Math.sqrt(${p}[0] * ${p}[0] + ${p}[2] * ${p}[2]), ${q} = [Math.cos(${a}) * ${r}, ${p}[1], Math.sin(${a}) * ${r}];`);
+    return this.shape(n.c, q, E);
+  },
+  twi(n, p, E) {
+    const c = E.id('c'), s = E.id('s'), q = E.id('p'); E.more(Math.sqrt(1 + Math.pow(n.k * Math.min(bound(n.c), 30), 2)) * 0.8 + 0.2); E.note('twisted');
+    const w = n.w ? ` + T * ${F(n.w)}` : '', jw = n.w ? ` + T * ${J(n.w)}` : '';
+    E.line(`float ${c} = cos(${p}.y * ${F(n.k)}${w}), ${s} = sin(${p}.y * ${F(n.k)}${w}); vec3 ${q} = vec3(${c} * ${p}.x - ${s} * ${p}.z, ${p}.y, ${s} * ${p}.x + ${c} * ${p}.z);`,
+      `const ${c} = Math.cos(${p}[1] * ${J(n.k)}${jw}), ${s} = Math.sin(${p}[1] * ${J(n.k)}${jw}), ${q} = [${c} * ${p}[0] - ${s} * ${p}[2], ${p}[1], ${s} * ${p}[0] + ${c} * ${p}[2]];`);
+    return this.shape(n.c, q, E);
+  },
+  bnd(n, p, E) {
+    const c = E.id('c'), s = E.id('s'), q = E.id('p'); E.more(Math.sqrt(1 + Math.pow(n.k * Math.min(bound(n.c), 30), 2)) * 0.8 + 0.2); E.note('bent');
+    E.line(`float ${c} = cos(${p}.x * ${F(n.k)}), ${s} = sin(${p}.x * ${F(n.k)}); vec3 ${q} = vec3(${c} * ${p}.x - ${s} * ${p}.y, ${s} * ${p}.x + ${c} * ${p}.y, ${p}.z);`,
+      `const ${c} = Math.cos(${p}[0] * ${J(n.k)}), ${s} = Math.sin(${p}[0] * ${J(n.k)}), ${q} = [${c} * ${p}[0] - ${s} * ${p}[1], ${s} * ${p}[0] + ${c} * ${p}[1], ${p}[2]];`);
+    return this.shape(n.c, q, E);
+  },
+  wrp(n, p, E) {
+    const q = E.id('p'); E.more(1 + n.a * n.f); E.note(n.w ? 'space itself, gently flowing' : 'space itself, warped');
+    const ph = n.ph, w = n.w;
+    E.line(`vec3 ${q} = ${p} + ${F(n.a)} * sin(${p}.zxy * ${F(n.f)} + ${G3(ph)} + T * ${F(w)});`,
+      `const ${q} = [${p}[0] + ${J(n.a)} * Math.sin(${p}[2] * ${J(n.f)} + ${J(ph[0])} + T * ${J(w)}), ${p}[1] + ${J(n.a)} * Math.sin(${p}[0] * ${J(n.f)} + ${J(ph[1])} + T * ${J(w)}), ${p}[2] + ${J(n.a)} * Math.sin(${p}[1] * ${J(n.f)} + ${J(ph[2])} + T * ${J(w)})];`);
+    return this.shape(n.c, q, E);
+  },
+  scl(n, p, E) {
+    const q = E.id('p'); E.note('scaled by ' + F(n.s));
+    E.line(`vec3 ${q} = ${p} / ${F(n.s)};`, `const ${q} = [${p}[0] / ${J(n.s)}, ${p}[1] / ${J(n.s)}, ${p}[2] / ${J(n.s)}];`);
+    const c = this.shape(n.c, q, E), v = E.id('d');
+    E.line(`vec2 ${v} = vec2(${c}.x * ${F(n.s)}, ${c}.y);`, `const ${v} = ${c} * ${J(n.s)};`); return v;
+  },
+  pth(n, p, E) {
+    const q = E.id('p'); E.more(1.15); E.note('following a winding path');
+    E.line(`vec3 ${q} = ${p} - vec3(path(${p}.z), 0.0);`, `const ${q} = (() => { const o = path(${p}[2]); return [${p}[0] - o[0], ${p}[1] - o[1], ${p}[2]]; })();`);
+    return this.shape(n.c, q, E);
+  },
+
+  /* ---------- loops: the same few steps done again and again, which is where fractals come from ---------- */
+  fold(f, q, sc, E) {
+    if (f.f === 'abs') { const ax = [0, 1, 2].filter(i => f.ax[i]); E.line(ax.map(i => `${q}.${AX[i]} = abs(${q}.${AX[i]});`).join(' '), ax.map(i => `${q}[${i}] = Math.abs(${q}[${i}]);`).join(' ')); }
+    else if (f.f === 'sort') E.line(`if (${q}.x < ${q}.y) ${q}.xy = ${q}.yx; if (${q}.x < ${q}.z) ${q}.xz = ${q}.zx; if (${q}.y < ${q}.z) ${q}.yz = ${q}.zy;`,
+      `if (${q}[0] < ${q}[1]) { const t = ${q}[0]; ${q}[0] = ${q}[1]; ${q}[1] = t; } if (${q}[0] < ${q}[2]) { const t = ${q}[0]; ${q}[0] = ${q}[2]; ${q}[2] = t; } if (${q}[1] < ${q}[2]) { const t = ${q}[1]; ${q}[1] = ${q}[2]; ${q}[2] = t; }`);
+    else if (f.f === 'sier') E.line(`if (${q}.x + ${q}.y < 0.0) ${q}.xy = -${q}.yx; if (${q}.x + ${q}.z < 0.0) ${q}.xz = -${q}.zx; if (${q}.y + ${q}.z < 0.0) ${q}.zy = -${q}.yz;`,
+      `if (${q}[0] + ${q}[1] < 0) { const t = ${q}[0]; ${q}[0] = -${q}[1]; ${q}[1] = -t; } if (${q}[0] + ${q}[2] < 0) { const t = ${q}[0]; ${q}[0] = -${q}[2]; ${q}[2] = -t; } if (${q}[1] + ${q}[2] < 0) { const t = ${q}[1]; ${q}[1] = -${q}[2]; ${q}[2] = -t; }`);
+    else if (f.f === 'plane') { const nn = norm3(f.n); E.line(`${q} -= 2.0 * min(0.0, dot(${q}, ${G3(nn)})) * ${G3(nn)};`, `{ const d = 2 * Math.min(0, ${q}[0] * ${J(nn[0])} + ${q}[1] * ${J(nn[1])} + ${q}[2] * ${J(nn[2])}); ${q}[0] -= d * ${J(nn[0])}; ${q}[1] -= d * ${J(nn[1])}; ${q}[2] -= d * ${J(nn[2])}; }`); }
+    else if (f.f === 'box') E.line(`${q} = clamp(${q}, ${F(-f.L)}, ${F(f.L)}) * 2.0 - ${q};`, `for (let k = 0; k < 3; k++) ${q}[k] = S.clamp(${q}[k], ${J(-f.L)}, ${J(f.L)}) * 2 - ${q}[k];`);
+    else if (f.f === 'sph') { const r2 = E.id('r');
+      E.line(`float ${r2} = dot(${q}, ${q}); if (${r2} < ${F(f.mr)}) { ${q} *= ${F(1 / f.mr)}; ${sc} *= ${F(1 / f.mr)}; } else if (${r2} < 1.0) { ${q} /= ${r2}; ${sc} /= ${r2}; }`,
+        `const ${r2} = ${q}[0] * ${q}[0] + ${q}[1] * ${q}[1] + ${q}[2] * ${q}[2]; if (${r2} < ${J(f.mr)}) { for (let k = 0; k < 3; k++) ${q}[k] *= ${J(1 / f.mr)}; ${sc} *= ${J(1 / f.mr)}; } else if (${r2} < 1) { for (let k = 0; k < 3; k++) ${q}[k] /= ${r2}; ${sc} /= ${r2}; }`); }
+  },
+  kif(n, p, E) {
+    const q = E.id('q'), sc = E.id('s'), tr = E.id('t'), i = E.id('i');
+    E.note(`a fractal: fold space ${n.n} times (${n.folds.map(f => f.f).join(', ')}${n.rot ? ', turn' : ''}), shrinking by ${F(n.S)} each time`);
+    E.line(`vec3 ${q} = ${p}; float ${sc} = 1.0; float ${tr} = 1e9;`, `const ${q} = [${p}[0], ${p}[1], ${p}[2]]; let ${sc} = 1;`);
+    let M = null; const rk = n.rot ? norm3(n.rot.k) : null;
+    if (n.rot && !n.rot.w) M = axisAngle(rk, n.rot.a);
+    E.line(`for (int ${i} = 0; ${i} < ${n.n}; ${i}++) {`, `for (let ${i} = 0; ${i} < ${n.n}; ${i}++) {`); E.ind++;
+    for (const f of n.folds) this.fold(f, q, sc, E);
+    if (M) E.line(`${q} = mat3(${[0, 3, 6, 1, 4, 7, 2, 5, 8].map(k => F(M[k])).join(', ')}) * ${q};`, `{ const t = S.mul([${M.map(J).join(', ')}], ${q}); ${q}[0] = t[0]; ${q}[1] = t[1]; ${q}[2] = t[2]; }`);
+    else if (n.rot) E.line(`${q} = rotAx(${q}, ${G3(rk)}, ${F(n.rot.a)} + sin(T * ${F(n.rot.w)}) * ${F(n.rot.amp)});`, `{ const t = S.rotAx(${q}, ${J3(rk)}, ${J(n.rot.a)} + Math.sin(T * ${J(n.rot.w)}) * ${J(n.rot.amp)}); ${q}[0] = t[0]; ${q}[1] = t[1]; ${q}[2] = t[2]; }`);
+    E.line(`${q} = ${q} * ${F(n.S)} - ${G3(n.O)} * ${F(n.S - 1)}; ${sc} *= ${F(n.S)}; ${tr} = min(${tr}, dot(${q}, ${q}));`,
+      `for (let k = 0; k < 3; k++) ${q}[k] = ${q}[k] * ${J(n.S)} - [${J(n.O[0])}, ${J(n.O[1])}, ${J(n.O[2])}][k] * ${J(n.S - 1)}; ${sc} *= ${J(n.S)};`);
+    E.ind--; E.line('}', '}');
+    const c = this.shape(n.c, q, E), v = E.id('d');
+    E.line(`vec2 ${v} = vec2(${c}.x / ${sc}, fract(${c}.y + ${F(n.tk)} * log(1.0 + ${tr})));`, `const ${v} = ${c} / ${sc};`);
+    return v;
+  },
+  mbx(n, p, E) {
+    const z = E.id('z'), dr = E.id('r'), tr = E.id('t'), i = E.id('i'), r2 = E.id('q'), Sv = E.id('S');
+    E.note(`a Mandelbox: fold, invert, scale by ${F(n.S)}, ${n.n} times`);
+    E.line(`vec3 ${z} = ${p}; float ${dr} = 1.0; float ${tr} = 1e9; float ${r2}; float ${Sv} = ${F(n.S)} + sin(T * ${F(n.w)}) * ${F(n.amp)};`,
+      `const ${z} = [${p}[0], ${p}[1], ${p}[2]]; let ${dr} = 1, ${r2}; const ${Sv} = ${J(n.S)} + Math.sin(T * ${J(n.w)}) * ${J(n.amp)};`);
+    E.line(`for (int ${i} = 0; ${i} < ${n.n}; ${i}++) {`, `for (let ${i} = 0; ${i} < ${n.n}; ${i}++) {`); E.ind++;
+    E.line(`${z} = clamp(${z}, ${F(-n.L)}, ${F(n.L)}) * 2.0 - ${z}; ${r2} = dot(${z}, ${z});`, `for (let k = 0; k < 3; k++) ${z}[k] = S.clamp(${z}[k], ${J(-n.L)}, ${J(n.L)}) * 2 - ${z}[k]; ${r2} = ${z}[0] * ${z}[0] + ${z}[1] * ${z}[1] + ${z}[2] * ${z}[2];`);
+    E.line(`if (${r2} < ${F(n.MR)}) { ${z} *= ${F(1 / n.MR)}; ${dr} *= ${F(1 / n.MR)}; } else if (${r2} < 1.0) { ${z} /= ${r2}; ${dr} /= ${r2}; }`,
+      `if (${r2} < ${J(n.MR)}) { for (let k = 0; k < 3; k++) ${z}[k] *= ${J(1 / n.MR)}; ${dr} *= ${J(1 / n.MR)}; } else if (${r2} < 1) { for (let k = 0; k < 3; k++) ${z}[k] /= ${r2}; ${dr} /= ${r2}; }`);
+    E.line(`${z} = ${z} * ${Sv} + ${p}; ${dr} = ${dr} * abs(${Sv}) + 1.0; ${tr} = min(${tr}, ${r2});`, `for (let k = 0; k < 3; k++) ${z}[k] = ${z}[k] * ${Sv} + ${p}[k]; ${dr} = ${dr} * Math.abs(${Sv}) + 1;`);
+    E.ind--; E.line('}', '}');
+    const v = E.id('d');
+    if (n.box) E.line(`vec2 ${v} = vec2(sdBox(${z}, vec3(${F(n.box)})) / abs(${dr}), fract(${F(n.m0)} + ${F(n.tk)} * sqrt(${tr})));`, `const ${v} = S.box(${z}, [${J(n.box)}, ${J(n.box)}, ${J(n.box)}]) / Math.abs(${dr});`);
+    else E.line(`vec2 ${v} = vec2(length(${z}) / abs(${dr}), fract(${F(n.m0)} + ${F(n.tk)} * sqrt(${tr})));`, `const ${v} = S.len(${z}) / Math.abs(${dr});`);
+    return v;
+  },
+  apo(n, p, E) {
+    const q = E.id('q'), s = E.id('s'), tr = E.id('t'), i = E.id('i'), r2 = E.id('r'), k = E.id('k');
+    E.note(`an Apollonian gasket: tile, invert, ${n.n} times`);
+    E.line(`vec3 ${q} = ${p}; float ${s} = 1.0; float ${tr} = 1e9; float ${r2}; float ${k};`, `const ${q} = [${p}[0], ${p}[1], ${p}[2]]; let ${s} = 1, ${r2}, ${k};`);
+    E.line(`for (int ${i} = 0; ${i} < ${n.n}; ${i}++) {`, `for (let ${i} = 0; ${i} < ${n.n}; ${i}++) {`); E.ind++;
+    E.line(`${q} = -1.0 + 2.0 * fract(0.5 * ${q} + 0.5); ${r2} = dot(${q}, ${q}); ${k} = ${F(n.K)} / ${r2}; ${q} *= ${k}; ${s} *= ${k}; ${tr} = min(${tr}, ${r2});`,
+      `for (let j = 0; j < 3; j++) ${q}[j] = -1 + 2 * S.fract(0.5 * ${q}[j] + 0.5); ${r2} = ${q}[0] * ${q}[0] + ${q}[1] * ${q}[1] + ${q}[2] * ${q}[2]; ${k} = ${J(n.K)} / ${r2}; for (let j = 0; j < 3; j++) ${q}[j] *= ${k}; ${s} *= ${k};`);
+    E.ind--; E.line('}', '}');
+    const v = E.id('d'), gm = `fract(${F(n.m0)} + ${F(n.tk)} * sqrt(${tr}))`;
+    const K = { plane: [`abs(${q}.y)`, `Math.abs(${q}[1])`], tube: [`length(${q}.xz) - ${F(n.th)}`, `Math.sqrt(${q}[0] * ${q}[0] + ${q}[2] * ${q}[2]) - ${J(n.th)}`], cross: [`min(abs(${q}.y), length(${q}.xz) - ${F(n.th)})`, `Math.min(Math.abs(${q}[1]), Math.sqrt(${q}[0] * ${q}[0] + ${q}[2] * ${q}[2]) - ${J(n.th)})`] }[n.kind];
+    E.line(`vec2 ${v} = vec2(0.25 * (${K[0]}) / ${s}, ${gm});`, `const ${v} = 0.25 * (${K[1]}) / ${s};`);
+    return v;
+  },
+};
+
+/* roughly how far a shape reaches from its centre (Infinity for endless ones) */
+function bound(n) {
+  switch (n.t) {
+    case 'sph': return n.r; case 'box': return vlen(n.b) + (n.rr || 0); case 'tor': return n.R + n.r; case 'cyl': return Math.hypot(n.r, n.h);
+    case 'oct': return n.s; case 'cap': return n.h + n.r; case 'hex': return Math.hypot(n.r * 1.16, n.h);
+    case 'crs': case 'pil': case 'gyr': case 'swz': case 'pln': case 'wat': case 'ter': case 'apo': case 'tube': case 'pth': return Infinity;
+    case 'un': case 'su': case 'stair': case 'cham': return Math.max(bound(n.a), bound(n.b));
+    case 'sub': case 'ssub': return bound(n.a); case 'int': case 'sint': return Math.min(bound(n.a), bound(n.b));
+    case 'rnd': return bound(n.c) + n.r; case 'shl': return bound(n.c) + n.w; case 'dsp': case 'nz': return bound(n.c) + n.a;
+    case 'pnt': case 'rot': case 'twi': case 'bnd': case 'pol': return bound(n.c);
+    case 'tr': case 'mir': return bound(n.c) + vlen(n.o); case 'wrp': return bound(n.c) + n.a * 1.8; case 'scl': return bound(n.c) * n.s;
+    case 'rep': { if (!n.lim) return Infinity; let s = 0; for (let i = 0; i < 3; i++) if (n.cell[i]) { if (!n.lim[i]) return Infinity; s += Math.pow(n.cell[i] * n.lim[i], 2); } return bound(n.c) + Math.sqrt(s); }
+    case 'kif': return vlen(n.O) * n.S / Math.max(0.2, n.S - 1) * 0.75 + bound(n.c) / Math.pow(n.S, n.n);
+    case 'mbx': return Math.abs(n.S) > 1.05 ? 2 * (Math.abs(n.S) + 1) / (Math.abs(n.S) - 1) : 8;
+  }
+  return 1;
+}
+/* write a whole world: returns the GLSL body, the JS distance function, and a few facts about it */
+function writeWorld(W) {
+  const E = new Prog();
+  if (W.hgt) { const h = heightCode(W.hgt); E.preG.push(h.g); E.preJ.push(h.j); }
+  if (W.tpath) { const h = pathCode(W.tpath); E.preG.push(h.g); E.preJ.push(h.j); }
+  const out = Emit.shape(W.shape, 'p0', E);
+  const jsSrc = `${E.preJ.join('\n')}\nreturn { gen: function gen(p0, T) {\n${E.j.join('\n')}\n  return ${out};\n}, hgt: typeof hgt === 'function' ? hgt : null, path: typeof path === 'function' ? path : null };`;
+  let fns; try { fns = new Function('S', jsSrc)(S); } catch (e) { console.error(jsSrc); throw e; }
+  return { glslPre: E.preG.join('\n'), glslBody: E.g.join('\n'), out, gen: fns.gen, hgt: fns.hgt, path: fns.path, jsSrc, lip: E.lip, nodes: E.nodes, kinds: E.kinds, lines: E.g.length };
+}
+/* ---- 30-grammar.js ---- */
+/* ============================================================
+   Genesis, part 4: the grammar. How ideas are allowed to grow.
+   A primitive becomes a motif (a few shapes joined), a motif gets
+   dressed in symmetry (mirrors, circles, twists, carvings) and
+   becomes an ornament; ornaments get repeated, folded into
+   fractals, scattered over land. Nothing here is a finished
+   object: every call rolls new dice and grows something new.
+   ============================================================ */
+const Gram = {
+  prim(r, s, ctx = {}) {
+    const m = q4(r());
+    switch (r.weighted({ sph: 2, box: 5, tor: 2, cyl: 3, oct: 2, cap: 1.5, hex: 2, crs: ctx.loop ? 1.5 : 0 })) {
+      case 'sph': return { t: 'sph', r: q4(s * r.range(0.55, 1)), m };
+      case 'box': {
+        const b = [0, 1, 2].map(() => q4(s * r.range(0.25, 0.85)));
+        if (r.chance(0.3)) b[r.int(0, 2)] = q4(s * r.range(0.05, 0.16));   // a slab
+        else if (r.chance(0.25)) { const i = r.int(0, 2); b[i] = q4(s * r.range(0.9, 1)); b[(i + 1) % 3] = b[(i + 2) % 3] = q4(s * r.range(0.08, 0.25)); }   // a beam
+        return { t: 'box', b, rr: r.chance(0.4) ? q4(s * r.range(0.02, 0.12)) : 0, m };
+      }
+      case 'tor': { const R = s * r.range(0.55, 0.9); return { t: 'tor', R: q4(R), r: q4(R * r.range(0.08, 0.35)), m }; }
+      case 'cyl': return { t: 'cyl', r: q4(s * r.range(0.15, 0.8)), h: q4(s * r.range(0.25, 0.95)), m };
+      case 'oct': return { t: 'oct', s: q4(s * r.range(0.65, 1)), m };
+      case 'cap': return { t: 'cap', h: q4(s * r.range(0.3, 0.75)), r: q4(s * r.range(0.1, 0.3)), m };
+      case 'hex': return { t: 'hex', r: q4(s * r.range(0.3, 0.75)), h: q4(s * r.range(0.15, 0.85)), m };
+      case 'crs': return { t: 'crs', w: q4(s * r.range(0.08, 0.3)), m };
+    }
+  },
+  /* a few primitives joined (or cut) */
+  motif(r, s, ctx = {}) {
+    let a = this.prim(r, s, ctx);
+    const extra = r.weighted({ 0: 1.2, 1: 2, 2: 1.2, 3: 0.4 }) | 0;
+    for (let i = 0; i < extra; i++) {
+      let b = this.prim(r, s * r.range(0.3, 0.75), ctx);
+      if (r.chance(0.75)) b = { t: 'tr', o: r.unit().map(x => q4(x * s * r.range(0.25, 0.75))), c: b };
+      if (r.chance(0.35)) b = { t: 'rot', k: r.unit(), a: q4(r.range(0.2, 2.8)), w: 0, c: b };
+      const op = r.weighted({ un: 3, su: 3, sub: 3.2, ssub: 1.2, int: 0.6, stair: 1, cham: 0.8 });
+      a = { t: op, a, b, k: q4(s * r.range(0.06, 0.3)), nn: r.int(2, 6) };
+    }
+    return a;
+  },
+  /* make something fit inside a ball of radius s */
+  fit(n, s) { const b = bound(n); if (!isFinite(b) || b < 1e-4) return n; const k = s / b; return Math.abs(k - 1) < 0.04 ? n : { t: 'scl', s: q4(k), c: n }; },
+  /* a motif dressed up: symmetry is what makes random shapes look designed */
+  ornament(r, s, ctx = {}, steps = 3) {
+    let n = this.motif(r, s * 0.6, ctx);
+    const k = r.int(Math.max(1, Math.ceil(steps / 2)), steps + (steps > 2 ? 1 : 0));
+    for (let i = 0; i < k; i++) {
+      if (i === 0 && r.chance(0.65)) { n = this.dress[r.chance(0.55) ? 'mir' : 'pol'].call(this, r, n, s, ctx); continue; }   // symmetry first: it is what makes a shape look made
+      const d = r.weighted({ mir: 4, pol: 3, twi: 1.3, carve: 2.2, shell: 0.9, rnd: 0.8, dsp: 0.8, nz: 0.9, stack: 1.4, paint: 1.6, rot: 1, bnd: 0.5, wrp: ctx.motion ? 0.9 : 0.4 });
+      n = this.dress[d].call(this, r, n, s, ctx);
+    }
+    return this.fit(n, s);
+  },
+  dress: {
+    mir(r, n, s) { const ax = [r.chance(0.7), r.chance(0.35), r.chance(0.6)].map(Number); if (!ax.some(Boolean)) ax[0] = 1; return { t: 'mir', ax, o: ax.map(a => (a ? q4(s * r.range(0.15, 0.55)) : 0)), c: this.fit(n, s * 0.55) }; },
+    pol(r, n, s) {
+      const k = r.int(3, 12), R = s * r.range(0.45, 0.8), room = R * Math.sin(Math.PI / k) * 0.95;
+      const child = { t: 'tr', o: [q4(R), q4(r.range(-0.2, 0.2) * s), 0], c: this.fit(n, Math.min(room, s * 0.5)) };
+      return r.chance(0.35) ? { t: 'su', a: { t: 'pol', n: k, c: child }, b: this.prim(r, s * 0.35), k: q4(s * 0.15) } : { t: 'pol', n: k, c: child };
+    },
+    twi(r, n, s, ctx) { return { t: 'twi', k: q4(r.range(0.35, 1.5) / s * r.sign()), w: ctx.motion && r.chance(0.4) ? q4(r.range(0.2, 0.8) * r.sign()) : 0, c: n }; },
+    carve(r, n, s) {
+      let b;
+      if (r.chance(0.55)) { const c = q4(s * r.range(0.15, 0.4)); const ax = [1, 1, 1].map(() => (r.chance(0.75) ? c : 0)); if (!ax.some(Boolean)) ax[1] = c; b = { t: 'rep', cell: ax, c: this.prim(r, c * r.range(0.25, 0.42)) }; }
+      else b = { t: 'tr', o: r.unit().map(x => q4(x * s * r.range(0.2, 0.6))), c: this.prim(r, s * r.range(0.3, 0.6)) };
+      return { t: r.chance(0.7) ? 'sub' : 'ssub', a: n, b, k: q4(s * 0.06) };
+    },
+    shell(r, n, s) { const cut = { t: 'rot', k: r.unit(), a: q4(r.range(0, Math.PI)), w: 0, c: { t: 'pln', h: q4(r.range(-0.2, 0.3) * s), m: q4(r()) } }; return { t: 'sub', a: { t: 'shl', w: q4(s * r.range(0.02, 0.06)), c: n }, b: cut }; },
+    rnd(r, n, s) { return { t: 'rnd', r: q4(s * r.range(0.02, 0.08)), c: n }; },
+    dsp(r, n, s, ctx) { return { t: 'dsp', a: q4(s * r.range(0.015, 0.06)), f: q4(r.range(3, 9) / s), ph: q4(r.range(0, TAU)), w: ctx.motion ? q4(r.range(0.5, 2)) : 0, c: n }; },
+    nz(r, n, s) { return { t: 'nz', a: q4(s * r.range(0.03, 0.1)), f: q4(r.range(1.5, 5) / s), c: n }; },
+    stack(r, n, s) { const top = this.motif(r, s * r.range(0.3, 0.55)); return { t: r.pick(['su', 'un', 'stair']), a: n, b: { t: 'tr', o: [0, q4(s * r.range(0.5, 0.95)), 0], c: top }, k: q4(s * r.range(0.08, 0.2)), nn: r.int(2, 5) }; },
+    paint(r, n, s) { return { t: 'pnt', kind: r.pick(['band', 'cell', 'rad', 'noise']), f: q4(r.range(0.6, 4) / s), dir: r.unit().map(q4), m0: q4(r()), k: q4(r.range(0.25, 1)), c: n }; },
+    rot(r, n, s, ctx) { return { t: 'rot', k: r.unit().map(q4), a: q4(r.range(0.2, 3)), w: ctx.motion && r.chance(0.5) ? q4(r.range(0.1, 0.5) * r.sign()) : 0, c: n }; },
+    bnd(r, n, s) { return { t: 'bnd', k: q4(r.range(0.15, 0.6) / s * r.sign()), c: n }; },
+    wrp(r, n, s, ctx) { return { t: 'wrp', a: q4(s * r.range(0.04, 0.14)), f: q4(r.range(1, 3) / s), ph: [r.range(0, 6), r.range(0, 6), r.range(0, 6)].map(q4), w: ctx.motion ? q4(r.range(0.3, 1.1)) : 0, c: n }; },
+  },
+  /* a tower: two to four dressed-up tiers stacked, each a little smaller (temples, pagodas, spires, totems) */
+  tower(r, s, ctx = {}) {
+    const tiers = r.int(2, 4), op = r.pick(['su', 'stair', 'un', 'cham']); let y = 0, n = null, w = s * r.range(0.55, 0.8);
+    for (let i = 0; i < tiers; i++) {
+      const h = w * r.range(0.5, 0.9), t = { t: 'tr', o: [0, q4(y + h * 0.5), 0], c: this.ornament(r, h * 0.62, ctx, 2) };
+      n = n ? { t: op, a: n, b: t, k: q4(w * 0.12), nn: r.int(2, 5) } : t;
+      y += h * r.range(0.7, 0.95); w *= r.range(0.6, 0.85);
+    }
+    if (r.chance(0.5)) n = { t: 'mir', ax: [1, 0, 1], o: [q4(s * r.range(0.05, 0.25)), 0, q4(s * r.range(0.05, 0.25))], c: n };
+    return { t: 'tr', o: [0, q4(-y * 0.45), 0], c: n };
+  },
+  /* ---- the loops ---- */
+  kifs(r, ctx = {}) {
+    const style = r.weighted({ abs: 3, menger: 2, sier: 2, mixed: 3.5, boxy: 1.2 });
+    let folds;
+    if (style === 'abs') folds = [{ f: 'abs', ax: [1, 1, 1] }];
+    else if (style === 'menger') folds = [{ f: 'abs', ax: [1, 1, 1] }, { f: 'sort' }];
+    else if (style === 'sier') folds = [{ f: 'sier' }];
+    else if (style === 'boxy') folds = [{ f: 'box', L: q4(r.range(0.6, 1.1)) }, { f: 'sph', mr: q4(r.range(0.1, 0.4)) }];
+    else { folds = []; const k = r.int(1, 3); for (let i = 0; i < k; i++) folds.push(r.pick([{ f: 'abs', ax: [r.chance(0.8), r.chance(0.6), r.chance(0.8)].map(Number) }, { f: 'plane', n: r.unit().map(q4) }, { f: 'sort' }, { f: 'sier' }])); }
+    const S0 = style === 'menger' ? r.range(2.4, 3.1) : style === 'boxy' ? r.range(1.6, 2.3) : r.range(1.45, 2.4);
+    const n = S0 < 1.8 ? r.int(8, 12) : r.int(5, 9);
+    const O = (style === 'menger' ? [1, 1, 1].map(() => r.range(0.75, 1.1)) : r.unit().map(x => Math.abs(x) * r.range(0.6, 1.5))).map(q4);
+    const rot = r.chance(0.75) ? { k: r.unit().map(q4), a: q4(r.range(0.05, 0.8)), w: ctx.motion && r.chance(0.7) ? q4(r.range(0.05, 0.25)) : 0, amp: q4(r.range(0.05, 0.25)) } : null;
+    const child = r.chance(0.6) ? this.prim(r, r.range(0.6, 1.1), { loop: true }) : this.ornament(r, r.range(0.7, 1.1), { loop: true, motion: false }, 2);
+    return { t: 'kif', n, folds, rot, S: q4(S0), O, c: child, tk: q4(r.range(0.15, 1.2)) };
+  },
+  mbox(r, ctx = {}) {
+    const S0 = r.chance(0.5) ? -r.range(1.5, 2.6) : r.range(2.0, 3.0);
+    return { t: 'mbx', n: r.int(8, 12), S: q4(S0), L: q4(r.range(0.85, 1.15)), MR: q4(r.range(0.1, 0.45)), box: r.chance(0.3) ? q4(r.range(0.5, 1.2)) : 0, w: ctx.motion ? q4(r.range(0.1, 0.4)) : 0, amp: ctx.motion ? q4(r.range(0.01, 0.06)) : 0, m0: q4(r()), tk: q4(r.range(0.1, 0.8)) };
+  },
+  apo(r) { return { t: 'apo', n: r.int(6, 9), K: q4(r.range(1.05, 1.42)), kind: r.pick(['plane', 'tube', 'cross']), th: q4(r.range(0.01, 0.12)), m0: q4(r()), tk: q4(r.range(0.2, 1.5)) }; },
+};
+
+/* the land: a height for every (x, z), written out for both programs */
+function heightCode(H) {
+  const g = [], j = [];
+  g.push(`float hgt(vec2 p) {`, `  p = p * ${F(H.freq)} + vec2(${F(H.off[0])}, ${F(H.off[1])});`);
+  j.push(`function hgt(x, z) {`, `  let px = x * ${J(H.freq)} + ${J(H.off[0])}, py = z * ${J(H.freq)} + ${J(H.off[1])};`);
+  if (H.warp) { g.push(`  p += vec2(vnoise2(p * 0.5 + 3.1), vnoise2(p * 0.5 + 7.7)) * ${F(H.warp)};`); j.push(`  { const wx = S.vn2(px * 0.5 + 3.1, py * 0.5 + 3.1), wy = S.vn2(px * 0.5 + 7.7, py * 0.5 + 7.7); px += wx * ${J(H.warp)}; py += wy * ${J(H.warp)}; }`); }
+  g.push(`  float a = 0.5, h = 0.0;`, `  for (int i = 0; i < ${H.oct}; i++) {`, `    float n = vnoise2(p);`); j.push(`  let a = 0.5, h = 0;`, `  for (let i = 0; i < ${H.oct}; i++) {`, `    let n = S.vn2(px, py);`);
+  if (H.kind === 'ridge') { g.push(`    n = 1.0 - abs(n * 2.0 - 1.0); n *= n;`); j.push(`    n = 1 - Math.abs(n * 2 - 1); n *= n;`); }
+  g.push(`    h += a * n; a *= ${F(H.gain)}; p = mat2(0.8, 0.6, -0.6, 0.8) * p * ${F(H.lac)};`, `  }`);
+  j.push(`    h += a * n; a *= ${J(H.gain)}; const nx = (0.8 * px - 0.6 * py) * ${J(H.lac)}; py = (0.6 * px + 0.8 * py) * ${J(H.lac)}; px = nx;`, `  }`);
+  const norm = 0.5 * (1 - Math.pow(H.gain, H.oct)) / (1 - H.gain);
+  g.push(`  h /= ${F(norm)};`); j.push(`  h /= ${J(norm)};`);
+  if (H.kind === 'terrace') { g.push(`  h = (floor(h * ${F(H.steps)}) + smoothstep(0.0, ${F(H.soft)}, fract(h * ${F(H.steps)}))) / ${F(H.steps)};`); j.push(`  { const k = h * ${J(H.steps)}, f = k - Math.floor(k), t = S.clamp(f / ${J(H.soft)}, 0, 1); h = (Math.floor(k) + t * t * (3 - 2 * t)) / ${J(H.steps)}; }`); }
+  if (H.kind === 'mesa') { g.push(`  h = smoothstep(0.42, 0.52, h) * 0.75 + h * 0.25;`); j.push(`  { const t = S.clamp((h - 0.42) / 0.1, 0, 1); h = t * t * (3 - 2 * t) * 0.75 + h * 0.25; }`); }
+  if (H.kind === 'dunes') { g.push(`  h = h * 0.55 + 0.45 * (1.0 - abs(sin(p.x * 0.35 + h * 4.0)));`); j.push(`  h = h * 0.55 + 0.45 * (1 - Math.abs(Math.sin(px * 0.35 + h * 4)));`); }
+  g.push(`  return (h - 0.5) * ${F(H.amp * 2)};`, `}`); j.push(`  return (h - 0.5) * ${J(H.amp * 2)};`, `}`);
+  return { g: g.join('\n'), j: j.join('\n') };
+}
+/* a winding path through space (for tunnels): two waves sideways, two up and down */
+function pathCode(P) {
+  const gx = P.x.map(w => `${F(w[0])} * sin(z * ${F(w[1])} + ${F(w[2])})`).join(' + '), gy = P.y.map(w => `${F(w[0])} * sin(z * ${F(w[1])} + ${F(w[2])})`).join(' + ');
+  const jx = P.x.map(w => `${J(w[0])} * Math.sin(z * ${J(w[1])} + ${J(w[2])})`).join(' + '), jy = P.y.map(w => `${J(w[0])} * Math.sin(z * ${J(w[1])} + ${J(w[2])})`).join(' + ');
+  return { g: `vec2 path(float z) { return vec2(${gx}, ${gy}); }`, j: `function path(z) { return [${jx}, ${jy}]; }` };
+}
+/* ---- 31-worlds.js ---- */
+/* ============================================================
+   Genesis, part 5: kinds of world. Each one only sets the stage
+   (is there ground? is it endless? where do you wake up?); what
+   actually stands on that stage is grown by the grammar, so two
+   seeds of the same kind still look nothing alike.
+   ============================================================ */
+const hgtJS = (H) => new Function('S', heightCode(H).j + '\nreturn hgt;')(S);
+/* how steep the land gets, so rays never step through a hillside */
+function slopeK(H) {
+  const h = hgtJS(H), r = Rng('slope' + H.off.join()); let g = [];
+  for (let i = 0; i < 300; i++) { const x = r.range(-300, 300), z = r.range(-300, 300), e = 0.4; g.push(Math.hypot(h(x + e, z) - h(x - e, z), h(x, z + e) - h(x, z - e)) / (2 * e)); }
+  g.sort((a, b) => a - b); const s = g[Math.floor(g.length * 0.97)] * 1.25;
+  return q4(clamp(0.92 / Math.sqrt(1 + s * s), 0.18, 0.92));
+}
+const Worlds = {
+  fractal(r, ctx) {
+    const kind = r.weighted({ kif: 5, mbx: 2, apo: 1.5 });
+    if (kind === 'apo') return { shape: { t: 'scl', s: q4(r.range(7, 15)), c: Gram.apo(r) }, spawn: { kind: 'inside', box: 40 }, walk: false };
+    const size = r.range(14, 32); let n = Gram.fit(kind === 'kif' ? Gram.kifs(r, ctx) : Gram.mbox(r, ctx), size), walk = false, spawn = { kind: 'around', R: size };
+    if (kind === 'kif' && r.chance(0.25)) { const c = q4(size * r.range(2.2, 3)); n = { t: 'rep', cell: [c, c, c], c: n }; spawn = { kind: 'inside', box: c * 1.5 }; }
+    else if (r.chance(0.35)) { n = { t: 'un', a: n, b: { t: r.chance(0.5) ? 'wat' : 'pln', h: q4(-size * r.range(0.45, 0.85)), m: q4(r()) } }; walk = true; }
+    return { shape: n, spawn, walk };
+  },
+  lattice(r, ctx) {
+    const axes = r.weighted({ xyz: 3, xz: 3.5, x: 0.6, z: 0.8 }), c = r.range(7, 15);
+    const cell = [0, 1, 2].map(i => (axes.includes(AX[i]) ? q4(c * r.range(0.85, 1.25)) : 0)), half = Math.min(...cell.filter(Boolean)) * 0.5;
+    const floor = axes !== 'xyz' || r.chance(0.2);
+    let unit = floor && r.chance(0.4) ? Gram.fit(Gram.tower(r, half * 0.7, ctx), half * r.range(0.5, 0.75)) : Gram.ornament(r, half * r.range(0.5, 0.78), ctx, 3);
+    if (floor) unit = { t: 'tr', o: [0, q4(half * r.range(0.4, 0.8)), 0], c: unit };
+    if (r.chance(0.45)) unit = { t: r.pick(['un', 'su', 'stair']), a: unit, b: { t: 'crs', w: q4(c * r.range(0.02, 0.06)), m: q4(r()) }, k: q4(c * 0.04), nn: 3 };
+    const vary = r.chance(0.75) ? { rot: r.pick([0, 0.25, 1]), scl: r.chance(0.5) ? q4(r.range(0.2, 0.5)) : 0, mat: q4(r.range(0, 0.7)), skip: r.chance(0.4) ? q4(r.range(0.15, 0.5)) : 0, salt: q4(r.range(0, 99)) } : null;
+    let n = { t: 'rep', cell, c: unit, vary };
+    if (floor) n = { t: 'un', a: n, b: { t: r.chance(0.2) ? 'wat' : 'pln', h: 0, m: q4(r()) } };
+    if (floor && r.chance(0.25)) n = { t: 'un', a: n, b: { t: 'rot', k: [1, 0, 0], a: q4(Math.PI), w: 0, c: { t: 'pln', h: q4(-c * r.range(1.2, 2.2)), m: q4(r()) } } };
+    if (r.chance(0.18)) n = { t: 'wrp', a: q4(c * r.range(0.04, 0.1)), f: q4(r.range(0.25, 0.6) / c), ph: [r(), r(), r()].map(x => q4(x * 6)), w: ctx.motion ? q4(r.range(0.2, 0.6)) : 0, c: n };
+    return { shape: n, spawn: floor ? { kind: 'floor', y: 0 } : { kind: 'inside', box: c * 3 }, walk: floor };
+  },
+  terrain(r, ctx) {
+    const amp = r.range(4, 22);
+    const H = { kind: r.weighted({ fbm: 3, ridge: 2.2, terrace: 1.6, mesa: 1.2, dunes: 1 }), oct: r.int(3, 6), amp: q4(amp), freq: q4(r.range(0.012, 0.045)), gain: q4(r.range(0.38, 0.56)), lac: q4(r.range(1.8, 2.3)), steps: q4(r.range(3, 9)), soft: q4(r.range(0.1, 0.6)), warp: r.chance(0.4) ? q4(r.range(0.4, 1.8)) : 0, off: [q4(r.range(-99, 99)), q4(r.range(-99, 99))] };
+    let n = { t: 'ter', k: slopeK(H), m: q4(r()) };
+    if (r.chance(0.75)) {
+      const c = r.range(12, 28), s = c * r.range(0.1, 0.26), obj = Gram.ornament(r, s, ctx, 3);
+      n = { t: 'un', a: n, b: { t: 'rep', cell: [q4(c), 0, q4(c * r.range(0.8, 1.25))], vary: { snap: true, rot: 1, scl: r.chance(0.6) ? 0.45 : 0, mat: q4(r.range(0, 0.5)), skip: q4(r.range(0.3, 0.8)), salt: q4(r.range(0, 99)) }, c: { t: 'tr', o: [0, q4(s * r.range(0.4, 0.8)), 0], c: obj } } };
+    }
+    if (r.chance(0.55)) n = { t: 'un', a: n, b: { t: 'wat', h: q4(amp * r.range(-0.45, 0.1)) } };
+    if (r.chance(0.22)) { const c = q4(r.range(40, 70)), obj = Gram.ornament(r, c * 0.16, ctx, 2); n = { t: 'un', a: n, b: { t: 'rep', cell: [c, 0, c], vary: { rot: 1, scl: 0.4, mat: 0.5, skip: 0.6, salt: 7 }, c: { t: 'tr', o: [0, q4(amp * 1.6 + c * 0.3), 0], c: obj } } }; }
+    return { shape: n, hgt: H, spawn: { kind: 'land' }, walk: true };
+  },
+  organic(r, ctx) {
+    const kind = r.weighted({ gyr: 3, swz: 1.4, blobs: 1.6 }); let n;
+    if (kind === 'blobs') {
+      const c = r.range(10, 18), a = Gram.prim(r, c * 0.3), b = { t: 'tr', o: r.unit().map(x => q4(x * c * 0.25)), c: { t: 'sph', r: q4(c * r.range(0.15, 0.28)), m: q4(r()) } };
+      n = { t: 'rep', cell: [q4(c), q4(c), q4(c)], vary: { rot: 1, scl: 0.35, mat: 0.6, salt: 3 }, c: { t: 'su', a, b, k: q4(c * 0.15) } };
+    } else {
+      const f = q4(r.range(0.12, 0.32));
+      n = kind === 'gyr' ? { t: 'gyr', f, th: q4(r.chance(0.4) ? r.range(-0.7, 0.7) : r.range(0.3, 2.4)), solid: 0, m: q4(r()) } : { t: 'swz', f, th: q4(r.range(0.3, 2)), m: q4(r()) };
+      if (kind === 'gyr' && n.th < 0.3) { n.solid = 1; }
+    }
+    if (r.chance(0.65)) n = { t: 'wrp', a: q4(r.range(1, 4)), f: q4(r.range(0.04, 0.14)), ph: [r(), r(), r()].map(x => q4(x * 6)), w: ctx.motion ? q4(r.range(0.1, 0.4)) : 0, c: n };
+    if (r.chance(0.55)) n = { t: 'nz', a: q4(r.range(0.3, 1.4)), f: q4(r.range(0.15, 0.5)), c: n };
+    if (r.chance(0.35)) n = { t: 'dsp', a: q4(r.range(0.1, 0.4)), f: q4(r.range(0.6, 2)), ph: q4(r() * 6), w: ctx.motion ? q4(r.range(0.4, 1.5)) : 0, c: n };
+    if (r.chance(0.45)) n = { t: 'pnt', kind: r.pick(['band', 'rad', 'noise', 'cell']), f: q4(r.range(0.05, 0.3)), dir: r.unit().map(q4), m0: q4(r()), k: q4(r.range(0.3, 1)), c: n };
+    if (r.chance(0.3)) { const c = q4(r.range(14, 24)); n = { t: r.pick(['su', 'un']), a: n, b: { t: 'rep', cell: [c, c, c], vary: { rot: 1, scl: 0.5, mat: 0.4, skip: 0.5, salt: 11 }, c: Gram.ornament(r, c * 0.22, ctx, 2) }, k: q4(c * 0.1) }; }
+    return { shape: n, spawn: { kind: 'inside', box: 60 }, walk: false };
+  },
+  tunnel(r, ctx) {
+    const R = r.range(4.5, 9), wave = () => [q4(r.range(2, 10)), q4(r.range(0.01, 0.035)), q4(r.range(0, 6))], wave2 = () => [q4(r.range(0.5, 3)), q4(r.range(0.035, 0.08)), q4(r.range(0, 6))];
+    const P = { x: [wave(), wave2()], y: [wave(), wave2()] };
+    for (const ax of ['x', 'y']) { const s = P[ax].reduce((t, w) => t + w[0] * w[1], 0); if (s > 0.3) P[ax].forEach(w => (w[0] = q4(w[0] * 0.3 / s))); }
+    let inner = { t: 'tube', R: q4(R), sides: r.chance(0.45) ? r.int(3, 8) : 0, m: q4(r()) };
+    if (r.chance(0.5)) inner = { t: 'nz', a: q4(r.range(0.3, 1.2)), f: q4(r.range(0.2, 0.6)), c: inner };
+    if (r.chance(0.3)) inner = { t: 'sub', a: inner, b: { t: 'gyr', f: q4(r.range(0.2, 0.45)), th: q4(r.range(0.2, 0.8)), solid: 0, m: q4(r()) } };
+    if (r.chance(0.8)) {
+      const c = r.range(5, 14), k = r.int(4, 12);
+      const ring = r.chance(0.45) ? { t: 'tor', R: q4(R * r.range(0.95, 1.05)), r: q4(R * r.range(0.04, 0.12)), m: q4(r()) }
+        : { t: 'pol', n: k, c: { t: 'tr', o: [q4(R * 0.95), 0, 0], c: Gram.ornament(r, Math.min(R * Math.sin(Math.PI / k), c * 0.45) * 0.8, ctx, 2) } };
+      inner = { t: r.pick(['un', 'su']), a: inner, b: { t: 'rep', cell: [0, 0, q4(c)], c: { t: 'rot', k: [1, 0, 0], a: q4(Math.PI / 2), w: 0, c: ring } }, k: q4(R * 0.1) };
+    }
+    return { shape: { t: 'pth', c: inner }, tpath: P, spawn: { kind: 'tunnel', R }, walk: false };
+  },
+  monument(r, ctx) {
+    const s = r.range(8, 20);
+    const kind = r.weighted({ fractal: 4.5, tower: 3.5, ornament: 2 });
+    const obj = kind === 'fractal' ? Gram.fit(r.chance(0.7) ? Gram.kifs(r, ctx) : Gram.mbox(r, ctx), s) : kind === 'tower' ? Gram.fit(Gram.tower(r, s, ctx), s) : Gram.ornament(r, s, ctx, 4);
+    let n = { t: 'tr', o: [0, q4(s * r.range(0.7, 1.05)), 0], c: obj };
+    const ground = r.weighted({ plain: 2, water: 2, island: 1.5 });
+    if (ground === 'plain') n = { t: 'un', a: n, b: { t: 'pln', h: 0, m: q4(r()) } };
+    else if (ground === 'water') n = { t: 'un', a: n, b: { t: 'wat', h: 0 } };
+    else n = { t: 'un', a: { t: 'su', a: n, b: { t: 'tr', o: [0, -1, 0], c: { t: 'rnd', r: 1, c: { t: 'cyl', r: q4(s * r.range(1.3, 2)), h: 1, m: q4(r()) } } }, k: q4(s * 0.2) }, b: { t: 'wat', h: 0 } };
+    if (r.chance(0.55)) { const k = r.int(4, 12), R = s * r.range(1.8, 2.6), small = s * r.range(0.15, 0.3); n = { t: 'un', a: n, b: { t: 'pol', n: k, c: { t: 'tr', o: [q4(R), q4(small * 0.8), 0], c: Gram.ornament(r, small, ctx, 2) } } }; }
+    if (r.chance(0.3)) { const R = s * r.range(1.3, 2); n = { t: 'un', a: n, b: { t: 'rot', k: [0, 1, 0], a: 0, w: q4(r.range(0.05, 0.2) * r.sign()), c: { t: 'pol', n: r.int(3, 7), c: { t: 'tr', o: [q4(R), q4(s * r.range(1.4, 2.2)), 0], c: Gram.ornament(r, s * 0.12, ctx, 2) } } } }; }
+    return { shape: n, spawn: { kind: 'orbit', R: s * 2.1, h: s * 0.35 }, walk: true };
+  },
+  swarm(r, ctx) {
+    const c = r.range(10, 22), obj = Gram.ornament(r, c * r.range(0.16, 0.3), ctx, 3);
+    const unit = r.chance(0.5) && ctx.motion ? { t: 'rot', k: r.unit().map(q4), a: 0, w: q4(r.range(0.1, 0.5) * r.sign()), c: obj } : obj;
+    let n = { t: 'rep', cell: [c, c, c].map(x => q4(x * r.range(0.85, 1.2))), vary: { rot: 1, scl: q4(r.range(0.2, 0.6)), mat: q4(r.range(0.2, 1)), skip: q4(r.range(0.35, 0.75)), salt: q4(r.range(0, 99)) }, c: unit };
+    if (r.chance(0.3)) n = { t: 'wrp', a: q4(c * r.range(0.05, 0.12)), f: q4(r.range(0.2, 0.5) / c), ph: [r(), r(), r()].map(x => q4(x * 6)), w: ctx.motion ? q4(r.range(0.1, 0.4)) : 0, c: n };
+    return { shape: n, spawn: { kind: 'inside', box: c * 2 }, walk: false };
+  },
+};
+const ARCHE_NAMES = { fractal: 'a fractal', lattice: 'an endless lattice', terrain: 'a land', organic: 'a living cave', tunnel: 'a tunnel', monument: 'a monument', swarm: 'a drifting swarm' };
+
+/* ---- from a seed, the whole recipe ---- */
+function growWorld(seed) {
+  const r = Rng(seed), geo = r.fork('geo'), ctx = { motion: geo.chance(0.55) };
+  const arche = geo.weighted({ fractal: 3, lattice: 2.4, terrain: 2.2, organic: 1.5, tunnel: 1.1, monument: 2, swarm: 1.1 });
+  const W = Object.assign({ seed, arche, motion: ctx.motion }, Worlds[arche](geo, ctx));
+  W.look = makeLook(r.fork('look'), W);
+  W.life = makeLife(r.fork('life'), W);
+  return W;
+}
+/* ---- breeding: change one thing about a world ---- */
+function nodesOf(n, out = [], parent = null, key = null) {
+  out.push({ n, parent, key });
+  for (const k of ['a', 'b', 'c']) if (n[k] && typeof n[k] === 'object' && n[k].t) nodesOf(n[k], out, n, k);
+  return out;
+}
+function jiggle(n, r) {
+  const skip = new Set(['t', 'cell', 'lim', 'folds', 'vary', 'kind', 'solid', 'sides']);
+  let changed = false;
+  for (const k in n) {
+    const v = n[k];
+    if (skip.has(k) || (v && typeof v === 'object' && !Array.isArray(v))) continue;
+    if (typeof v === 'number' && r.chance(0.6)) {
+      if (k === 'n' || k === 'nn') n[k] = Math.max(k === 'n' && n.t === 'pol' ? 3 : 2, Math.min(n.t === 'pol' ? 14 : 13, v + r.pick([-1, 1])));
+      else if (k === 'm' || k === 'm0') n[k] = q4((v + r.range(0.1, 0.4)) % 1);
+      else n[k] = q4(v * r.range(0.75, 1.3));
+      changed = true;
+    } else if (Array.isArray(v) && typeof v[0] === 'number' && r.chance(0.5)) { n[k] = v.map(x => q4(x * r.range(0.8, 1.25) + r.range(-0.05, 0.05))); changed = true; }
+  }
+  /* keep the loops in the range where they still make shapes */
+  if (n.t === 'kif') n.S = q4(Math.max(1.3, n.S));
+  if (n.t === 'mbx') n.S = q4(Math.sign(n.S) * clamp(Math.abs(n.S), 1.4, 3.2));
+  if (n.t === 'apo') n.K = q4(clamp(n.K, 1, 1.5));
+  if (n.t === 'box' && n.rr) n.rr = q4(Math.min(n.rr, Math.min(...n.b) * 0.8));
+  return changed;
+}
+function mutateWorld(W, r) {
+  const M = JSON.parse(JSON.stringify(W)), all = nodesOf(M.shape), what = r.weighted({ jiggle: 4, regrow: 2.5, swap: 1.2, dress: 1.6, look: 1 });
+  const ctx = { motion: M.motion };
+  const pick = all[Math.min(all.length - 1, Math.floor(r() * all.length))];
+  if (what === 'regrow' && isFinite(bound(pick.n)) && pick.parent) { pick.parent[pick.key] = Gram.ornament(r, bound(pick.n), ctx, 3); M.change = 'grew a new part'; }
+  else if (what === 'swap') { const ops = all.filter(x => ['un', 'su', 'sub', 'ssub', 'int', 'sint', 'stair', 'cham'].includes(x.n.t)); if (ops.length) { const o = r.pick(ops).n; o.t = r.pick(['un', 'su', 'sub', 'ssub', 'stair', 'cham'].filter(t => t !== o.t)); o.k = o.k || 0.5; o.nn = o.nn || 3; M.change = 'joined two parts differently'; } else jiggle(pick.n, r); }
+  else if (what === 'dress' && isFinite(bound(pick.n)) && pick.parent) { const s = bound(pick.n), d = r.pick(['mir', 'pol', 'twi', 'carve', 'paint', 'rot', 'nz']); pick.parent[pick.key] = Gram.fit(Gram.dress[d].call(Gram, r, pick.n, s, ctx), s); M.change = 'added ' + { mir: 'a mirror', pol: 'a circle of copies', twi: 'a twist', carve: 'carvings', paint: 'paint', rot: 'a turn', nz: 'weathering' }[d]; }
+  else if (what === 'look') { M.look = makeLook(r.fork('look'), M, W.look); M.change = 'new colours'; }
+  else { let tries = 0; while (!jiggle(r.pick(all).n, r) && tries++ < 6); M.change = 'nudged some numbers'; }
+  if (!M.change) M.change = 'nudged some numbers';
+  return M;
+}
+/* ---- 35-look.js ---- */
+/* ============================================================
+   Genesis, part 6: how a world looks. A colour palette made of
+   four waves (Inigo Quilez's cosine palettes: endless, and always
+   in tune with themselves), a way of lighting (sunlit, dusk, neon,
+   ink drawing, x-ray ghost, clay), a sky, fog, and the film it is
+   seen through. All rolled from the seed, all written into the
+   shader as constants.
+   ============================================================ */
+const palAt = (P, t) => [0, 1, 2].map(i => clamp(P.a[i] + P.b[i] * Math.cos(TAU * (P.c[i] * t + P.d[i])), 0, 1));
+const mix3 = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+const mul3 = (a, k) => a.map(v => v * k);
+function makePalette(r, scheme) {
+  const j = (v, s) => q4(clamp(v + r.range(-s, s), 0, 1)), rnd3 = () => [r(), r(), r()].map(q4);
+  switch (scheme) {
+    case 'rainbow': { const o = r(); return { a: [0.5, 0.5, 0.5].map(v => j(v, 0.08)), b: [0.5, 0.5, 0.5].map(v => j(v * r.range(0.7, 1), 0.05)), c: [1, 1, 1].map(() => q4(r.pick([1, 1, 0.5, 2]))), d: [0, 0.33, 0.67].map(v => q4(v + o)) }; }
+    case 'duo': { const t = r.range(0.25, 0.6); return { a: [0.5, 0.5, 0.5].map(v => j(v, 0.12)), b: [0.45, 0.45, 0.45].map(v => j(v, 0.1)), c: [t, t, t].map(v => j(v, 0.05)), d: rnd3() }; }
+    case 'pastel': return { a: [0.74, 0.74, 0.74].map(v => j(v, 0.06)), b: [0.22, 0.22, 0.22].map(v => j(v, 0.06)), c: [1, 1, 1], d: rnd3() };
+    case 'neon': return { a: [0.5, 0.5, 0.5], b: [0.5, 0.5, 0.5], c: [1, 1, 1].map(() => q4(r.range(0.8, 1.2))), d: rnd3() };
+    case 'earth': { const o = r.range(0, 0.15); return { a: [0.55, 0.45, 0.35].map(v => j(v, 0.06)), b: [0.3, 0.25, 0.2].map(v => j(v, 0.05)), c: [1, 1, 1].map(() => q4(r.range(0.5, 1))), d: [0, 0.1, 0.2].map(v => q4(v + o)) }; }
+    case 'mono': { const tint = r.unit().map(v => v * 0.07), d = r(); return { a: [0.5, 0.5, 0.5].map((v, i) => q4(v + tint[i])), b: [0.45, 0.45, 0.45].map((v, i) => q4(v + tint[i] * 0.5)), c: [1, 1, 1].map(() => q4(r.range(0.4, 1))), d: [d, d + 0.03, d + 0.06].map(q4) }; }
+    default: return { a: [0.5, 0.5, 0.5], b: [0.5, 0.5, 0.5], c: [2, 1, 0].map(v => q4(v + r.range(-0.2, 0.2))), d: [0.5, 0.2, 0.25].map(v => q4(v + r.range(-0.2, 0.2))) };
+  }
+}
+function makeLook(r, W, prev) {
+  const ground = W.walk && W.arche !== 'tunnel';   // x-ray looks like nothing much when there is a floor
+  const style = prev ? prev.style : r.weighted({ sun: 4, dusk: 2.2, glow: 2, ink: 1.5, ghost: ground ? 0 : 1.2, clay: W.arche === 'organic' ? 0.4 : 1.1 });
+  const dark = style === 'glow' || style === 'ghost';
+  const scheme = r.weighted({ rainbow: 1.4, duo: 2.6, pastel: style === 'ink' || style === 'clay' ? 2 : 1, neon: dark ? 3 : 0.7, earth: W.arche === 'terrain' ? 2.5 : 1.2, mono: 0.9, acid: 0.5 });
+  const pal = makePalette(r, scheme), P = (t) => palAt(pal, t);
+  const L = { style, scheme, pal };
+  L.colorBy = r.weighted({ mat: 4, height: W.arche === 'terrain' ? 3.5 : 1.2, normal: 1, dist: 0.8 });
+  L.cK = q4(L.colorBy === 'height' ? r.range(0.015, 0.06) : L.colorBy === 'dist' ? r.range(0.01, 0.05) : 1);
+  const el = style === 'dusk' ? r.range(0.03, 0.2) : r.range(0.25, 0.95), az = r.range(0, TAU);
+  L.sun = [Math.cos(el) * Math.sin(az), Math.sin(el), Math.cos(el) * Math.cos(az)].map(q4);
+  const t1 = r(), t2 = r(), t3 = r();
+  if (style === 'sun') { L.top = mul3(mix3(P(t1), [0.25, 0.45, 0.85], r.range(0.3, 0.7)), r.range(0.7, 1)); L.hor = mix3(P(t2), [1, 1, 1], r.range(0.35, 0.6)); L.low = mul3(L.hor, 0.55); L.sunCol = mul3(mix3(P(t3), [1, 0.92, 0.8], 0.65), r.range(1.3, 1.8)); }
+  else if (style === 'dusk') { L.top = mul3(P(t1), r.range(0.15, 0.4)); L.hor = mul3(mix3(P(t2), [1, 0.6, 0.4], r.range(0.2, 0.5)), r.range(0.9, 1.2)); L.low = mul3(L.top, 0.6); L.sunCol = mul3(mix3(P(t3), [1, 0.7, 0.4], 0.5), r.range(1.4, 2)); }
+  else if (dark) { L.top = mul3(P(t1), r.range(0.01, 0.05)); L.hor = mul3(P(t2), r.range(0.06, 0.16)); L.low = [0, 0, 0]; L.sunCol = mul3(mix3(P(t3), [1, 1, 1], 0.6), 0.8); }
+  else if (style === 'ink') { L.top = L.hor = L.low = mix3([0.93, 0.9, 0.83], P(t1), r.range(0.05, 0.2)); L.sunCol = [1, 1, 1]; L.ink = mix3([0.05, 0.05, 0.08], P(t2), r.range(0.1, 0.35)); L.hatch = q4(r.range(3, 7)); L.levels = r.int(3, 5); }
+  else { L.top = mix3([0.86, 0.86, 0.9], P(t1), r.range(0.05, 0.25)); L.hor = mix3([0.97, 0.96, 0.95], P(t2), 0.08); L.low = mul3(L.hor, 0.8); L.sunCol = [1.2, 1.15, 1.1]; }
+  L.stars = dark || (style === 'dusk' && r.chance(0.5));
+  L.planet = style !== 'ink' && style !== 'clay' && r.chance(0.35) ? { dir: (() => { const a = r.range(0, TAU), y = r.range(0.12, 0.6), k = Math.sqrt(1 - y * y); return [k * Math.sin(a), y, k * Math.cos(a)].map(q4); })(), size: q4(r.range(0.04, 0.16)), col: P(r()), ring: r.chance(0.4) } : null;
+  L.bands = (dark || style === 'dusk') && r.chance(0.35);
+  L.fog = q4(1 / ({ sun: r.range(70, 220), dusk: r.range(35, 100), glow: r.range(50, 150), ghost: r.range(60, 160), ink: r.range(90, 220), clay: r.range(150, 260) }[style]));
+  L.spec = q4(r.range(0.1, 0.8)); L.emit = q4(r.range(0.82, 0.96)); L.rim = q4(r.range(1.5, 4));
+  L.zoom = q4(r.range(1.15, 1.8));
+  L.post = { grain: q4(r.range(0, 0.06)), vig: q4(r.range(0.1, 0.5)), dither: r.chance(0.12) ? r.int(2, 5) : 0, scan: r.chance(0.08), chroma: r.chance(0.12) ? q4(r.range(0.002, 0.006)) : 0, sat: q4(r.range(0.8, 1.3)) };
+  for (const k of ['top', 'hor', 'low', 'sunCol', 'ink']) if (L[k]) L[k] = L[k].map(q4);
+  return L;
+}
+/* the look, as GLSL constants and switches */
+function lookGLSL(L, W) {
+  const c = (n, v) => `const vec3 ${n} = ${G3(v)};`;
+  const out = [
+    `// ---- the look: ${L.style} light, ${L.scheme} colours, coloured by ${L.colorBy} ----`,
+    `#define STYLE_${L.style.toUpperCase()} 1`,
+    c('PA', L.pal.a), c('PB', L.pal.b), c('PC', L.pal.c), c('PD', L.pal.d),
+    c('SKYT', L.top), c('SKYH', L.hor), c('SKYL', L.low), c('SUNC', L.sunCol), c('SUN', L.sun),
+    `const float FOG = ${F(L.fog)}; const float SPEC = ${F(L.spec)}; const float EMIT = ${F(L.emit)}; const float RIM = ${F(L.rim)}; const float ZOOM = ${F(L.zoom)}; const float CK = ${F(L.cK)};`,
+    `vec3 pal(float t) { return PA + PB * cos(6.2831853 * (PC * t + PD)); }`,
+    `vec3 albedo(vec3 p, vec3 n, float m) { return clamp(pal(${{ mat: 'm', height: 'p.y * CK + m * 0.2', normal: 'dot(n, normalize(vec3(0.3, 1.0, 0.5))) * 0.5 + 0.5 + m * 0.25', dist: 'length(p) * CK + m * 0.3' }[L.colorBy]}), 0.0, 1.0); }`,
+  ];
+  if (L.ink) out.push(c('INK', L.ink), `const float HATCH = ${F(L.hatch)}; const float LEVELS = ${F(L.levels)};`);
+  if (L.stars) out.push('#define STARS 1');
+  if (L.bands) out.push('#define BANDS 1');
+  if (L.planet) out.push('#define PLANET 1', c('PLD', norm3(L.planet.dir)), c('PLC', L.planet.col), `const float PLS = ${F(L.planet.size)};`, L.planet.ring ? '#define PLRING 1' : '');
+  const P = L.post;
+  out.push(`const float GRAIN = ${F(P.grain)}; const float VIG = ${F(P.vig)}; const float SAT = ${F(P.sat)}; const float CHROMA = ${F(P.chroma)};`);
+  if (P.dither) out.push(`#define DITHER ${F(P.dither)}`);
+  if (P.scan) out.push('#define SCAN 1');
+  return out.filter(Boolean).join('\n');
+}
+/* ---- 40-shader.js ---- */
+/* ============================================================
+   Genesis, part 7: the engine around the world. A ray leaves your
+   eye for every pixel and hops forward by "how far is the nearest
+   thing?" until it lands on something (sphere tracing). Then it is
+   lit in the world's own style. Your carvings, your thrown balls,
+   the sparks and the creatures are added on top. Only the style
+   the world uses is written into its program.
+   ============================================================ */
+const MAX_E = 24, MAX_O = 24;
+function buildShader(W) {
+  const L = W.look, C = W.code, lit = L.style !== 'ink', sc = W.scale || 1;
+  const far = q4(clamp(4.2 / L.fog, 90, 320)), sf = q4(clamp(0.92 / C.lip, 0.3, 0.92));
+  const head = [
+    'precision highp float;',
+    `uniform vec2 uR; uniform float uT; uniform vec3 uP; uniform mat3 uM; uniform float uSteps; uniform float uShadow;`,
+    `uniform float uNE; uniform vec4 uE[${MAX_E}]; uniform float uNO; uniform vec4 uO[${MAX_O}]; uniform vec4 uOC[${MAX_O}];`,
+    '#define T uT',
+    lit ? '#define LINEAR 1' : '',
+    `const float FAR = ${F(far)}; const float SF = ${F(sf)}; const float AOS = ${F(1.6 * sc)}; const float EDITM = ${F(W.editM || 0.37)};`,
+  ].filter(Boolean).join('\n');
+  const genFn = `// ---- the world itself: written from the seed "${W.seedText.replace(/[^\x20-\x7e]/g, '?').replace(/\*\//g, '')}" ----\nvec2 gen(vec3 p0) {\n${C.glslBody}\n  return ${C.out};\n}`;
+  const engine = [ENGINE.map, ENGINE.normal, ENGINE.ao, ENGINE.shadow, ENGINE.sky(L), ENGINE.water, ENGINE.objects, ENGINE.bayer, ENGINE.main(L)].join('\n');
+  return { full: [head, LIB_GLSL, lookGLSL(L, W), C.glslPre, genFn, engine].join('\n'), shown: [lookGLSL(L, W), C.glslPre, genFn].filter(Boolean).join('\n\n'), engine };
+}
+const ENGINE = {
+  map: `// your carvings (negative) and additions (positive) on top of the world
+vec2 map(vec3 p) {
+  vec2 d = gen(p);
+  for (int i = 0; i < ${MAX_E}; i++) {
+    if (float(i) >= uNE) break;
+    vec4 e = uE[i]; float s = length(p - e.xyz) - abs(e.w);
+    if (e.w < 0.0) d.x = smax(d.x, -s, abs(e.w) * 0.35);
+    else { if (s < d.x) d.y = EDITM; d.x = smin(d.x, s, e.w * 0.5); }
+  }
+  return d;
+}`,
+  normal: `vec3 calcN(vec3 p, float e) { vec2 k = vec2(1.0, -1.0); return normalize(k.xyy * map(p + k.xyy * e).x + k.yyx * map(p + k.yyx * e).x + k.yxy * map(p + k.yxy * e).x + k.xxx * map(p + k.xxx * e).x); }`,
+  ao: `float calcAO(vec3 p, vec3 n) { float o = 0.0, w = 1.0; for (int i = 1; i <= 5; i++) { float h = AOS * float(i) / 5.0; o += w * (h - map(p + n * h).x); w *= 0.7; } return clamp(1.0 - o * 1.4 / AOS, 0.0, 1.0); }`,
+  shadow: `float calcSh(vec3 ro, vec3 rd) { float res = 1.0, t = 0.08; for (int i = 0; i < 36; i++) { float h = map(ro + rd * t).x; res = min(res, 9.0 * h / t); t += clamp(h, 0.06, 3.0); if (res < 0.02 || t > 70.0) break; } return clamp(res, 0.0, 1.0); }`,
+  sky(L) {
+    const s = [`vec3 lin(vec3 c) {\n#ifdef LINEAR\n  return c * c;\n#else\n  return c;\n#endif\n}`, 'vec3 sky(vec3 rd) {', '  float y = rd.y;', '  vec3 c = y > 0.0 ? mix(SKYH, SKYT, pow(y, 0.6)) : mix(SKYH, SKYL, pow(-y, 0.5));'];
+    if (L.style !== 'ink') s.push('  float s = max(dot(rd, SUN), 0.0); c += SUNC * (pow(s, 900.0) * 5.0 + pow(s, 14.0) * 0.16);');
+    if (L.stars) s.push('  vec3 q = rd * 260.0; float hs = hash3(floor(q)); c += step(0.9972, hs) * smoothstep(-0.1, 0.25, y) * (0.55 + 0.45 * sin(T * 2.0 + hs * 60.0));');
+    if (L.bands) s.push('  c += pal(fract(rd.x * 0.5 + rd.z * 0.3 + T * 0.01)) * smoothstep(0.05, 0.6, y) * pow(0.5 + 0.5 * sin(rd.x * 8.0 + sin(rd.z * 6.0 + T * 0.15) * 2.5), 3.0) * 0.25;');
+    if (L.planet) s.push('  float pd = dot(rd, PLD), cs = cos(PLS);', '  if (pd > cs) { vec3 v = rd - PLD * pd; float lit = clamp(dot(normalize(v + PLD * 0.0001), SUN) * 0.7 + 0.45, 0.06, 1.0); c = mix(c, PLC * lit, smoothstep(cs, cs + 0.0006, pd)); }',
+      L.planet.ring ? '  { vec3 v = rd - PLD * pd; float rr = length(v - dot(v, normalize(vec3(0.3, 1.0, 0.1))) * normalize(vec3(0.3, 1.0, 0.1)) * 3.0) / sin(PLS); if (pd > 0.0 && rr > 1.4 && rr < 2.1 && (pd < cs || dot(v, vec3(0.0, 1.0, 0.0)) < 0.0)) c = mix(c, PLC * 0.8, 0.45 * smoothstep(1.4, 1.5, rr) * smoothstep(2.1, 1.95, rr)); }' : '');
+    s.push('  return lin(c);', '}');
+    return s.filter(Boolean).join('\n');
+  },
+  water: `vec3 waterCol(vec3 p, vec3 n, vec3 rd) {
+  vec3 nn = normalize(n + vec3(sin(p.x * 1.3 + T * 1.5) * 0.04 + sin(p.z * 0.7 - T) * 0.03, 0.0, cos(p.z * 1.1 + T * 1.2) * 0.04 + sin(p.x * 0.5 + T * 0.7) * 0.02));
+  float fr = 0.04 + 0.96 * pow(1.0 - max(dot(nn, -rd), 0.0), 5.0);
+  return mix(lin(pal(0.62)) * 0.08 + lin(SKYL) * 0.15, sky(reflect(rd, nn)), fr);
+}`,
+  objects: `// sparks, creatures, thrown balls and the gate: drawn straight from their positions
+vec3 objects(vec3 ro, vec3 rd, float tmax, vec3 col) {
+  for (int i = 0; i < ${MAX_O}; i++) {
+    if (float(i) >= uNO) break;
+    vec4 o = uO[i], c = uOC[i]; vec3 oc = o.xyz - ro; float b = dot(oc, rd);
+    if (b < 0.0) continue;
+    vec3 cp = oc - rd * b; float d2 = dot(cp, cp), r = o.w;
+    if (c.w > 2.5 && c.w < 3.5) {
+      if (d2 < r * r) { float th = b - sqrt(r * r - d2); if (th < tmax) { vec3 p = ro + rd * th, n = normalize(p - o.xyz); float dif = clamp(dot(n, SUN), 0.0, 1.0); vec3 rf = reflect(rd, n); col = lin(c.rgb) * (0.2 + 0.8 * dif) + sky(rf) * 0.3 + vec3(pow(max(dot(rf, SUN), 0.0), 40.0)); tmax = th; } }
+    } else if (b < tmax) {
+      float k = c.w > 3.5 ? 3.0 : 7.0, g = exp(-d2 / (r * r * k)), core = smoothstep(r * r * 0.3, 0.0, d2);
+      col += lin(c.rgb) * (g * (c.w > 3.5 ? 1.2 : 0.8) + core * 2.5);
+    }
+  }
+  return col;
+}`,
+  bayer: 'float bayer2(vec2 a) { a = floor(a); return fract(dot(a, vec2(0.5, a.y * 0.75))); }\nfloat bayer4(vec2 a) { return bayer2(0.5 * a) * 0.25 + bayer2(a); }',
+  main(L) {
+    const st = L.style, m = [];
+    m.push('void main() {', '  vec2 uv = (2.0 * gl_FragCoord.xy - uR) / uR.y;', '  vec3 ro = uP, rd = normalize(uM * vec3(uv, ZOOM));', '  float px = 1.2 / uR.y;');
+    if (st === 'ghost') {
+      m.push('  // x-ray: walk straight through everything, glowing wherever things are close',
+        '  float t = 0.05; vec3 acc = vec3(0.0); float first = 1e9;',
+        '  for (int i = 0; i < 200; i++) { if (float(i) >= uSteps) break; vec2 h = map(ro + rd * t); float a = exp(-abs(h.x) * 2.2); acc += lin(pal(h.y + t * 0.004)) * a * 0.035; if (h.x < 0.02 && first > 1e8) first = t; t += max(abs(h.x) * 0.6, 0.04 + t * 0.012); if (t > FAR) break; }',
+        '  vec3 col = sky(rd) + acc * 1.4;', '  col = objects(ro, rd, first, col);');
+    } else {
+      m.push('  float t = 0.0, mn = 1e9, glow = 0.0; vec2 h = vec2(0.0); bool hit = false;',
+        '  for (int i = 0; i < 220; i++) {', '    if (float(i) >= uSteps) break;', '    h = map(ro + rd * t);');
+      if (st === 'ink') m.push('    if (t > 0.5 && h.x < 0.35) mn = min(mn, h.x / t);');
+      if (st === 'glow') m.push('    glow += exp(-max(h.x, 0.0) * 3.0) * 0.012;');
+      m.push('    if (h.x < min(px * t, 0.2) + 0.002) { hit = true; break; }', '    t += h.x * SF;', '    if (t > FAR) break;', '  }',
+        '  vec3 col = sky(rd);', '  if (hit) {', '    vec3 p = ro + rd * t, n = calcN(p, max(0.001, px * t * 0.5)); vec3 c;',
+        '    if (h.y < -0.5) c = waterCol(p, n, rd);', '    else {');
+      if (st === 'sun' || st === 'dusk' || st === 'clay') {
+        m.push('      vec3 alb = lin(albedo(p, n, h.y));' + (st === 'clay' ? ' alb = mix(alb, vec3(0.75), 0.45);' : ''),
+          '      float ao = calcAO(p, n), dif = clamp(dot(n, SUN), 0.0, 1.0), sh = dif > 0.001 && uShadow > 0.5 ? calcSh(p + n * 0.03, SUN) : 1.0;',
+          '      float skyl = clamp(0.5 + 0.5 * n.y, 0.0, 1.0), bou = clamp(0.5 - 0.5 * n.y, 0.0, 1.0);',
+          '      vec3 hal = normalize(SUN - rd); float spe = pow(clamp(dot(n, hal), 0.0, 1.0), 40.0) * dif * sh;',
+          st === 'clay' ? '      vec3 li = vec3(0.35) * ao + lin(SUNC) * dif * mix(0.5, 1.0, sh) * 0.9 + lin(SKYT) * skyl * ao * 0.5;'
+            : '      vec3 li = lin(SUNC) * dif * sh * 1.25 + lin(SKYT) * skyl * ao * 0.8 + lin(SKYL) * bou * ao * 0.35;',
+          '      c = alb * li + lin(SUNC) * spe * SPEC;',
+          '      if (h.y > EMIT) c += lin(pal(h.y)) * (1.2 + 0.5 * sin(T * 2.0 + h.y * 40.0));');
+      } else if (st === 'glow') {
+        m.push('      vec3 alb = lin(albedo(p, n, h.y)); float ao = calcAO(p, n), fre = pow(clamp(1.0 + dot(rd, n), 0.0, 1.0), RIM);',
+          '      c = alb * (0.03 + 0.12 * clamp(dot(n, SUN), 0.0, 1.0)) * ao + alb * fre * 1.5;',
+          '      float ln = abs(fract(dot(p, vec3(0.13, 0.31, 0.17)) * 1.5 + h.y * 3.0 - T * 0.05) - 0.5);',
+          '      c += lin(pal(h.y + 0.3)) * smoothstep(0.035, 0.0, ln) * 1.4 * ao;',
+          '      if (h.y > EMIT) c += lin(pal(h.y)) * 2.0;');
+      } else if (st === 'ink') {
+        m.push('      float dif = clamp(dot(n, SUN), 0.0, 1.0) * 0.75 + 0.25 * (0.5 + 0.5 * n.y), ao = calcAO(p, n), sh = uShadow > 0.5 ? calcSh(p + n * 0.03, SUN) : 1.0;',
+          '      float l = dif * mix(0.35, 1.0, sh) * mix(0.45, 1.0, ao), lv = floor(l * LEVELS + 0.5) / LEVELS;',
+          '      vec3 tint = mix(SKYH, albedo(p, n, h.y) * 0.85 + 0.12, 0.38);',
+          '      vec2 fc = gl_FragCoord.xy / uR.y * 540.0 / HATCH; float h1 = abs(fract((fc.x + fc.y) * 0.5) - 0.5), h2 = abs(fract((fc.x - fc.y) * 0.5) - 0.5);',
+          '      float hatch = (lv < 0.7 ? smoothstep(0.14, 0.0, h1) : 0.0) + (lv < 0.36 ? smoothstep(0.14, 0.0, h2) : 0.0);',
+          '      c = mix(tint * (0.82 + 0.18 * lv), INK, clamp(hatch, 0.0, 1.0) * 0.8);',
+          '      c = mix(c, INK, smoothstep(0.72, 0.9, 1.0 - abs(dot(n, rd))));');
+      }
+      m.push('    }');
+      if (st === 'dusk') m.push('    vec3 fc = lin(SKYH) + lin(SUNC) * pow(max(dot(rd, SUN), 0.0), 6.0) * 0.6;');
+      else m.push('    vec3 fc = lin(SKYH);');
+      m.push('    col = mix(c, fc, 1.0 - exp(-FOG * t));', '  }');
+      if (st === 'ink') m.push('  if (!hit || t > 1.0) col = mix(col, INK, smoothstep(0.006, 0.0015, mn) * 0.9);');
+      if (st === 'glow') m.push('  col += lin(pal(0.5 + T * 0.01)) * glow * 0.6;');
+      m.push('  col = objects(ro, rd, hit ? t : 1e9, col);');
+    }
+    m.push('  col = max(col, 0.0);');
+    if (st !== 'ink') m.push('  col = 1.0 - exp(-col * 1.15); col = sqrt(col);');
+    m.push('  float lum = dot(col, vec3(0.299, 0.587, 0.114)); col = mix(vec3(lum), col, SAT);',
+      '  vec2 q = gl_FragCoord.xy / uR; col *= 1.0 - VIG * dot(q - 0.5, q - 0.5) * 1.8;',
+      '  col += (hash2(gl_FragCoord.xy + fract(T * 7.0) * 91.0) - 0.5) * GRAIN;',
+      '#ifdef DITHER', '  col = floor(col * DITHER + bayer4(gl_FragCoord.xy)) / DITHER;', '#endif',
+      '#ifdef SCAN', '  col *= 0.82 + 0.18 * sin(gl_FragCoord.y * 3.14159);', '#endif',
+      '  gl_FragColor = vec4(col, 1.0);', '}');
+    return m.join('\n');
+  },
+};
+/* ---- 45-gl.js ---- */
+/* ============================================================
+   Genesis, part 12: the graphics card. Compiles each world's
+   program (without freezing the page, where the browser allows),
+   feeds it the camera, the clock, your carvings and the things
+   flying about, and draws one big triangle that covers the screen.
+   ============================================================ */
+const GL = {
+  init(cv) {
+    const gl = cv.getContext('webgl', { antialias: false, alpha: false, depth: false, stencil: false, preserveDrawingBuffer: false, powerPreference: 'high-performance' });
+    if (!gl) return false;
+    this.gl = gl; this.cv = cv; this.par = gl.getExtension('KHR_parallel_shader_compile');
+    this.buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, this.buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    this.vs = this.shader(gl.VERTEX_SHADER, 'attribute vec2 a; void main() { gl_Position = vec4(a, 0.0, 1.0); }');
+    cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); this.lost = true; UI.toast('The graphics card took a break. Reload the page to come back.'); });
+    return true;
+  },
+  shader(type, src) { const gl = this.gl, s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; },
+  start(src) {
+    const gl = this.gl, fs = this.shader(gl.FRAGMENT_SHADER, src), p = gl.createProgram();
+    gl.attachShader(p, this.vs); gl.attachShader(p, fs); gl.bindAttribLocation(p, 0, 'a'); gl.linkProgram(p);
+    return { p, fs, src, t0: performance.now() };
+  },
+  ready(job) { return !this.par || this.gl.getProgramParameter(job.p, this.par.COMPLETION_STATUS_KHR); },
+  finish(job) {
+    const gl = this.gl;
+    if (!gl.getProgramParameter(job.p, gl.LINK_STATUS)) {
+      const log = gl.getShaderInfoLog(job.fs) || gl.getProgramInfoLog(job.p) || 'unknown error'; gl.deleteProgram(job.p);
+      const m = /0:(\d+)/.exec(log), lines = job.src.split('\n'); if (m) console.warn('Genesis shader error near:\n' + lines.slice(Math.max(0, m[1] - 3), +m[1] + 2).join('\n'));
+      throw new Error(log);
+    }
+    const u = {}; for (const n of ['uR', 'uT', 'uP', 'uM', 'uSteps', 'uShadow', 'uNE', 'uE', 'uNO', 'uO', 'uOC']) u[n] = gl.getUniformLocation(job.p, n);
+    if (this.prog) gl.deleteProgram(this.prog.p);
+    this.prog = { p: job.p, u }; job.ms = Math.round(performance.now() - job.t0);
+    return job;
+  },
+  draw(S) {
+    const gl = this.gl, P = this.prog; if (!P || this.lost) return;
+    gl.viewport(0, 0, S.w, S.h); gl.useProgram(P.p);
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.buf); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    const u = P.u;
+    gl.uniform2f(u.uR, S.w, S.h); gl.uniform1f(u.uT, S.T); gl.uniform3f(u.uP, S.pos[0], S.pos[1], S.pos[2]); gl.uniformMatrix3fv(u.uM, false, S.M);
+    gl.uniform1f(u.uSteps, S.steps); gl.uniform1f(u.uShadow, S.shadow ? 1 : 0);
+    gl.uniform1f(u.uNE, S.ne); gl.uniform4fv(u.uE, S.E); gl.uniform1f(u.uNO, S.no); gl.uniform4fv(u.uO, S.O); gl.uniform4fv(u.uOC, S.C);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  },
+};
+/* ---- 50-place.js ---- */
+/* ============================================================
+   Genesis, part 8: finding your feet. Before you arrive, the
+   computer feels around the new world with the JavaScript twin
+   of its program: where is there open air? where can you see
+   something worth seeing? A world where nowhere is good to stand
+   is thrown away and grown again (the same way every time, so a
+   seed still always means the same world). Then it hides the
+   sparks you have to find.
+   ============================================================ */
+const v3 = {
+  add: (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], mul: (a, k) => [a[0] * k, a[1] * k, a[2] * k],
+  dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], len: (a) => Math.hypot(a[0], a[1], a[2]), norm: (a) => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; },
+  cross: (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]],
+  fwd: (yaw, pitch) => [Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)],
+};
+/* the world's distance function, with your carvings and additions on top */
+function worldSDF(W, edits) {
+  const gen = W.code.gen;
+  return (p, T) => {
+    let d = gen(p, T);
+    if (!(d === d)) d = 1;   // NaN: treat as open air
+    for (let i = 0; i < edits.length; i++) {
+      const e = edits[i], s = Math.hypot(p[0] - e[0], p[1] - e[1], p[2] - e[2]) - Math.abs(e[3]);
+      d = e[3] < 0 ? S.smax(d, -s, -e[3] * 0.35) : S.smin(d, s, e[3] * 0.5);
+    }
+    return d;
+  };
+}
+const Place = {
+  march(sdf, ro, rd, far, T = 0, steps = 90) {
+    let t = 0;
+    for (let i = 0; i < steps; i++) { const d = sdf([ro[0] + rd[0] * t, ro[1] + rd[1] * t, ro[2] + rd[2] * t], T); if (d < 0.003 * t + 0.01) return t; t += d * 0.9; if (t > far) return -1; }
+    return -1;
+  },
+  grad(sdf, p, T = 0, e = 0.02) {
+    return v3.norm([sdf([p[0] + e, p[1], p[2]], T) - sdf([p[0] - e, p[1], p[2]], T), sdf([p[0], p[1] + e, p[2]], T) - sdf([p[0], p[1] - e, p[2]], T), sdf([p[0], p[1], p[2] + e], T) - sdf([p[0], p[1], p[2] - e], T)]);
+  },
+  sample(W, r) {
+    const s = W.spawn, C = W.code;
+    switch (s.kind) {
+      case 'around': { const u = r.unit(), d = s.R * r.range(0.75, 1.8); return [u[0] * d, u[1] * d * 0.55, u[2] * d]; }
+      case 'inside': { const b = s.box; return [r.range(-b, b), r.range(-b, b), r.range(-b, b)]; }
+      case 'floor': return [r.range(-60, 60), r.range(1.2, 5), r.range(-60, 60)];
+      case 'land': { const x = r.range(-160, 160), z = r.range(-160, 160); return [x, C.hgt(x, z) + r.range(2, 9), z]; }
+      case 'tunnel': { const z = r.range(-200, 200), o = C.path(z); return [o[0] + r.range(-1, 1), o[1] + r.range(-1, 1), z]; }
+      case 'orbit': { const a = r.range(0, TAU), R = s.R * r.range(0.8, 1.25); return [Math.cos(a) * R, s.h + r.range(0, s.R * 0.35), Math.sin(a) * R]; }
+    }
+    return [0, 5, 0];
+  },
+  /* score a view: how much of the picture is something, at how many different distances */
+  view(sdf, pos, yaw, pitch, far) {
+    const f = v3.fwd(yaw, pitch), rt = v3.norm(v3.cross([0, 1, 0], f)), up = v3.cross(f, rt), ts = [];
+    let hits = 0, n = 0, close = 0;
+    for (let j = -2; j <= 2; j++) for (let i = -3; i <= 3; i++) {
+      const rd = v3.norm(v3.add(v3.add(v3.mul(rt, i * 0.28), v3.mul(up, j * 0.24)), v3.mul(f, 1.4)));
+      const t = this.march(sdf, pos, rd, far); n++;
+      if (t > 0) { hits++; ts.push(Math.log(t + 1)); if (t < 1.2) close++; }
+    }
+    const h = hits / n; if (!ts.length) return { score: 0, h };
+    const m = ts.reduce((a, b) => a + b, 0) / ts.length, sd = Math.sqrt(ts.reduce((a, b) => a + (b - m) * (b - m), 0) / ts.length);
+    return { score: (1 - Math.abs(h - 0.55) * 1.5) * 0.6 + Math.min(1, sd * 1.4) * 0.4 - close * 0.08, h };
+  },
+  findView(W) {
+    const r = Rng(W.seed + '|view'), sdf = W.sdf, far = 120;
+    let best = null;
+    for (let i = 0; i < 26; i++) {
+      const pos = this.sample(W, r), d = sdf(pos, 0);
+      if (!(d > 1.1)) continue;
+      let yaw = r.range(0, TAU), pitch = r.range(-0.3, 0.15);
+      if (W.spawn.kind === 'around' || W.spawn.kind === 'orbit') { const to = v3.norm(v3.sub([0, W.spawn.kind === 'orbit' ? W.spawn.h : 0, 0], pos)); yaw = Math.atan2(to[0], to[2]) + r.range(-0.3, 0.3); pitch = clamp(Math.asin(to[1]), -0.6, 0.4); }
+      if (W.spawn.kind === 'tunnel') { const a = W.code.path(pos[2] + 2), b = W.code.path(pos[2] - 2), dir = v3.norm([a[0] - b[0], a[1] - b[1], 4]); yaw = Math.atan2(dir[0], dir[2]); pitch = Math.asin(dir[1]); }
+      const v = this.view(sdf, pos, yaw, pitch, far), score = v.score + r() * 0.05;
+      if (!best || score > best.score) best = { pos, yaw, pitch, score, h: v.h };
+      if (best.score > 0.85) break;
+    }
+    return best && best.score > 0.22 ? best : null;
+  },
+  /* sparks: in open air, near a surface, spread out, not too far from where you start */
+  sparks(W, start, n) {
+    const r = Rng(W.seed + '|sparks'), sdf = W.sdf, out = [], R = W.spawn.kind === 'tunnel' ? 70 : W.walk ? 55 : 45;
+    for (let i = 0; i < 700 && out.length < n; i++) {
+      let p;
+      if (W.spawn.kind === 'tunnel') { const z = start[2] + r.range(-R, R), o = W.code.path(z); p = [o[0] + r.range(-3, 3), o[1] + r.range(-3, 3), z]; }
+      else p = v3.add(start, [r.range(-R, R), r.range(-R * 0.4, R * 0.5), r.range(-R, R)]);
+      const d = sdf(p, 0);
+      if (!(d > 1 && d < 4.5)) continue;
+      if (v3.len(v3.sub(p, start)) < 8) continue;
+      if (out.some(q => v3.len(v3.sub(q, p)) < R * 0.3)) continue;
+      out.push(p);
+    }
+    return out;
+  },
+};
+/* ---- a seed in, a world out (with its two programs, a place to stand, and its sparks) ---- */
+function buildWorld(seedText, from = 0) {
+  const realm = seedText.split('>')[0].split('~')[0], muts = seedText.split('~').slice(1);
+  const base = seedText.split('~')[0];
+  for (let attempt = from; attempt < from + 9; attempt++) {
+    const s = attempt ? base + '\u0002' + attempt : base;
+    let W;
+    try {
+      W = growWorld(s);
+      let path = s;
+      for (const m of muts) { path += '~' + m; W = mutateWorld(W, Rng(path)); }
+      W.seedText = seedText; W.attempt = attempt;
+      W.code = writeWorld(W); W.sdf = worldSDF(W, []);
+      W.start = Place.findView(W);
+      if (!W.start) continue;
+      W.sparkAt = Place.sparks(W, W.start.pos, W.life.sparks);
+      if (W.sparkAt.length < Math.min(2, W.life.sparks)) continue;
+    } catch (e) { console.warn('Genesis: world', JSON.stringify(s), 'failed:', e.message); continue; }
+    const lang = Language(Rng(realm + '|lang')), nr = Rng(seedText + '|name');
+    W.name = lang.word(2, 3, nr) + (nr.chance(0.35) ? ' ' + lang.word(1, 2, nr) : '');
+    W.level = (seedText.match(/>(\d+)/) || [0, 1])[1] | 0 || 1;
+    W.realm = realm;
+    return W;
+  }
+  return null;
+}
+/* ---- 55-play.js ---- */
+/* ============================================================
+   Genesis, part 9: being there. You are a small ball of a person
+   (half a unit across) that the world pushes back on: walk with
+   gravity or fly, carve holes, add lumps, throw balls that bounce
+   off whatever the seed grew. All of it asks the JavaScript twin
+   of the world program "how far is the nearest surface?".
+   ============================================================ */
+const Play = {
+  R: 0.5,
+  reset(W) {
+    const s = W.start;
+    this.W = W; this.pos = s.pos.slice(); this.vel = [0, 0, 0]; this.yaw = s.yaw; this.pitch = s.pitch; this.fly = !W.walk; this.ground = false;
+    this.edits = []; this.balls = []; this.fx = []; this.got = 0; this.gate = null; this.entered = false;
+    this.sparks = W.sparkAt.map(p => ({ p, taken: false, ph: Math.random() * TAU }));
+    this.sdf = worldSDF(W, this.edits);
+    this.spawnY = s.pos[1];
+  },
+  basis(withPitch = true) {
+    const f = v3.fwd(this.yaw, withPitch ? this.pitch : 0), rt = v3.norm(v3.cross([0, 1, 0], f)), up = v3.cross(f, rt);
+    return { f, rt, up };
+  },
+  /* move, fall, bump into things */
+  update(dt, I, T) {
+    const { f, rt } = this.basis(true), flat = v3.fwd(this.yaw, 0), rflat = v3.norm(v3.cross([0, 1, 0], flat)), v = this.vel;
+    if (this.fly) {
+      const wish = v3.add(v3.add(v3.mul(f, I.fwd), v3.mul(rt, I.side)), [0, I.up, 0]), sp = I.boost ? 28 : 9, k = 1 - Math.exp(-dt * 5);
+      for (let i = 0; i < 3; i++) v[i] += (wish[i] * sp - v[i]) * k;
+    } else {
+      const wish = v3.add(v3.mul(flat, I.fwd), v3.mul(rflat, I.side)), sp = I.boost ? 11 : 5.5, k = 1 - Math.exp(-dt * (this.ground ? 10 : 2));
+      v[0] += (wish[0] * sp - v[0]) * k; v[2] += (wish[2] * sp - v[2]) * k;
+      v[1] -= 22 * dt;
+      if (I.jump && this.ground) { v[1] = 9.5; this.ground = false; Sound2.blip(0); }
+    }
+    const dist = v3.len(v) * dt, n = Math.min(10, Math.max(1, Math.ceil(dist / (this.R * 0.45))));
+    this.ground = false;
+    for (let s = 0; s < n; s++) {
+      for (let i = 0; i < 3; i++) this.pos[i] += v[i] * dt / n;
+      this.collide(T);
+    }
+    if (!this.fly && !this.ground) { const d = this.sdf([this.pos[0], this.pos[1] - 0.12, this.pos[2]], T); if (d < this.R) this.ground = true; }
+    if (this.pos[1] < this.spawnY - 260 || !(this.pos[0] === this.pos[0])) { this.pos = this.W.start.pos.slice(); this.vel = [0, 0, 0]; UI.toast('You fell out of the world. Back to the start.'); }
+  },
+  collide(T) {
+    for (let k = 0; k < 3; k++) {
+      const d = this.sdf(this.pos, T); if (!(d < this.R)) return;
+      const nrm = Place.grad(this.sdf, this.pos, T, 0.03);
+      for (let i = 0; i < 3; i++) this.pos[i] += nrm[i] * (this.R - d + 0.002);
+      const vn = v3.dot(this.vel, nrm); if (vn < 0) for (let i = 0; i < 3; i++) this.vel[i] -= nrm[i] * vn;
+      if (nrm[1] > 0.55) this.ground = true;
+    }
+  },
+  /* the three tools: aim along a ray (from the middle of the screen, or where you tapped) */
+  aim(dir) { const t = Place.march(this.sdf, this.pos, dir, 90, App.T, 110); if (t < 0) return null; const p = v3.add(this.pos, v3.mul(dir, t)); return { p, n: Place.grad(this.sdf, p, App.T, 0.03), t }; },
+  carve(dir) {
+    const h = this.aim(dir); if (!h) { UI.toast('Nothing there to carve. Get closer.'); return; }
+    const R = 2.4 * (0.85 + Math.random() * 0.3);
+    this.edit([h.p[0], h.p[1], h.p[2], -R]); this.burst(h.p, 0.08, 6); Sound2.carve();
+  },
+  build(dir) {
+    const h = this.aim(dir); if (!h) { UI.toast('Nothing there to build on.'); return; }
+    const R = 1.5 * (0.85 + Math.random() * 0.3), c = v3.add(h.p, v3.mul(h.n, R * 0.35));
+    if (v3.len(v3.sub(c, this.pos)) < R + this.R + 0.2) { UI.toast('Too close: you would be inside it.'); return; }
+    this.edit([c[0], c[1], c[2], R]); Sound2.build();
+  },
+  edit(e) { this.edits.push(e); if (this.edits.length > MAX_E) this.edits.shift(); },
+  throwBall(dir) {
+    const col = palAt(this.W.look.pal, Math.random());
+    this.balls.push({ p: v3.add(this.pos, v3.mul(dir, this.R + 0.45)), v: v3.add(v3.mul(dir, 17), v3.add(v3.mul(this.vel, 0.5), [0, 2.5, 0])), r: 0.35, col, age: 0, rest: 0 });
+    if (this.balls.length > 8) this.balls.shift();
+    Sound2.blip(1);
+  },
+  burst(p, size, n) { for (let i = 0; i < n; i++) this.fx.push({ p: p.slice(), v: v3.mul(v3.norm([Math.random() - 0.5, Math.random() - 0.3, Math.random() - 0.5]), 3 + Math.random() * 5), life: 0.6 + Math.random() * 0.4, r: size * (1 + Math.random()), col: palAt(this.W.look.pal, Math.random()) }); },
+  /* balls, sparks, sparkles and the gate */
+  things(dt, T) {
+    for (const b of this.balls) {
+      b.age += dt; b.v[1] -= 18 * dt;
+      const n = Math.min(8, Math.max(1, Math.ceil(v3.len(b.v) * dt / (b.r * 0.5))));
+      for (let s = 0; s < n; s++) {
+        for (let i = 0; i < 3; i++) b.p[i] += b.v[i] * dt / n;
+        const d = this.sdf(b.p, T);
+        if (d < b.r) {
+          const nr = Place.grad(this.sdf, b.p, T, 0.03); for (let i = 0; i < 3; i++) b.p[i] += nr[i] * (b.r - d);
+          const vn = v3.dot(b.v, nr); if (vn < 0) { for (let i = 0; i < 3; i++) b.v[i] -= nr[i] * vn * 1.62; b.v = v3.mul(b.v, 0.985); if (vn < -2.5) Sound2.bounce(-vn); }
+        }
+      }
+      this.sparks.forEach(sp => { if (!sp.taken && v3.len(v3.sub(sp.p, b.p)) < 1.4) this.take(sp, 'A ball caught a spark!'); });
+    }
+    this.balls = this.balls.filter(b => b.age < 45 && b.p[1] > this.spawnY - 300);
+    for (const sp of this.sparks) if (!sp.taken && v3.len(v3.sub(sp.p, this.pos)) < 1.9) this.take(sp);
+    for (const p of this.fx) { p.life -= dt; p.v[1] -= 6 * dt; for (let i = 0; i < 3; i++) p.p[i] += p.v[i] * dt; }
+    this.fx = this.fx.filter(p => p.life > 0);
+    if (this.gate && !this.entered && v3.len(v3.sub(this.gate, this.pos)) < 2.6) { this.entered = true; App.next(); }
+  },
+  take(sp, why) {
+    sp.taken = true; this.got++; this.burst(sp.p, 0.12, 14); Sound2.spark(this.got);
+    const left = this.sparks.length - this.got;
+    if (!left) { this.openGate(); UI.toast('All the sparks! A gate has opened nearby. Walk into it.'); }
+    else UI.toast(why || `A spark! ${left} to go.`);
+    UI.hud();
+  },
+  openGate() {
+    const { f } = this.basis(false);
+    let best = v3.add(this.pos, v3.mul(f, 6));
+    for (let k = 0; k < 40; k++) { const a = this.yaw + (k % 2 ? 1 : -1) * k * 0.15, c = v3.add(this.pos, [Math.sin(a) * 7, 1, Math.cos(a) * 7]); if (this.sdf(c, App.T) > 2.5) { best = c; break; } }
+    this.gate = best; Sound2.gate();
+  },
+  /* everything the shader draws on top of the world, packed into two lists of vec4 */
+  objects(T, wisps) {
+    const O = [], C = [], push = (p, r, col, type) => { if (O.length >= MAX_O * 4) return; O.push(p[0], p[1], p[2], r); C.push(col[0], col[1], col[2], type); };
+    if (this.gate) push(this.gate, 1.4 + Math.sin(T * 3) * 0.15, [1, 0.95, 0.8], 4);
+    for (const sp of this.sparks) if (!sp.taken) push([sp.p[0], sp.p[1] + Math.sin(T * 2 + sp.ph) * 0.25, sp.p[2]], 0.42 + Math.sin(T * 5 + sp.ph) * 0.06, [1, 0.85, 0.45], 1);
+    for (const b of this.balls) push(b.p, b.r, b.col, 3);
+    for (const w of wisps) push(w.p, w.size, w.col, 2);
+    for (const p of this.fx) push(p.p, p.r * Math.max(0.2, p.life), p.col, 2);
+    const n = O.length / 4; while (O.length < MAX_O * 4) { O.push(0, 0, 0, 0); C.push(0, 0, 0, 0); }
+    return { O: new Float32Array(O), C: new Float32Array(C), n };
+  },
+  editArray() { const E = new Float32Array(MAX_E * 4); this.edits.forEach((e, i) => E.set(e, i * 4)); return E; },
+  nearestSpark() { let best = null, bd = 1e9; for (const sp of this.sparks) if (!sp.taken) { const d = v3.len(v3.sub(sp.p, this.pos)); if (d < bd) { bd = d; best = sp; } } return best ? { p: best.p, d: bd } : this.gate ? { p: this.gate, d: v3.len(v3.sub(this.gate, this.pos)), gate: true } : null; },
+};
+/* ---- 56-life.js ---- */
+/* ============================================================
+   Genesis, part 10: what lives there. Each seed decides how many
+   little glowing creatures there are and what they are like (some
+   follow you, some run, some swim in a school, some circle, some
+   come close and then lose their nerve), how many sparks are
+   hidden, and the world's music: its own scale and key.
+   ============================================================ */
+const SCALES = { 'major pentatonic': [0, 2, 4, 7, 9], 'minor pentatonic': [0, 3, 5, 7, 10], dorian: [0, 2, 3, 5, 7, 9, 10], lydian: [0, 2, 4, 6, 7, 9, 11], 'whole tone': [0, 2, 4, 6, 8, 10], hirajoshi: [0, 2, 3, 7, 8], phrygian: [0, 1, 3, 5, 7, 8, 10], 'double harmonic': [0, 1, 4, 5, 7, 8, 11], 'in sen': [0, 1, 5, 7, 10] };
+function makeLife(r, W) {
+  let scale, sname;
+  if (r.chance(0.25)) { scale = [0]; for (let i = 1; i < 12; i++) if (r.chance(0.42)) scale.push(i); if (scale.length < 4) scale = [0, 3, 7, 10]; sname = 'a scale of its own'; }
+  else { sname = r.pick(Object.keys(SCALES)); scale = SCALES[sname]; }
+  const music = { scale, sname, root: q4(55 * Math.pow(2, r.int(10, 26) / 12)), wave: r.pick(['sine', 'triangle', 'sine', 'square']), voices: r.int(2, 4), drift: q4(r.range(0.04, 0.3)), bright: q4(r.range(300, 1600)), echo: q4(r.range(0.15, 0.55)) };
+  const kind = r.weighted({ follow: 2, flee: 2, school: 2.5, orbit: 1.2, curious: 1.6 });
+  const wisps = { n: r.weighted({ 0: 0.8, 3: 1, 5: 1.5, 7: 1.5, 10: 1, 14: 0.6 }) | 0, kind, size: q4(r.range(0.12, 0.32)), speed: q4(r.range(2.5, 7)), hue: q4(r()), spread: q4(r.range(0.05, 0.35)), chirp: r.chance(0.7) };
+  return { music, wisps, sparks: r.int(3, 7) };
+}
+const WISP_WORDS = { follow: 'follow you around', flee: 'keep their distance', school: 'swim in a school', orbit: 'circle slowly', curious: 'come close, then lose their nerve' };
+const Wisps = {
+  reset(W, center) {
+    const L = W.life.wisps, r = Rng(W.seed + '|wisps'); this.L = L; this.list = [];
+    for (let i = 0; i < L.n; i++) {
+      let p = null;
+      for (let k = 0; k < 30 && !p; k++) { const c = v3.add(center, [r.range(-14, 14), r.range(-2, 8), r.range(-14, 14)]); if (Play.sdf(c, 0) > 1.2) p = c; }
+      if (!p) p = center.slice();
+      this.list.push({ p, v: [0, 0, 0], ph: r() * TAU, home: p.slice(), size: L.size * r.range(0.8, 1.25), col: palAt(W.look.pal, (L.hue + r.range(-L.spread, L.spread) + 1) % 1).map(c => Math.min(1, c * 1.2 + 0.15)), mood: 0, cool: 0 });
+    }
+  },
+  update(dt, T) {
+    const L = this.L; if (!L) return;
+    const P = Play.pos, n = this.list.length; let cx = [0, 0, 0], cv = [0, 0, 0];
+    for (const w of this.list) { cx = v3.add(cx, w.p); cv = v3.add(cv, w.v); }
+    if (n) { cx = v3.mul(cx, 1 / n); cv = v3.mul(cv, 1 / n); }
+    for (const w of this.list) {
+      const toP = v3.sub(P, w.p), dP = v3.len(toP) || 1e-3, dir = v3.mul(toP, 1 / dP);
+      const wander = [Math.sin(T * 0.7 + w.ph) + Math.sin(T * 0.31 + w.ph * 2), Math.sin(T * 0.53 + w.ph * 3) * 0.6, Math.cos(T * 0.61 + w.ph) + Math.cos(T * 0.29 + w.ph * 5)];
+      let want = v3.mul(wander, 0.5);
+      if (L.kind === 'follow') want = v3.add(want, v3.add(v3.mul(dir, (dP - 4) * 0.6), v3.mul(v3.norm(v3.cross(dir, [0, 1, 0])), 1.2)));
+      else if (L.kind === 'flee') { if (dP < 11) want = v3.add(want, v3.mul(dir, -(11 - dP) * 0.9)); else want = v3.add(want, v3.mul(v3.sub(w.home, w.p), 0.05)); }
+      else if (L.kind === 'school') { want = v3.add(want, v3.add(v3.mul(v3.sub(cx, w.p), 0.15), v3.mul(cv, 0.3))); for (const o of this.list) { const d = v3.sub(w.p, o.p), l = v3.len(d); if (o !== w && l < 1.5) want = v3.add(want, v3.mul(d, (1.5 - l) * 2)); } if (dP < 4) want = v3.add(want, v3.mul(dir, -2)); if (dP > 25) want = v3.add(want, v3.mul(dir, 0.8)); }
+      else if (L.kind === 'orbit') { const c = v3.sub(w.p, w.home), r = Math.hypot(c[0], c[2]) || 1; want = v3.add(want, v3.add([-c[2] / r * 2, 0, c[0] / r * 2], v3.mul([c[0], 0, c[2]], (5 - r) / r * 0.5))); }
+      else if (L.kind === 'curious') { w.cool -= dt; if (w.cool > 0) want = v3.add(want, v3.mul(dir, -3)); else if (dP < 2.4) { w.cool = 3 + Math.random() * 3; if (L.chirp) Sound2.chirp(w); } else want = v3.add(want, v3.mul(dir, 1.6)); }
+      /* keep off the walls */
+      const d = Play.sdf(w.p, T);
+      if (d < 2.5) want = v3.add(want, v3.mul(Place.grad(Play.sdf, w.p, T, 0.05), (2.5 - d) * 3));
+      const k = 1 - Math.exp(-dt * 2.5); for (let i = 0; i < 3; i++) w.v[i] += (want[i] * L.speed * 0.5 - w.v[i]) * k;
+      const sp = v3.len(w.v); if (sp > L.speed) w.v = v3.mul(w.v, L.speed / sp);
+      for (let i = 0; i < 3; i++) w.p[i] += w.v[i] * dt;
+      if (Play.sdf(w.p, T) < w.size) { const g = Place.grad(Play.sdf, w.p, T, 0.05); w.p = v3.add(w.p, v3.mul(g, w.size)); }
+      if (dP > 80) { const { f } = Play.basis(false); w.p = v3.add(P, v3.add(v3.mul(f, -12), [Math.random() * 6 - 3, 3, Math.random() * 6 - 3])); w.home = w.p.slice(); }
+      if (dP < 1.4 && L.chirp && w.mood <= 0) { Sound2.chirp(w); w.mood = 1.5; }
+      w.mood -= dt;
+      for (const b of Play.balls) if (v3.len(v3.sub(b.p, w.p)) < b.r + w.size + 0.3) { w.v = v3.add(w.v, v3.mul(v3.norm(v3.sub(w.p, b.p)), 8)); if (w.mood <= 0) { Sound2.chirp(w); w.mood = 1; } }
+    }
+  },
+};
+/* ---- 60-audio.js ---- */
+/* ============================================================
+   Genesis, part 11: the sound of a world. A slow drone in the
+   world's own key, wind that rises when you move fast, and every
+   spark, bounce and chirp played in that world's scale, so each
+   seed has its own music.
+   ============================================================ */
+const Sound2 = {
+  on: false, ac: null, drone: null,
+  start() {
+    if (this.ac) return true;
+    try {
+      const ac = this.ac = new (window.AudioContext || window.webkitAudioContext)();
+      this.out = ac.createGain(); this.out.gain.value = 0.55; this.out.connect(ac.destination);
+      this.echo = ac.createDelay(1.5); this.fb = ac.createGain(); this.echoOut = ac.createGain(); this.echoOut.gain.value = 0.5;
+      this.echo.connect(this.fb); this.fb.connect(this.echo); this.echo.connect(this.echoOut); this.echoOut.connect(this.out);
+      const len = ac.sampleRate * 2, buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0); for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+      this.noise = buf;
+      return true;
+    } catch (e) { return false; }
+  },
+  set(on) {
+    this.on = on;
+    if (on) { if (!this.start()) return; this.ac.resume(); if (App.W) this.world(App.W); }
+    else this.stopDrone();
+  },
+  freq(deg) { const M = this.M, n = M.scale.length, o = Math.floor(deg / n), s = M.scale[((deg % n) + n) % n]; return M.root * Math.pow(2, (s + 12 * o) / 12); },
+  stopDrone() { if (this.drone) { const t = this.ac.currentTime; this.drone.g.gain.setTargetAtTime(0, t, 0.4); const d = this.drone; setTimeout(() => d.nodes.forEach(n => { try { n.stop(); } catch (e) { /* already stopped */ } }), 2500); this.drone = null; } },
+  world(W) {
+    this.M = W.life.music; if (!this.on || !this.start()) return;
+    this.stopDrone();
+    const ac = this.ac, t = ac.currentTime, M = this.M, g = ac.createGain(), lp = ac.createBiquadFilter(), nodes = [];
+    g.gain.value = 0; g.gain.setTargetAtTime(0.16, t, 1.5); lp.type = 'lowpass'; lp.frequency.value = M.bright; lp.Q.value = 2;
+    lp.connect(g); g.connect(this.out);
+    this.echo.delayTime.value = 0.25 + M.echo * 0.5; this.fb.gain.value = M.echo * 0.7;
+    const degs = [0, M.scale.length >= 5 ? 2 : 1, M.scale.length, M.scale.length + (M.scale.length >= 5 ? 4 : 2)].slice(0, M.voices);
+    degs.forEach((dg, i) => {
+      const o = ac.createOscillator(), og = ac.createGain(), lfo = ac.createOscillator(), lg = ac.createGain();
+      o.type = M.wave; o.frequency.value = this.freq(dg) / (M.wave === 'square' ? 2 : 1); o.detune.value = (i - 1) * 6;
+      og.gain.value = (M.wave === 'square' ? 0.05 : 0.25) / (i + 1);
+      lfo.frequency.value = M.drift * (1 + i * 0.37); lg.gain.value = og.gain.value * 0.6; lfo.connect(lg); lg.connect(og.gain);
+      o.connect(og); og.connect(lp); o.start(t); lfo.start(t); nodes.push(o, lfo);
+    });
+    const wn = ac.createBufferSource(), wf = ac.createBiquadFilter(), wg = ac.createGain();
+    wn.buffer = this.noise; wn.loop = true; wf.type = 'bandpass'; wf.frequency.value = 500; wf.Q.value = 0.8; wg.gain.value = 0;
+    wn.connect(wf); wf.connect(wg); wg.connect(this.out); wn.start(t); nodes.push(wn);
+    this.drone = { g, lp, wg, wf, nodes };
+  },
+  motion(speed) {
+    if (!this.drone) return; const t = this.ac.currentTime, D = this.drone;
+    D.wg.gain.setTargetAtTime(Math.min(0.12, speed * speed / 2500), t, 0.3); D.wf.frequency.setTargetAtTime(300 + speed * 40, t, 0.3);
+    D.lp.frequency.setTargetAtTime(this.M.bright * (0.7 + Math.min(1.5, speed / 15)), t, 0.5);
+  },
+  note(deg, dur = 0.4, vol = 0.18, type = 'triangle', when = 0, echo = 0.35) {
+    if (!this.on || !this.ac || !this.M) return;
+    const ac = this.ac, t = ac.currentTime + when, o = ac.createOscillator(), g = ac.createGain();
+    o.type = type; o.frequency.value = this.freq(deg); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.01); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    o.connect(g); g.connect(this.out); if (echo) { const e = ac.createGain(); e.gain.value = echo; g.connect(e); e.connect(this.echo); }
+    o.start(t); o.stop(t + dur + 0.05);
+  },
+  hiss(dur, f0, f1, vol) {
+    if (!this.on || !this.ac) return;
+    const ac = this.ac, t = ac.currentTime, s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+    s.buffer = this.noise; f.type = 'lowpass'; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + dur); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    s.connect(f); f.connect(g); g.connect(this.out); s.start(t, Math.random()); s.stop(t + dur + 0.05);
+  },
+  spark(k) { const n = this.M ? this.M.scale.length : 5; for (let i = 0; i < 3; i++) this.note(n + k + i * 2, 0.6, 0.15, 'sine', i * 0.08, 0.5); },
+  gate() { const n = this.M ? this.M.scale.length : 5; for (let i = 0; i < 8; i++) this.note(i + n, 1.2, 0.13, 'sine', i * 0.11, 0.6); },
+  carve() { this.hiss(0.45, 3000, 200, 0.35); this.note(-2, 0.3, 0.12, 'sine', 0, 0); },
+  build() { this.note(0, 0.5, 0.25, 'sine', 0, 0.2); this.hiss(0.15, 800, 200, 0.12); },
+  bounce(v) { this.note(Math.min(12, Math.round(v / 2)), 0.18, Math.min(0.2, v / 60), 'sine', 0, 0.15); },
+  blip(i) { this.note(i ? 7 : 4, 0.08, 0.06, 'square', 0, 0); },
+  chirp(w) { const n = this.M ? this.M.scale.length : 5, b = 2 * n + Math.floor(Math.random() * n); this.note(b, 0.12, 0.08, 'sine', 0, 0.4); this.note(b + 2, 0.12, 0.06, 'sine', 0.07, 0.4); },
+  whoosh() { this.hiss(1.4, 200, 6000, 0.25); },
+};
+/* ---- 65-ui.js ---- */
+/* ============================================================
+   Genesis, part 13: hands and eyes. Keyboard, mouse (pointer
+   lock), touch (a thumb-stick and taps), the build log, the HUD,
+   and the code reader that shows the program that was written.
+   ============================================================ */
+const $ = (s) => document.querySelector(s);
+const esc = (s) => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+const HL = /(\/\/.*$)|\b(\d+\.?\d*(?:e-?\d+)?)\b|\b(vec2|vec3|vec4|mat2|mat3|float|int|bool|void|const|let|function|uniform)\b|\b(for|if|else|return|break|continue)\b|\b(sdBox|sdCyl|sdTor|sdHex|sdCross|smin|smax|opU|opSU|stairs|rotAx|rot2|hash2|hash3|vnoise2|vnoise3|hgt|path|gen|map|pal|albedo|length|abs|sin|cos|fract|floor|clamp|mix|dot|min|max|sqrt|mod|atan|normalize|cross|smoothstep|pow|exp|log|Math\.\w+|S\.\w+)\b/g;
+const highlight = (src) => src.split('\n').map(l => '<span class="ln">' + esc(l).replace(HL, (m, c, n, t, k, f) => c ? `<span class="c">${c}</span>` : n ? `<span class="n">${n}</span>` : t ? `<span class="t">${t}</span>` : k ? `<span class="k">${k}</span>` : `<span class="f">${f}</span>`) + '</span>').join('');
+const UI = {
+  keys: new Set(), tool: 'carve', locked: false, noLock: false, stick: null, look: null, jumpHeld: false, downHeld: false, view: 'glsl',
+  init() {
+    this.touch = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
+    document.body.classList.toggle('touch', this.touch);
+    const cv = $('#cv');
+    $('#bar').addEventListener('submit', (e) => { e.preventDefault(); const s = $('#seed').value.trim() || randomSeed(); $('#seed').value = s; $('#seed').blur(); App.go(s); });
+    $('#bRandom').onclick = () => { const s = randomSeed(); $('#seed').value = s; App.go(s); };
+    $('#bMutate').onclick = () => App.mutate();
+    $('#bBack').onclick = () => App.back();
+    $('#bFly').onclick = () => this.setFly(!Play.fly);
+    $('#bCode').onclick = () => this.code(!$('#code').classList.contains('open'));
+    $('#bCodeX').onclick = () => this.code(false);
+    $('#bSound').onclick = () => { const on = !Sound2.on; Sound2.set(on); $('#bSound').setAttribute('aria-pressed', on); };
+    $('#bHelp').onclick = () => this.help(true);
+    $('#helpGo').onclick = () => { this.help(false); if (!this.touch) this.lock(); };
+    $('#bCopy').onclick = () => { const url = location.href.split('#')[0] + '#s=' + encodeURIComponent(App.W.seedText); (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => this.toast('Link copied: anyone who opens it gets this exact world'), () => this.toast(url)); };
+    $('#bShot').onclick = () => App.shot();
+    for (const [id, t] of [['vGLSL', 'glsl'], ['vJS', 'js'], ['vAll', 'all']]) $('#' + id).onclick = () => { this.view = t; this.fillCode(); };
+    for (const t of ['carve', 'build', 'throw']) $('#t' + t[0].toUpperCase() + t.slice(1)).onclick = () => this.pick(t);
+    /* keyboard */
+    addEventListener('keydown', (e) => {
+      if (e.target === $('#seed')) { if (e.key === 'Escape') $('#seed').blur(); return; }
+      if (!$('#help').hidden && (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape')) { e.preventDefault(); $('#helpGo').click(); return; }
+      this.keys.add(e.code);
+      if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
+      if (e.repeat) return;
+      const k = e.key.toLowerCase();
+      if (k === '1' || k === '2' || k === '3') this.pick(['carve', 'build', 'throw'][+k - 1]);
+      else if (k === 'e') this.fire('throw'); else if (k === 'g') this.setFly(!Play.fly); else if (k === 'm') App.mutate(); else if (k === 'r') $('#bRandom').click();
+      else if (k === 'c' && !e.ctrlKey && !e.metaKey) $('#bCode').click(); else if (k === 'h') this.help($('#help').hidden); else if (k === 'b') App.back();
+      else if (e.key === 'Enter') { e.preventDefault(); if (document.pointerLockElement) document.exitPointerLock(); $('#seed').focus(); $('#seed').select(); }
+    });
+    addEventListener('keyup', (e) => this.keys.delete(e.code));
+    addEventListener('blur', () => this.keys.clear());
+    /* mouse: click to step in, then the mouse is your head */
+    document.addEventListener('pointerlockchange', () => { this.locked = document.pointerLockElement === cv; document.body.classList.toggle('locked', this.locked); $('#cross').hidden = !this.locked && !this.touch; });
+    document.addEventListener('pointerlockerror', () => { this.noLock = true; this.toast('Drag to look around; click to use a tool'); });
+    cv.addEventListener('contextmenu', (e) => e.preventDefault());
+    cv.addEventListener('mousemove', (e) => { if (this.locked) this.turn(e.movementX, e.movementY); });
+    cv.addEventListener('pointerdown', (e) => this.down(e));
+    addEventListener('pointermove', (e) => this.move(e));
+    addEventListener('pointerup', (e) => this.up(e)); addEventListener('pointercancel', (e) => this.up(e));
+    const hold = (id, prop) => { const b = $(id); b.addEventListener('pointerdown', (e) => { e.preventDefault(); this[prop] = true; b.classList.add('on'); }); const off = () => { this[prop] = false; b.classList.remove('on'); }; b.addEventListener('pointerup', off); b.addEventListener('pointercancel', off); b.addEventListener('pointerleave', off); };
+    hold('#pJump', 'jumpHeld'); hold('#pDown', 'downHeld');
+    $('#cross').hidden = !this.touch;
+  },
+  lock() { const cv = $('#cv'); if (this.noLock || this.touch || !cv.requestPointerLock) return; try { const p = cv.requestPointerLock(); if (p && p.catch) p.catch(() => { this.noLock = true; }); } catch (e) { this.noLock = true; } },
+  turn(dx, dy) { Play.yaw += dx * 0.0024; Play.pitch = clamp(Play.pitch - dy * 0.0024, -1.5, 1.5); },
+  down(e) {
+    if (e.pointerType === 'mouse') {
+      if (this.locked) { if (e.button === 0) this.fire(this.tool); else if (e.button === 2) this.fire(this.tool === 'build' ? 'carve' : 'build'); return; }
+      if (!this.noLock && $('#help').hidden) { this.lock(); return; }
+      this.look = { id: e.pointerId, x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: e.timeStamp, btn: e.button }; return;
+    }
+    e.preventDefault();
+    if (e.clientX < innerWidth * 0.42 && !this.stick) { this.stick = { id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, dy: 0 }; const s = $('#stick'); s.style.left = e.clientX + 'px'; s.style.top = e.clientY + 'px'; s.classList.add('on'); }
+    else if (!this.look) this.look = { id: e.pointerId, x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: e.timeStamp };
+  },
+  move(e) {
+    if (this.stick && e.pointerId === this.stick.id) { const dx = e.clientX - this.stick.x, dy = e.clientY - this.stick.y, l = Math.hypot(dx, dy), k = l > 46 ? 46 / l : 1; this.stick.dx = dx * k / 46; this.stick.dy = dy * k / 46; $('#stick i').style.transform = `translate(${dx * k}px, ${dy * k}px)`; }
+    else if (this.look && e.pointerId === this.look.id) { this.turn((e.clientX - this.look.x) * (this.touch ? 1.6 : 1.2), (e.clientY - this.look.y) * (this.touch ? 1.6 : 1.2)); this.look.x = e.clientX; this.look.y = e.clientY; }
+  },
+  up(e) {
+    if (this.stick && e.pointerId === this.stick.id) { this.stick = null; $('#stick').classList.remove('on'); $('#stick i').style.transform = ''; }
+    else if (this.look && e.pointerId === this.look.id) {
+      const L = this.look; this.look = null;
+      if (Math.hypot(e.clientX - L.sx, e.clientY - L.sy) < 12 && e.timeStamp - L.t < 450) this.fire(L.btn === 2 ? (this.tool === 'build' ? 'carve' : 'build') : this.tool, this.rayAt(e.clientX, e.clientY));
+    }
+  },
+  rayAt(x, y) {
+    const r = $('#cv').getBoundingClientRect(), u = (2 * (x - r.left) - r.width) / r.height, v = -(2 * (y - r.top) - r.height) / r.height, B = Play.basis(true), z = App.W ? App.W.look.zoom : 1.5;
+    return v3.norm(v3.add(v3.add(v3.mul(B.rt, u), v3.mul(B.up, v)), v3.mul(B.f, z)));
+  },
+  fire(tool, dir) { if (!App.W || App.busy) return; dir = dir || Play.basis(true).f; if (tool === 'carve') Play.carve(dir); else if (tool === 'build') Play.build(dir); else Play.throwBall(dir); },
+  input() {
+    const K = this.keys, has = (...c) => c.some(x => K.has(x));
+    let fwd = (has('KeyW', 'ArrowUp') ? 1 : 0) - (has('KeyS', 'ArrowDown') ? 1 : 0), side = (has('KeyD', 'ArrowRight') ? 1 : 0) - (has('KeyA', 'ArrowLeft') ? 1 : 0);
+    if (this.stick) { fwd = -this.stick.dy; side = this.stick.dx; }
+    const up = (has('Space') || this.jumpHeld ? 1 : 0) - (has('ControlLeft', 'ControlRight', 'KeyQ') || this.downHeld ? 1 : 0);
+    return { fwd, side, up, jump: has('Space') || this.jumpHeld, boost: has('ShiftLeft', 'ShiftRight') || (this.stick && Math.hypot(this.stick.dx, this.stick.dy) > 0.96) };
+  },
+  pick(t) { this.tool = t; for (const x of ['carve', 'build', 'throw']) $('#t' + x[0].toUpperCase() + x.slice(1)).setAttribute('aria-pressed', x === t); },
+  setFly(on, quiet) { Play.fly = on; $('#bFly').setAttribute('aria-pressed', on); $('#pDown').hidden = !on; if (App.W && !quiet) this.toast(on ? 'Flying. Space rises, Ctrl or Q sinks.' : 'Walking. Space jumps.'); },
+  toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(this.tt); this.tt = setTimeout(() => t.classList.remove('show'), 2600); },
+  help(show) { $('#help').hidden = !show; if (show && document.pointerLockElement) document.exitPointerLock(); },
+  code(show) { $('#code').classList.toggle('open', show); if (show) { if (document.pointerLockElement) document.exitPointerLock(); this.fillCode(); } },
+  fillCode() {
+    const W = App.W; if (!W) return;
+    ['vGLSL', 'vJS', 'vAll'].forEach((id, i) => $('#' + id).setAttribute('aria-pressed', ['glsl', 'js', 'all'][i] === this.view));
+    const src = this.view === 'glsl' ? W.shader.shown : this.view === 'js' ? '// the same world in JavaScript: this is what you walk on, carve and bounce off\n' + W.code.jsSrc : W.shader.full;
+    $('#src').innerHTML = highlight(src);
+    $('#codeSub').textContent = `seed "${W.seedText}" · ${W.code.nodes} ideas · ${W.shader.full.split('\n').length} lines in all · compiled in ${W.compileMs} ms`;
+  },
+  /* the log: the world being written, line by line */
+  logStart() { const L = $('#log'); L.classList.remove('out'); L.innerHTML = ''; },
+  log(html, cls) { const d = document.createElement('div'); d.innerHTML = html; if (cls) d.className = cls; $('#log').append(d); },
+  logEnd() { $('#log').classList.add('out'); },
+  setWorld(W) {
+    const P = W.look.pal; let best = [1, 0.8, 0.5], bs = -1;
+    for (let i = 0; i < 16; i++) { const c = palAt(P, i / 16), mx = Math.max(...c), mn = Math.min(...c), s = (mx - mn) * 0.7 + mx * 0.6; if (s > bs && mx > 0.55) { bs = s; best = c; } }
+    document.documentElement.style.setProperty('--acc', `rgb(${best.map(v => Math.round(Math.min(1, v * 1.1 + 0.08) * 255)).join(',')})`);
+    $('#kick').textContent = W.level > 1 ? `world ${W.level} of the ${W.realm} realm` : `seed “${W.seedText}”`;
+    $('#name').textContent = W.name;
+    const life = W.life.wisps.n ? `${W.life.wisps.n} creatures that ${WISP_WORDS[W.life.wisps.kind]}` : 'nothing alive';
+    $('#meta').innerHTML = `${esc(ARCHE_NAMES[W.arche])}, ${esc(W.look.style)} light · <b>${W.code.nodes}</b> ideas, <b>${W.code.lines}</b> lines · ${esc(life)} · music in ${esc(W.life.music.sname)}` + (W.change ? ` · <b>${esc(W.change)}</b>` : '');
+    $('#seed').value = W.seedText; $('#seed').placeholder = 'type anything, press Enter';
+    $('#cv').classList.toggle('pix', !!W.look.post.dither);
+    this.setFly(Play.fly, true); this.hud(); if ($('#code').classList.contains('open')) this.fillCode();
+    setTimeout(() => this.toast(`Find the ${Play.sparks.length} sparks ✦. The arrow, top right, points to the nearest.`), 900);
+  },
+  hud() { $('#count').textContent = `✦ ${Play.got}/${Play.sparks.length}`; },
+  compass() {
+    const t = Play.nearestSpark(); if (!t) { $('#dist').textContent = ''; return; }
+    const B = Play.basis(true), d = v3.sub(t.p, Play.pos), x = v3.dot(d, B.rt), y = v3.dot(d, B.up), z = v3.dot(d, B.f);
+    const ang = z > 0 ? Math.atan2(x, y) : Math.atan2(x, -(Math.abs(y) + Math.abs(z)));   // behind you: the arrow points down and to the side to turn
+    $('#arrow').style.transform = `rotate(${ang}rad)`;
+    $('#dist').textContent = (t.gate ? 'gate ' : 'nearest ') + Math.round(t.d) + 'm';
+  },
+};
+/* ---- 99-main.js ---- */
+/* ============================================================
+   Genesis, part 14: the loop. Grow a world from a seed, compile
+   it, put you in it, then every frame: move you, the balls and
+   the creatures, and draw. The picture's size follows how fast
+   the graphics card copes, so heavy worlds stay smooth.
+   ============================================================ */
+const wait = (ms) => new Promise(r => setTimeout(r, ms));
+const seedFromHash = () => { try { return decodeURIComponent((location.hash.match(/s=([^&]*)/) || [])[1] || '').trim(); } catch (e) { return ''; } };
+const App = {
+  T: 0, W: null, hist: [], busy: false, res: 0.55, dts: [], mut: {}, cool: 0,
+  start() {
+    UI.init();
+    if (!GL.init($('#cv'))) { UI.log('This browser could not start WebGL, so worlds cannot be drawn here. Try another browser.', 'err'); $('#veil').classList.add('off'); return; }
+    let seen = false; try { seen = localStorage.getItem('genesis.seen') === '1'; localStorage.setItem('genesis.seen', '1'); } catch (e) { /* private mode */ }
+    if (!seen) UI.help(true);
+    if (this.inBurnware()) { const b = document.createElement('button'); b.className = 'b'; b.textContent = 'Set as wallpaper'; b.onclick = () => this.wallpaper(); $('#code header').insertBefore(b, $('#bCodeX')); }
+    addEventListener('hashchange', () => { const s = seedFromHash(); if (s && (!this.W || s !== this.W.seedText)) this.go(s); });
+    this.go(seedFromHash() || randomSeed());
+    requestAnimationFrame((t) => this.frame(t));
+  },
+  async go(seedText, opts = {}) {
+    if (this.busy) return; this.busy = true;
+    $('#veil').classList.remove('off'); UI.logStart(); UI.log(`seed <b>“${esc(seedText)}”</b>`);
+    await wait(60);
+    let W = buildWorld(seedText);
+    if (!W) return this.fail('that seed would not grow anywhere to stand. try another one.');
+    for (let k = 0; ; k++) {
+      UI.log(`grew <b>${W.code.nodes}</b> ideas into ${esc(ARCHE_NAMES[W.arche])}${W.attempt ? ` <span style="opacity:.6">(after throwing ${W.attempt} away)</span>` : ''}`);
+      if (W.change) UI.log(`mutation: <b>${esc(W.change)}</b>`);
+      W.shader = buildShader(W);
+      UI.log(`wrote <b>${W.shader.full.split('\n').length}</b> lines of GLSL and a JavaScript twin to walk on`);
+      await wait(30);
+      const job = GL.start(W.shader.full); UI.log('compiling…');
+      while (!GL.ready(job)) await wait(20);
+      try { GL.finish(job); W.compileMs = job.ms; break; }
+      catch (e) {
+        console.warn('Genesis compile failed', e.message); UI.log('the graphics card refused that one. growing another…', 'err');
+        if (k > 3 || !(W = buildWorld(seedText, W.attempt + 1))) return this.fail('could not compile this seed. try another.');
+      }
+    }
+    UI.log(`compiled in <b>${W.compileMs}</b> ms · ${esc(W.look.style)} light · music in ${esc(W.life.music.sname)}`);
+    UI.log(`<b>${W.sparkAt.length}</b> sparks hidden in <b>${esc(W.name)}</b>`);
+    this.W = W; Play.reset(W); Wisps.reset(W, W.start.pos); Sound2.world(W); UI.setWorld(W);
+    if (!opts.back && this.hist[this.hist.length - 1] !== seedText) this.hist.push(seedText);
+    try { history.replaceState(null, '', '#s=' + encodeURIComponent(seedText)); } catch (e) { /* sandboxed */ }
+    this.T = 0; await wait(80); $('#veil').classList.add('off'); UI.logEnd(); this.busy = false;
+  },
+  fail(msg) { UI.log(msg, 'err'); this.busy = false; if (this.W) { $('#veil').classList.add('off'); UI.logEnd(); } },
+  mutate() { if (!this.W || this.busy) return; const s = this.W.seedText, n = (this.mut[s] = (this.mut[s] || 0) + 1); this.go(s + '~' + n); },
+  back() { if (this.busy) return; if (this.hist.length < 2) { UI.toast('This is the first world you visited.'); return; } this.hist.pop(); this.go(this.hist[this.hist.length - 1], { back: true }); },
+  next() { Sound2.whoosh(); this.go(this.W.realm + '>' + (this.W.level + 1)); },
+  state(w, h, steps, shadow) {
+    const B = Play.basis(true), ob = Play.objects(this.T, Wisps.list || []);
+    return { w, h, T: this.T, pos: Play.pos, M: new Float32Array([...B.rt, ...B.up, ...B.f]), steps, shadow, ne: Play.edits.length, E: Play.editArray(), no: ob.n, O: ob.O, C: ob.C };
+  },
+  frame(now) {
+    requestAnimationFrame((t) => this.frame(t));
+    const dt = Math.min(0.05, Math.max(0.001, (now - (this.last || now)) / 1000)); this.last = now;
+    if (!this.W || !GL.prog) return;
+    this.T += dt;
+    if (!this.busy && $('#help').hidden) { Play.update(dt, UI.input(), this.T); Play.things(dt, this.T); Wisps.update(dt, this.T); Sound2.motion(v3.len(Play.vel)); UI.compass(); }
+    /* keep it smooth: shrink the picture when frames are slow, grow it back when there is room */
+    this.dts.push(dt); if (this.dts.length > 24) this.dts.shift();
+    this.cool -= dt;
+    if (this.cool <= 0 && this.dts.length >= 12) {
+      const avg = this.dts.reduce((a, b) => a + b, 0) / this.dts.length;
+      if (avg > 1 / 30 && this.res > 0.25) { this.res = Math.max(0.25, this.res * 0.85); this.cool = 0.4; this.dts = []; }
+      else if (avg < 1 / 55 && this.res < 1) { this.res = Math.min(1, this.res * 1.08); this.cool = 0.8; this.dts = []; }
+    }
+    const cv = GL.cv, dpr = Math.min(window.devicePixelRatio || 1, 2), w = Math.max(64, Math.round(innerWidth * dpr * this.res)), h = Math.max(48, Math.round(innerHeight * dpr * this.res));
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    GL.draw(this.state(w, h, this.res < 0.38 ? 110 : 170, this.res > 0.42));
+  },
+  /* a big, careful picture of what you see */
+  snapshot(size = 1600) {
+    const cv = GL.cv, w0 = cv.width, h0 = cv.height, k = size / Math.max(innerWidth, innerHeight);
+    cv.width = Math.round(innerWidth * k); cv.height = Math.round(innerHeight * k);
+    GL.draw(this.state(cv.width, cv.height, 220, true));
+    const url = cv.toDataURL('image/jpeg', 0.9); cv.width = w0; cv.height = h0; return url;
+  },
+  shot() {
+    if (!this.W) return; const a = document.createElement('a');
+    a.href = this.snapshot(); a.download = 'genesis-' + this.W.seedText.replace(/[^a-z0-9]+/gi, '-').slice(0, 40) + '.jpg'; document.body.append(a); a.click(); a.remove();
+    UI.toast('Saved a picture of ' + this.W.name);
+  },
+  inBurnware() { try { return window.parent !== window && !!parent.BW && !!parent.BW.Wall; } catch (e) { return false; } },
+  wallpaper() {
+    try { const P = parent.BW; P.Store.data.customWall = this.snapshot(); P.Store.data.wall = 'custom'; P.Store.save(); P.Wall.paint(); UI.toast(this.W.name + ' is now your wallpaper'); }
+    catch (e) { UI.toast('Could not set the wallpaper (not enough room to save it)'); }
+  },
+};
+App.start();
+</script>
+</body>
+</html>

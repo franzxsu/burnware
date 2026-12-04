@@ -4,6 +4,7 @@
    ============================================================ */
 const TUKO_LINES = [
   'Tip: drag a window by its title bar. Double-click the title bar to make it big.',
+  'Genesis makes a whole world out of any word you type. I typed lamok. It was mostly tunnels. Delicious tunnels.',
   'Right-click the desktop to change the wallpaper. I like the rice terraces.',
   'I could really go for some lamok right now. Lamok means mosquito. Best snack in the world.',
   'Minesweeper tip: your first click is always safe. After that, you are on your own.',

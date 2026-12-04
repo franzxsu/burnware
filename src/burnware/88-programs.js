@@ -8,6 +8,7 @@ const HOSTED = [
   { id: 'pebble', title: 'WRC 1988', icon: 'car', src: 'apps/wrc-1988.html', w: 1020, h: 640, blurb: 'Flat out on loose gravel. Season 1988.' },
   { id: 'sizzle', title: 'Sizzle Sand', icon: 'pan', src: 'apps/sizzle-sand.html', w: 960, h: 700, blurb: 'A kitchen where every grain is simulated.' },
   { id: 'studio', title: 'Burn Studio', icon: 'studio', src: 'apps/burn-studio.html', w: 1080, h: 720, blurb: 'Make a song: drums, bass, keys, synths and loops.' },
+  { id: 'genesis', title: 'Genesis', icon: 'genesis', src: 'apps/genesis.html', w: 1120, h: 720, blurb: 'Type any seed: it writes a new world program and drops you in it.' },
   { id: 'dream', title: 'Dream Machine', icon: 'dream', src: 'apps/dream-machine.html', w: 1100, h: 700, blurb: 'Walk around an endless dream world, worked out as you go.' },
   { id: 'kaiju', title: 'Kaiju Rampage', icon: 'gecko', src: 'apps/kaiju-rampage.html', w: 1100, h: 680, blurb: 'Tuko, 40 metres tall, loose in a city made of blocks.' },
 ];
@@ -104,10 +105,11 @@ APPS.video.single = true;
 APPS.video.reopen = (w, a) => { if (a && a.autoplay && w.playNow) w.playNow(); };
 
 /* the new programs go first in the Start menu, and on the desktop right after the system icons */
-APP_ORDER.unshift('dream', 'studio', 'omni', 'pebble', 'sizzle', 'video', 'kaiju');
+APP_ORDER.unshift('genesis', 'dream', 'studio', 'omni', 'pebble', 'sizzle', 'video', 'kaiju');
 APP_ORDER.push('datetime');
 APPS.rainwav = Object.assign({}, APPS.video, { title: 'Rain.wav', open(win) { APPS.video.open(win, { src: 'media/rain-wav.mp4', title: 'rain-wav.mp4', autoplay: true }); } });
 Desktop.items.splice(3, 0,
+  { label: 'Genesis', icon: 'genesis', open: () => WM.open('genesis') },
   { label: 'Omnigacha', icon: 'gacha', open: () => WM.open('omni') },
   { label: 'WRC 1988', icon: 'car', open: () => WM.open('pebble') },
   { label: 'Sizzle Sand', icon: 'pan', open: () => WM.open('sizzle') },
