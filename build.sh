@@ -113,4 +113,16 @@ JS="10-core.js 20-shader.js 30-world.js 50-app.js 99-main.js"
   printf '</body>\n</html>\n'
 } > apps/dream-machine.html
 
+# ---------- Genesis ----------
+D=src/genesis
+JS="10-rng.js 20-lib.js 21-emit.js 30-grammar.js 31-worlds.js 35-look.js 40-shader.js 45-gl.js 50-place.js 55-play.js 56-life.js 60-audio.js 65-ui.js 99-main.js"
+{
+  open_page "Genesis: type any seed and it writes a whole new world program, then lets you walk, fly, carve and play in it." "$BASE_BW" "../"
+  head_part $D/00-head.html
+  printf '</head>\n<body>\n'
+  cat $D/01-body.html
+  echo '<script>'; for f in $JS; do echo "/* ---- $f ---- */"; cat "$D/$f"; done; echo '</script>'
+  printf '</body>\n</html>\n'
+} > apps/genesis.html
+
 wc -c index.html apps/*.html

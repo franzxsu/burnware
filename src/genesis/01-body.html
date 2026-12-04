@@ -1,0 +1,51 @@
+<canvas id="cv" aria-label="The world. Click to step in; WASD to move, mouse to look, left click carves, right click builds, E throws a ball."></canvas>
+<div id="cross" hidden></div>
+<header id="hud" aria-live="polite"><span class="kick" id="kick">Genesis</span><h1 id="name">…</h1><p id="meta"></p></header>
+<div id="goal" title="Sparks found. The arrow points to the nearest one."><div id="compass"><i id="arrow"></i></div><div><span class="n" id="count">✦ 0/0</span><small id="dist"></small></div></div>
+<div id="log" aria-live="polite"></div>
+<div id="toast" role="status"></div>
+<div id="stick"><i></i></div>
+<div id="pad"><button id="pJump" aria-label="Jump or rise">⤒</button><button id="pDown" aria-label="Sink" hidden>⤓</button></div>
+<section id="dock" aria-label="Controls">
+  <form id="bar" autocomplete="off"><label for="seed">seed ›</label><input id="seed" maxlength="60" spellcheck="false" placeholder="type anything, press Enter"><button id="grow" type="submit">GROW</button></form>
+  <div id="row">
+    <span class="tools" role="group" aria-label="Your tool (keys 1, 2, 3): what a click or a tap does">
+      <button class="b" id="tCarve" aria-pressed="true">⛏<span class="lbl"> Carve</span></button><button class="b" id="tBuild" aria-pressed="false">✚<span class="lbl"> Build</span></button><button class="b" id="tThrow" aria-pressed="false">●<span class="lbl"> Throw</span></button>
+    </span>
+    <button class="b" id="bRandom" title="A random seed (R)">🎲<span class="lbl"> Random</span> <kbd>R</kbd></button>
+    <button class="b" id="bMutate" title="A child of this world: change one thing (M)">🧬<span class="lbl"> Mutate</span> <kbd>M</kbd></button>
+    <button class="b" id="bBack" title="Back to the last world (B)">↶<span class="lbl"> Back</span></button>
+    <button class="b" id="bFly" title="Walk or fly (G)" aria-pressed="false">✈<span class="lbl"> Fly</span> <kbd>G</kbd></button>
+    <button class="b" id="bCode" title="Read this world's program (C)">&lt;/&gt;<span class="lbl"> Code</span></button>
+    <button class="b" id="bSound" title="Sound" aria-pressed="false">♪<span class="lbl"> Sound</span></button>
+    <button class="b" id="bHelp" title="How to play (H)">?</button>
+  </div>
+</section>
+<aside id="code" aria-label="This world's program">
+  <header><h2 id="codeTitle">This world's program<small id="codeSub"></small></h2><button class="b" id="bCopy">Copy link</button><button class="b" id="bShot">Save picture</button><button class="b" id="bCodeX" aria-label="Close">✕</button></header>
+  <nav><button class="b" id="vGLSL" aria-pressed="true">GLSL (what you see)</button><button class="b" id="vJS" aria-pressed="false">JavaScript (what you touch)</button><button class="b" id="vAll" aria-pressed="false">Everything</button></nav>
+  <pre id="src"></pre>
+</aside>
+<div id="help" hidden>
+  <div class="card" role="dialog" aria-label="How Genesis works">
+    <h2>GENESIS<b>.</b></h2>
+    <p>Type any seed. Genesis <b>writes a new program</b> from it (the shapes, how they fold and repeat, the light, the creatures, the music), compiles it, and drops you in. The same seed is always the same world. No two seeds share a template: press <b>Code</b> to read what was written.</p>
+    <p>Find the glowing <b>sparks</b> ✦. When you have them all, a gate opens to the next world of the same realm. <b>♪</b> plays the world's own music.</p>
+    <table class="desk">
+      <tr><td>Click</td><td>step in (the mouse looks around). Esc lets go.</td></tr>
+      <tr><td>W A S D</td><td>move. Shift runs. Space jumps (or rises when flying), Ctrl sinks.</td></tr>
+      <tr><td>Left click</td><td>use your tool: <b>1</b> carve a hole, <b>2</b> build a lump, <b>3</b> throw a ball</td></tr>
+      <tr><td>Right click</td><td>build (or carve, when building is your tool)</td></tr>
+      <tr><td>E</td><td>throw a ball any time. Balls bounce off anything, and catch sparks for you.</td></tr>
+      <tr><td>G · M · R · C</td><td>fly or walk · mutate · random world · read the code</td></tr>
+    </table>
+    <table class="tch">
+      <tr><td>Left thumb</td><td>move</td></tr>
+      <tr><td>Drag right</td><td>look around</td></tr>
+      <tr><td>Tap</td><td>use the tool: Carve, Build or Throw</td></tr>
+      <tr><td>⤒</td><td>jump, or rise when flying</td></tr>
+    </table>
+    <button class="go" id="helpGo">Step in</button>
+  </div>
+</div>
+<div id="veil"></div>

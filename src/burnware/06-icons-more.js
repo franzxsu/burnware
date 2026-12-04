@@ -2,6 +2,7 @@
    More pixel icons: the flame logo and the new programs.
    ============================================================ */
 Object.assign(SPR, {
+  genesis: ['................', '.....kkkkkk.....', '...kkTTTTTTkk...', '..kTbbTTTTTTTk..', '.kTbbbbTTTTTyk..', '.kTbbbTTTTTylyk.', 'kTTTbTTTTyllllyk', 'kTTTTTTTTTylyTTk', 'kTTTTGGTTTTyTTTk', 'kTTTGGGGTTTTTTTk', 'kTTTTGGGGTTbbTTk', '.kTTTTGGTTbbbTk.', '.kTTTTTTTTTbbTk.', '..kTTTTTTTTTTk..', '...kkTTTTTTkk...', '.....kkkkkk.....'],
   basic: ['................', 'kkkkkkkkkkkkkkkk', 'kgggggggggggggdk', 'kgkgkkgkkgggggdk', 'kBBBBBBBBBBBBBBk', 'kBwwwBwwwwBBBBBk', 'kBBBBBBBBBBBBBBk', 'kBBywwBwwwBBBBBk', 'kBBBBBBBBBBBBBBk', 'kBBwwwwBwwBBBBBk', 'kBBBBBBBBBBBBBBk', 'kBwwBlBBBBBBBBBk', 'kBBBBBBBBBBBBBBk', 'kcccccccccccccck', 'kkkkkkkkkkkkkkkk', '................'],
   flame: ['................', '........r.......', '.......rr.......', '.......ror......', '......rooor.....', '..r...rooor.....', '..rr.roooyor....', '..ror.rooyyor...', '..roorooyyyor...', '..rooooyylyor...', '..royooyllyyor..', '..royyyylllyor..', '...ryyllwwlyr...', '...royllwwlyr...', '....rrryyyrr....', '......rrrr......'],
   gacha: ['................', '.....kkkkkk.....', '...kkcccccwkk...', '..kcpcccyccwck..', '..kcppcyyccrrk..', '..kcccbbcGcrrk..', '..kcrrcbbcGGck..', '...kcrrcyycck...', '....kkkkkkkk....', '...kRrrrrrrrk...', '...krrrwwrrrk...', '...krrwwwwrrk...', '...krrrwwrrrk...', '...krkkkkkkrk...', '...krkppyykrk...', '...kkkkkkkkkk...'],
