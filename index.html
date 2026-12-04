@@ -6084,6 +6084,111 @@ SUB DrawCastle (x, y, c)
   LINE (x - 2, y - 5)-(x + 2, y), 0, BF
 END SUB
 `,
+  'PLASMA.BAS': `' PLASMA.BAS - the demoscene plasma, in chunky 4x4 pixels. Any key stops.
+' Four sine waves added together. Change the numbers after the / signs.
+SCREEN 13
+DO
+  t = TIMER * 2
+  FOR y = 0 TO 49
+    FOR x = 0 TO 79
+      v = SIN(x / 7 + t) + SIN(y / 5 - t) + SIN((x + y) / 9 + t / 2) + SIN(SQR(x * x + y * y) / 6)
+      c = 32 + INT((v + 4) * 9) MOD 72
+      LINE (x * 4, y * 4)-(x * 4 + 3, y * 4 + 3), c, BF
+    NEXT x
+  NEXT y
+LOOP WHILE INKEY$ = ""
+`,
+  'CUBE.BAS': `' CUBE.BAS - a spinning wireframe cube. 3D, the 1993 way. Any key stops.
+SCREEN 13
+DIM vx(8), vy(8), vz(8), px(8), py(8), ox(8), oy(8), e1(12), e2(12)
+FOR i = 1 TO 8: READ vx(i), vy(i), vz(i): NEXT i
+FOR i = 1 TO 12: READ e1(i), e2(i): NEXT i
+' the 8 corners, then which corners each of the 12 edges joins
+DATA -1,-1,-1, 1,-1,-1, 1,1,-1, -1,1,-1, -1,-1,1, 1,-1,1, 1,1,1, -1,1,1
+DATA 1,2, 2,3, 3,4, 4,1, 5,6, 6,7, 7,8, 8,5, 1,5, 2,6, 3,7, 4,8
+DO
+  a = a + .03: b = b + .021
+  FOR i = 1 TO 8
+    ' turn around the up axis, then around the side axis, then squash for distance
+    x2 = vx(i) * COS(a) - vz(i) * SIN(a): z2 = vx(i) * SIN(a) + vz(i) * COS(a)
+    y2 = vy(i) * COS(b) - z2 * SIN(b): z3 = vy(i) * SIN(b) + z2 * COS(b)
+    f = 170 / (z3 + 4)
+    px(i) = 160 + x2 * f: py(i) = 100 + y2 * f * .83
+  NEXT i
+  WAIT &H3DA, 8
+  FOR i = 1 TO 12: LINE (ox(e1(i)), oy(e1(i)))-(ox(e2(i)), oy(e2(i))), 0: NEXT i
+  FOR i = 1 TO 12: LINE (px(e1(i)), py(e1(i)))-(px(e2(i)), py(e2(i))), 32 + i * 2: NEXT i
+  FOR i = 1 TO 8: ox(i) = px(i): oy(i) = py(i): NEXT i
+LOOP WHILE INKEY$ = ""
+`,
+  'MAZE.BAS': `' MAZE.BAS - digs a maze by wandering, then finds the way out.
+' Any key for a new maze, Esc to stop.
+DEFINT A-Z
+CONST W = 31, H = 19, S = 5
+DIM g(2 * W, 2 * H), v(W, H), sx(W * H + 1), sy(W * H + 1), dx(3), dy(3), opt(4)
+dx(0) = 1: dx(1) = -1: dy(2) = 1: dy(3) = -1
+RANDOMIZE TIMER
+SCREEN 13
+again:
+CLS
+FOR y = 0 TO 2 * H: FOR x = 0 TO 2 * W: g(x, y) = 1: NEXT x: NEXT y
+FOR y = 0 TO H: FOR x = 0 TO W: v(x, y) = 0: NEXT x: NEXT y
+LINE (0, 0)-((2 * W + 1) * S - 1, (2 * H + 1) * S - 1), 8, BF
+' dig: step into a random unvisited neighbour; when there is none, back up
+sp = 1: sx(1) = 0: sy(1) = 0: g(1, 1) = 0: px = 1: py = 1: pc = 15: GOSUB box
+DO WHILE sp > 0
+  cx = sx(sp): cy = sy(sp): n = 0
+  FOR d = 0 TO 3
+    nx = cx + dx(d): ny = cy + dy(d)
+    IF nx >= 0 AND nx < W AND ny >= 0 AND ny < H THEN
+      IF g(2 * nx + 1, 2 * ny + 1) = 1 THEN n = n + 1: opt(n) = d
+    END IF
+  NEXT d
+  IF n = 0 THEN
+    sp = sp - 1
+  ELSE
+    d = opt(INT(RND * n) + 1): nx = cx + dx(d): ny = cy + dy(d)
+    g(2 * cx + 1 + dx(d), 2 * cy + 1 + dy(d)) = 0: g(2 * nx + 1, 2 * ny + 1) = 0
+    pc = 15: px = 2 * cx + 1 + dx(d): py = 2 * cy + 1 + dy(d): GOSUB box
+    px = 2 * nx + 1: py = 2 * ny + 1: GOSUB box
+    sp = sp + 1: sx(sp) = nx: sy(sp) = ny
+    steps = steps + 1: IF steps MOD 5 = 0 THEN WAIT &H3DA, 8
+  END IF
+LOOP
+' solve: the same trick, but only through open passages, from top left to bottom right
+sp = 1: sx(1) = 0: sy(1) = 0: v(0, 0) = 1: px = 1: py = 1: pc = 12: GOSUB box
+DO
+  cx = sx(sp): cy = sy(sp)
+  IF cx = W - 1 AND cy = H - 1 THEN EXIT DO
+  moved = 0
+  FOR d = 0 TO 3
+    nx = cx + dx(d): ny = cy + dy(d)
+    IF nx >= 0 AND nx < W AND ny >= 0 AND ny < H THEN
+      IF v(nx, ny) = 0 AND g(2 * cx + 1 + dx(d), 2 * cy + 1 + dy(d)) = 0 THEN
+        v(nx, ny) = 1: sp = sp + 1: sx(sp) = nx: sy(sp) = ny
+        pc = 12: px = 2 * cx + 1 + dx(d): py = 2 * cy + 1 + dy(d): GOSUB box
+        px = 2 * nx + 1: py = 2 * ny + 1: GOSUB box
+        moved = 1: EXIT FOR
+      END IF
+    END IF
+  NEXT d
+  IF moved = 0 THEN
+    ' a dead end: grey it out and back up
+    pc = 7: px = 2 * cx + 1: py = 2 * cy + 1: GOSUB box
+    px = cx + sx(sp - 1) + 1: py = cy + sy(sp - 1) + 1: GOSUB box
+    sp = sp - 1
+  END IF
+  WAIT &H3DA, 8
+LOOP
+PLAY "T200 O4 L16 C E G > C"
+DO: k$ = INKEY$: LOOP WHILE k$ = ""
+IF k$ <> CHR$(27) THEN GOTO again
+END
+
+box:
+LINE (px * S, py * S)-(px * S + S - 1, py * S + S - 1), pc, BF
+RETURN
+`,
 };
 /* found on a floppy disk with STATION 7 written on it in marker */
 const BASIC_LUZ = {
@@ -6177,6 +6282,9 @@ then press F5 (or Run > Start) to run it.
   MUSIC.BAS     the PC speaker plays a song
   MANDEL.BAS    the Mandelbrot set, slowly
   CASTLES.BAS   artillery for two players
+  PLASMA.BAS    the demoscene plasma effect
+  CUBE.BAS      a spinning 3D wireframe cube
+  MAZE.BAS      digs a maze, then solves it
 
 The LUZ folder was on a floppy disk with "STATION 7" written on it.
 
