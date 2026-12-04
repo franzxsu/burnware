@@ -5381,9 +5381,9 @@ class BasicScreen {
     } else if (code > 32) {
       const c = BasicScreen.tmp || (BasicScreen.tmp = document.createElement('canvas')), S = 4; c.width = W * S; c.height = H * S;
       const t = c.getContext('2d', { willReadFrequently: true }); t.clearRect(0, 0, c.width, c.height); t.fillStyle = '#fff'; t.textAlign = 'center'; t.textBaseline = 'middle';
-      t.font = `bold ${H === 8 ? 34 : 54}px "Courier New", Courier, monospace`; t.fillText(CP437[code] || '?', W * S / 2, H * S / 2 + (H === 8 ? 1 : 3));
+      t.font = H === 8 ? '30px Menlo, Consolas, "DejaVu Sans Mono", "Lucida Console", monospace' : 'bold 54px "Courier New", Courier, monospace'; t.fillText(CP437[code] || '?', W * S / 2, H * S / 2 + (H === 8 ? 0 : 3));
       const d = t.getImageData(0, 0, c.width, c.height).data;
-      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { let a = 0; for (let j = 0; j < S; j++) for (let i = 0; i < S; i++) a += d[((y * S + j) * c.width + x * S + i) * 4 + 3]; if (a / (S * S) > 92) set(x, y); }
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { let a = 0; for (let j = 0; j < S; j++) for (let i = 0; i < S; i++) a += d[((y * S + j) * c.width + x * S + i) * 4 + 3]; if (a / (S * S) > (H === 8 ? 70 : 92)) set(x, y); }
     }
     return (this.glyphs[key] = m);
   }
