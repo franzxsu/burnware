@@ -6189,6 +6189,68 @@ box:
 LINE (px * S, py * S)-(px * S + S - 1, py * S + S - 1), pc, BF
 RETURN
 `,
+  'BREAKOUT.BAS': `' BREAKOUT.BAS - Left and Right arrows move the bat. Esc quits.
+SCREEN 13
+RANDOMIZE TIMER
+DIM b(13, 6)
+start:
+CLS
+FOR r = 1 TO 6
+  FOR c = 1 TO 13
+    b(c, r) = 1
+    LINE ((c - 1) * 24 + 5, r * 8 + 16)-((c - 1) * 24 + 26, r * 8 + 21), 38 + r * 2, BF
+  NEXT c
+NEXT r
+remain = 78: lives = 3: score = 0
+newball:
+px = 140: bx = 160: by = 140: vx = 1.8 * SGN(RND - .5): vy = -2.6
+LINE (0, 184)-(319, 199), 0, BF
+DO
+  k$ = INKEY$
+  IF k$ = CHR$(0) + "K" THEN px = px - 14
+  IF k$ = CHR$(0) + "M" THEN px = px + 14
+  IF k$ = CHR$(27) THEN SCREEN 0: END
+  IF px < 0 THEN px = 0
+  IF px > 280 THEN px = 280
+  LINE (0, 186)-(319, 189), 0, BF: LINE (px, 186)-(px + 39, 189), 15, BF
+  LINE (bx - 1, by - 1)-(bx + 1, by + 1), 0, BF
+  bx = bx + vx: by = by + vy
+  IF bx < 2 THEN bx = 2: vx = -vx
+  IF bx > 317 THEN bx = 317: vx = -vx
+  IF by < 12 THEN by = 12: vy = -vy
+  ' the bat: where the ball lands on it decides which way it goes
+  IF vy > 0 AND by >= 184 AND by <= 190 AND bx >= px - 2 AND bx <= px + 41 THEN
+    vy = -ABS(vy): vx = (bx - (px + 20)) / 8: SOUND 300, .5
+  END IF
+  IF by > 199 THEN
+    lives = lives - 1: SOUND 90, 6
+    IF lives = 0 THEN GOTO over
+    GOTO newball
+  END IF
+  c = INT((bx - 4) / 24) + 1: r = INT((by - 16) / 8)
+  IF r >= 1 AND r <= 6 AND c >= 1 AND c <= 13 THEN
+    IF b(c, r) = 1 THEN
+      b(c, r) = 0: vy = -vy: score = score + (7 - r) * 10: remain = remain - 1
+      LINE ((c - 1) * 24 + 5, r * 8 + 16)-((c - 1) * 24 + 26, r * 8 + 21), 0, BF
+      SOUND 500 + (7 - r) * 90, .4
+      IF remain = 0 THEN GOTO won
+    END IF
+  END IF
+  LINE (bx - 1, by - 1)-(bx + 1, by + 1), 14, BF
+  COLOR 7: LOCATE 1, 1: PRINT "Score"; score; "   Balls"; lives; " ";
+  WAIT &H3DA, 8
+LOOP
+won:
+COLOR 10: LOCATE 12, 14: PRINT "YOU CLEARED IT!": PLAY "T180 O4 L8 C E G > C4"
+GOTO again
+over:
+COLOR 12: LOCATE 12, 15: PRINT "GAME  OVER"
+again:
+COLOR 7: LOCATE 14, 11: PRINT "Again? (Y/N)"
+DO: k$ = UCASE$(INKEY$): LOOP UNTIL k$ = "Y" OR k$ = "N" OR k$ = CHR$(27)
+IF k$ = "Y" THEN GOTO start
+SCREEN 0
+`,
 };
 /* found on a floppy disk with STATION 7 written on it in marker */
 const BASIC_LUZ = {
@@ -6285,6 +6347,7 @@ then press F5 (or Run > Start) to run it.
   PLASMA.BAS    the demoscene plasma effect
   CUBE.BAS      a spinning 3D wireframe cube
   MAZE.BAS      digs a maze, then solves it
+  BREAKOUT.BAS  bat, ball, bricks
 
 The LUZ folder was on a floppy disk with "STATION 7" written on it.
 
