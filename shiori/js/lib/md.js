@@ -7,17 +7,19 @@ export const API = () => (settings.get('proxy') || '/api').replace(/\/$/, '');
 const mem = new Map();   // url -> { t, data }
 const ALL_RATINGS = ['safe', 'suggestive', 'erotica', 'pornographic'];
 
-/* ---- the queue: at most 3 at once, and a gap between starts ---- */
-let active = 0, lastStart = 0; const waiting = [];
+/* ---- the queue: at most 3 at once, and a gap between starts. Background lookups
+   (suggestions) wait in their own line, one at a time, behind anything you tapped. ---- */
+let active = 0, lowActive = 0, lastStart = 0; const waiting = [], later = [];
 function pump() {
-  while (active < 3 && waiting.length) {
+  while (active < 3 && (waiting.length || (later.length && !lowActive))) {
     const gap = 230 - (Date.now() - lastStart);
     if (gap > 0) { setTimeout(pump, gap); return; }
-    const job = waiting.shift(); active++; lastStart = Date.now();
-    job().finally(() => { active--; pump(); });
+    const low = !waiting.length, job = low ? later.shift() : waiting.shift();
+    active++; if (low) lowActive++; lastStart = Date.now();
+    job().finally(() => { active--; if (low) lowActive--; pump(); });
   }
 }
-const queued = (fn) => new Promise((res, rej) => { waiting.push(() => fn().then(res, rej)); pump(); });
+const queued = (fn, low = false) => new Promise((res, rej) => { (low ? later : waiting).push(() => fn().then(res, rej)); pump(); });
 
 export function qs(params) {
   const out = [];
@@ -32,12 +34,12 @@ export function qs(params) {
 export class MDError extends Error { constructor(msg, status) { super(msg); this.status = status; } }
 
 /* get('/manga', {...}, { ttl: seconds to reuse, soft: params to drop if MangaDex says 400 }) */
-export async function get(path, params = {}, { ttl = 300, soft = [] } = {}) {
+export async function get(path, params = {}, { ttl = 300, soft = [], low = false } = {}) {
   const q = qs(params), target = path + (q ? '?' + q : ''), url = `${API()}/md?u=${encodeURIComponent(target)}`;
   const hit = mem.get(url); if (hit && Date.now() - hit.t < ttl * 1000) return hit.data;
   let res, tries = 0;
   for (;;) {
-    try { res = await queued(() => fetch(url, { headers: { Accept: 'application/json' } })); }
+    try { res = await queued(() => fetch(url, { headers: { Accept: 'application/json' } }), low); }
     catch (e) { if (hit) return hit.data; throw new MDError(navigator.onLine ? 'Could not reach MangaDex. Try again in a moment.' : 'You are offline.', 0); }
     if (res.status === 429 && tries++ < 2) { await new Promise(r => setTimeout(r, 1500 * tries)); continue; }
     break;
@@ -45,7 +47,7 @@ export async function get(path, params = {}, { ttl = 300, soft = [] } = {}) {
   /* the service worker answers this way when there is no internet and nothing saved */
   if (res.headers.get('x-offline')) { if (hit) return hit.data; throw new MDError('You are offline.', 0); }
   let data = null; try { data = await res.json(); } catch (e) { /* not json */ }
-  if (res.status === 400 && soft.length) { const p = { ...params }; soft.forEach(k => delete p[k]); return get(path, p, { ttl }); }
+  if (res.status === 400 && soft.length) { const p = { ...params }; soft.forEach(k => delete p[k]); return get(path, p, { ttl, low }); }
   if (!res.ok || !data || data.result === 'error') {
     if (hit) return hit.data;
     const detail = data && data.errors && data.errors[0] && (data.errors[0].detail || data.errors[0].title);
@@ -134,6 +136,9 @@ export const MD = {
     return map;
   },
   manga: async (id) => mapManga((await get(`/manga/${id}`, { 'includes[]': ['cover_art', 'author', 'artist'] }, { ttl: 600 })).data),
+  /* for suggestions: quiet lookups in the background line */
+  lookup: async (title, limit = 5) => list(await get('/manga', withLangFilter(base({ title, limit, order: { relevance: 'desc' }, 'excludedTags[]': blocked() })), { soft: SOFT, ttl: 86400, low: true })).items,
+  alike: async (tagIds, limit = 24) => list(await get('/manga', withLangFilter(base({ 'includedTags[]': tagIds, 'excludedTags[]': blocked(), order: { followedCount: 'desc' }, limit })), { soft: SOFT, ttl: 3600, low: true })).items,
   random: async () => mapManga((await get('/manga/random', { 'includes[]': ['cover_art'], 'contentRating[]': ratings() }, { ttl: 0 })).data),
   async stats(ids) {
     if (!ids.length) return {};
