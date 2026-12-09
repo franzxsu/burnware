@@ -7,6 +7,19 @@ export const stats = {
   page: () => bump(r => { r.pages++; }),
   time: (ms) => bump(r => { r.ms += ms; }),
   chapter: (m) => bump(r => { r.chapters++; r.titles[m.id] = (r.titles[m.id] || 0) + 1; for (const t of (m.tags || []).map(t => t.name || t)) r.tags[t] = (r.tags[t] || 0) + 1; }),
+  /* one calendar year, for Wrapped: totals, genres, titles, chapters per month, the longest run of days, the biggest day */
+  async year(y) {
+    const rows = (await db.all('stats')).filter(r => r.d.startsWith(y + '-')).sort((a, b) => a.d.localeCompare(b.d));
+    const Y = { y, pages: 0, chapters: 0, ms: 0, tags: {}, titles: {}, months: Array(12).fill(0), days: 0, best: 0, top: null };
+    let run = 0, prev = null;
+    for (const r of rows) {
+      Y.pages += r.pages; Y.chapters += r.chapters; Y.ms += r.ms; Y.months[+r.d.slice(5, 7) - 1] += r.chapters;
+      for (const k in r.tags) Y.tags[k] = (Y.tags[k] || 0) + r.tags[k]; for (const k in r.titles) Y.titles[k] = (Y.titles[k] || 0) + r.titles[k];
+      if (r.pages > 0) { Y.days++; const t = Date.parse(r.d); run = prev != null && Math.round((t - prev) / 864e5) === 1 ? run + 1 : 1; Y.best = Math.max(Y.best, run); prev = t; }
+      if (!Y.top || r.pages > Y.top.pages) Y.top = r;
+    }
+    return Y;
+  },
   async summary() {
     const rows = (await db.all('stats')).sort((a, b) => a.d.localeCompare(b.d));
     const tot = { pages: 0, chapters: 0, ms: 0, tags: {}, titles: {} };

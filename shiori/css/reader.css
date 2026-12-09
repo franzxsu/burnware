@@ -104,3 +104,8 @@
 .chsep b { color: #fff; font-size: 16px; } .chsep span { font-size: 12.5px; color: #999; }
 .reader[data-bg="white"] .chsep { color: #555; border-color: rgba(0,0,0,.08); background: rgba(0,0,0,.03); } .reader[data-bg="white"] .chsep b { color: #111; }
 .endcard .rd-spin { display: block; width: 26px; height: 26px; margin: 0 auto 10px; border-radius: 50%; border: 3px solid rgba(255,255,255,.15); border-top-color: var(--acc); animation: spin .8s linear infinite; }
+
+/* other groups' versions of a chapter */
+.ch .vers { flex: none; min-width: 34px; height: 26px; padding: 0 8px; border-radius: 13px; background: var(--bg3); color: var(--fg2); font-size: 12px; font-weight: 700; }
+.ch .vers.on { background: var(--tint); color: var(--acc); }
+.ch.alt { padding-left: 34px; background: color-mix(in srgb, var(--bg2) 60%, transparent); } .ch.alt b { font-size: 13.5px; font-weight: 600; }

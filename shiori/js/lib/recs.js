@@ -3,7 +3,7 @@
    for a day, and every lookup waits in the background line so it never slows
    down what you tap. */
 import { MD } from './md.js';
-import { kv, library, history, cache, settings } from './store.js';
+import { kv, library, history, cache, settings, db, bus } from './store.js';
 
 const DAY = 864e5, WEEK = 7 * DAY;
 const norm = (s) => String(s || '').toLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}]+/gu, '');
@@ -86,3 +86,6 @@ export async function seeds() {
 }
 /* titles you already know: your library and your reading history */
 export async function known() { return new Set([...(await library.list()).map(x => x.id), ...(await history.list()).map(x => x.mangaId)]); }
+/* the lists depend on your languages, content and hidden tags: start fresh when those change */
+export async function forget() { const all = await db.all('kv'); await Promise.all(all.filter(r => r.k.startsWith('recs:')).map(r => db.del('kv', r.k))); }
+bus.on('settings', (k) => { if (['blockedTags', 'langs', 'ratings', 'hideNoChapters', '*'].includes(k)) forget().catch(() => {}); });
