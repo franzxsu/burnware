@@ -80,7 +80,7 @@ export const closeTopSheet = () => { const s = openSheets[openSheets.length - 1]
 
 /* an action menu: [{ label, icon, run, danger, hidden }] */
 export function menu(title, items) {
-  const s = sheet({ title, body: h('div.menu', items.filter(i => i && !i.hidden).map(i => h('button.menu-item' + (i.danger ? '.danger' : ''), { type: 'button', html: (i.icon ? icon(i.icon) : '') + `<span>${esc(i.label)}</span>` + (i.hint ? `<small>${esc(i.hint)}</small>` : ''), on: { click: () => { s.close(); haptic(); i.run(); } } }))) });
+  const s = sheet({ title, body: h('div.menu', items.filter(i => i && !i.hidden).map(i => h('button.menu-item' + (i.danger ? '.danger' : ''), { type: 'button', html: (i.icon ? icon(i.icon) : '') + `<span>${esc(i.label)}${i.hint ? `<small>${esc(i.hint)}</small>` : ''}</span>`, on: { click: () => { s.close(); haptic(); i.run(); } } }))) });
   return s;
 }
 export function ask(title, msg, ok = 'OK', danger = false) {

@@ -91,14 +91,19 @@ async function covers(m) {
   catch (e) { body.replaceChildren(errorBox(e)); }
 }
 function downloadMenu(m, chs, prog, downloaded) {
-  const asc = ascending(chs.filter(c => !c.ext)), unread = asc.filter(c => !(prog.get(c.id) || {}).read && !downloaded.has(c.id));
-  const go = (list) => { if (!list.length) return toast('Nothing to download'); dl.add(list, m); toast(`Downloading ${list.length} chapter${list.length === 1 ? '' : 's'} · see More → Downloads`); };
+  /* chapters already waiting or downloading are skipped; ones that failed are tried again */
+  const busy = (c) => { const st = dl.state.get(c.id); return st && st.status !== 'error'; };
+  const asc = ascending(chs.filter(c => !c.ext)), unread = asc.filter(c => !(prog.get(c.id) || {}).read && !downloaded.has(c.id) && !busy(c));
+  const left = dl.pending(m.id);
+  const go = (list) => { const n = dl.add(list, m); if (!n) return toast('Nothing to download'); toast(`Downloading ${n} chapter${n === 1 ? '' : 's'} · see More → Downloads`); };
   menu('Download', [
     { icon: 'download', label: 'Next chapter', run: () => go(unread.slice(0, 1)) },
     { icon: 'download', label: 'Next 5 unread', run: () => go(unread.slice(0, 5)) },
     { icon: 'download', label: 'Next 10 unread', run: () => go(unread.slice(0, 10)) },
     { icon: 'download', label: `All unread (${unread.length})`, run: () => go(unread) },
-    { icon: 'trash', label: `Delete downloaded (${downloaded.size})`, danger: true, hidden: !downloaded.size, run: async () => { for (const cid of downloaded) await dl.remove(cid); downloaded.clear(); toast('Deleted'); } },
+    { icon: 'x', label: `Stop downloading (${left} left)`, hint: 'Chapters already saved stay saved', hidden: !left, run: () => { dl.stop(m.id); toast('Stopped downloading'); } },
+    { icon: 'trash', label: 'Delete all downloads', hint: `${downloaded.size} saved` + (left ? ` · also stops the ${left} still downloading` : ''), danger: true, hidden: !downloaded.size && !left,
+      run: async () => { dl.stop(m.id); for (const d of await dl.forManga(m.id)) await dl.remove(d.id); downloaded.clear(); toast('Deleted all downloads for this manga'); } },
   ]);
 }
 async function share(m) {

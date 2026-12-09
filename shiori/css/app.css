@@ -170,7 +170,7 @@ h3.mini { font-size: 13px; font-weight: 700; letter-spacing: .05em; text-transfo
 .sheet-body { overflow-y: auto; padding: 4px 20px 20px; overscroll-behavior: contain; }
 .menu { margin: 0 -8px; display: flex; flex-direction: column; }
 .menu-item { display: flex; align-items: center; gap: 14px; padding: 13px 12px; border-radius: 12px; text-align: left; font-size: 15.5px; }
-.menu-item span { flex: 1; } .menu-item small { color: var(--fg3); font-size: 12px; }
+.menu-item span { flex: 1; } .menu-item small { display: block; margin-top: 2px; color: var(--fg3); font-size: 12.5px; }
 .menu-item:active { background: var(--bg3); } .menu-item .ic { color: var(--fg2); } .menu-item.danger, .menu-item.danger .ic { color: #e5484d; }
 .ask p { color: var(--fg2); }
 .toast { position: fixed; z-index: 200; left: 50%; bottom: calc(var(--tabh) + var(--sb) + 14px); transform: translate(-50%, 20px); max-width: calc(100vw - 32px); padding: 11px 16px; border-radius: 14px; background: #2a2c34; color: #fff; font-size: 14px; display: flex; gap: 14px; align-items: center; box-shadow: var(--shadow); opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; }

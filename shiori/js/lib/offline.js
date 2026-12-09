@@ -6,22 +6,46 @@ import { db, bus, settings } from './store.js';
 
 const CACHE = 'shiori-pages';
 const key = (chId, i) => `${location.origin}/shiori-offline/${chId}/${i}`;
-const queue = []; let running = null;
+const queue = [];              // chapter ids waiting their turn
+let running = null, current = null;
+/* throw away the pages saved so far for a chapter that will not finish */
+async function purge(id, n) { if (!n || !('caches' in window)) return; const cache = await caches.open(CACHE); for (let i = 0; i < n; i++) await cache.delete(key(id, i)); }
+
 export const dl = {
-  state: new Map(),   // chapterId -> { done, total, status: 'queued'|'saving'|'error' }
+  /* chapterId -> { c, m, done, total, status: 'queued' | 'saving' | 'error', error } */
+  state: new Map(),
   async has(id) { return !!(await db.get('downloads', id)); },
   forManga: (mangaId) => db.by('downloads', 'manga', mangaId),
   all: () => db.all('downloads'),
+  /* how many chapters are still waiting or downloading (for one manga, or all) */
+  pending: (mangaId) => [...dl.state.values()].filter(st => !mangaId || st.m.id === mangaId).length,
+  /* queue chapters; one that failed before is tried again. Returns how many were queued. */
   add(chapters, manga) {
+    let n = 0;
     for (const c of chapters) {
-      if (c.ext || dl.state.has(c.id)) continue;
-      dl.state.set(c.id, { done: 0, total: c.pages || 0, status: 'queued' });
-      queue.push({ c, m: manga });
+      const old = dl.state.get(c.id);
+      if (c.ext || (old && old.status !== 'error')) continue;
+      dl.state.set(c.id, { c, m: manga, done: 0, total: c.pages || 0, status: 'queued' });
+      queue.push(c.id); n++;
     }
-    bus.emit('downloads'); run();
+    bus.emit('downloads'); run(); return n;
   },
-  cancel(id) { const i = queue.findIndex(j => j.c.id === id); if (i >= 0) queue.splice(i, 1); dl.state.delete(id); bus.emit('downloads'); },
+  /* stop one chapter: take it out of the line, or stop it mid-download
+     (the download loop notices and throws away what it saved) */
+  cancel(id) {
+    const st = dl.state.get(id); if (!st) return;
+    const i = queue.indexOf(id); if (i >= 0) queue.splice(i, 1);
+    dl.state.delete(id);
+    if (st !== current) purge(id, st.done);
+    bus.emit('downloads');
+  },
+  /* stop everything still downloading for one manga, or for every manga. Returns how many. */
+  stop(mangaId) {
+    const ids = [...dl.state].filter(([, st]) => !mangaId || st.m.id === mangaId).map(([id]) => id);
+    ids.forEach(id => dl.cancel(id)); return ids.length;
+  },
   async remove(id) {
+    if (dl.state.has(id)) dl.cancel(id);
     const rec = await db.get('downloads', id);
     if ('caches' in window) { const cache = await caches.open(CACHE); const n = rec ? rec.count : 200; for (let i = 0; i < n; i++) await cache.delete(key(id, i)); }
     await db.del('downloads', id); bus.emit('downloads');
@@ -35,34 +59,42 @@ export const dl = {
   },
   async usage() { try { return await navigator.storage.estimate(); } catch (e) { return null; } },
 };
+
 async function run() {
   if (running) return;
   running = (async () => {
     while (queue.length) {
-      const { c, m } = queue.shift(); const st = dl.state.get(c.id); if (!st) continue;
-      st.status = 'saving'; bus.emit('downloads');
+      const id = queue.shift(), st = dl.state.get(id); if (!st) continue;
+      const { c, m } = st, live = () => dl.state.get(id) === st;   // false once it is cancelled
+      current = st; st.status = 'saving'; bus.emit('downloads');
+      let saved = 0;
       try {
         const cache = await caches.open(CACHE);
         let at = await MD.atHome(c.id), saver = settings.get('dataSaver'), files = saver ? at.saver : at.data, bytes = 0;
         st.total = files.length;
         for (let i = 0; i < files.length; i++) {
-          if (!dl.state.has(c.id)) throw new Error('cancelled');
+          if (!live()) throw new Error('cancelled');
           let r = null;
           for (let t = 0; t < 3 && !(r && r.ok); t++) {
             try { r = await fetch(pageUrl(at, files[i], saver)); } catch (e) { r = null; }
             if (!(r && r.ok) && t === 0) { at = await MD.atHome(c.id, true); files = saver ? at.saver : at.data; }
           }
+          if (!live()) throw new Error('cancelled');
           if (!(r && r.ok)) throw new Error('page ' + (i + 1) + ' would not download');
           const blob = await r.blob(); bytes += blob.size;
           await cache.put(key(c.id, i), new Response(blob, { headers: { 'content-type': blob.type || 'image/jpeg' } }));
-          st.done = i + 1; bus.emit('downloads');
+          saved = st.done = i + 1; bus.emit('downloads');
         }
+        if (!live()) throw new Error('cancelled');
         await db.put('downloads', { id: c.id, mangaId: m.id, title: m.title, cover: m.cover, label: chLabel(c), ch: c.ch, vol: c.vol, chTitle: c.title, groups: c.groups, lang: c.lang, count: files.length, bytes, at: Date.now(), saver });
-        dl.state.delete(c.id);
+        /* cancelled in the last moment, while it was being saved: undo that too */
+        if (!live()) { await db.del('downloads', c.id); throw new Error('cancelled'); }
+        dl.state.delete(id);
       } catch (e) {
-        if (e.message !== 'cancelled') { st.status = 'error'; st.error = e.message; } else dl.state.delete(c.id);
+        if (!live()) await purge(id, saved);
+        else { st.status = 'error'; st.error = e.message; }
       }
-      bus.emit('downloads');
+      current = null; bus.emit('downloads');
     }
     running = null;
   })();
