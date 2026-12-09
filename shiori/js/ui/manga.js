@@ -9,6 +9,7 @@ import { resumePoint, unreadCount, ascending } from '../lib/order.js';
 import { nav } from '../lib/nav.js';
 import { topbar, action, rail, errorBox, skeleton, section } from './parts.js';
 import { chapterList } from './chapters.js';
+import { similar } from '../lib/recs.js';
 
 const STATUS = { ongoing: 'Ongoing', completed: 'Completed', hiatus: 'On hiatus', cancelled: 'Cancelled' };
 const REL = { sequel: 'Sequel', prequel: 'Prequel', side_story: 'Side story', spin_off: 'Spin-off', main_story: 'Main story', adapted_from: 'Adapted from', alternate_story: 'Alternate story', doujinshi: 'Doujinshi', colored: 'Coloured', monochrome: 'Black & white', shared_universe: 'Same universe', same_franchise: 'Same franchise', based_on: 'Based on', preserialization: 'Pre-serialisation', serialization: 'Serialisation', alternate_version: 'Other version' };
@@ -67,12 +68,20 @@ export async function render(ctx) {
   const alts = m.alts.length ? h('details.alts', h('summary', `Other titles (${m.alts.length})`), h('p', m.alts.join(' · '))) : null;
   const dlBtn = btn('btn ghost', icon('download', 18) + '<span>Download</span>', () => downloadMenu(m, chs, prog, downloaded));
   const actions = h('div.mactions', readBtn, h('div.mrow', libBtn, dlBtn, alBtn, btn('icon-btn', icon('share'), () => share(m), { 'aria-label': 'Share' })));
-  const related = h('div');
+  const related = h('div'), also = h('div');
   const list = chapterList({ m, chs, prog, downloaded, onChange: paintRead });
-  root.replaceChildren(bar, head, offline ? h('p.banner', { html: icon('offline', 16) + 'Offline: showing what was saved on this phone.' }) : '', actions, h('div.pad', desc, descBtn, alts, tags, links), related, list);
+  root.replaceChildren(bar, head, offline ? h('p.banner', { html: icon('offline', 16) + 'Offline: showing what was saved on this phone.' }) : '', actions, h('div.pad', desc, descBtn, alts, tags, links), related, list, also);
   if (m.related.length && !offline) {
     MD.byIds(m.related.map(r => r.id)).then(map => { const items = m.related.map(r => { const x = map.get(r.id); return x ? { ...x, _rel: r.rel } : null; }).filter(Boolean); if (items.length) related.replaceChildren(section('Related', null, rail(items, (x) => ({ sub: REL[x._rel] || x._rel })), 'link')); }).catch(() => {});
   }
+  /* "You might also like", under the chapters: AniList readers' picks and same-genre titles */
+  if (!offline) setTimeout(async () => {
+    try {
+      const ids = await similar(m, { exclude: new Set((await library.list()).map(x => x.id)), max: 14 });
+      const map = ids.length >= 3 ? await MD.byIds(ids) : new Map(), items = ids.map(x => map.get(x)).filter(Boolean);
+      if (items.length >= 3 && root.isConnected) also.replaceChildren(section('You might also like', `#/list/similar/${m.id}?name=${encodeURIComponent(m.title)}`, rail(items), 'sparkle'));
+    } catch (e) { /* a bonus: stay quiet */ }
+  }, 600);
   const offs = [bus.on('progress', async (mid) => { if (mid !== id) return; const p = await progress.forManga(id); p.forEach((v, k) => prog.set(k, v)); paintRead(); list.repaint(); }), list._off];
   ctx.restore();
   return () => offs.forEach(f => f && f());

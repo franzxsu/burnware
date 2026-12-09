@@ -2,6 +2,7 @@
 import { h, icon, esc, btn, toast, haptic } from '../lib/dom.js';
 import { MD, chLabel } from '../lib/md.js';
 import { history, settings, bus } from '../lib/store.js';
+import { similar, seeds, known, mangaFor } from '../lib/recs.js';
 import { coverUrl, cover } from '../lib/img.js';
 import { updates } from '../lib/update.js';
 import { nav } from '../lib/nav.js';
@@ -13,10 +14,10 @@ export async function render(ctx) {
   const { root } = ctx;
   const bar = topbar({ title: 'Shiori', large: true, actions: [action('dice', 'Random manga', randomManga), action('search', 'Search', () => nav.go('/search'))] });
   const hero = h('div.hero', h('div.hero-track', h('div.hero-slide.sk')));
-  const cont = h('div'), news = h('div'), latest = h('div'), pop = h('div'), top = h('div'), fresh = h('div');
+  const cont = h('div'), news = h('div'), latest = h('div'), because = h('div'), pop = h('div'), top = h('div'), fresh = h('div');
   const genres = section('Genres', null, h('div.chips.wrap.gpad', GENRES.map(g => h('a.chip', { href: `#/search?genre=${encodeURIComponent(g)}`, text: g }))), 'tag');
   const off = h('div');
-  root.append(bar, off, hero, cont, news, latest, pop, genres, top, fresh, h('p.foot', { html: 'Manga and covers come from <a href="https://mangadex.org" target="_blank" rel="noopener">MangaDex</a>. Thank the scanlation groups credited on each chapter.' }));
+  root.append(bar, off, hero, cont, news, latest, because, pop, genres, top, fresh, h('p.foot', { html: 'Manga and covers come from <a href="https://mangadex.org" target="_blank" rel="noopener">MangaDex</a>. Thank the scanlation groups credited on each chapter.' }));
 
   /* continue reading, from your history */
   const showContinue = async () => {
@@ -35,7 +36,7 @@ export async function render(ctx) {
 
   /* everything below needs the internet. gen goes up when the screen switches between online and offline,
      so answers that arrive late do not land in the wrong state */
-  let heroTimer = null, gen = 0, onOnline = null;
+  let heroTimer = null, gen = 0, onOnline = null, retryT = null, tries = 0;
   const fill = async (el, title, href, ic, load, make) => {
     const g = gen; el.replaceChildren(section(title, href, skeleton(6, 'rail'), ic));
     try { const r = await load(); if (g === gen) el.replaceChildren(section(title, href, make(r), ic)); }
@@ -43,27 +44,52 @@ export async function render(ctx) {
   };
   const loadHero = () => {
     const g = gen; clearInterval(heroTimer); hero.replaceChildren(h('div.hero-track', h('div.hero-slide.sk')));
-    MD.popularNew().then(r => { if (g === gen && root.isConnected) heroTimer = showHero(hero, r.items); })
+    MD.popularNew().then(r => { tries = 0; if (g === gen && root.isConnected) heroTimer = showHero(hero, r.items); })
       .catch(e => { if (g !== gen) return; if (e && e.status === 0) return goOffline(); hero.replaceChildren(errorBox(e, loadHero)); });
   };
   const loadNet = () => {
-    gen++; off.replaceChildren(); hero.hidden = false; genres.hidden = false;
+    gen++; clearTimeout(retryT); off.replaceChildren(); hero.hidden = false; genres.hidden = false;
+    if (onOnline) { removeEventListener('online', onOnline); onOnline = null; }
     loadHero();
     fill(latest, 'Latest updates', '#/list/latest', 'zap', () => MD.latest(0, 40), (r) => h('div.rows', r.items.slice(0, 12).map(({ manga: m, chapter: c }) => row({ m, href: `#/manga/${m.id}`, line1: chLabel(c, true) + (c.title ? ' · ' + c.title : ''), line2: `${c.groups.map(g => g.name).join(', ') || 'No group'} · ${when(c.at)}` }))));
     fill(pop, 'Popular', '#/list/popular', 'flame', () => MD.popular(0, 18), (r) => rail(r.items));
     fill(top, 'Top rated', '#/list/top', 'trophy', () => MD.top(0, 18), (r) => rail(r.items));
     fill(fresh, 'Recently added', '#/list/new', 'sparkle', () => MD.fresh(0, 18), (r) => rail(r.items));
+    loadBecause();
   };
+  /* "Because you read X": suggestions from what you read, filled in when ready */
+  const becauseSec = (m, body) => h('section.sec', h('div.sec-head', h('h2.because', { html: icon('sparkle', 18) }, h('span', h('small', 'Because you read'), h('b', m.title))),
+    h('a.more', { href: `#/list/similar/${m.id}?name=${encodeURIComponent(m.title)}`, html: 'See all' + icon('chevR', 16) })), body);
+  async function loadBecause() {
+    const g = gen;
+    try {
+      const ids = await seeds(); if (!ids.length || g !== gen) return;
+      const skip = await known(), parts = ids.map(() => h('div'));
+      because.replaceChildren(...parts);
+      for (let k = 0; k < ids.length; k++) {
+        const m = await mangaFor(ids[k]).catch(() => null); if (g !== gen) return; if (!m) continue;
+        parts[k].replaceChildren(becauseSec(m, skeleton(6, 'rail')));
+        const recIds = await similar(m, { exclude: skip, max: 14 });
+        const map = recIds.length ? await MD.byIds(recIds) : new Map(), items = recIds.map(x => map.get(x)).filter(Boolean);
+        if (g !== gen) return;
+        if (items.length < 3) { parts[k].replaceChildren(); continue; }
+        items.forEach(x => skip.add(x.id));   // the second list does not repeat the first
+        parts[k].replaceChildren(becauseSec(m, rail(items)));
+      }
+    } catch (e) { if (g === gen) because.replaceChildren(); }
+  }
   /* offline (or the internet stopped answering): show what still works, and fill in the rest when you are back */
   function goOffline() {
-    gen++; clearInterval(heroTimer); hero.hidden = true; genres.hidden = true; [latest, pop, top, fresh].forEach(x => x.replaceChildren());
+    gen++; clearInterval(heroTimer); hero.hidden = true; genres.hidden = true; [latest, because, pop, top, fresh].forEach(x => x.replaceChildren());
     off.replaceChildren(h('div.offcard', h('span.offic', { html: icon('offline', 26) }), h('div', h('b', 'You are offline'), h('p', 'Your library, history and downloads still work. The rest comes back when you are online.')),
       h('div.row-btns', btn('btn primary sm', 'Try again', loadNet), h('a.btn.ghost.sm', { href: '#/downloads', text: 'Downloads' }), h('a.btn.ghost.sm', { href: '#/library', text: 'Library' }))));
     if (!onOnline) { onOnline = () => { removeEventListener('online', onOnline); onOnline = null; loadNet(); }; addEventListener('online', onOnline); }
+    /* the phone says it is online but nothing gets through (weak signal, or the connection just came back): try again by itself, waiting longer each time */
+    clearTimeout(retryT); if (navigator.onLine) retryT = setTimeout(() => { if (root.isConnected) loadNet(); }, Math.min(30000, 2000 * 2 ** tries++));
   }
   if (navigator.onLine) loadNet(); else goOffline();
   ctx.restore();
-  return () => { offs.forEach(f => f()); clearInterval(heroTimer); bar._off && bar._off(); if (onOnline) removeEventListener('online', onOnline); };
+  return () => { offs.forEach(f => f()); clearInterval(heroTimer); clearTimeout(retryT); bar._off && bar._off(); if (onOnline) removeEventListener('online', onOnline); };
 }
 
 /* the big swipeable banner of new, popular titles */

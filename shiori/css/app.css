@@ -61,6 +61,10 @@ body.reading .tabs { display: none; }
 .sec-head { display: flex; align-items: center; justify-content: space-between; padding: 0 16px 10px; gap: 10px; }
 .sec-head h2 { font-size: 19px; font-weight: 750; display: flex; align-items: center; gap: 8px; }
 .sec-head h2 .ic { color: var(--acc); }
+.sec-head h2 { min-width: 0; } .sec-head .ic { flex: none; }
+.because > span { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
+.because small { font-size: 12px; font-weight: 600; color: var(--fg3); }
+.because b { font-size: 18px; font-weight: 750; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .more { color: var(--fg2); font-size: 13.5px; display: flex; align-items: center; gap: 2px; white-space: nowrap; }
 .rail { display: flex; gap: 12px; overflow-x: auto; padding: 0 16px 4px; scroll-snap-type: x mandatory; scrollbar-width: none; scroll-padding: 0 16px; }
 .rail::-webkit-scrollbar { display: none; }
