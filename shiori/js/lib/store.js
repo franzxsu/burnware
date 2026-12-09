@@ -12,7 +12,7 @@ export const bus = {
 const DEFAULTS = {
   theme: 'dark', accent: '#f2542d', cols: 3, langs: ['en'], ratings: ['safe', 'suggestive'], hideNoChapters: true, blockedTags: [],
   mode: 'auto', fit: 'screen', bg: 'black', gap: true, dataSaver: false, crop: false, keepAwake: true, tapInvert: false, showPage: true, preload: 3, brightness: 100, autoScroll: 40, dbl: 'auto',
-  autoUpdate: true, updateHours: 6, markOnFinish: true, continuous: true, alToken: '', alClient: '', alUser: null, alSync: true, proxy: '/api', lastUpdate: 0, libSort: 'read', libView: 'grid', chapterSort: 'desc',
+  autoUpdate: true, updateHours: 6, markOnFinish: true, continuous: true, autoDl: 'off', autoDlWifi: true, oneRow: true, alToken: '', alClient: '', alUser: null, alSync: true, proxy: '/api', lastUpdate: 0, libSort: 'read', libView: 'grid', chapterSort: 'desc',
 };
 let S = {};
 try { S = JSON.parse(localStorage.getItem('shiori.settings') || '{}'); } catch (e) { S = {}; }

@@ -1,12 +1,13 @@
 /* Reading stats: totals, streak, the last 30 days, favourite genres, most read titles. */
-import { h, fmtNum, esc } from '../lib/dom.js';
+import { h, fmtNum, esc, icon } from '../lib/dom.js';
+import { wrappedYear } from './wrapped.js';
 import { stats } from '../lib/stats.js';
 import { library, history } from '../lib/store.js';
 import { topbar, empty } from './parts.js';
 
 export async function render(ctx) {
   const { root } = ctx, s = await stats.summary(), T = s.tot;
-  root.append(topbar({ title: 'Reading stats', back: '/more' }));
+  root.append(topbar({ title: 'Reading stats', back: '/more' }), h('a.wbanner', { href: '#/wrapped', html: `${icon('sparkle', 22)}<span><b>Your ${wrappedYear()} Wrapped</b><small>Your year in Shiori, ready to share</small></span>${icon('chevR', 18)}` }));
   if (!T.pages) { root.append(empty('chart', 'No reading yet', 'Read a chapter and your stats start here.')); return; }
   const hours = T.ms / 3.6e6;
   const tile = (n, l) => h('div.tile', h('b', n), h('span', l));

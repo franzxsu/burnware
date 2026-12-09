@@ -1,5 +1,6 @@
 /* Settings: how it looks, how the reader behaves, which languages, backups, AniList, credits. */
-import { h, icon, esc, btn, toggle, segmented, slider, ask, toast, fmtBytes, sheet } from '../lib/dom.js';
+import { h, icon, esc, btn, toggle, segmented, slider, ask, toast, fmtBytes, sheet, haptic } from '../lib/dom.js';
+import { MD } from '../lib/md.js';
 import { settings, db, bus } from '../lib/store.js';
 import { AL } from '../lib/track.js';
 import { dl } from '../lib/offline.js';
@@ -29,6 +30,20 @@ export async function render(ctx) {
       cid, h('div.row-btns', btn('btn ghost', 'Get token', () => { if (!cid.value.trim()) return toast('Paste your Client ID first'); settings.set('alClient', cid.value.trim()); window.open(AL.authUrl(cid.value.trim()), '_blank', 'noopener'); })),
       tok, h('div.row-btns', btn('btn primary', 'Connect', async () => { if (!tok.value.trim()) return toast('Paste the token first'); try { const v = await AL.connect(tok.value); toast('Connected as ' + v.name); paintAL(); } catch (e) { toast('AniList said: ' + e.message); } })));
   }
+  /* tags you never want to see: hidden from browsing, search and suggestions (not from your library) */
+  const hiddenHint = h('small'), paintHidden = () => { const n = (S('blockedTags') || []).length; hiddenHint.textContent = n ? `${n} hidden` : 'None. Tap to choose genres or themes you never want to see'; };
+  const hiddenRow = h('div.row.tap', { role: 'button', tabindex: 0, on: { click: hiddenTags } }, h('span.row-text', h('span', 'Hidden tags'), hiddenHint), h('span.chev', { html: icon('chevR', 18) }));
+  paintHidden();
+  async function hiddenTags() {
+    const body = h('div.tagpick', h('p.mini', 'Loading tags…'));
+    sheet({ title: 'Hidden tags', body, tall: true, onClose: paintHidden });
+    try {
+      const tags = await MD.tags(), hidden = new Set(S('blockedTags') || []);
+      const chip = (t) => { const b = h('button.chip', { type: 'button', text: t.name, class: hidden.has(t.id) ? 'ex' : '', on: { click: () => { hidden.has(t.id) ? hidden.delete(t.id) : hidden.add(t.id); b.classList.toggle('ex', hidden.has(t.id)); settings.set('blockedTags', [...hidden]); haptic(); } } }); return b; };
+      body.replaceChildren(h('p.hint', 'Tap a tag to hide every title that has it, everywhere you browse, search or get suggestions. Your library stays as it is. Tap again to show it.'),
+        ...[['genre', 'Genres'], ['theme', 'Themes'], ['format', 'Format'], ['content', 'Content']].map(([g, label]) => { const list = tags.filter(t => t.group === g); return list.length ? h('div.fgroup', h('h4', label), h('div.chips.wrap', list.map(chip))) : null; }));
+    } catch (e) { body.replaceChildren(h('p.mini', 'Could not load the tag list: ' + e.message)); }
+  }
   const store = h('small', '…'); dl.usage().then(e => { if (e && e.quota) store.textContent = `${fmtBytes(e.usage)} used of ${fmtBytes(e.quota)} available`; });
   root.append(topbar({ title: 'Settings', back: '/more' }),
     group('look', 'Look',
@@ -51,12 +66,16 @@ export async function render(ctx) {
     group('content', 'Languages and content',
       h('div.row.col', h('span.row-text', h('span', 'Chapter languages'), h('small', 'Only chapters in these show up')), langs),
       toggle('Hide titles with no chapters in your languages', S('hideNoChapters'), set('hideNoChapters')),
+      hiddenRow,
       h('div.row.col', h('span.row-text', h('span', 'Content shown'), h('small', 'Applies to browsing and search')), ratings),
       toggle('Data saver', S('dataSaver'), set('dataSaver'), 'Smaller, compressed pages: faster on mobile data')),
     group('library', 'Library and updates',
       toggle('Check for new chapters automatically', S('autoUpdate'), set('autoUpdate'), 'While Shiori is open, every few hours'),
       slider('Check every', 1, 24, 1, S('updateHours'), set('updateHours'), (v) => v + (v === 1 ? ' hour' : ' hours')),
-      toggle('Mark chapters read when finished', S('markOnFinish'), set('markOnFinish'))),
+      toggle('Mark chapters read when finished', S('markOnFinish'), set('markOnFinish')),
+      toggle('One row per chapter', S('oneRow') !== false, set('oneRow'), 'When several groups translated the same chapter, show one and keep the others behind a +2 button'),
+      choice('Download new chapters by itself', [['off', 'Off'], ['reading', 'Reading shelf'], ['all', 'Whole library']], 'autoDl'),
+      toggle('Only on Wi-Fi', S('autoDlWifi'), set('autoDlWifi'), 'Works on Android. iPhone does not tell apps if it is on Wi-Fi, so there it always downloads.')),
     group('tracking', 'AniList', al),
     group('data', 'Backup and storage',
       h('div.row', h('span.row-text', h('span', 'Storage'), store)),

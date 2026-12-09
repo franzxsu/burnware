@@ -17,10 +17,11 @@ import * as settingsV from './ui/settings.js';
 import * as statsV from './ui/stats.js';
 import * as manga from './ui/manga.js';
 import * as reader from './reader/reader.js';
+import * as wrapped from './ui/wrapped.js';
 
-const ROUTES = { '': home, search, library: libraryV, updates: updatesV, history: historyV, downloads, more, list, settings: settingsV, stats: statsV, manga, read: reader };
+const ROUTES = { '': home, search, library: libraryV, updates: updatesV, history: historyV, downloads, more, list, settings: settingsV, stats: statsV, manga, read: reader, wrapped };
 const TABS = [['/', 'home', 'Home', ''], ['/search', 'search', 'Search', 'search'], ['/library', 'library', 'Library', 'library'], ['/updates', 'bell', 'Updates', 'updates'], ['/more', 'dots', 'More', 'more']];
-const TAB_OF = { history: 'more', downloads: 'more', settings: 'more', stats: 'more', list: '', manga: null, read: null };
+const TAB_OF = { history: 'more', downloads: 'more', settings: 'more', stats: 'more', wrapped: 'more', list: '', manga: null, read: null };
 
 /* ---- looks ---- */
 const THEMES = { dark: ['#0e0f13', 'dark'], black: ['#000000', 'dark'], light: ['#f6f6f8', 'light'], sepia: ['#f3ead7', 'light'] };

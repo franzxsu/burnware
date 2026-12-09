@@ -1,5 +1,6 @@
 /* More: everything that isn't a main tab. */
 import { h, icon, esc, fmtNum } from '../lib/dom.js';
+import { wrappedYear } from './wrapped.js';
 import { stats } from '../lib/stats.js';
 import { library, db, settings } from '../lib/store.js';
 import { randomManga } from './home.js';
@@ -16,6 +17,7 @@ export async function render(ctx) {
     h('div.mlist',
       item('#/history', 'clock', 'History', 'Pick up where you left off'),
       item('#/downloads', 'download', 'Downloads', dls ? `${dls} chapters on this phone` : 'Read without signal'),
+      item('#/wrapped', 'sparkle', `Your ${wrappedYear()} Wrapped`, 'Your year in Shiori, ready to share'),
       item('#/stats', 'chart', 'Reading stats', `${fmtNum(s.tot.pages)} pages · ${Math.round(s.tot.ms / 3.6e6 * 10) / 10} hours`),
       item(null, 'dice', 'Random manga', 'Feeling lucky', randomManga)),
     h('div.mlist',
