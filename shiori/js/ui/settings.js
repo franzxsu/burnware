@@ -41,6 +41,7 @@ export async function render(ctx) {
       choice('Fit pages', [['width', 'Width'], ['height', 'Height'], ['screen', 'Screen']], 'fit'),
       choice('Two pages side by side', [['auto', 'In landscape'], ['never', 'Never']], 'dbl'),
       choice('Background', [['black', 'Black'], ['gray', 'Grey'], ['white', 'White']], 'bg'),
+      toggle('Non-stop chapters (webtoon mode)', S('continuous') !== false, set('continuous'), 'The next chapter keeps going below the one you are reading'),
       toggle('Gap between pages (webtoon mode)', S('gap'), set('gap')),
       toggle('Trim white borders', S('crop'), set('crop'), 'Cuts plain margins off scanned pages'),
       toggle('Keep the screen on while reading', S('keepAwake'), set('keepAwake')),
