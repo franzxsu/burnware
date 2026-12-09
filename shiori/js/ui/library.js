@@ -1,46 +1,122 @@
-/* Library: your shelves, unread counts, sorting, and checking for new chapters. */
-import { h, icon, esc, btn, menu, toast, haptic } from '../lib/dom.js';
+/* Library: your shelves, unread counts, what is saved for offline, sorting,
+   selecting several titles at once, and checking for new chapters. */
+import { h, icon, esc, btn, menu, toast, haptic, ask } from '../lib/dom.js';
 import { library, history as hist, SHELVES, settings, bus, db } from '../lib/store.js';
 import { updates } from '../lib/update.js';
+import { dl } from '../lib/offline.js';
 import { nav } from '../lib/nav.js';
-import { topbar, action, card, empty, row } from './parts.js';
+import { topbar, action, card, empty, row, dlPill } from './parts.js';
+import { downloadMenu } from './dlmenu.js';
 
 const SORTS = [['read', 'Last read'], ['added', 'Recently added'], ['unread', 'Most unread'], ['title', 'Title A–Z'], ['updated', 'Last updated']];
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 export async function render(ctx) {
   const { root } = ctx;
-  let shelf = ctx.query.shelf || 'reading', q = '', onlyUnread = false, onlyDl = false;
+  let shelf = ctx.query.shelf || 'reading', q = '', onlyUnread = false, onlyDl = false, selecting = false, items = [], shown = [];
+  const sel = new Set(), holders = new Map();   // holders: title id -> where its download pill sits
   const refresh = action('refresh', 'Check for new chapters', () => check(true));
-  const bar = topbar({ title: 'Library', large: true, actions: [action('search', 'Find in library', () => { find.hidden = !find.hidden; if (!find.hidden) find.querySelector('input').focus(); }), refresh, action('sliders', 'Sort and view', options)] });
+  const bar = topbar({ title: 'Library', large: true, actions: [action('search', 'Find in library', () => { find.hidden = !find.hidden; if (!find.hidden) find.querySelector('input').focus(); }), refresh,
+    action('checks', 'Select titles', () => (selecting ? done() : startSelect())), action('sliders', 'Sort and view', options)] });
   const find = h('label.search-box.inline', { hidden: true, html: icon('search', 18) }, h('input', { type: 'search', placeholder: 'Filter your library', on: { input: (e) => { q = e.target.value.toLowerCase(); paint(); } } }));
-  const tabs = h('div.chips.tabs'), body = h('div.libbody');
-  root.append(bar, h('div.pad-x', find), tabs, body);
+  const tabs = h('div.chips.shelves'), body = h('div.libbody'), selbar = h('div.selbar');   // (not .tabs: that is the bottom bar's class)
+  root.append(bar, h('div.pad-x', find), tabs, body, selbar);
   const spin = (on) => refresh.classList.toggle('spin', !!on);
   spin(updates.running());
 
   async function paint() {
-    const [items, hl, dls] = await Promise.all([library.list(), hist.list(), db.all('downloads')]);
-    const lastRead = new Map(hl.map(x => [x.mangaId, x.at])), dlCount = new Map(); dls.forEach(d => dlCount.set(d.mangaId, (dlCount.get(d.mangaId) || 0) + 1));
+    const [all, hl, info] = await Promise.all([library.list(), hist.list(), dl.info()]);
+    items = all;
+    const lastRead = new Map(hl.map(x => [x.mangaId, x.at])), has = (id) => { const x = info.get(id); return !!(x && (x.saved || x.left)); };
     const counts = {}; items.forEach(i => counts[i.shelf] = (counts[i.shelf] || 0) + 1);
-    tabs.replaceChildren(...[{ id: 'all', label: 'All' }, ...SHELVES].map(s => h('button.chip' + (shelf === s.id ? '.on' : ''), { type: 'button', on: { click: () => { shelf = s.id; haptic(); history.replaceState(history.state, '', '#/library?shelf=' + s.id); paint(); } } }, s.label, h('small', ' ' + (s.id === 'all' ? items.length : counts[s.id] || 0)))));
-    let list = items.filter(i => (shelf === 'all' || i.shelf === shelf) && (!q || i.title.toLowerCase().includes(q)) && (!onlyUnread || i.unread > 0) && (!onlyDl || dlCount.get(i.id)));
+    const nDl = items.filter(i => has(i.id)).length;
+    tabs.replaceChildren(
+      /* saved for offline: its own switch, first in the row so it is one tap away */
+      nDl || onlyDl ? h('button.chip.dlchip' + (onlyDl ? '.on' : ''), { type: 'button', html: icon('download', 14), on: { click: () => { onlyDl = !onlyDl; haptic(); paint(); } } }, 'Downloaded', h('small', ' ' + nDl)) : '',
+      ...[{ id: 'all', label: 'All' }, ...SHELVES].map(s => h('button.chip' + (shelf === s.id ? '.on' : ''), { type: 'button', on: { click: () => { shelf = s.id; haptic(); history.replaceState(history.state, '', '#/library?shelf=' + s.id); paint(); } } }, s.label, h('small', ' ' + (s.id === 'all' ? items.length : counts[s.id] || 0)))),
+      );
+    shown = items.filter(i => (shelf === 'all' || i.shelf === shelf) && (!q || i.title.toLowerCase().includes(q)) && (!onlyUnread || i.unread > 0) && (!onlyDl || has(i.id)));
     const sort = settings.get('libSort');
-    list.sort(sort === 'title' ? (a, b) => a.title.localeCompare(b.title) : sort === 'added' ? (a, b) => b.addedAt - a.addedAt : sort === 'unread' ? (a, b) => (b.unread || 0) - (a.unread || 0) : sort === 'updated' ? (a, b) => (b.checkedAt || 0) - (a.checkedAt || 0) : (a, b) => (lastRead.get(b.id) || b.addedAt) - (lastRead.get(a.id) || a.addedAt));
-    if (!items.length) { body.replaceChildren(empty('library', 'Your library is empty', 'Tap “Add to library” on any manga to keep it here and get told about new chapters.', btn('btn primary', icon('search', 18) + 'Find something to read', () => nav.go('/search')))); return; }
-    if (!list.length) { body.replaceChildren(empty('folder', 'Nothing here', q ? 'No titles match that filter.' : 'This shelf is empty.')); return; }
-    const opts = (m) => ({ badge: m.unread || null, dl: !!dlCount.get(m.id), sub: '' });
-    if (settings.get('libView') === 'list') body.replaceChildren(h('div.rows', list.map(m => { const r = row({ m, href: `#/manga/${m.id}`, line1: m.authors || '', line2: [m.unread ? `${m.unread} unread` : 'Up to date', dlCount.get(m.id) ? `${dlCount.get(m.id)} downloaded` : ''].filter(Boolean).join(' · ') }); hold(r, m); return r; })));
-    else body.replaceChildren(h('div.grid', list.map(m => { const c = card(m, opts(m)); hold(c, m); return c; })));
+    shown.sort(sort === 'title' ? (a, b) => a.title.localeCompare(b.title) : sort === 'added' ? (a, b) => b.addedAt - a.addedAt : sort === 'unread' ? (a, b) => (b.unread || 0) - (a.unread || 0) : sort === 'updated' ? (a, b) => (b.checkedAt || 0) - (a.checkedAt || 0) : (a, b) => (lastRead.get(b.id) || b.addedAt) - (lastRead.get(a.id) || a.addedAt));
+    holders.clear();
+    paintSel();
+    if (!items.length) { body.replaceChildren(empty('library', 'Your library is empty', 'Tap “Add to library” on any manga (or the bookmark while reading) to keep it here and get told about new chapters.', btn('btn primary', icon('search', 18) + 'Find something to read', () => nav.go('/search')))); return; }
+    if (!shown.length) { body.replaceChildren(empty('folder', 'Nothing here', q ? 'No titles match that filter.' : onlyDl ? 'Nothing on this shelf is downloaded.' : 'This shelf is empty.')); return; }
+    body.classList.toggle('selecting', selecting);
+    if (settings.get('libView') === 'list') body.replaceChildren(h('div.rows', shown.map(m => {
+      const x = info.get(m.id), r = row({ m, href: `#/manga/${m.id}`, line1: m.authors || '', line2: m.unread ? `${m.unread} unread` : 'Up to date', trail: dlPill(x) });
+      holders.set(m.id, r); wire(r, m); return r;
+    })));
+    else body.replaceChildren(h('div.grid', shown.map(m => { const c = card(m, { badge: m.unread || null, dl: info.get(m.id) }); holders.set(m.id, c.querySelector('.card-img')); wire(c, m); return c; })));
   }
-  function hold(el, m) {
+  /* downloads move along page by page: update just the pills, a few times a second at most */
+  let pillT = null;
+  const pillsSoon = () => { if (!pillT) pillT = setTimeout(async () => {
+    pillT = null; if (!root.isConnected) return;
+    const info = await dl.info();
+    for (const [id, el] of holders) { const old = el.querySelector(':scope > .dlpill'), p = dlPill(info.get(id)); if (old) old.remove(); if (p) el.append(p); }
+    const chip = tabs.querySelector('.dlchip small'); if (chip) chip.textContent = ' ' + items.filter(i => { const x = info.get(i.id); return x && (x.saved || x.left); }).length;
+    if (!tabs.querySelector('.dlchip') && [...info.values()].some(x => x.saved || x.left)) paint();
+  }, 300); };
+
+  /* tap opens, long-press shows the menu; while selecting, tap picks */
+  function wire(el, m) {
+    const mark = () => { el.classList.toggle('sel', sel.has(m.id)); };
+    if (selecting) { el.classList.add('pick'); mark(); }
     let t = null, fired = false;
-    el.addEventListener('pointerdown', () => { fired = false; t = setTimeout(() => { fired = true; haptic(15); itemMenu(m); }, 480); });
+    el.addEventListener('pointerdown', () => { fired = false; t = setTimeout(() => { fired = true; haptic(15); if (selecting) toggle(m.id, mark); else itemMenu(m); }, 480); });
     ['pointerup', 'pointercancel', 'pointerleave'].forEach(e => el.addEventListener(e, () => clearTimeout(t)));
     el.addEventListener('pointermove', (e) => { if (Math.abs(e.movementX) + Math.abs(e.movementY) > 6) clearTimeout(t); });
-    el.addEventListener('click', (e) => { if (fired) { e.preventDefault(); } });
-    el.addEventListener('contextmenu', (e) => { e.preventDefault(); if (!fired) itemMenu(m); });
+    el.addEventListener('click', (e) => { if (fired) { e.preventDefault(); return; } if (selecting) { e.preventDefault(); toggle(m.id, mark); } });
+    el.addEventListener('contextmenu', (e) => { e.preventDefault(); if (!fired && !selecting) itemMenu(m); });
   }
-  function itemMenu(m) {
+  function toggle(id, mark) { sel.has(id) ? sel.delete(id) : sel.add(id); haptic(); mark(); paintSel(); }
+
+  /* ---- selecting several titles ---- */
+  function startSelect(id) { selecting = true; sel.clear(); if (id) sel.add(id); paint(); }
+  function done() { selecting = false; sel.clear(); paint(); }
+  function paintSel() {
+    selbar.classList.toggle('on', selecting);
+    if (!selecting) { selbar.replaceChildren(); return; }
+    selbar.replaceChildren(h('span', sel.size ? `${sel.size} selected` : 'Tap titles to select'),
+      btn('btn ghost sm', sel.size === shown.length && shown.length ? 'None' : 'All', () => { if (sel.size === shown.length) sel.clear(); else shown.forEach(m => sel.add(m.id)); paint(); }),
+      btn('icon-btn', icon('download'), () => sel.size ? bulkMenu() : toast('Select some titles first'), { 'aria-label': 'Download' }),
+      btn('icon-btn', icon('trash'), () => sel.size ? bulkDelete() : toast('Select some titles first'), { 'aria-label': 'Delete downloads' }),
+      btn('icon-btn', icon('folder'), () => sel.size ? moveMenu() : toast('Select some titles first'), { 'aria-label': 'Move to shelf' }),
+      btn('icon-btn', icon('x'), done, { 'aria-label': 'Done' }));
+  }
+  function bulkMenu() {
+    menu(`Download ${plural(sel.size, 'title')}`, [
+      { icon: 'download', label: 'Next 5 chapters of each', run: () => bulk(5) },
+      { icon: 'download', label: 'Next 10 chapters of each', run: () => bulk(10) },
+      { icon: 'download', label: 'Everything after your last read chapter', hint: 'Can be a lot of chapters', run: () => bulk(0) },
+    ]);
+  }
+  async function bulk(n) {
+    const list = items.filter(m => sel.has(m.id)); done();
+    toast(`Finding chapters for ${plural(list.length, 'title')}…`);
+    let added = 0, titles = 0, failed = 0;
+    for (const m of list) { try { const { list: chs } = await dl.plan(m, n); const k = dl.add(chs, m); added += k; if (k) titles++; } catch (e) { failed++; } }
+    toast(added ? `Downloading ${plural(added, 'chapter')} from ${plural(titles, 'title')}` + (failed ? ` · ${failed} could not be checked` : '') : failed ? 'Could not reach MangaDex. Try again when you are online.' : 'Nothing left to download for those');
+  }
+  async function bulkDelete() {
+    const ids = [...sel], info = await dl.info();
+    const saved = ids.reduce((a, id) => a + ((info.get(id) || {}).saved || 0), 0), left = ids.reduce((a, id) => a + ((info.get(id) || {}).left || 0), 0);
+    if (!saved && !left) return toast('Nothing downloaded for those');
+    if (!(await ask('Delete downloads?', [saved ? `${plural(saved, 'saved chapter')} from ${plural(ids.length, 'title')} will be removed from this phone.` : '', left ? `${left} still downloading will stop.` : ''].filter(Boolean).join(' '), 'Delete', true))) return;
+    for (const id of ids) { dl.stop(id); for (const d of await dl.forManga(id)) await dl.remove(d.id); }
+    toast('Deleted their downloads'); done();
+  }
+  function moveMenu() {
+    const ids = [...sel];
+    menu(`Move ${plural(ids.length, 'title')} to`, SHELVES.map(s => ({ icon: 'folder', label: s.label, run: async () => { for (const id of ids) await library.patch(id, { shelf: s.id }); toast(`Moved to ${s.label}`); done(); } })));
+  }
+
+  /* ---- one title's menu (long-press) ---- */
+  async function itemMenu(m) {
+    const x = (await dl.info()).get(m.id);
     menu(m.title, [{ icon: 'book', label: 'Open', run: () => nav.go('/manga/' + m.id) },
+      { icon: 'download', label: 'Download…', hint: x && x.left ? `${x.left} downloading` : x && x.saved ? `${x.saved} chapter${x.saved === 1 ? '' : 's'} saved` : 'Save chapters to read offline', run: () => downloadMenu(m) },
+      { icon: 'checks', label: 'Select', hint: 'Pick several titles to download, delete or move', run: () => startSelect(m.id) },
       ...SHELVES.filter(s => s.id !== m.shelf).map(s => ({ icon: 'folder', label: 'Move to ' + s.label, run: async () => { await library.patch(m.id, { shelf: s.id }); toast('Moved to ' + s.label); } })),
       { icon: 'trash', label: 'Remove from library', danger: true, run: async () => { const old = await library.get(m.id); await library.remove(m.id); toast('Removed', { label: 'Undo', run: () => db.put('library', old).then(() => bus.emit('library')) }); } }]);
   }
@@ -48,7 +124,7 @@ export async function render(ctx) {
     menu('Sort and view', [...SORTS.map(([v, l]) => ({ icon: settings.get('libSort') === v ? 'check' : 'sort', label: l, run: () => { settings.set('libSort', v); paint(); } })),
       { icon: settings.get('libView') === 'list' ? 'grid' : 'list', label: settings.get('libView') === 'list' ? 'Show as covers' : 'Show as a list', run: () => { settings.set('libView', settings.get('libView') === 'list' ? 'grid' : 'list'); paint(); } },
       { icon: onlyUnread ? 'check' : 'eye', label: 'Only titles with unread chapters', run: () => { onlyUnread = !onlyUnread; paint(); } },
-      { icon: onlyDl ? 'check' : 'download', label: 'Only titles with downloads', run: () => { onlyDl = !onlyDl; paint(); } }]);
+      { icon: onlyDl ? 'check' : 'download', label: 'Only downloaded titles', run: () => { onlyDl = !onlyDl; paint(); } }]);
   }
   async function check(manual) {
     if (updates.running()) return;
@@ -57,8 +133,8 @@ export async function render(ctx) {
     catch (e) { toast(e.message); }
     spin(false); paint();
   }
-  const offs = [bus.on('library', paint), bus.on('checking', spin), bus.on('downloads', paint)];
+  const offs = [bus.on('library', paint), bus.on('checking', spin), bus.on('downloads', pillsSoon)];
   await paint(); ctx.restore();
-  return () => { offs.forEach(f => f()); bar._off && bar._off(); };
+  return () => { offs.forEach(f => f()); clearTimeout(pillT); bar._off && bar._off(); };
 }
 void esc;

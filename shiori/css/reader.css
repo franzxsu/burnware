@@ -109,3 +109,6 @@
 .ch .vers { flex: none; min-width: 34px; height: 26px; padding: 0 8px; border-radius: 13px; background: var(--bg3); color: var(--fg2); font-size: 12px; font-weight: 700; }
 .ch .vers.on { background: var(--tint); color: var(--acc); }
 .ch.alt { padding-left: 34px; background: color-mix(in srgb, var(--bg2) 60%, transparent); } .ch.alt b { font-size: 13.5px; font-weight: 600; }
+
+/* reader bookmark: filled when the title is in your library */
+.rd-top .libmark.on { color: var(--acc); } .rd-top .libmark.on .ic path { fill: currentColor; }

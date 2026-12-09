@@ -16,9 +16,18 @@ export function topbar({ title = '', back = false, actions = [], sub = '', large
 export const action = (name, label, run, extra = {}) => btn('icon-btn', icon(name), run, { 'aria-label': label, title: label, ...extra });
 
 /* a cover card that opens the manga */
-export function card(m, { badge = null, sub = '', size = 256, progress = null, dl = false } = {}) {
+/* the download state of a title, on its cover: green "12 saved", "3 left" while downloading, red if it failed.
+   x = { saved, left, err } from dl.info() */
+export function dlPill(x) {
+  if (!x || (!x.saved && !x.left && !x.err)) return null;
+  if (x.left) return h('span.dlpill.busy', { title: `${x.left} chapter${x.left === 1 ? '' : 's'} downloading`, html: icon('download', 12) + `<b>${x.left}</b><span class="w">&nbsp;left</span>` });
+  if (x.err && !x.saved) return h('span.dlpill.err', { title: 'Download failed: see More → Downloads', html: icon('x', 12) + '<span>Failed</span>' });
+  return h('span.dlpill.ok', { title: `${x.saved} chapter${x.saved === 1 ? '' : 's'} saved on this phone`, html: icon('check', 12) + `<b>${x.saved}</b><span class="w">&nbsp;saved</span>` });
+}
+/* dl: the title's download state ({ saved, left, err }), shown as a pill on the cover */
+export function card(m, { badge = null, sub = '', size = 256, progress = null, dl = null } = {}) {
   return h('a.card', { href: `#/manga/${m.id}`, 'aria-label': m.title },
-    h('div.card-img', cover(m, size), badge != null && badge !== 0 ? h('span.badge', String(badge)) : null, dl ? h('span.badge.dl', { html: icon('download', 12) }) : null, progress != null ? h('i.prog', { style: { width: Math.round(progress * 100) + '%' } }) : null),
+    h('div.card-img', cover(m, size), badge != null && badge !== 0 ? h('span.badge', String(badge)) : null, dl ? dlPill(dl) : null, progress != null ? h('i.prog', { style: { width: Math.round(progress * 100) + '%' } }) : null),
     h('div.card-title', m.title), sub ? h('div.card-sub', sub) : null);
 }
 export const grid = (items, opts) => h('div.grid', items.map(m => card(m, typeof opts === 'function' ? opts(m) : opts)));

@@ -2,14 +2,14 @@
    saves your place, marks chapters read, and moves on to the next one.
    Webtoon mode reads non-stop: the next chapter is added below as you near the
    end, and the bars, progress and address follow the chapter you are in. */
-import { h, icon, esc, btn, toast, haptic } from '../lib/dom.js';
+import { h, icon, esc, btn, toast, haptic, menu } from '../lib/dom.js';
 import { MD, chLabel } from '../lib/md.js';
 import { pageUrl } from '../lib/img.js';
-import { settings, progress, history, library, cache, db, bus } from '../lib/store.js';
+import { settings, progress, history, library, cache, db, bus, SHELVES } from '../lib/store.js';
 import { dl } from '../lib/offline.js';
 import { stats } from '../lib/stats.js';
 import { AL } from '../lib/track.js';
-import { neighbors } from '../lib/order.js';
+import { neighbors, unreadCount } from '../lib/order.js';
 import { nav } from '../lib/nav.js';
 import { ScrollMode } from './scroll.js';
 import { PagedMode } from './paged.js';
@@ -80,8 +80,26 @@ export async function render(ctx) {
 
   /* ---- the bars ---- */
   const sub = h('span'), label = h('div.rd-label', h('b', R.m.title), sub);
-  const top = h('div.rd-top', btn('icon-btn', icon('back'), () => nav.back('/manga/' + R.m.id), { 'aria-label': 'Close reader' }), label,
+  /* bookmark: save this title to your library (Reading shelf) without leaving the chapter */
+  const libBtn = btn('icon-btn.libmark', icon('bookmark'), () => saveToLibrary(), { 'aria-label': 'Save to library' });
+  const top = h('div.rd-top', btn('icon-btn', icon('back'), () => nav.back('/manga/' + R.m.id), { 'aria-label': 'Close reader' }), label, libBtn,
     btn('icon-btn', icon('list'), () => chapterSheet(R), { 'aria-label': 'Chapters' }), btn('icon-btn', icon('sliders'), () => readerSettings(R), { 'aria-label': 'Reader settings' }));
+  const shelfName = (id) => (SHELVES.find(s => s.id === id) || SHELVES[0]).label;
+  const paintLib = async () => { const e = await library.get(R.m.id); libBtn.classList.toggle('on', !!e); libBtn.setAttribute('aria-label', e ? 'In your library: ' + shelfName(e.shelf) : 'Save to library'); };
+  const addTo = async (shelf) => { await library.add(R.m, shelf); await library.patch(R.m.id, { unread: unreadCount(R.chs, R.prog), latest: R.m.latest }); };
+  async function saveToLibrary() {
+    haptic();
+    if (await library.get(R.m.id)) return shelfMenu();
+    await addTo('reading'); paintLib();
+    toast('Saved to your library: Reading', { label: 'Change', run: shelfMenu });
+  }
+  async function shelfMenu() {
+    const e = await library.get(R.m.id);
+    menu(e ? 'In your library: ' + shelfName(e.shelf) : 'Save to library', [...SHELVES.map(s => ({ icon: e && e.shelf === s.id ? 'check' : 'folder', label: s.label,
+      run: async () => { if (e) await library.patch(R.m.id, { shelf: s.id }); else await addTo(s.id); paintLib(); toast('In ' + s.label); } })),
+      { icon: 'trash', label: 'Remove from library', danger: true, hidden: !e, run: async () => { await library.remove(R.m.id); paintLib(); toast('Removed from library', { label: 'Undo', run: async () => { await db.put('library', e); bus.emit('library', e.id); paintLib(); } }); } }]);
+  }
+  paintLib();
   const range = h('input.range', { type: 'range', min: 1, max: 1, value: 1, 'aria-label': 'Page' });
   const pnum = h('span.rd-num'), pill = h('div.rd-pill');
   const autoBtn = btn('icon-btn', icon('play'), () => toggleAuto(), { 'aria-label': 'Auto-scroll' });
