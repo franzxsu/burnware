@@ -58,6 +58,15 @@ export const dl = {
     return out;
   },
   async usage() { try { return await navigator.storage.estimate(); } catch (e) { return null; } },
+  /* pages left behind when the app was closed in the middle of a download: nothing points at them, so delete them */
+  async sweep() {
+    if (!('caches' in window)) return 0;
+    const cache = await caches.open(CACHE), byId = new Map();
+    for (const req of await cache.keys()) { const id = new URL(req.url).pathname.split('/')[2]; if (!byId.has(id)) byId.set(id, []); byId.get(id).push(req); }
+    let n = 0;
+    for (const [id, reqs] of byId) { if (dl.state.has(id) || (await db.get('downloads', id))) continue; for (const r of reqs) { await cache.delete(r); n++; } }
+    return n;
+  },
 };
 
 async function run() {

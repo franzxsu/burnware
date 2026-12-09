@@ -4,6 +4,7 @@ import { nav, parse } from './lib/nav.js';
 import { settings, bus } from './lib/store.js';
 import { updates, badge } from './lib/update.js';
 import { maybeNudge } from './install.js';
+import { dl } from './lib/offline.js';
 import * as home from './ui/home.js';
 import * as search from './ui/search.js';
 import * as libraryV from './ui/library.js';
@@ -74,4 +75,5 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   }).catch(() => {});
 }
 try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) { /* fine */ }
+setTimeout(() => dl.sweep().catch(() => {}), 8000);   // tidy pages from downloads cut off last time
 maybeNudge();
