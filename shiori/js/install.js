@@ -11,7 +11,7 @@ export async function installHelp() {
   const steps = ios()
     ? [['share', 'Open the Share menu', 'Safari on iOS 26: tap ⋯ (three dots) next to the address bar, then Share. Older iPhones: tap the Share button (a square with an arrow) at the bottom. Chrome on iPhone: Share is at the top right.'], ['plus', 'Choose “Add to Home Screen”', 'Scroll the list down if you do not see it.'], ['check', 'Keep “Open as Web App” on, then tap Add', 'Shiori gets its own icon and opens without the browser bars, like an app.']]
     : [['dots', 'Open the browser menu', 'The ⋮ at the top right in Chrome.'], ['plus', 'Tap “Install app” or “Add to Home screen”', ''], ['check', 'Confirm', 'Shiori opens full screen with its own icon.']];
-  sheet({ title: 'Install Shiori', body: h('div.install', h('ol', steps.map(([ic, t, d]) => h('li', { html: icon(ic, 22) }, h('div', h('b', t), d ? h('p', d) : null)))), h('p.mini', 'Installed, it runs full screen, keeps your library and downloads, and can show a number on its icon for new chapters.')) });
+  sheet({ title: 'Install Shiori', body: h('div.install', h('ol', steps.map(([ic, t, d]) => h('li', { html: icon(ic, 22) }, h('div', h('b', t), d ? h('p', d) : null)))), h('p.mini', 'Installed, it opens full screen from its own icon, and keeps your library, progress and downloads on this phone.')) });
 }
 export function maybeNudge() {
   if (standalone()) return;
