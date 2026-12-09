@@ -5,11 +5,12 @@ import { library, progress, history, cache, SHELVES, settings, bus } from '../li
 import { coverUrl, cover } from '../lib/img.js';
 import { dl } from '../lib/offline.js';
 import { AL } from '../lib/track.js';
-import { resumePoint, unreadCount, ascending } from '../lib/order.js';
+import { resumePoint, unreadCount } from '../lib/order.js';
 import { nav } from '../lib/nav.js';
 import { topbar, action, rail, errorBox, skeleton, section } from './parts.js';
 import { chapterList } from './chapters.js';
 import { similar } from '../lib/recs.js';
+import { downloadMenu } from './dlmenu.js';
 
 const STATUS = { ongoing: 'Ongoing', completed: 'Completed', hiatus: 'On hiatus', cancelled: 'Cancelled' };
 const REL = { sequel: 'Sequel', prequel: 'Prequel', side_story: 'Side story', spin_off: 'Spin-off', main_story: 'Main story', adapted_from: 'Adapted from', alternate_story: 'Alternate story', doujinshi: 'Doujinshi', colored: 'Coloured', monochrome: 'Black & white', shared_universe: 'Same universe', same_franchise: 'Same franchise', based_on: 'Based on', preserialization: 'Pre-serialisation', serialization: 'Serialisation', alternate_version: 'Other version' };
@@ -66,7 +67,15 @@ export async function render(ctx) {
   const L = m.links || {}, linkDefs = [['al', 'AniList', (v) => `https://anilist.co/manga/${v}`], ['mal', 'MyAnimeList', (v) => `https://myanimelist.net/manga/${v}`], ['mu', 'MangaUpdates', (v) => /^\d+$/.test(v) ? `https://www.mangaupdates.com/series.html?id=${v}` : `https://www.mangaupdates.com/series/${v}`], ['raw', 'Official (raw)', (v) => v], ['engtl', 'Official (English)', (v) => v], ['amz', 'Amazon', (v) => v], ['bw', 'BookWalker', (v) => `https://bookwalker.jp/${v}`]];
   const links = h('div.chips.wrap.links', h('a.chip', { href: `https://mangadex.org/title/${m.id}`, target: '_blank', rel: 'noopener', html: icon('external', 14) + 'MangaDex' }), linkDefs.filter(([k]) => L[k]).map(([k, label, f]) => h('a.chip', { href: f(L[k]), target: '_blank', rel: 'noopener', html: icon('external', 14) + label })));
   const alts = m.alts.length ? h('details.alts', h('summary', `Other titles (${m.alts.length})`), h('p', m.alts.join(' · '))) : null;
-  const dlBtn = btn('btn ghost', icon('download', 18) + '<span>Download</span>', () => downloadMenu(m, chs, prog, downloaded));
+  const dlBtn = btn('btn ghost dlbtn', icon('download', 18) + '<span>Download</span>', () => downloadMenu(m, { chs, prog }));
+  /* the button says what is on the phone: "12 saved", or "3 left" while downloading */
+  const paintDl = async () => {
+    const x = (await dl.info()).get(m.id) || { saved: 0, left: 0, err: 0 };
+    dlBtn.classList.toggle('saved', !x.left && x.saved > 0); dlBtn.classList.toggle('busy', x.left > 0);
+    dlBtn.innerHTML = x.left ? icon('download', 18) + `<span>Downloading · ${x.left} left</span>` : x.saved ? icon('check', 18) + `<span>${x.saved} saved</span>` : icon('download', 18) + '<span>Download</span>';
+  };
+  let dlT = null; const dlSoon = () => { if (!dlT) dlT = setTimeout(() => { dlT = null; if (root.isConnected) paintDl(); }, 300); };
+  paintDl();
   const actions = h('div.mactions', readBtn, h('div.mrow', libBtn, dlBtn, alBtn, btn('icon-btn', icon('share'), () => share(m), { 'aria-label': 'Share' })));
   const related = h('div'), also = h('div');
   const list = chapterList({ m, chs, prog, downloaded, onChange: paintRead });
@@ -82,7 +91,7 @@ export async function render(ctx) {
       if (items.length >= 3 && root.isConnected) also.replaceChildren(section('You might also like', `#/list/similar/${m.id}?name=${encodeURIComponent(m.title)}`, rail(items), 'sparkle'));
     } catch (e) { /* a bonus: stay quiet */ }
   }, 600);
-  const offs = [bus.on('progress', async (mid) => { if (mid !== id) return; const p = await progress.forManga(id); p.forEach((v, k) => prog.set(k, v)); paintRead(); list.repaint(); }), list._off];
+  const offs = [bus.on('downloads', dlSoon), bus.on('progress', async (mid) => { if (mid !== id) return; const p = await progress.forManga(id); p.forEach((v, k) => prog.set(k, v)); paintRead(); list.repaint(); }), list._off];
   ctx.restore();
   return () => offs.forEach(f => f && f());
 }
@@ -98,22 +107,6 @@ async function covers(m) {
   sheet({ title: 'Covers', body, tall: true });
   try { const list = await MD.covers(m.id); body.replaceChildren(...list.map(c => h('a.cv', { href: coverUrl(m.id, c.file, 0), target: '_blank', rel: 'noopener' }, h('img', { src: coverUrl(m.id, c.file, 512), loading: 'lazy', alt: '' }), h('small', c.vol ? 'Vol. ' + c.vol : 'Cover')))); }
   catch (e) { body.replaceChildren(errorBox(e)); }
-}
-function downloadMenu(m, chs, prog, downloaded) {
-  /* chapters already waiting or downloading are skipped; ones that failed are tried again */
-  const busy = (c) => { const st = dl.state.get(c.id); return st && st.status !== 'error'; };
-  const asc = ascending(chs.filter(c => !c.ext)), unread = asc.filter(c => !(prog.get(c.id) || {}).read && !downloaded.has(c.id) && !busy(c));
-  const left = dl.pending(m.id);
-  const go = (list) => { const n = dl.add(list, m); if (!n) return toast('Nothing to download'); toast(`Downloading ${n} chapter${n === 1 ? '' : 's'} · see More → Downloads`); };
-  menu('Download', [
-    { icon: 'download', label: 'Next chapter', run: () => go(unread.slice(0, 1)) },
-    { icon: 'download', label: 'Next 5 unread', run: () => go(unread.slice(0, 5)) },
-    { icon: 'download', label: 'Next 10 unread', run: () => go(unread.slice(0, 10)) },
-    { icon: 'download', label: `All unread (${unread.length})`, run: () => go(unread) },
-    { icon: 'x', label: `Stop downloading (${left} left)`, hint: 'Chapters already saved stay saved', hidden: !left, run: () => { dl.stop(m.id); toast('Stopped downloading'); } },
-    { icon: 'trash', label: 'Delete all downloads', hint: `${downloaded.size} saved` + (left ? ` · also stops the ${left} still downloading` : ''), danger: true, hidden: !downloaded.size && !left,
-      run: async () => { dl.stop(m.id); for (const d of await dl.forManga(m.id)) await dl.remove(d.id); downloaded.clear(); toast('Deleted all downloads for this manga'); } },
-  ]);
 }
 async function share(m) {
   const url = location.href.split('#')[0] + '#/manga/' + m.id;

@@ -2,7 +2,8 @@
    time, so a chapter can be read on the jeepney with no signal. */
 import { MD, chLabel } from './md.js';
 import { pageUrl } from './img.js';
-import { db, bus, settings } from './store.js';
+import { db, bus, settings, progress } from './store.js';
+import { byNumber } from './order.js';
 
 const CACHE = 'shiori-pages';
 const key = (chId, i) => `${location.origin}/shiori-offline/${chId}/${i}`;
@@ -17,6 +18,24 @@ export const dl = {
   async has(id) { return !!(await db.get('downloads', id)); },
   forManga: (mangaId) => db.by('downloads', 'manga', mangaId),
   all: () => db.all('downloads'),
+  /* what to download next for a title: the chapters after the furthest one you finished, one per
+     chapter number (your usual group's version), skipping ones saved or on their way.
+     n = how many (0 = all). pre can carry the chapter list and progress if you have them. */
+  async plan(m, n = 0, pre = {}) {
+    const [chs, prog, saved] = await Promise.all([pre.chs || MD.feed(m.id), pre.prog || progress.forManga(m.id), dl.forManga(m.id)]);
+    const have = new Set(saved.map(d => d.id)), busy = (c) => { const st = dl.state.get(c.id); return st && st.status !== 'error'; };
+    const all = byNumber(chs.filter(c => !c.ext), prog);
+    let from = 0; all.forEach((g, i) => { if (g.read) from = i + 1; });
+    const todo = all.slice(from).filter(g => !g.all.some(c => have.has(c.id) || busy(c)));
+    return { list: (n ? todo.slice(0, n) : todo).map(g => g.rep), left: todo.length };
+  },
+  /* for each manga: chapters saved, waiting or downloading, and failed */
+  async info() {
+    const map = new Map(), get = (id) => { if (!map.has(id)) map.set(id, { saved: 0, left: 0, err: 0 }); return map.get(id); };
+    (await db.all('downloads')).forEach(d => get(d.mangaId).saved++);
+    for (const st of dl.state.values()) { const x = get(st.m.id); if (st.status === 'error') x.err++; else x.left++; }
+    return map;
+  },
   /* how many chapters are still waiting or downloading (for one manga, or all) */
   pending: (mangaId) => [...dl.state.values()].filter(st => !mangaId || st.m.id === mangaId).length,
   /* queue chapters; one that failed before is tried again. Returns how many were queued. */
