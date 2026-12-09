@@ -40,13 +40,14 @@ export function chapterList({ m, chs, prog, downloaded, onChange }) {
     return el;
   }
   function more(c) {
-    const p = prog.get(c.id) || {}, has = downloaded.has(c.id), asc = ascending(chs), before = asc.slice(0, asc.indexOf(c));
+    const p = prog.get(c.id) || {}, has = downloaded.has(c.id), st = dl.state.get(c.id), asc = ascending(chs), before = asc.slice(0, asc.indexOf(c));
     menu(chLabel(c), [
       { icon: 'book', label: 'Read', run: () => nav.go('/read/' + c.id), hidden: !!c.ext && !has },
       { icon: 'external', label: 'Open on publisher site', run: () => window.open(c.ext, '_blank', 'noopener'), hidden: !c.ext },
       { icon: p.read ? 'eyeOff' : 'check', label: p.read ? 'Mark as unread' : 'Mark as read', run: () => mark([c], !p.read) },
       { icon: 'checks', label: `Mark all before this as read (${before.length})`, run: () => mark(before, true), hidden: !before.length },
-      { icon: 'download', label: 'Download', run: () => { dl.add([c], m); toast('Downloading ' + chLabel(c, true)); }, hidden: has || !!c.ext },
+      { icon: 'download', label: st ? 'Try the download again' : 'Download', run: () => { dl.add([c], m); toast('Downloading ' + chLabel(c, true)); }, hidden: has || !!c.ext || (st && st.status !== 'error') },
+      { icon: 'x', label: st && st.status === 'error' ? 'Forget the failed download' : 'Cancel download', run: () => dl.cancel(c.id), hidden: !st },
       { icon: 'trash', label: 'Delete download', run: async () => { await dl.remove(c.id); downloaded.delete(c.id); paint(); }, hidden: !has, danger: true },
       { icon: 'globe', label: 'Open on MangaDex', run: () => window.open('https://mangadex.org/chapter/' + c.id, '_blank', 'noopener') },
     ]);
@@ -60,7 +61,7 @@ export function chapterList({ m, chs, prog, downloaded, onChange }) {
       btn('btn ghost sm', 'All', () => { visible().forEach(c => sel.add(c.id)); paint(); }),
       btn('icon-btn', icon('check'), () => { mark(chosen, true); selecting = false; sel.clear(); paint(); }, { 'aria-label': 'Mark read' }),
       btn('icon-btn', icon('eyeOff'), () => { mark(chosen, false); selecting = false; sel.clear(); paint(); }, { 'aria-label': 'Mark unread' }),
-      btn('icon-btn', icon('download'), () => { dl.add(chosen.filter(c => !downloaded.has(c.id)), m); toast(`Downloading ${chosen.length} chapter${chosen.length === 1 ? '' : 's'}`); selecting = false; sel.clear(); paint(); }, { 'aria-label': 'Download' }),
+      btn('icon-btn', icon('download'), () => { const n = dl.add(chosen.filter(c => !downloaded.has(c.id)), m); toast(n ? `Downloading ${n} chapter${n === 1 ? '' : 's'}` : 'Those are already saved or downloading'); selecting = false; sel.clear(); paint(); }, { 'aria-label': 'Download' }),
       btn('icon-btn', icon('x'), () => { selecting = false; sel.clear(); paint(); }, { 'aria-label': 'Cancel' }));
   }
   let shown = 0; const PAGE = 120;
@@ -72,7 +73,8 @@ export function chapterList({ m, chs, prog, downloaded, onChange }) {
     if (!v.length) list.append(h('p.mini.pad', chs.length ? 'No chapters match this filter.' : `No chapters in ${settings.get('langs').join(', ').toUpperCase()} yet. You can add languages in Settings.`));
   }
   const off = bus.on('downloads', async () => {
-    (await dl.forManga(m.id)).forEach(d => downloaded.add(d.id));
+    /* match what is really saved now: downloads finish, and get deleted */
+    const now = new Set((await dl.forManga(m.id)).map(d => d.id)); downloaded.clear(); now.forEach(id => downloaded.add(id));
     for (const c of chs) { const el = list.querySelector(`[data-id="${c.id}"]`); if (el) el.replaceWith(rowFor(c)); }
   });
   wrap.append(head, list, bar); paint();
