@@ -44,7 +44,7 @@ export async function render(ctx) {
         ...[['genre', 'Genres'], ['theme', 'Themes'], ['format', 'Format'], ['content', 'Content']].map(([g, label]) => { const list = tags.filter(t => t.group === g); return list.length ? h('div.fgroup', h('h4', label), h('div.chips.wrap', list.map(chip))) : null; }));
     } catch (e) { body.replaceChildren(h('p.mini', 'Could not load the tag list: ' + e.message)); }
   }
-  const store = h('small', '…'); dl.usage().then(e => { if (e && e.quota) store.textContent = `${fmtBytes(e.usage)} used of ${fmtBytes(e.quota)} available`; });
+  const store = h('small', '…'), verEl = h('p.mini', 'Version'); dl.usage().then(e => { if (e && e.quota) store.textContent = `${fmtBytes(e.usage)} used of ${fmtBytes(e.quota)} available`; });
   root.append(topbar({ title: 'Settings', back: '/more' }),
     group('look', 'Look',
       choice('Theme', [['dark', 'Dark', 'moon'], ['black', 'Black'], ['light', 'Light', 'sun'], ['sepia', 'Paper']], 'theme'),
@@ -85,7 +85,20 @@ export async function render(ctx) {
       h('div.about', h('p', { html: '<b>Shiori</b> 栞 means “bookmark”. A manga reader and tracker made for your phone.' }),
         h('p', { html: 'Manga, chapters and covers come from <a href="https://mangadex.org" target="_blank" rel="noopener">MangaDex</a> through its public API. Chapters are translated and uploaded by scanlation groups, credited on every chapter; support them and the official releases when you can.' }),
         h('p', 'Shiori has no accounts, no ads and no tracking. Nothing leaves your phone except requests for manga (and AniList, if you connect it).'),
-        h('p.mini', 'Version 1.0'))));
+        h('div.row-btns.wrap', btn('btn ghost', icon('refresh', 18) + 'Check for updates', checkUpdate)), verEl)));
+  /* the version is the number on the saved app files; checking asks the server for a newer Shiori and switches to it */
+  caches.keys().then(ks => { const v = ks.map(k => +((/^shiori-v(\d+)$/.exec(k) || [])[1] || 0)).sort((a, b) => b - a)[0]; verEl.textContent = v ? 'Version ' + v : 'Version 1'; }).catch(() => {});
+  async function checkUpdate() {
+    const reg = 'serviceWorker' in navigator && await navigator.serviceWorker.getRegistration();
+    if (!reg) return location.reload();
+    toast('Checking for a new version…');
+    try { await reg.update(); } catch (e) { return toast(navigator.onLine ? 'Could not check right now' : 'You are offline'); }
+    const w = reg.installing || reg.waiting;
+    if (!w) return toast('You have the latest version');
+    toast('Updating…');
+    const go = () => location.reload();
+    if (w.state === 'activated') go(); else w.addEventListener('statechange', () => { if (w.state === 'activated') go(); });
+  }
   if (query.s) setTimeout(() => { const el = document.getElementById('s-' + query.s); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 150);
   else ctx.restore();
 }

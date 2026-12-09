@@ -1,7 +1,7 @@
 /* Shiori's service worker: the app itself works offline, covers are kept,
    MangaDex answers are remembered (so pages you visited open without signal).
    Bump VERSION whenever any app file changes, so phones fetch the new copy. */
-const VERSION = 'shiori-v9';
+const VERSION = 'shiori-v10';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'css/app.css', 'css/reader.css', 'icons/icon-192.png', 'icons/apple-touch-icon.png',
   'js/app.js', 'js/install.js', 'js/lib/dom.js', 'js/lib/icons.js', 'js/lib/img.js', 'js/lib/md.js', 'js/lib/nav.js', 'js/lib/offline.js', 'js/lib/recs.js', 'js/lib/order.js', 'js/lib/stats.js', 'js/lib/store.js', 'js/lib/track.js', 'js/lib/update.js',
   'js/reader/paged.js', 'js/reader/pages.js', 'js/reader/reader.js', 'js/reader/rmenu.js', 'js/reader/scroll.js',
