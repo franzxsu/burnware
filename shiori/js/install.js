@@ -9,7 +9,7 @@ export const ios = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navig
 export async function installHelp() {
   if (deferred) { deferred.prompt(); const r = await deferred.userChoice.catch(() => null); deferred = null; if (r && r.outcome === 'accepted') return; }
   const steps = ios()
-    ? [['share', 'Tap the Share button', 'In Safari it is the square with an arrow, at the bottom (or top on iPad). In Chrome on iPhone, it is at the top right.'], ['plus', 'Choose “Add to Home Screen”', 'Scroll the list down if you do not see it.'], ['check', 'Tap Add', 'Shiori gets its own icon and opens full screen, like an app.']]
+    ? [['share', 'Open the Share menu', 'Safari on iOS 26: tap ⋯ (three dots) next to the address bar, then Share. Older iPhones: tap the Share button (a square with an arrow) at the bottom. Chrome on iPhone: Share is at the top right.'], ['plus', 'Choose “Add to Home Screen”', 'Scroll the list down if you do not see it.'], ['check', 'Keep “Open as Web App” on, then tap Add', 'Shiori gets its own icon and opens without the browser bars, like an app.']]
     : [['dots', 'Open the browser menu', 'The ⋮ at the top right in Chrome.'], ['plus', 'Tap “Install app” or “Add to Home screen”', ''], ['check', 'Confirm', 'Shiori opens full screen with its own icon.']];
   sheet({ title: 'Install Shiori', body: h('div.install', h('ol', steps.map(([ic, t, d]) => h('li', { html: icon(ic, 22) }, h('div', h('b', t), d ? h('p', d) : null)))), h('p.mini', 'Installed, it runs full screen, keeps your library and downloads, and can show a number on its icon for new chapters.')) });
 }
