@@ -83,7 +83,7 @@
 .reader[data-bg="white"] .endcard { color: #333; } .reader[data-bg="white"] .endcard b { color: #111; }
 
 /* webtoon */
-.scroll { overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y; overscroll-behavior: contain; }
+.scroll { overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y; overscroll-behavior: contain; overflow-anchor: none; }
 .scroll.zoomed { overflow-x: auto; }
 .strip { width: 100%; margin: 0 auto; }
 .scroll.narrow .strip { max-width: 820px; }
@@ -97,3 +97,10 @@
 .retry { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); padding: 12px 16px; border-radius: 14px; background: rgba(255,255,255,.12); color: #fff; font-size: 13.5px; font-weight: 600; z-index: 2; }
 .paged .zoom.fail { position: relative; }
 .rsettings { display: flex; flex-direction: column; } .rsettings .row { padding: 12px 0; }
+
+/* non-stop webtoon: the line between one chapter and the next */
+.chsep { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 26px 20px 22px; text-align: center; color: #bbb; border-top: 1px solid rgba(255,255,255,.08); border-bottom: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.03); }
+.chsep small { color: var(--acc); text-transform: uppercase; letter-spacing: .08em; font-size: 11px; font-weight: 700; }
+.chsep b { color: #fff; font-size: 16px; } .chsep span { font-size: 12.5px; color: #999; }
+.reader[data-bg="white"] .chsep { color: #555; border-color: rgba(0,0,0,.08); background: rgba(0,0,0,.03); } .reader[data-bg="white"] .chsep b { color: #111; }
+.endcard .rd-spin { display: block; width: 26px; height: 26px; margin: 0 auto 10px; border-radius: 50%; border: 3px solid rgba(255,255,255,.15); border-top-color: var(--acc); animation: spin .8s linear infinite; }

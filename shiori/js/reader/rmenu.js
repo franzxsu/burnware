@@ -22,6 +22,7 @@ export function readerSettings(R) {
     h('div.row.col', h('span.row-text', h('span', 'Background')), segmented([{ value: 'black', label: 'Black' }, { value: 'gray', label: 'Grey' }, { value: 'white', label: 'White' }], S('bg'), set('bg', (v) => { R.el.dataset.bg = v; }))),
     slider('Brightness', 30, 100, 5, S('brightness'), set('brightness', (v) => R.bright(v)), (v) => v + '%'),
     R.mode === 'vertical' ? slider('Auto-scroll speed', 10, 300, 10, S('autoScroll'), set('autoScroll', () => R.autoRestart()), (v) => v + ' px/s') : null,
+    R.mode === 'vertical' ? toggle('Non-stop: next chapter keeps going below', S('continuous') !== false, set('continuous', () => R.rebuild())) : null,
     R.mode === 'vertical' ? toggle('Gap between pages', S('gap'), set('gap', () => R.rebuild())) : toggle('Two pages side by side in landscape', S('dbl') !== 'never', (v) => { settings.set('dbl', v ? 'auto' : 'never'); R.rebuild(); }),
     R.mode !== 'vertical' ? toggle('Trim white borders', S('crop'), set('crop', () => R.rebuild())) : null,
     R.mode !== 'vertical' ? toggle('Swap tap sides', S('tapInvert'), set('tapInvert', () => R.rebuild())) : null,
