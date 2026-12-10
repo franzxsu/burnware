@@ -21,7 +21,7 @@ export const activity = {
   done(task) { pend['task:' + task] = Date.now(); soon(); return flush(); },
   flush,
   async today() { await flush(); const d = dayKey(); return (await db.get('stats', d)) || blank(d); },
-  /* streak: days in a row (ending today or yesterday) with at least a minute of study or anything practised */
+  /* streak: days in a row (ending today or yesterday) with at least a minute of study or anything practiced */
   async summary() {
     await flush();
     const rows = (await db.all('stats')).sort((a, b) => a.d.localeCompare(b.d));

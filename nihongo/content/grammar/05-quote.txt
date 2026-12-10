@@ -1,0 +1,84 @@
+# id: quote
+# title: What people say, and topics
+# jp: {伝聞|でんぶん}・{引用|いんよう}・{話題|わだい}
+# about: I heard, called, something like, that means, rather than, speaking of.
+
+== tte_hearsay | 〜って (I heard)
+mean: they say / I heard / (someone) said
+form: plain form + って
+form: 〜んだって (I heard that...)
+use: everyday
+explain: The casual way to pass on what someone said or what you heard. It replaces 〜と{言|い}っていた and 〜そうだ: {明日|あした}{休|やす}みだって (I heard tomorrow's a day off). 〜んだって is everywhere: {結婚|けっこん}するんだって！
+ex: {田中|たなか}さん、{来月|らいげつ}{結婚|けっこん}するんだ[[って]]。 | I heard Tanaka-san's getting married next month. | casual
+ex: {店長|てんちょう}が、{明日|あした}は{10時|じゅうじ}に{来|き}て[[って/ので/けど/から]]。 | The manager says to come in at 10 tomorrow. | casual
+ex: {天気予報|てんきよほう}で、{午後|ごご}から{雨|あめ}だ[[って]]{言|い}ってたよ。 | The weather forecast said it'll rain from the afternoon. | casual
+
+== toiu | 〜という
+mean: called / named ; (news, rumor) that says
+form: N + という + N
+form: plain form + という + N ({話|はなし}, うわさ, ニュース, {連絡|れんらく}…)
+use: everyday
+explain: (1) Names something the listener may not know: 「ハナソウ」というアプリ. (2) Gives the content of words like {話|はなし}, うわさ, ニュース and {連絡|れんらく}: {電車|でんしゃ}が{止|と}まっているという{連絡|れんらく}. In casual speech: って / っていう.
+ex: 「ハナソウ」[[という]]アプリで{日本語|にほんご}を{勉強|べんきょう}しています。 | I study Japanese with an app called Hanasou. | polite
+ex: {部長|ぶちょう}が{会社|かいしゃ}を{辞|や}める[[という/ための/ことの/ばかりの]]うわさを{聞|き}いた。 | I heard a rumor that the department manager is quitting. | casual
+ex: これ、なん[[ていう]]{料理|りょうり}？ | What's this dish called? | casual
+
+== toka | 〜とか
+mean: I heard (something like) / things like
+form: plain form + とか (hearsay)
+form: N + とか + N + とか (listing examples)
+use: everyday
+explain: (1) Unsure hearsay: {来週|らいしゅう}{雪|ゆき}が{降|ふ}るとか (I heard it might snow next week or something). (2) Listing examples loosely: {映画|えいが}とか{見|み}る？ Young people use とか a lot to sound less direct.
+ex: {部長|ぶちょう}、{今日|きょう}は{風邪|かぜ}で{休|やす}みだ[[とか]]。 | I heard the department manager's off sick today or something. | casual
+ex: {休|やす}みの{日|ひ}は、{映画|えいが}[[とか]]{見|み}てゆっくりしてる。 | On my days off, I relax and watch movies and stuff. | casual
+ex: {甘|あま}いもの[[とか]]、{好|す}き？ | Do you like sweets and things? | casual
+
+== toiukotoda | 〜ということだ・〜ってこと
+mean: I hear that ; so that means
+form: plain form + ということだ (casual: ってこと)
+use: both
+explain: (1) A formal way to report what you heard, like a news report: {会議|かいぎ}は{中止|ちゅうし}だということです. (2) Drawing a conclusion, "so that means...": つまり、{明日|あした}は{休|やす}みってこと？
+ex: {電車|でんしゃ}が{止|と}まっているので、{会議|かいぎ}は{中止|ちゅうし}だ[[ということです]]。 | I've heard the trains have stopped, so the meeting's been cancelled. | polite work
+ex: 「{明日|あした}は{午後|ごご}から{来|き}ていいよ。」「つまり、{午前中|ごぜんちゅう}は{休|やす}んでいい[[ってこと]]ですか。」 | "You can come in from the afternoon tomorrow." "So you mean I can take the morning off?" | polite
+ex: {返事|へんじ}がないのは、{忙|いそが}しい[[ということ/ふりをする/ようにする/ばかり]]だろう。 | No reply probably means they're busy. | casual
+
+== toiuyori | 〜というより
+mean: rather than (saying) A, it's more B
+form: plain form・N + というより(も)
+form: casual: っていうか
+use: everyday
+explain: A isn't wrong, but B describes it better: {寒|さむ}いというより{痛|いた}い (it's not so much cold as painful). っていうか is the casual version, and also a filler meaning "I mean..." or "actually...".
+ex: {寒|さむ}い[[というより]]、もう{痛|いた}い。 | It's not even cold anymore, it actually hurts. | casual
+ex: {彼|かれ}は{友|とも}だち[[というより/によって/について/ばかりで]]、{家族|かぞく}みたいな{存在|そんざい}だ。 | He's less a friend and more like family to me. | casual
+ex: {疲|つか}れた。[[っていうか]]、お{腹|なか}すいた。 | I'm tired. Actually, no, I'm hungry. | casual
+
+== toieba | 〜といえば・〜というと
+mean: speaking of / when you think of X
+form: N + といえば / というと / といったら
+form: そういえば (that reminds me)
+use: everyday
+explain: Picks up a topic and says what comes to mind: {日本|にほん}といえば{富士山|ふじさん}. In conversation, そういえば changes the topic: "oh, that reminds me...".
+ex: {夏|なつ}[[といえば]]、やっぱりかき{氷|ごおり}だよね。 | Nothing says summer like shaved ice, right? | casual
+ex: [[そういえば]]、{来週|らいしゅう}の{飲|の}み{会|かい}、{行|い}く？ | Oh, that reminds me, are you going to the drinking party next week? | casual
+ex: {京都|きょうと}[[というと/によって/として/にとって]]、お{寺|てら}のイメージがあります。 | When I think of Kyoto, I picture temples. | polite
+
+== toiunowa | 〜というのは・〜って (meaning)
+mean: X means / what X is
+form: N + というのは (formal) ・ N + って (casual)
+form: answer: 〜ということ / 〜という{意味|いみ}
+use: everyday
+explain: Asking or explaining what a word or a thing means: 「ドタキャン」ってどういう{意味|いみ}？ The answer usually ends with 〜ということ or 〜という{意味|いみ}.
+ex: 「ドタキャン」[[って]]どういう{意味|いみ}？ | What does "dotakyan" mean? | casual
+ex: 「ドタキャン」[[というのは]]、{約束|やくそく}を{直前|ちょくぜん}にキャンセルするということです。 | "Dotakyan" means cancelling plans at the last minute. | polite
+ex: {日本語|にほんご}の「{微妙|びみょう}」[[って]]、{悪|わる}い{意味|いみ}でも{使|つか}うの？ | Is the Japanese word "bimyou" used in a bad sense too? | casual
+
+== nante | 〜なんて・〜なんか
+mean: things like (dismissive) / I can't believe (surprise)
+form: N + なんて / なんか
+form: plain form + なんて (surprise)
+use: everyday
+explain: なんか: a casual "something like", or modesty: {私|わたし}なんか (someone like me). なんて: surprise or disbelief: {彼|かれ}が{来|く}るなんて{思|おも}わなかった. Both can sound dismissive: {勉強|べんきょう}なんて{嫌|きら}い.
+explain: なんか is also a filler, like "like..." or "kind of...": なんか{眠|ねむ}い.
+ex: {私|わたし}[[なんか]]、まだまだです。 | Me? I've still got a long way to go. | polite
+ex: こんな{所|ところ}で{会|あ}う[[なんて]]、びっくりした！ | I can't believe we ran into each other here! | casual
+ex: {一日|いちにち}で{全部|ぜんぶ}{覚|おぼ}える[[なんて/ばかり/さえ/こそ]]、{無理|むり}だよ。 | Memorize all of it in one day? No way. | casual

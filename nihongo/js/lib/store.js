@@ -21,6 +21,7 @@ const DEFAULTS = {
   autoPlay: true,
   tripStart: '', tripEnd: '', examDate: '',
   goal: 20,              // minutes a day
+  newGrammar: 2,         // new grammar points a day
   me: { name: '', from: '', job: '' },
   srNote: false,
   edgeBack: true,        // swipe in from the left edge to go back (installed app)

@@ -1,0 +1,131 @@
+# id: guess
+# title: Guessing and how things seem
+# jp: {推量|すいりょう}・{様子|ようす}
+# about: Seems, looks like, -ish, should be, can't be, must be, pretend, I have a feeling.
+
+== rashii | 〜らしい
+mean: apparently (from what I heard) / typical of
+form: plain form + らしい (N and な-adj: no だ)
+form: N + らしい (having the typical qualities of N)
+use: everyday
+explain: (1) A guess based on something you heard or read: {雨|あめ}らしいよ (apparently it's going to rain). You're passing on information, not your own impression.
+explain: (2) N + らしい: having the typical qualities of that N: {春|はる}らしい{天気|てんき} (real spring weather), {君|きみ}らしくない (that's not like you).
+compare: 〜ようだ・〜みたい | ようだ / みたい come from what you see yourself; らしい from what you've heard.
+ex: {駅前|えきまえ}に{新|あたら}しいカフェができた[[らしい]]よ。 | Apparently a new cafe opened in front of the station. | casual
+ex: {天気予報|てんきよほう}によると、{明日|あした}は{雪|ゆき}が{降|ふ}る[[らしい/そうな/ように/っぽく]]。 | According to the forecast, it's going to snow tomorrow. | casual
+ex: {文句|もんく}を{言|い}うなんて、{君|きみ}[[らしくない]]ね。{何|なに}かあった？ | Complaining? That's not like you. Did something happen? | casual
+
+== mitai | 〜みたい
+mean: seems like / looks like / like (casual)
+form: plain form + みたい (N and な-adj: no だ)
+form: N + みたいな + N ・ N + みたいに + V
+use: everyday
+explain: The everyday casual version of ようだ. Your own guess from what you see or feel: {風邪|かぜ}ひいたみたい (I think I've caught a cold). Also for comparisons: {夢|ゆめ}みたい (like a dream).
+ex: なんか{熱|ねつ}がある[[みたい]]。{今日|きょう}は{早|はや}めに{寝|ね}るね。 | I think I have a fever. I'm going to bed early tonight. | casual
+ex: {彼女|かのじょ}は{日本人|にほんじん}[[みたいに/ように/そうに/らしいに]]{日本語|にほんご}を{話|はな}す。 | She speaks Japanese like a native. | casual
+ex: {夢|ゆめ}[[みたい]]！{本当|ほんとう}にありがとう！ | This is like a dream! Thank you so much! | casual
+
+== youda | 〜ようだ・〜ような・〜ように
+mean: it seems / it looks like (careful, polite) / like
+form: plain form + ようだ (な-adj + な ・ N + の)
+form: N + のような + N ・ N + のように + V
+use: both
+explain: Your judgment from what you see, hear or feel, said carefully. In casual talk, みたい is more common; ようです is common at work. Also "like / as if": {子|こ}どものように{喜|よろこ}ぶ.
+ex: {会議|かいぎ}はもう{始|はじ}まっている[[ようです]]。 | It seems the meeting has already started. | polite work
+ex: {誰|だれ}もいない[[ような/ために/らしく/っぽく]]{気|き}がしたけど、{中|なか}に{人|ひと}がいた。 | It felt like nobody was there, but there were people inside. | casual
+ex: {子|こ}どもの[[ように]]はしゃいでいた。 | He was as excited as a little kid. | casual
+
+== marude | まるで〜ようだ・みたいだ
+mean: just like / as if (it's not true, but it really seems so)
+form: まるで + N + のようだ / みたいだ
+form: まるで + plain form + ようだ / みたいだ
+use: everyday
+explain: まるで signals "it isn't really, but it feels exactly like it". It's always followed by ようだ or みたいだ.
+ex: {彼|かれ}の{日本語|にほんご}は[[まるで]]{日本人|にほんじん}みたいだ。 | His Japanese is just like a native speaker's. | casual
+ex: この{部屋|へや}、[[まるで/ぜひ/きっと/たとえ]]ホテルみたい！ | This room is just like a hotel! | casual
+ex: {今日|きょう}は[[まるで]]{夏|なつ}のような{暑|あつ}さですね。 | It's as hot as summer today, isn't it? | polite
+
+== ppoi | 〜っぽい
+mean: -ish / looks like / tends to (casual)
+form: N + っぽい
+form: V-ます stem + っぽい (tends to)
+form: plain form + っぽい (seems, slangy)
+use: everyday
+explain: Very common in casual speech. (1) Has the feel of: {子|こ}どもっぽい (childish), {大人|おとな}っぽい (mature-looking), {白|しろ}っぽい (whitish). (2) Tends to: {忘|わす}れっぽい (forgetful), {怒|おこ}りっぽい (quick to get angry). (3) Young people also use it for "seems": {雨|あめ}{降|ふ}るっぽい.
+ex: うちの{父|ちち}、{最近|さいきん}{忘|わす}れ[[っぽく]]なってきた。 | My dad's been getting forgetful lately. | casual
+ex: {兄|あに}は{怒|おこ}り[[っぽい/らしい/ような/みたいだ]]から、あまり{話|はな}しかけないほうがいい。 | My brother gets angry easily, so better not talk to him much. | casual
+ex: この{色|いろ}、{写真|しゃしん}だと{白|しろ}[[っぽく]]{見|み}えるね。 | In the photo, this color looks kind of whitish. | casual
+
+== hazu | 〜はずだ
+mean: should be / I'm sure that (based on facts)
+form: plain form + はずだ (な-adj + な ・ N + の)
+use: everyday
+explain: You're confident because of some evidence or logic: {8時|はちじ}に{出|で}たから、もう{着|つ}いているはず. 〜はずだった: it should have happened, but didn't.
+ex: {荷物|にもつ}は{昨日|きのう}{送|おく}ったので、{今日|きょう}{届|とど}く[[はずです]]。 | I sent the package yesterday, so it should arrive today. | polite
+ex: おかしいな。ここに{置|お}いた[[はず/ため/まま/わけ]]なのに、ない。 | That's weird. I'm sure I put it here, but it's not here. | casual
+ex: {明日|あした}{会|あ}う[[はずだった]]けど、{急|きゅう}にキャンセルになった。 | We were supposed to meet tomorrow, but it suddenly got cancelled. | casual
+
+== hazuganai | 〜はずがない
+mean: can't be / there's no way (logically)
+form: plain form + はずがない (casual: はずない)
+use: everyday
+explain: Based on what you know, it's impossible: a logical "can't be".
+compare: 〜わけがない | Almost the same; わけがない is a bit more emotional in conversation.
+ex: {彼|かれ}が{嘘|うそ}をつく[[はずがない]]。 | There's no way he'd lie. | casual
+ex: {毎日|まいにち}{練習|れんしゅう}してるんだから、{下手|へた}な[[はずない/ようにする/ところだ/ばかりだ]]よ。 | You practice every day, so there's no way you're bad at it. | casual
+ex: そんなに{安|やす}い[[はずがありません]]。{何|なに}かの{間違|まちが}いだと{思|おも}います。 | It can't be that cheap. I think it's some kind of mistake. | polite
+
+== nichigainai | 〜に{違|ちが}いない
+mean: must be / I'm certain
+form: plain form + に{違|ちが}いない (N and な-adj: no だ)
+use: written
+explain: A strong, confident guess. It sounds a bit written or dramatic; in conversation people say きっと〜と{思|おも}う or 〜に{決|き}まってる.
+ex: {部屋|へや}の{電気|でんき}がついている。{誰|だれ}かいる[[に{違|ちが}いない]]。 | The light's on in the room. Someone must be there. | written
+ex: あれだけ{練習|れんしゅう}したんだから、きっと{合格|ごうかく}する[[に{違|ちが}いない/わけがない/はずがない/ことはない]]。 | After all that practice, she's sure to pass. | written
+ex: この{行列|ぎょうれつ}、{有名|ゆうめい}な{店|みせ}[[に{違|ちが}いない]]ね。 | Look at this line. It must be a famous place. | casual
+
+== nikimatteiru | 〜に{決|き}まっている
+mean: definitely / obviously (a strong opinion)
+form: plain form + に{決|き}まっている (casual: に{決|き}まってる)
+use: everyday
+explain: The speaker is completely sure, often emotionally. Very common in conversation: そんなの{無理|むり}に{決|き}まってるじゃん (that's obviously impossible).
+ex: そんなの、{無理|むり}[[に{決|き}まってる]]じゃん。 | That's obviously impossible. | casual
+ex: {一人|ひとり}で{全部|ぜんぶ}やるなんて、{大変|たいへん}[[に{決|き}まってる/わけじゃない/はずない/ことない]]よ。{手伝|てつだ}うよ。 | Doing it all by yourself is obviously going to be hard. I'll help. | casual
+ex: {高|たか}いほうがいい[[に{決|き}まってる]]けど、お{金|かね}がない。 | Obviously the expensive one is better, but I don't have the money. | casual
+
+== souninai | 〜そうにない・〜そうもない
+mean: unlikely to / doesn't look like it will
+form: V-ます stem + そうにない / そうもない / そうにありません
+use: everyday
+explain: The negative of 〜そうだ (looks like it will). Things don't look like they'll happen: {終|お}わりそうにない (no way this'll be done in time).
+ex: {仕事|しごと}が{多|おお}すぎて、{今日中|きょうじゅう}に{終|お}わり[[そうにない]]。 | I've got way too much work. It doesn't look like I'll finish today. | casual
+ex: {雨|あめ}がやみ[[そうもない/ようもない/らしくない/っぽくない]]から、タクシーで{帰|かえ}ろう。 | It doesn't look like the rain's going to stop, so let's take a taxi home. | casual
+ex: すみません、{約束|やくそく}の{時間|じかん}に{間|ま}に{合|あ}い[[そうにありません]]。 | I'm sorry, it doesn't look like I'll make it by the time we agreed on. | polite
+
+== furi | 〜ふりをする
+mean: pretend
+form: plain form + ふりをする (N + の ・ な-adj + な)
+use: everyday
+explain: Acting as if something were true when it isn't: {寝|ね}たふり (pretending to be asleep), {知|し}らないふり, {聞|き}こえないふり.
+ex: {話|はな}しかけられたくなくて、{寝|ね}た[[ふりをした]]。 | I didn't want anyone talking to me, so I pretended to be asleep. | casual
+ex: {本当|ほんとう}は{分|わ}かっていないのに、{分|わ}かった[[ふりを/ことを/ようを/ためを]]してしまった。 | I didn't actually understand, but I pretended I did. | casual
+ex: {元彼|もとかれ}を{見|み}かけたけど、{気|き}づかない[[ふり]]をした。 | I spotted my ex, but I pretended not to notice. | casual
+
+== kigasuru | 〜{気|き}がする
+mean: have a feeling / feel like
+form: plain form + {気|き}がする
+form: 〜ような{気|き}がする (softer)
+use: everyday
+explain: A soft, uncertain feeling or impression. It's very common for softening an opinion: {前|まえ}にも{会|あ}った{気|き}がする.
+ex: {前|まえ}にどこかで{会|あ}った[[{気|き}がする]]んだけど…。 | I feel like I've met you somewhere before... | casual
+ex: {今日|きょう}はいいことがありそうな[[{気|き}が/{気|き}を/{気|き}に/{気|き}で]]します。 | I have a feeling something good is going to happen today. | polite
+ex: {最近|さいきん}、{日本語|にほんご}が{少|すこ}し{上手|じょうず}になった[[{気|き}がする]]。 | I feel like my Japanese has gotten a little better lately. | casual
+
+== towakagiranai | 〜とは{限|かぎ}らない
+mean: not necessarily / not always
+form: plain form + とは{限|かぎ}らない (often with {必|かなら}ずしも, いつも, みんな)
+use: everyday
+explain: Something is usually true, but not always. Often paired with {必|かなら}ずしも: {高|たか}いものが{必|かなら}ずしもいいとは{限|かぎ}らない.
+ex: {高|たか}いレストランが、おいしい[[とは{限|かぎ}らない]]よ。 | Expensive restaurants aren't necessarily good. | casual
+ex: {日本人|にほんじん}がみんな{寿司|すし}が{好|す}きだ[[とは{限|かぎ}らない/に{違|ちが}いない/に{決|き}まっている/はずだ]]。 | Not every Japanese person likes sushi. | casual
+ex: {先生|せんせい}の{言|い}うことが、いつも{正|ただ}しい[[とは{限|かぎ}りません]]。 | What the teacher says isn't always right. | polite

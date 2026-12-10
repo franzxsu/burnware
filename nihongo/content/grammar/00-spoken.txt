@@ -1,0 +1,158 @@
+# id: spoken
+# title: Real spoken Japanese
+# jp: {話|はな}し{言葉|ことば}
+# about: How people actually talk: the short forms textbooks skip. You'll hear these all day, in shops, on LINE, in dramas, from coworkers.
+
+== teru | 〜てる (〜ている)
+mean: casual 〜ている (is doing / is in a state)
+form: 〜ている → 〜てる ・ 〜でいる → 〜でる
+form: past: 〜てた ・ negative: 〜てない
+use: everyday
+explain: In speech the い of ている almost always drops: {何|なに}してる？, {知|し}ってる. Even polite speech does it: 〜てます. Write ている; say てる.
+ex: {今|いま}、{何|なに}して[[る]]？ | What are you doing right now? | casual
+ex: その{話|はなし}、もう{知|し}って[[る/とく/ちゃう/おく]]よ。 | I already know that story. | casual
+ex: {昨日|きのう}は{一日中|いちにちじゅう}{寝|ね}て[[た]]。 | I slept all day yesterday. | casual
+ex: まだ{決|き}めて[[ない]]んだ。 | I haven't decided yet. | casual
+
+== chau | 〜ちゃう・〜じゃう (〜てしまう)
+mean: end up / completely / oops (casual てしまう)
+form: 〜てしまう → 〜ちゃう ・ 〜でしまう → 〜じゃう
+form: past: 〜ちゃった / 〜じゃった
+use: everyday
+explain: The everyday form of てしまう. It shows regret ("oops"), or that something got completely done: {財布|さいふ}{忘|わす}れちゃった. {飲|の}んじゃった comes from {飲|の}んでしまった.
+ex: やばい、{財布|さいふ}{忘|わす}れ[[ちゃった]]。 | Oh no, I forgot my wallet. | casual
+ex: ケーキ、{全部|ぜんぶ}{食|た}べ[[ちゃった/とった/じゃった/ちゃく]]。ごめん！ | I ate all the cake. Sorry! | casual
+ex: {一気|いっき}に{最後|さいご}まで{読|よ}ん[[じゃった]]。 | I read it all the way to the end in one go. | casual
+
+== toku | 〜とく・〜どく (〜ておく)
+mean: do in advance / leave it (casual ておく)
+form: 〜ておく → 〜とく ・ 〜でおく → 〜どく
+form: past: 〜といた ・ request: 〜といて
+use: everyday
+explain: The everyday form of ておく: doing something ahead of time, or leaving something as it is. 〜といて (please do it beforehand / leave it) is a very common request.
+ex: {明日|あした}{早|はや}いから、{目覚|めざ}まし{二|ふた}つかけ[[とく]]。 | I have to be up early tomorrow, so I'll set two alarms. | casual
+ex: {飲|の}み{物|もの}、{冷蔵庫|れいぞうこ}に{入|い}れ[[といて/とって/どいて/ちゃく]]。 | Put the drinks in the fridge, would you? | casual
+ex: その{本|ほん}、{読|よ}ん[[どく]]ね。 | I'll read that book (before then). | casual
+
+== nakya | 〜なきゃ・〜なくちゃ
+mean: have to (casual なければならない)
+form: V-ない → 〜なきゃ / 〜なくちゃ (+ いけない, often dropped)
+use: everyday
+explain: なければならない is far too long for talking. People say なきゃ or なくちゃ and usually drop the rest: もう{行|い}かなきゃ (I've got to go). Polite: 〜なきゃいけないんです.
+ex: もうこんな{時間|じかん}！{帰|かえ}ら[[なきゃ]]。 | Look at the time! I've got to go home. | casual
+ex: {明日|あした}までにレポート{出|だ}さ[[なくちゃ/なくて/ないで/なかった]]。 | I have to hand in my report by tomorrow. | casual
+ex: そろそろ{本気|ほんき}で{勉強|べんきょう}し[[なきゃいけない]]んだけど…。 | I really need to start studying seriously, but... | casual
+
+== chadame | 〜ちゃだめ・〜じゃだめ (〜てはいけない)
+mean: must not (casual てはいけない)
+form: 〜ては → 〜ちゃ ・ 〜では → 〜じゃ
+form: + だめ / いけない
+use: everyday
+explain: The everyday way to say you mustn't: ここで{写真|しゃしん}{撮|と}っちゃだめだよ. 〜じゃだめ comes from 〜ではだめ: {飲|の}んじゃだめ (from {飲|の}んではだめ).
+ex: ここで{写真|しゃしん}{撮|と}っ[[ちゃだめ]]だよ。 | You can't take photos here. | casual
+ex: {風邪|かぜ}{引|ひ}いてるんだから、お{酒|さけ}{飲|の}ん[[じゃだめ/ちゃだめ/でもいい/どいて]]だよ。 | You've got a cold, so no drinking. | casual
+ex: {諦|あきら}め[[ちゃいけない]]よ。 | You mustn't give up. | casual
+
+== jan | 〜じゃん
+mean: isn't it / see / you know (very casual)
+form: plain form + じゃん (N and な-adj: no だ)
+use: everyday
+explain: Short for じゃないか. Asking for agreement, pointing something out, or "see?". Super common with friends; don't use it with your boss.
+ex: これ、かわいい[[じゃん]]！ | Hey, this is cute! | casual
+ex: だから{言|い}った[[じゃん]]。 | I told you so. | casual
+ex: {明日|あした}{休|やす}みだし、{行|い}けばいい[[じゃん]]。 | Tomorrow's a day off, so why not just go? | casual
+
+== kke | 〜っけ
+mean: was it? (checking something you forgot)
+form: plain form + っけ ・ 〜だっけ
+form: polite: 〜でしたっけ / 〜ましたっけ
+use: everyday
+explain: Checking something you've forgotten or aren't sure about, often half to yourself: {何|なん}だっけ (what was it again?). Polite: お{名前|なまえ}、{何|なん}でしたっけ？ It can also be nostalgic: よく{遊|あそ}んだっけ.
+ex: あれ、{今日|きょう}{何曜日|なんようび}だ[[っけ]]？ | Wait, what day is it today? | casual
+ex: すみません、お{名前|なまえ}{何|なん}でした[[っけ]]？ | Sorry, what was your name again? | polite
+ex: {会議|かいぎ}って{何時|なんじ}から[[だっけ]]？ | What time does the meeting start again? | casual
+
+== nda | 〜んだ・〜の (explaining)
+mean: explaining / asking for an explanation
+form: plain form + んだ / んです (N and な-adj + な)
+form: question: 〜の？ / 〜んですか
+use: everyday
+explain: Adds "the thing is..." to give a reason, explain your situation, or ask about someone else's. It sounds warmer and more involved than plain です / ます. Overusing 〜んですか can sound nosy, though.
+ex: {頭|あたま}が{痛|いた}い[[んです]]。{今日|きょう}は{早|はや}めに{帰|かえ}ってもいいですか。 | I have a headache. Could I go home a bit early today? | polite work
+ex: どうした[[の]]？{元気|げんき}ないね。 | What's wrong? You seem down. | casual
+ex: {日本語|にほんご}、どこで{勉強|べんきょう}した[[んですか/のですね/んでした/んだね]]。 | Where did you learn Japanese? | polite
+
+== shi | 〜し
+mean: and (what's more) — listing reasons
+form: plain form + し (polite: ですし / ますし)
+use: everyday
+explain: Lists reasons, implying there are more: {安|やす}いし、おいしいし. A single し often hints at the conclusion without saying it: {雨|あめ}だし… (it's raining, so...).
+ex: この{店|みせ}、{安|やす}いし、おいしい[[し]]、{最高|さいこう}！ | This place is cheap, tasty... it's the best! | casual
+ex: {今日|きょう}は{雨|あめ}だ[[し]]、{家|いえ}でゆっくりしよう。 | It's raining today, so let's just chill at home. | casual
+ex: もう{遅|おそ}い[[し/けど/ほど/のに]]、そろそろ{帰|かえ}ろうか。 | It's getting late, so shall we head home? | casual
+
+== mon | 〜もん
+mean: because! (casual, a bit sulky)
+form: plain form + もん / もの (N and な-adj + だもん)
+use: everyday
+explain: Ends a sentence with a personal, slightly sulky reason: だって{眠|ねむ}いんだもん (but I'm sleepy!). Kids say it, and adults say it when they're being playful or defensive. Often after だって.
+ex: だって、{眠|ねむ}いんだ[[もん]]。 | But I'm sleepy! | casual
+ex: しょうがないじゃん、{知|し}らなかったんだ[[もん]]。 | Well, what could I do? I didn't know! | casual
+
+== ppanashi | 〜っぱなし
+mean: left (on / open) / without a break
+form: V-ます stem + っぱなし
+use: everyday
+explain: Something left in a state it shouldn't stay in: {電気|でんき}つけっぱなし (lights left on), {窓|まど}{開|あ}けっぱなし. Also non-stop: {立|た}ちっぱなし (on your feet the whole time).
+ex: また{電気|でんき}つけ[[っぱなし]]だよ。 | You left the lights on again. | casual
+ex: {今日|きょう}は{一日中|いちにちじゅう}{立|た}ち[[っぱなし/っぽい/がち/だらけ]]で、{足|あし}が{痛|いた}い。 | I was on my feet all day today, so my feet hurt. | casual
+ex: {窓|まど}、{開|あ}け[[っぱなし]]にしないでね。 | Don't leave the window open, OK? | casual
+
+== kedo | 〜けど… (soft ending)
+mean: (soft, unfinished ending: "...but", "so...")
+form: plain・polite form + けど / けれど / が
+form: 〜んですけど… (opening a request or a question)
+use: everyday
+explain: Ending a sentence with けど and leaving it hanging makes it softer. 〜んですけど… is how people politely start a request or a question: すみません、ちょっとお{聞|き}きしたいんですけど… The listener fills in the rest.
+ex: すみません、{道|みち}をお{聞|き}きしたいんです[[けど]]…。 | Excuse me, I'd like to ask for directions... | polite
+ex: {明日|あした}の{会議|かいぎ}、{少|すこ}し{遅|おく}れそうなんです[[けど]]…。 | It looks like I might be a little late to tomorrow's meeting... | polite work
+ex: それ、{私|わたし}のケーキなんだ[[けど]]。 | Um, that's my cake. | casual
+
+== na | 〜な (don't!) ・ 〜な (do it)
+mean: don't! (blunt) / do it (mild command)
+form: V-る + な (don't)
+form: V-ます stem + な (short for 〜なさい)
+use: everyday
+explain: V-る + な is a blunt "don't": {触|さわ}るな！ You'll see it on signs and hear it in anime, but face to face it's harsh. Softer: 〜なよ, or 〜ないで. V-ます stem + な is a mild command, the kind parents use: {早|はや}く{寝|ね}な.
+ex: {危|あぶ}ないから、{触|さわ}る[[な]]！ | It's dangerous, don't touch it! | casual
+ex: {無理|むり}する[[なよ]]。 | Don't push yourself too hard. | casual
+ex: {早|はや}く{寝|ね}[[な]]。{明日|あした}{早|はや}いんでしょ。 | Go to bed already. You've got an early start tomorrow, right? | casual
+
+== ranuki | ら{抜|ぬ}き ({見|み}れる・{来|こ}れる)
+mean: casual potential (みれる instead of みられる)
+form: Group 2 verbs: V + れる (instead of られる)
+form: {来|く}る → {来|こ}れる (instead of {来|こ}られる)
+use: everyday
+explain: In everyday speech most people drop the ら from potential forms: {見|み}れる, {食|た}べれる, {来|こ}れる. It's completely normal in conversation, but in writing, on exams and in formal speech use {見|み}られる.
+ex: {明日|あした}、{来|こ}[[れる]]？ | Can you come tomorrow? | casual
+ex: {朝|あさ}{5時|ごじ}なんて、{起|お}き[[れない]]よ。 | There's no way I can get up at 5 a.m. | casual
+ex: {明日|あした}は{来|こ}[[られますか]]。 | Will you be able to come tomorrow? | polite
+
+== njanai | 〜んじゃない
+mean: I think maybe... (a soft opinion)
+form: plain form + んじゃない？ / んじゃないかな / んじゃないですか
+use: everyday
+explain: A gentle way to give an opinion or a guess without sounding sure: いいんじゃない？ (Sounds good to me / why not?). You'll hear it constantly.
+ex: それでいい[[んじゃない]]？ | I think that's fine, no? | casual
+ex: {彼|かれ}、もう{帰|かえ}った[[んじゃないかな]]。 | I think he's probably gone home already. | casual
+ex: ちょっと{高|たか}すぎる[[んじゃないですか]]。 | Isn't that a bit too expensive? | polite
+
+== desho | 〜でしょ・〜だろ
+mean: right? / see? (casual でしょう)
+form: plain form + でしょ (N and な-adj: no だ)
+form: だろ (rough, mostly men)
+use: everyday
+explain: With a rising tone: checking that the other person agrees or knows: {明日|あした}{休|やす}みでしょ？ With a falling tone: "see, I told you". だろ is the rough version.
+ex: {明日|あした}、{休|やす}み[[でしょ]]？ | You're off tomorrow, right? | casual
+ex: ほら、おいしい[[でしょ]]？ | See? It's good, right? | casual
+ex: {寒|さむ}い[[だろ]]？これ{着|き}なよ。 | You're cold, right? Put this on. | casual

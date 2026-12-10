@@ -1,0 +1,80 @@
+# id: contrast
+# title: Contrast and "even though"
+# jp: {逆接|ぎゃくせつ}・{対比|たいひ}
+# about: Even though (criticizing), for a..., considering, on the other hand, instead of, on top of that.
+
+== kuseni | 〜くせに
+mean: even though (criticizing)
+form: plain form + くせに (N + の ・ な-adj + な)
+use: everyday
+explain: Like のに, but with blame or contempt: the person should know better. It's for other people (or yourself, as a joke) and never polite. Casual variant: くせして.
+ex: {自分|じぶん}は{何|なに}もしない[[くせに]]、{文句|もんく}ばっかり{言|い}う。 | He never does anything himself, but he complains all the time. | casual
+ex: {知|し}ってる[[くせに/おかげで/ために/ついでに]]、{教|おし}えてくれないんだ。 | You know it, but you won't tell me. | casual
+ex: {子|こ}どもの[[くせに]]、{生意気|なまいき}なこと{言|い}うなあ。 | You're just a kid, and you talk so cheeky. | casual
+
+== nishitewa | 〜にしては
+mean: for a (considering it's...)
+form: N・plain form + にしては
+use: everyday
+explain: The result is different from what you'd expect of that kind of thing: {初|はじ}めてにしては{上手|じょうず} (pretty good for a first time). It's about one specific case.
+compare: 〜わりに | わりに compares with a degree (tasty for the price). にしては compares with what's normal for a type (good for a beginner).
+ex: {初|はじ}めて[[にしては]]、よくできたね。 | You did really well for your first time. | casual
+ex: {日本|にほん}に{来|き}て{半年|はんとし}[[にしては/について/にとって/によって]]、{日本語|にほんご}が{上手|じょうず}ですね。 | Your Japanese is really good for someone who's only been in Japan six months. | polite
+ex: {夏|なつ}[[にしては]]、{今日|きょう}は{涼|すず}しいね。 | It's cool today, for summer. | casual
+
+== warini | 〜わりに(は)
+mean: considering / for (more or less than expected)
+form: plain form + わりに(は) (な-adj + な)
+form: N + の + わりに(は)
+use: everyday
+explain: Compared with what you'd expect from the amount of something, the result is surprising: {値段|ねだん}のわりにおいしい (tasty for the price). Very common in everyday comments.
+ex: この{店|みせ}、{値段|ねだん}の[[わりに]]{量|りょう}が{多|おお}いね。 | This place gives you a lot for the price. | casual
+ex: {彼|かれ}はよく{食|た}べる[[わりに/ために/ついでに/とたんに]]{太|ふと}らない。 | He doesn't put on weight, considering how much he eats. | casual
+ex: {勉強|べんきょう}した[[わりには]]、{点数|てんすう}が{低|ひく}かった。 | My score was low, considering how much I studied. | casual
+
+== ippou | 〜{一方|いっぽう}(で)
+mean: on the other hand / while
+form: plain form + {一方|いっぽう}(で) (な-adj + な / である ・ N + である)
+use: written
+explain: Shows two sides of something, or contrasts two things. Common in the news and in writing; in conversation people use でも or けど.
+ex: {都会|とかい}は{便利|べんり}な[[{一方|いっぽう}で]]、{家賃|やちん}が{高|たか}い。 | Cities are convenient, but on the other hand rent is expensive. | written
+ex: {仕事|しごと}が{増|ふ}えた[[{一方|いっぽう}で/かわりに/くせに/ついでに]]、{給料|きゅうりょう}は{変|か}わらない。 | My workload has gone up, while my pay hasn't changed. | written
+ex: SNSは{便利|べんり}だ。その[[{一方|いっぽう}で]]、{問題|もんだい}も{多|おお}い。 | Social media is convenient. On the other hand, it causes plenty of problems. | written
+
+== hanmen | 〜{反面|はんめん}
+mean: on the other hand (the same thing has two sides)
+form: plain form + {反面|はんめん} (な-adj + な / である)
+use: written
+explain: One thing has both a good side and a bad side: {便利|べんり}な{反面|はんめん}、{危険|きけん}もある. It's written style.
+ex: {一人暮|ひとりぐ}らしは{自由|じゆう}な[[{反面|はんめん}]]、{寂|さび}しいこともある。 | Living alone gives you freedom, but it can also be lonely. | written
+ex: この{仕事|しごと}は{給料|きゅうりょう}がいい[[{反面|はんめん}/くせに/おかげで/とたん]]、{休|やす}みが{少|すく}ない。 | This job pays well, but on the other hand there's not much time off. | written
+
+== kawarini | 〜かわりに
+mean: instead of / in exchange for / on behalf of
+form: V-る + かわりに
+form: N + の + かわりに
+use: everyday
+explain: (1) Instead of: {今日|きょう}はご{飯|はん}を{作|つく}るかわりに{外|そと}で{食|た}べよう. (2) In exchange: {日本語|にほんご}を{教|おし}えてもらうかわりに{英語|えいご}を{教|おし}える. (3) On someone's behalf: {課長|かちょう}のかわりに{会議|かいぎ}に{出|で}る.
+ex: {日本語|にほんご}を{教|おし}えてもらう[[かわりに]]、{英語|えいご}を{教|おし}えてあげることになった。 | In exchange for her teaching me Japanese, I'm going to teach her English. | casual
+ex: {課長|かちょう}の[[かわりに/わりに/おかげで/くせに]]、{私|わたし}が{会議|かいぎ}に{出|で}ます。 | I'll attend the meeting in place of the section chief. | polite work
+ex: {今日|きょう}はご{飯|はん}を{作|つく}る[[かわりに]]、{外|そと}で{食|た}べよう。 | Instead of cooking today, let's eat out. | casual
+
+== nitaishite | 〜に{対|たい}して
+mean: toward / to ; in contrast to
+form: N + に{対|たい}して / に{対|たい}する + N
+form: plain form + のに{対|たい}して (contrast)
+use: written
+explain: (1) Something directed at someone or something: お{客様|きゃくさま}に{対|たい}して{失礼|しつれい}だ. (2) A contrast between two things: {兄|あに}が{静|しず}かなのに{対|たい}して、{弟|おとうと}はうるさい. It's fairly formal.
+compare: 〜にとって | にとって = from someone's point of view. に{対|たい}して = aimed at someone.
+ex: お{客様|きゃくさま}[[に{対|たい}して]]、そんな{言|い}い{方|かた}はよくないよ。 | You shouldn't talk to customers like that. | casual
+ex: {兄|あに}がおとなしい[[のに{対|たい}して/にとって/によって/について]]、{弟|おとうと}はとても{元気|げんき}だ。 | While the older brother is quiet, the younger one is full of energy. | written
+ex: {私|わたし}の{質問|しつもん}[[に{対|たい}して]]、{丁寧|ていねい}に{答|こた}えてくれた。 | She answered my question carefully. | casual
+
+== ueni | 〜うえ(に)
+mean: on top of that / not only ... but also
+form: plain form + うえ(に) (な-adj + な ・ N + である)
+use: everyday
+explain: Adds a second point going the same way, both good or both bad: {安|やす}いうえにおいしい (cheap, and tasty too).
+ex: この{店|みせ}は{安|やす}い[[うえに]]、おいしい。 | This place is cheap, and on top of that it's tasty. | casual
+ex: {道|みち}に{迷|まよ}った[[うえに/かわりに/ついでに/くせに]]、{雨|あめ}まで{降|ふ}ってきた。 | I got lost, and on top of that it started raining. | casual
+ex: {彼女|かのじょ}は{優|やさ}しい[[うえに]]、{仕事|しごと}もできる。 | She's kind, and she's good at her job too. | casual

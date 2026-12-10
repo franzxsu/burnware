@@ -1,0 +1,105 @@
+# id: intent
+# title: Goals, decisions and change
+# jp: {目的|もくてき}・{決定|けってい}・{変化|へんか}
+# about: So that, make a point of, come to be able to, decide to, it's been decided, try to.
+
+== youni | 〜ように
+mean: so that / in order that (for a result you can't directly control)
+form: V-る・V-ない・V-potential + ように
+use: everyday
+explain: The goal is a state or an ability, not a direct action: {聞|き}こえるように (so it can be heard), {忘|わす}れないように (so I don't forget). The verb before ように is usually potential, negative, or something that just happens ({分|わ}かる, {見|み}える).
+explain: It's also used for wishes: {合格|ごうかく}しますように (please let me pass).
+compare: 〜ために | ために takes a direct action you choose ({行|い}くために). ように takes a result or ability ({行|い}けるように).
+ex: {忘|わす}れない[[ように]]、スマホにメモしとこう。 | I'll make a note on my phone so I don't forget. | casual
+ex: {後|うし}ろの{人|ひと}にも{聞|き}こえる[[ように/ために/ことに/ところに]]、{大|おお}きい{声|こえ}で{話|はな}してください。 | Please speak up so the people in the back can hear too. | polite
+ex: {明日|あした}、{晴|は}れます[[ように]]。 | Please let it be sunny tomorrow. | polite
+
+== younisuru | 〜ようにする
+mean: make a point of / try to (as a habit)
+form: V-る・V-ない + ようにする
+form: 〜ようにしている (a habit you keep)
+use: everyday
+explain: You make an effort to do (or not do) something. 〜ようにしている is a habit you keep up. 〜ようにしてください is a soft way to ask someone to keep doing something.
+ex: {最近|さいきん}、{夜|よる}はスマホを{見|み}ない[[ようにしてる]]。 | Lately I've been trying not to look at my phone at night. | casual
+ex: {健康|けんこう}のために、{毎日|まいにち}{歩|ある}く[[ようにしています/ことがあります/ようになっています/ところです]]。 | For my health, I make a point of walking every day. | polite
+ex: {遅|おく}れない[[ようにしてください]]ね。 | Please make sure you're not late, OK? | polite
+
+== youninaru | 〜ようになる
+mean: come to (be able to) / start to (a change)
+form: V-る・V-potential + ようになる
+form: V-ない → 〜なくなる (stop doing)
+use: everyday
+explain: A change happened little by little: now you can do something you couldn't, or a habit started. The negative version is 〜なくなる: {食|た}べなくなった (I stopped eating it).
+ex: {日本|にほん}に{来|き}て、{納豆|なっとう}が{食|た}べられる[[ようになった]]。 | Since coming to Japan, I've learned to eat natto. | casual
+ex: {毎日|まいにち}{練習|れんしゅう}したら、{少|すこ}しずつ{話|はな}せる[[ようになりました/ようにしました/ことにしました/ところでした]]。 | I practiced every day, and little by little I became able to speak. | polite
+ex: {子|こ}どもが{生|う}まれてから、{夜|よる}{早|はや}く{寝|ね}る[[ようになった]]。 | Since having a kid, I've started going to bed early. | casual
+
+== kotonisuru | 〜ことにする
+mean: decide to (your own decision)
+form: V-る・V-ない + ことにする
+form: 〜ことにした (decided) ・ 〜ことにしている (a rule you keep)
+use: everyday
+explain: You decide something yourself. 〜ことにした: the decision is made. 〜ことにしている: a personal rule you stick to.
+compare: 〜ことになる | ことになる = it was decided by someone else, or by circumstances.
+ex: {今年|ことし}こそN3に{合格|ごうかく}したいから、{毎日|まいにち}{勉強|べんきょう}する[[ことにした]]。 | I really want to pass N3 this year, so I've decided to study every day. | casual
+ex: {高|たか}かったけど、{思|おも}い{切|き}って{買|か}う[[ことにしました/ことになりました/ようになりました/ところでした]]。 | It was expensive, but I decided to go for it and buy it. | polite
+ex: お{酒|さけ}は{週末|しゅうまつ}だけ{飲|の}む[[ことにしてる]]。 | I've made it a rule to drink only on weekends. | casual
+
+== kotoninaru | 〜ことになる
+mean: it's been decided / it turns out that
+form: V-る・V-ない + ことになる
+form: 〜ことになった (it's been decided) ・ 〜ことになっている (it's the rule / the plan)
+use: everyday
+explain: A decision made by someone else (the company, a group) or by circumstances. Japanese also uses ことになりました for your own decisions to sound modest, for example when announcing a wedding or a job change. 〜ことになっている = it's the rule, or it's already arranged.
+ex: {来月|らいげつ}から{東京|とうきょう}に{転勤|てんきん}する[[ことになった]]。 | It's been decided that I'm being transferred to Tokyo next month. | casual
+ex: このたび、{結婚|けっこん}する[[ことになりました/ことにしています/ようにしています/わけにはいきません]]。 | I'm happy to tell you that I'm getting married. | polite
+ex: {会議室|かいぎしつ}では、{飲|の}み{物|もの}を{飲|の}んではいけない[[ことになっています]]。 | The rule is no drinks in the meeting rooms. | polite work
+
+== youtosuru | 〜ようとする
+mean: try to / be about to
+form: V-volitional (〜よう / 〜おう) + とする
+use: everyday
+explain: (1) You try to do something, often without success: {思|おも}い{出|だ}そうとしたけど{出|で}てこない. (2) Just as something was about to happen: {出|で}かけようとしたとき. 〜ようとしない: won't even try.
+ex: {名前|なまえ}を{思|おも}い{出|だ}そう[[とした]]けど、どうしても{出|で}てこない。 | I tried to remember the name, but it just won't come to me. | casual
+ex: {家|いえ}を{出|で}よう[[とした/ことにした/ようにした/ところだ]]とき、{電話|でんわ}がかかってきた。 | Just as I was about to leave the house, the phone rang. | casual
+ex: {子|こ}どもが{全然|ぜんぜん}{野菜|やさい}を{食|た}べよう[[としない]]。 | My kid won't even try to eat vegetables. | casual
+
+== tsumori | 〜つもり (〜たつもり・〜つもりで)
+mean: intend to / thought I had / as if
+form: V-る・V-ない + つもり (plan)
+form: V-た + つもり (believe you did)
+form: N + の + つもりで (meaning it as)
+use: everyday
+explain: You know 〜つもりだ as "plan to". N3 adds 〜たつもり: you believed you'd done something, but maybe you hadn't ({説明|せつめい}したつもり). And 〜つもりで: meaning something as, or acting as if: {冗談|じょうだん}のつもりで{言|い}った (I meant it as a joke).
+ex: ちゃんと{説明|せつめい}した[[つもり]]だったんだけど、{伝|つた}わってなかったみたい。 | I thought I'd explained it properly, but it seems it didn't get across. | casual
+ex: {冗談|じょうだん}の[[つもり/ため/せい/まま]]で{言|い}ったのに、{本気|ほんき}にされちゃった。 | I meant it as a joke, but they took it seriously. | casual
+ex: {旅行|りょこう}に{行|い}った[[つもりで]]、そのお{金|かね}を{貯金|ちょきん}することにした。 | I decided to save that money and pretend I'd gone on the trip. | casual
+
+== youniiu | 〜ように{言|い}う
+mean: tell / ask someone to (a reported request)
+form: V-る・V-ない + ように + {言|い}う / {頼|たの}む / {伝|つた}える / {注意|ちゅうい}する
+use: everyday
+explain: Reports an instruction or a request without quoting it word for word: {早|はや}く{来|く}るように{言|い}われた (I was told to come early). Very common at work: 〜ように{伝|つた}えていただけますか.
+ex: {医者|いしゃ}に、お{酒|さけ}を{飲|の}まない[[ように{言|い}われた]]。 | The doctor told me not to drink. | casual
+ex: {田中|たなか}さんに、あとで{電話|でんわ}をくれる[[ように/ために/ことに/ばかりに]]{伝|つた}えていただけますか。 | Could you ask Tanaka-san to give me a call later? | keigo work
+ex: {母|はは}に、{部屋|へや}を{片付|かたづ}ける[[ように]]{何度|なんど}も{言|い}われてる。 | My mom keeps telling me to clean my room. | casual
+
+== tameni | 〜ために (in order to)
+mean: in order to / for the sake of
+form: V-る + ために
+form: N + の + ために
+use: everyday
+explain: The verb before ために is something you do on purpose ({買|か}う, {行|い}く, {勉強|べんきょう}する), and both halves have the same person doing them. N + のために also means "for the sake of": {家族|かぞく}のために.
+compare: 〜ように | ように takes potential or non-volitional verbs: {話|はな}せるように. ために takes direct actions: {話|はな}すために.
+ex: {日本|にほん}で{働|はたら}く[[ために]]、{日本語|にほんご}を{勉強|べんきょう}しています。 | I'm studying Japanese so I can work in Japan. | polite
+ex: {家|いえ}を{買|か}う[[ために/ように/ことに/ところに]]、{毎月|まいつき}{貯金|ちょきん}している。 | I'm saving every month to buy a house. | casual
+ex: {健康|けんこう}の[[ために]]、{最近|さいきん}ジムに{通|かよ}ってる。 | I've been going to the gym lately for my health. | casual
+
+== noni_purpose | 〜のに (for doing)
+mean: for (doing) / to (do)
+form: V-る + のに + {使|つか}う / {必要|ひつよう}だ / {便利|べんり}だ / いい / (time, money) かかる
+use: everyday
+explain: Says what something is used for, or what it takes to do something. It comes right before words like {使|つか}う, {必要|ひつよう}, {便利|べんり}, いい and かかる. Not the same as のに meaning "although".
+ex: このアプリ、{漢字|かんじ}を{覚|おぼ}える[[のに]]{便利|べんり}だよ。 | This app is handy for memorizing kanji. | casual
+ex: {会社|かいしゃ}まで{行|い}く[[のに/ように/ことに/くせに]]{1時間|いちじかん}かかります。 | It takes an hour to get to the office. | polite
+ex: ビザを{取|と}る[[のに]]、どんな{書類|しょるい}が{必要|ひつよう}ですか。 | What documents do I need to get a visa? | polite

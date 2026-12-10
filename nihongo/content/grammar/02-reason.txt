@@ -1,0 +1,105 @@
+# id: reason
+# title: Reasons and results
+# jp: {理由|りゆう}・{結果|けっか}
+# about: Thanks to, because of, that's why, there's no way, can't afford to.
+
+== okagede | 〜おかげで
+mean: thanks to (a good result)
+form: N + の + おかげで
+form: plain form + おかげで (な-adj + な)
+use: everyday
+explain: The cause led to a good result, and you're grateful. It can also be sarcastic about a bad result: おかげで{遅刻|ちこく}したよ (thanks a lot, now I'm late).
+explain: おかげさまで is a fixed polite phrase: "I'm well, thank you" (lit. thanks to you).
+compare: 〜せいで | せいで blames something for a bad result.
+ex: {先輩|せんぱい}の[[おかげで]]、{仕事|しごと}にだいぶ{慣|な}れてきました。 | Thanks to you, I've gotten pretty used to the job. | polite work
+ex: {薬|くすり}を{飲|の}んだ[[おかげで/せいで/くせに/わりに]]、すっかり{元気|げんき}になった。 | Thanks to the medicine, I'm completely better. | casual
+ex: 「お{元気|げんき}ですか。」「はい、[[おかげさまで]]。」 | "How are you?" "I'm well, thank you." | polite
+
+== seide | 〜せいで・〜せいか
+mean: because of (blaming) / maybe because of
+form: N + の + せいで / せいだ
+form: plain form + せいで (な-adj + な)
+use: everyday
+explain: The cause led to a bad result, and the speaker blames it. 〜せいか softens it: "maybe it's because of...".
+compare: 〜おかげで | おかげで is for good results (or sarcasm).
+ex: {寝不足|ねぶそく}の[[せいで]]、{一日中|いちにちじゅう}{頭|あたま}が{痛|いた}い。 | I've had a headache all day because I didn't get enough sleep. | casual
+ex: {電車|でんしゃ}が{遅|おく}れた[[せいで/くせに/ついでに/わりに]]、{会議|かいぎ}に{間|ま}に{合|あ}わなかった。 | Because the train was late, I didn't make it to the meeting. | casual
+ex: {年|とし}の[[せいか]]、{最近|さいきん}{疲|つか}れやすい。 | Maybe it's my age, but I get tired easily lately. | casual
+
+== tame_reason | 〜ため(に) (because)
+mean: because of, due to (formal)
+form: N + の + ため(に)
+form: plain form + ため(に) (な-adj + な)
+use: written
+explain: A formal "because", common in announcements, the news and work emails. In conversation people say から or ので.
+explain: It's the same word as ために (in order to). If the clause before it is something nobody controls (weather, an accident, being sick), it's a reason.
+ex: {人身事故|じんしんじこ}の[[ため]]、{電車|でんしゃ}が{遅|おく}れております。 | Due to an accident involving a person, trains are running late. | keigo
+ex: {大雪|おおゆき}の[[ため/せいか/おかげで/くせに]]、{本日|ほんじつ}は{休業|きゅうぎょう}いたします。 | Due to heavy snow, we are closed today. | keigo
+ex: {体調|たいちょう}が{悪|わる}い[[ため]]、{今日|きょう}はお{休|やす}みをいただきます。 | I'm not feeling well, so I'll be taking the day off today. | polite work
+
+== niyotte | 〜によって・〜による
+mean: depending on / by means of / because of / by (who did it)
+form: N + によって + V
+form: N + による + N
+use: both
+explain: Four uses. (1) Depends on: {人|ひと}によって{違|ちが}う (it differs from person to person) — the one you'll hear most. (2) By means of: メールによって{連絡|れんらく}する (formal). (3) Because of (formal): {台風|たいふう}による{被害|ひがい}. (4) Who made it, with the passive: この{寺|てら}は{有名|ゆうめい}な{僧|そう}によって{建|た}てられた.
+ex: {店|みせ}[[によって/について/にとって/に{対|たい}して]]{値段|ねだん}がけっこう{違|ちが}うから、{比|くら}べてから{買|か}ったほうがいいよ。 | Prices vary quite a bit from store to store, so compare before you buy. | casual
+ex: {敬語|けいご}は、{相手|あいて}[[によって]]{使|つか}い{方|かた}が{変|か}わる。 | How you use keigo changes depending on who you're talking to. | written
+ex: {台風|たいふう}[[による]]{影響|えいきょう}で、{飛行機|ひこうき}が{欠航|けっこう}になった。 | My flight was cancelled because of the typhoon. | written
+
+== wakeda | 〜わけだ
+mean: that's why / no wonder / so that means
+form: plain form + わけだ (な-adj + な ・ N + な / という)
+use: everyday
+explain: You connect the facts and reach the natural conclusion. どうりで〜わけだ = "no wonder". It also explains a reason: 〜から、〜わけです (so that's why).
+ex: えっ、{昨日|きのう}{徹夜|てつや}したの？どうりで{眠|ねむ}そうな[[わけだ]]。 | What, you stayed up all night? No wonder you look sleepy. | casual
+ex: {彼|かれ}は{10年|じゅうねん}アメリカに{住|す}んでいたそうだ。{英語|えいご}が{上手|じょうず}な[[わけだ/ことだ/ところだ/ばかりだ]]。 | Apparently he lived in America for ten years. No wonder his English is good. | casual
+ex: {駅|えき}から{歩|ある}いて{30分|さんじゅっぷん}。だから{家賃|やちん}が{安|やす}い[[わけ]]です。 | It's a 30-minute walk from the station. That's why the rent is cheap. | polite
+
+== wakedewanai | 〜わけではない
+mean: it's not that / it doesn't mean
+form: plain form + わけではない (casual: わけじゃない)
+use: everyday
+explain: Denies part of what the other person might assume. Softer than a plain "no": {嫌|きら}いなわけじゃない (it's not that I dislike it...). Often with {別|べつ}に or {全部|ぜんぶ}.
+ex: {別|べつ}に{怒|おこ}ってる[[わけじゃない]]よ。ちょっと{疲|つか}れてるだけ。 | It's not that I'm angry. I'm just a bit tired. | casual
+ex: {日本人|にほんじん}だからといって、みんな{敬語|けいご}が{上手|じょうず}な[[わけではない/に{違|ちが}いない/ことだ/ところだ]]。 | Just because someone is Japanese doesn't mean they're good at keigo. | written
+ex: {全部|ぜんぶ}{分|わ}かった[[わけではありません]]が、だいたい{理解|りかい}できました。 | I didn't understand absolutely everything, but I got most of it. | polite
+
+== wakeganai | 〜わけがない
+mean: there's no way
+form: plain form + わけがない (casual: わけない)
+use: everyday
+explain: A strong denial: from what you know, it's impossible.
+compare: 〜はずがない | Both mean "can't be". はずがない reasons from the facts; わけがない sounds a bit more emotional.
+ex: こんなに{難|むずか}しい{問題|もんだい}、{一日|いちにち}でできる[[わけない]]じゃん。 | There's no way I can do a problem this hard in one day. | casual
+ex: あんなに{練習|れんしゅう}したんだから、{失敗|しっぱい}する[[わけがない/わけではない/ことになる/ようにする]]。 | We practiced so much, there's no way we'll mess up. | casual
+ex: {彼|かれ}がそんなことを{言|い}う[[わけがありません]]。 | There's no way he would say something like that. | polite
+
+== wakeniwaikanai | 〜わけにはいかない
+mean: can't (because of duty, manners or the situation)
+form: V-る + わけにはいかない
+form: V-ない + わけにはいかない (= have to)
+use: everyday
+explain: You could do it physically, but you can't because of responsibility, manners, or what people would think. 〜ないわけにはいかない: you've got no choice but to.
+ex: {明日|あした}は{大事|だいじ}な{会議|かいぎ}があるから、{休|やす}む[[わけにはいかない]]。 | I have an important meeting tomorrow, so I can't take the day off. | casual
+ex: {車|くるま}で{来|き}たので、お{酒|さけ}を{飲|の}む[[わけにはいきません/わけではありません/はずがありません/ことはありません]]。 | I came by car, so I can't drink. | polite
+ex: {先輩|せんぱい}に{誘|さそ}われたら、{行|い}かない[[わけにはいかない]]よね。 | If your senpai invites you, you can't really say no, right? | casual
+
+== monodakara | 〜ものだから・〜もんだから
+mean: because (giving an excuse)
+form: plain form + ものだから / もんだから / もので (な-adj + な ・ N + な)
+use: everyday
+explain: Explains why you did something, usually as an excuse or an apology: the situation made it hard to avoid. もんだから and もんで are casual; もので is polite.
+ex: {目覚|めざ}ましが{鳴|な}らなかった[[もんだから]]、{遅刻|ちこく}しちゃった。 | My alarm didn't go off, so I ended up being late. | casual
+ex: {道|みち}が{混|こ}んでいた[[もので/もの/ことで/くせに]]、{遅|おそ}くなってしまいました。{申|もう}し{訳|わけ}ありません。 | The roads were crowded, so I'm late. I'm very sorry. | polite
+ex: あまりにかわいかった[[もんで]]、つい{買|か}っちゃった。 | It was just too cute, so I couldn't help buying it. | casual
+
+== karatoitte | 〜からといって
+mean: just because (... doesn't mean)
+form: plain form + からといって + (negative ending: わけではない / とは{限|かぎ}らない / 〜のはよくない)
+use: everyday
+level: N3/N2
+explain: Rejects a too-quick conclusion: A is true, but that alone doesn't mean B. Casual: 〜からって. Often listed as N2, but you'll hear it all the time.
+ex: {高|たか}い[[からといって]]、おいしいとは{限|かぎ}らない。 | Just because it's expensive doesn't mean it's good. | casual
+ex: {忙|いそが}しい[[からって]]、ご{飯|はん}を{抜|ぬ}くのはよくないよ。 | Being busy is no reason to skip meals. | casual
+ex: {一度|いちど}{失敗|しっぱい}した[[からといって/おかげで/せいか/ついでに]]、あきらめることはない。 | Failing once is no reason to give up. | casual

@@ -1,0 +1,102 @@
+/* N3 screens: grammar lists and points, grammar questions (fill the gap, word order, meaning), the Review tab. */
+
+/* tapping a card open shows every reading, even on easy kanji */
+html[data-furi] .peek .jp ruby rt, html[data-furi] .peek .jp ruby.e rt, html[data-furi] .jp.peek ruby rt, html[data-furi] .jp.peek ruby.e rt { display: revert; }
+
+/* ---- grammar home and groups ---- */
+.gtop { display: flex; flex-direction: column; gap: 10px; padding: 4px 12px 6px; }
+.gnext { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 16px; border-radius: 20px; background: linear-gradient(135deg, color-mix(in srgb, var(--acc) 26%, transparent), transparent 70%), var(--bg2); color: var(--fg); text-decoration: none; }
+.gnext small { grid-column: 1 / -1; color: var(--fg2); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+.gnext .jp { font-size: 26px; font-weight: 700; line-height: 1.6; grid-column: 1; }
+.gnext span { grid-column: 1; color: var(--fg2); font-size: 14px; }
+.gnext b { grid-column: 2; grid-row: 2 / 4; align-self: center; display: inline-flex; align-items: center; gap: 2px; color: var(--acc); font-size: 14px; }
+.gnext.inline { margin: 4px 0 0; background: var(--bg3); }
+.ggroups { display: flex; flex-direction: column; margin: 0 12px; border-radius: 16px; background: var(--bg2); overflow: hidden; }
+.ggroup { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); color: var(--fg); text-decoration: none; }
+.ggroup:last-child { border-bottom: 0; }
+.ggroup > div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ggroup small.jp { color: var(--fg2); font-size: 12.5px; line-height: 1.6; }
+.gcount { color: var(--fg2); font-size: 13px; font-variant-numeric: tabular-nums; }
+.gbar { height: 4px; border-radius: 4px; background: var(--bg3); overflow: hidden; margin-top: 4px; }
+.gbar i { display: block; height: 100%; background: var(--acc); border-radius: 4px; }
+.gbar.big { height: 8px; flex: 1; }
+.gabout { padding: 0 18px 4px; } .gabout .jp { font-size: 15px; color: var(--fg2); } .gabout p { color: var(--fg2); font-size: 14px; line-height: 1.5; margin: 4px 0 0; }
+.glist { display: flex; flex-direction: column; margin: 6px 12px; border-radius: 16px; background: var(--bg2); overflow: hidden; }
+.grow { display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 16px; border-bottom: 1px solid var(--line); color: var(--fg); text-decoration: none; }
+.grow:last-child { border-bottom: 0; }
+.grow > div { flex: 1; min-width: 0; } .grow .jp { font-size: 18px; font-weight: 600; line-height: 1.7; } .grow small { color: var(--fg2); font-size: 13px; line-height: 1.35; display: block; }
+.grow > span:last-child { color: var(--fg3); }
+.glegend { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 6px 18px 12px; color: var(--fg3); font-size: 12px; } .glegend span { display: inline-flex; align-items: center; gap: 6px; }
+.gdot { width: 10px; height: 10px; border-radius: 50%; flex: none; display: inline-block; background: var(--bg3); border: 1.5px solid var(--fg3); }
+.gdot.learning { background: #f5b544; border-color: #f5b544; } .gdot.review { background: var(--acc); border-color: var(--acc); } .gdot.known { background: #22c55e; border-color: #22c55e; }
+.gtag { font: 700 10px/18px var(--font); letter-spacing: .03em; text-transform: uppercase; padding: 0 7px; border-radius: 9px; background: var(--bg3); color: var(--fg2); white-space: nowrap; }
+.gtag.written { background: color-mix(in srgb, #60a5fa 22%, transparent); color: #93c5fd; }
+.gtag.polite { background: color-mix(in srgb, #a78bfa 24%, transparent); color: #c4b5fd; }
+.gtag.everyday { background: color-mix(in srgb, #22c55e 20%, transparent); color: #4ade80; }
+[data-theme="light"] .gtag.written { color: #1d4ed8; } [data-theme="light"] .gtag.polite { color: #6d28d9; } [data-theme="light"] .gtag.everyday { color: #15803d; }
+
+/* ---- one grammar point ---- */
+.ghero { padding: 6px 18px 10px; display: flex; flex-direction: column; gap: 4px; }
+.gpat { font-size: 32px; font-weight: 750; line-height: 1.6; }
+.gmean { font-size: 17px; font-weight: 600; color: var(--fg); }
+.gtags { display: flex; gap: 6px; margin-top: 4px; }
+.gforms { display: flex; flex-direction: column; gap: 6px; margin: 0 12px; }
+.gform { margin: 0; padding: 10px 14px; border-radius: 12px; background: var(--bg2); color: var(--fg); font-size: 14.5px; line-height: 1.6; font-family: var(--jfont); }
+.gexplain, .gcompare { display: flex; flex-direction: column; gap: 10px; margin: 0 18px; }
+.gpara { margin: 0; color: var(--fg); font-size: 15px; line-height: 1.6; }
+.gpara .jp, .gform .jp { line-height: 1.9; }
+.gcmp { padding: 12px 14px; border-radius: 14px; background: var(--bg2); border-left: 3px solid var(--acc); } .gcmp > .jp { font-size: 17px; font-weight: 650; }
+.gexs { display: flex; flex-direction: column; margin: 0 12px; border-radius: 16px; background: var(--bg2); overflow: hidden; }
+.gex { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 12px 8px 12px 16px; border-bottom: 1px solid var(--line); }
+.gex:last-child { border-bottom: 0; }
+.gex-main { min-width: 0; cursor: pointer; } .gex .jp { font-size: 18px; line-height: 1.95; }
+.gex-side { display: flex; flex-direction: column; gap: 2px; }
+mark.g { background: color-mix(in srgb, var(--acc) 26%, transparent); color: inherit; border-radius: 5px; padding: 0 2px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.gstatus { margin: 18px 12px 0; padding: 14px 4px 2px; border-top: 1px solid var(--line); }
+.gstate { display: flex; align-items: center; gap: 8px; padding: 0 10px; color: var(--fg2); font-size: 14px; }
+.gnav { display: flex; justify-content: space-between; gap: 12px; padding: 14px 16px 24px; }
+.gnav-a { display: inline-flex; align-items: center; gap: 4px; color: var(--fg2); font-family: var(--jfont); font-size: 14px; text-decoration: none; max-width: 48%; }
+.gnav-a span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gsheet .sheet-body { padding-bottom: 28px; } .gsheet .sec-head { padding-left: 6px; }
+
+/* ---- grammar questions ---- */
+.gline { font-size: 21px; font-weight: 550; line-height: 2.1; }
+.gap { display: inline-block; min-width: 3.2em; padding: 0 8px; margin: 0 3px; border-bottom: 2.5px solid var(--acc); color: var(--acc); text-align: center; font-weight: 800; }
+.gapfill { margin: 0 2px; }
+.en.hide { display: none; }
+.gline.order { display: block; }
+.slot { display: inline-block; min-width: 2.4em; min-height: 1.6em; margin: 2px 3px; padding: 0 8px; border-radius: 10px; border: 1.5px dashed var(--fg3); background: transparent; color: var(--fg3); font: inherit; line-height: 1.9; vertical-align: baseline; }
+.slot.full { border-style: solid; border-color: var(--acc); color: var(--fg); background: color-mix(in srgb, var(--acc) 14%, transparent); }
+.gline.right .slot.full { border-color: #22c55e; background: color-mix(in srgb, #22c55e 16%, transparent); }
+.gline.wrong .slot.full { border-color: #e5484d; background: color-mix(in srgb, #e5484d 14%, transparent); }
+.gpool { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 12px; justify-content: center; }
+.piece { padding: 6px 14px; border-radius: 14px; background: var(--bg2); border: 1.5px solid var(--line); color: var(--fg); font-family: var(--jfont); font-size: 18px; line-height: 2; }
+.piece:active { transform: scale(.97); }
+.gfix { padding: 10px 12px; border-radius: 12px; background: var(--bg3); } .gfix small { color: var(--fg2); } .gfix .jp { font-size: 18px; }
+.gbigmean { font-size: 22px; font-weight: 750; line-height: 1.35; }
+.qcard .gpat { font-size: 34px; }
+.gafter { display: flex; flex-direction: column; gap: 4px; }
+.gwhy { margin: 8px 12px 0; padding: 12px 14px; border-radius: 16px; background: var(--bg2); display: flex; flex-direction: column; gap: 6px; border-left: 3px solid var(--fg3); }
+.gwhy.ok { border-left-color: #22c55e; } .gwhy.bad { border-left-color: #e5484d; }
+.gwhy > div { color: var(--fg2); font-size: 14.5px; } .gwhy .jp { color: var(--fg); font-size: 16px; font-weight: 650; }
+.gwhy-ex .jp { font-weight: 500 !important; }
+.gmissed { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .gmissed small { width: 100%; color: var(--fg2); }
+.gmissed a { padding: 4px 12px; border-radius: 12px; background: var(--bg3); color: var(--fg); font-family: var(--jfont); text-decoration: none; }
+
+/* ---- N3 hub ---- */
+.n3card { margin: 4px 12px 8px; padding: 16px; border-radius: 20px; background: var(--bg2); display: flex; flex-direction: column; gap: 10px; }
+.n3top { display: flex; align-items: center; gap: 14px; } .n3top > div:first-child { display: flex; flex-direction: column; } .n3top small { color: var(--fg2); font-size: 13px; }
+.n3card .cta-row { padding: 0; }
+
+/* ---- Review tab ---- */
+.rhero { display: flex; align-items: center; gap: 14px; margin: 4px 12px 8px; padding: 18px 16px; border-radius: 20px; background: linear-gradient(135deg, color-mix(in srgb, var(--acc) 30%, transparent), transparent 70%), var(--bg2); }
+.rhero.calm { background: var(--bg2); }
+.rhero > div:nth-child(2) { flex: 1; display: flex; flex-direction: column; } .rhero small { color: var(--fg2); font-size: 13px; }
+.rnum { font-size: 40px; font-weight: 900; color: var(--acc); min-width: 52px; text-align: center; line-height: 1; }
+.fcast { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; align-items: end; margin: 0 12px; padding: 12px 10px 8px; border-radius: 16px; background: var(--bg2); min-height: 110px; }
+.fcol { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; }
+.fcol i { width: 70%; min-height: 2px; border-radius: 5px; background: var(--acc); }
+.fcol b { font-size: 12px; color: var(--fg); min-height: 14px; } .fcol small { font-size: 11px; color: var(--fg2); }
+.rlevels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 0 12px; }
+.rlevels > div { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 4px; border-radius: 14px; background: var(--bg2); }
+.rlevels b { font-size: 22px; } .rlevels small { color: var(--fg2); font-size: 12px; }

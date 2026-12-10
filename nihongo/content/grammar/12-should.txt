@@ -1,0 +1,88 @@
+# id: should
+# title: Should, requests and advice
+# jp: {義務|ぎむ}・{依頼|いらい}・{助言|じょげん}
+# about: Should, want someone to, no need to, without, get by without, let me, try it, rules, it's no use.
+
+== beki | 〜べきだ
+mean: should / ought to
+form: V-る + べきだ (する → すべき / するべき)
+form: 〜べきではない (shouldn't) ・ 〜べきだった (should have)
+use: both
+explain: A strong opinion about what's right. It can sound preachy; for friendly advice, 〜たほうがいい is softer.
+ex: {約束|やくそく}は{守|まも}る[[べきだ]]よ。 | You should keep your promises. | casual
+ex: {人|ひと}の{悪口|わるぐち}は{言|い}う[[べきではない/わけではない/はずではない/ところではない]]。 | You shouldn't talk badly about people. | written
+ex: もっと{早|はや}く{相談|そうだん}す[[べきだった]]。 | I should have talked to someone sooner. | casual
+
+== tehoshii | 〜てほしい
+mean: want (someone) to do
+form: V-て + ほしい ・ V-ないで + ほしい
+form: polite: 〜てもらいたい / 〜ていただきたい
+use: everyday
+explain: Wanting another person to do something (〜たい is only for yourself). It can sound demanding; 〜てほしいんだけど is a softer request.
+ex: ちょっと{手伝|てつだ}って[[ほしい]]んだけど、{今|いま}いい？ | Could you help me with something? Is now OK? | casual
+ex: {子|こ}どもには{自由|じゆう}に{育|そだ}って[[ほしい/たい/がる/みたい]]と{思|おも}っています。 | I want my kids to grow up free. | polite
+ex: {会議|かいぎ}の{資料|しりょう}を{準備|じゅんび}して[[いただきたい]]のですが…。 | I'd like you to prepare the materials for the meeting... | keigo work
+
+== kotowanai | 〜ことはない
+mean: there's no need to
+form: V-る + ことはない (casual: ことない)
+use: everyday
+explain: Reassures someone that something isn't necessary: {心配|しんぱい}することはない (there's no need to worry).
+ex: そんなに{心配|しんぱい}する[[ことはない]]よ。 | There's no need to worry so much. | casual
+ex: {簡単|かんたん}な{手続|てつづ}きだから、わざわざ{来|く}る[[ことはありません/わけにはいきません/はずがありません/しかありません]]。 | It's a simple procedure, so there's no need to come in person. | polite
+ex: {謝|あやま}る[[ことない]]よ。{君|きみ}のせいじゃないから。 | You don't have to apologize. It's not your fault. | casual
+
+== zuni | 〜ずに
+mean: without doing
+form: V-ない stem + ずに (する → せずに)
+use: both
+explain: A slightly written way to say 〜ないで: {朝|あさ}ご{飯|はん}を{食|た}べずに{出|で}かけた. する becomes せずに.
+ex: {今日|きょう}は{朝|あさ}ご{飯|はん}を{食|た}べ[[ずに]]{家|いえ}を{出|で}た。 | I left home without eating breakfast today. | casual
+ex: {連絡|れんらく}も[[せずに/しずに/すずに/さずに]]{休|やす}むのはよくない。 | It's not OK to skip work without even letting anyone know. | casual
+ex: {辞書|じしょ}を{使|つか}わ[[ずに]]{読|よ}めるようになりたい。 | I want to be able to read without a dictionary. | casual
+
+== zunisumu | 〜ずに{済|す}む・〜で{済|す}む
+mean: get by without / avoid having to ; only take (that much)
+form: V-ない stem + ずに{済|す}む ・ V-ないで{済|す}む
+form: N + で{済|す}む
+use: everyday
+explain: Luckily you didn't have to do something unpleasant: {並|なら}ばずに{済|す}んだ. N + で{済|す}む: it only took or cost that much: {3000円|さんぜんえん}で{済|す}んだ.
+ex: {友|とも}だちが{車|くるま}で{送|おく}ってくれたので、タクシーを{使|つか}わ[[ずに{済|す}んだ]]。 | My friend gave me a ride, so I didn't need a taxi. | casual
+ex: {早|はや}く{行|い}ったので、{並|なら}ばない[[で{済|す}みました/でいました/でください/でほしい]]。 | I went early, so I didn't have to wait in line. | polite
+ex: {修理|しゅうり}は{3000円|さんぜんえん}[[で{済|す}んだ]]。 | The repair only cost 3000 yen. | casual
+
+== saseteitadaku | 〜させていただく
+mean: let me / I'll (humbly) do
+form: causative て-form + いただく / もらう
+form: 〜させていただけませんか / 〜させてもらえませんか (may I...?)
+use: polite
+explain: Everywhere in polite and business Japanese: {説明|せつめい}させていただきます (allow me to explain). 〜させていただけませんか asks for permission very politely. Overusing it can sound stiff.
+ex: {本日|ほんじつ}は{私|わたし}が{司会|しかい}をさせて[[いただきます]]。 | I'll be your host today. | keigo
+ex: {体調|たいちょう}が{悪|わる}いので、{今日|きょう}は{早|はや}めに{帰|かえ}らせて[[いただけませんか/いらっしゃいませんか/さしあげませんか/いたしませんか]]。 | I'm not feeling well. Would it be alright if I left a little early today? | keigo work
+ex: ちょっと{考|かんが}えさせて[[もらえる]]？ | Can you let me think about it a bit? | casual
+
+== tegoran | 〜てごらん
+mean: try (doing it) — to someone younger
+form: V-て + ごらん / ごらんなさい
+use: everyday
+explain: A gentle "go on, try it", used by parents, teachers and older people. Don't use it to people above you.
+ex: これ、{食|た}べて[[ごらん]]。おいしいよ。 | Try this. It's good. | casual
+ex: もう{一度|いちど}、ゆっくり{言|い}って[[ごらん]]。 | Say it one more time, slowly. | casual
+
+== koto_rule | 〜こと (rules)
+mean: (you) must / do... (written instructions)
+form: V-る・V-ない + こと。
+use: written
+explain: Ending a sentence with こと turns it into a rule or instruction. You'll see it on notices, school rules and in manuals: {廊下|ろうか}を{走|はし}らないこと (no running in the halls).
+ex: {提出|ていしゅつ}は{金曜日|きんようび}までにする[[こと]]。 | Hand it in by Friday. | written
+ex: ゴミは{決|き}められた{日|ひ}に{出|だ}す[[こと]]。 | Put out your trash only on the set days. | written
+ex: {試験中|しけんちゅう}は{携帯電話|けいたいでんわ}の{電源|でんげん}を{切|き}る[[こと/はず/わけ/ため]]。 | Turn off your phones during the exam. | written
+
+== temoshikata | 〜ても{仕方|しかた}がない
+mean: it's no use / there's no point
+form: V-て + も{仕方|しかた}がない (casual: てもしょうがない)
+use: everyday
+explain: Doing it won't change anything, so why bother: {今|いま}さら{言|い}っても{仕方|しかた}がない (no point saying it now).
+ex: {今|いま}さら{後悔|こうかい}して[[も{仕方|しかた}がない]]よ。 | There's no point regretting it now. | casual
+ex: {一人|ひとり}で{悩|なや}んで[[もしょうがない/ほしい/みたい/もらう]]から、{誰|だれ}かに{相談|そうだん}してみたら？ | Worrying about it alone won't help, so why not talk to someone? | casual
+ex: {終|お}わったことを{言|い}って[[も{仕方|しかた}ありません]]。 | There's no use talking about what's already done. | polite

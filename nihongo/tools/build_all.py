@@ -9,8 +9,9 @@ import report  # noqa: E402
 import build_trip  # noqa: E402
 import build_signs  # noqa: E402
 import build_speak  # noqa: E402
+import build_grammar  # noqa: E402
 
-BUILDERS = [build_trip, build_signs, build_speak]
+BUILDERS = [build_trip, build_signs, build_speak, build_grammar]
 for b in BUILDERS:
     print(b.run())
 code = report.show()
@@ -23,5 +24,13 @@ with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="ut
     json.dump(pairs, f, ensure_ascii=False)
 r = subprocess.run(["node", os.path.join(os.path.dirname(__file__), "..", "tests", "check_number_readings.mjs"), f.name])
 code = code or r.returncode
+# every script must parse as an ES module (plain `node --check` skips files with import statements)
+import glob  # noqa: E402
+here = os.path.join(os.path.dirname(__file__), "..")
+for js in sorted(glob.glob(os.path.join(here, "js", "**", "*.js"), recursive=True)) + [os.path.join(here, "sw.js")]:
+    r = subprocess.run(["node", "--experimental-default-type=module", "--check", js], capture_output=True, text=True)
+    if r.returncode:
+        print("SYNTAX ERROR", os.path.relpath(js, here), r.stderr.strip().splitlines()[:5])
+        code = 1
 subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), "build_sw.py")], check=True)
 sys.exit(code)

@@ -1,0 +1,89 @@
+# id: only
+# title: Only, even, and emphasis
+# jp: {限定|げんてい}・{強調|きょうちょう}
+# about: Nothing but, not only, not to mention, even, precisely, as much as, no choice but, full of.
+
+== bakari | 〜ばかり・〜てばかりいる
+mean: nothing but / always (only that)
+form: N + ばかり
+form: V-て + ばかりいる
+use: everyday
+explain: Only one thing, and too much of it, often with criticism: {肉|にく}ばかり{食|た}べる. 〜てばかりいる: always doing just that: {寝|ね}てばかりいる. In casual speech: ばっか.
+ex: {最近|さいきん}、コンビニ{弁当|べんとう}[[ばかり]]{食|た}べてる。 | Lately I've been eating nothing but konbini bento. | casual
+ex: {弟|おとうと}はゲームをして[[ばかりいて/だけで/さえいて/こそいて]]、{全然|ぜんぜん}{勉強|べんきょう}しない。 | My little brother does nothing but play games and never studies. | casual
+ex: {文句|もんく}[[ばっか]]{言|い}ってないで、{手伝|てつだ}ってよ。 | Stop complaining and help me out. | casual
+
+== dakedenaku | 〜だけでなく・〜ばかりでなく
+mean: not only ... but also
+form: plain form・N + だけでなく / ばかりでなく
+form: casual: だけじゃなくて
+use: everyday
+explain: Adds something on top: A, and B too. B often has も. ばかりでなく is a bit more written.
+ex: {日本語|にほんご}[[だけじゃなくて]]、{韓国語|かんこくご}も{話|はな}せるの？すごい！ | You can speak Korean as well as Japanese? Amazing! | casual
+ex: この{店|みせ}は{味|あじ}[[だけでなく/しか/こそ/さえ]]、サービスもいい。 | This place has good service, not just good food. | casual
+ex: {学生|がくせい}[[ばかりでなく]]、{社会人|しゃかいじん}にも{人気|にんき}がある。 | It's popular not just with students but with working adults too. | written
+
+== wamochiron | 〜はもちろん
+mean: not to mention / of course, and also
+form: N + はもちろん
+use: everyday
+explain: A is obvious, and B is added on top: {週末|しゅうまつ}はもちろん、{平日|へいじつ}も{混|こ}んでいる (it's busy on weekdays, never mind weekends).
+ex: この{店|みせ}は、{週末|しゅうまつ}[[はもちろん]]、{平日|へいじつ}も{混|こ}んでいる。 | This place is crowded on weekdays, never mind weekends. | casual
+ex: {漢字|かんじ}[[はもちろん/だけしか/ばかりに/さえも]]、ひらがなもまだ{完璧|かんぺき}じゃない。 | Forget kanji, even my hiragana isn't perfect yet. | casual
+ex: {子|こ}ども[[はもちろん]]、{大人|おとな}も{楽|たの}しめます。 | Adults can enjoy it too, not just kids. | polite
+
+== sae | 〜さえ
+mean: even (an extreme or basic example)
+form: N + さえ ・ N + でさえ
+use: everyday
+explain: Even this (the most basic or extreme case), so of course the rest too: {名前|なまえ}さえ{書|か}けない (can't even write their name). It sounds a little written; in casual talk も is common.
+ex: {忙|いそが}しくて、ご{飯|はん}を{食|た}べる{時間|じかん}[[さえ]]ない。 | I'm so busy I don't even have time to eat. | casual
+ex: {日本人|にほんじん}[[でさえ/だけで/ばかりで/こそで]]、この{漢字|かんじ}は{読|よ}めない。 | Even Japanese people can't read this kanji. | casual
+ex: {疲|つか}れて、{立|た}っていること[[さえ]]つらい。 | I'm so tired even standing is hard. | casual
+
+== koso | 〜こそ
+mean: precisely / this (and no other) — emphasis
+form: N + こそ
+form: {今度|こんど}こそ ・ {今年|ことし}こそ ・ こちらこそ
+use: everyday
+explain: Puts strong emphasis on "this one, really": {今度|こんど}こそ (this time for sure). こちらこそ answers a thank-you or an apology: "no, it's me who should thank you".
+ex: [[{今度|こんど}こそ]]{合格|ごうかく}するぞ！ | This time I'm definitely passing! | casual
+ex: 「ありがとうございました。」「こちら[[こそ]]、ありがとうございました。」 | "Thank you so much." "No, thank YOU." | polite
+ex: {明日|あした}[[こそ/さえ/まで/ほど]]{早|はや}く{起|お}きよう。 | Tomorrow I'm getting up early for real. | casual
+
+== made_even | 〜まで (even)
+mean: even (going as far as)
+form: N + (particle) + まで
+use: everyday
+explain: Even this, beyond what you'd expect: {家族|かぞく}まで{反対|はんたい}した (even my family was against it).
+ex: {親友|しんゆう}に[[まで]]{嘘|うそ}をつかれた。 | Even my best friend lied to me. | casual
+ex: {雨|あめ}だけじゃなくて、{雷|かみなり}[[まで]]{鳴|な}ってきた。 | It's not just raining, now there's thunder too. | casual
+ex: {子|こ}どもに[[まで/こそ/ばかりか/しか]]{笑|わら}われた。 | Even kids laughed at me. | casual
+
+== dake_extent | 〜だけ (as much as)
+mean: as much as (you want / can)
+form: V-る・V-たい・V-potential + だけ
+form: できるだけ (as ... as possible)
+use: everyday
+explain: To the full extent: {好|す}きなだけ{食|た}べて (eat as much as you like), できるだけ{早|はや}く (as soon as possible).
+ex: {好|す}きな[[だけ]]{食|た}べてね。 | Eat as much as you like. | casual
+ex: [[できるだけ/できるほど/できるまで/できるばかり]]{早|はや}くお{返事|へんじ}ください。 | Please reply as soon as possible. | polite work
+ex: {言|い}いたい[[だけ]]{言|い}って、{帰|かえ}っちゃった。 | She said everything she wanted to say and went home. | casual
+
+== shikanai | 〜しかない
+mean: have no choice but to / all you can do is
+form: V-る + しかない
+use: everyday
+explain: Only one option is left: {歩|ある}いて{帰|かえ}るしかない (we'll just have to walk home).
+ex: {終電|しゅうでん}がないから、タクシーで{帰|かえ}る[[しかない]]ね。 | The last train's gone, so we'll have to take a taxi home. | casual
+ex: {誰|だれ}も{手伝|てつだ}ってくれないなら、{自分|じぶん}でやる[[しかない/わけがない/はずがない/ことはない]]。 | If nobody will help me, I'll just have to do it myself. | casual
+ex: もう{決|き}まったことだから、やる[[しかありません]]。 | It's already been decided, so we just have to do it. | polite
+
+== darake | 〜だらけ
+mean: full of / covered in (something bad)
+form: N + だらけ
+use: everyday
+explain: Too much of something unpleasant: {間違|まちが}いだらけ (full of mistakes), {泥|どろ}だらけ (covered in mud).
+ex: この{作文|さくぶん}、{間違|まちが}い[[だらけ]]だ…。 | This essay is full of mistakes... | casual
+ex: {公園|こうえん}で{遊|あそ}んで、{子|こ}どもたちは{泥|どろ}[[だらけ/ばかり/っぽい/らしい]]になった。 | The kids played in the park and got covered in mud. | casual
+ex: {部屋|へや}、ゴミ[[だらけ]]じゃん。{片付|かたづ}けなよ。 | Your room is full of trash. Clean it up. | casual

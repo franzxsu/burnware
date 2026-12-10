@@ -1,4 +1,4 @@
-/* Settings: Japanese text, voice, speaking, trip dates, daily goal, looks, backup, about.
+/* Settings: Japanese text, voice, speaking, your dates (N3 exam, trip), daily plan, looks, backup, about.
    (Built on Shiori's settings screen, including its "Check for updates".) */
 import { h, icon, btn, toggle, segmented, slider, ask, toast, fmtBytes, esc } from '../lib/dom.js';
 import { settings, db, bus } from '../lib/store.js';
@@ -54,7 +54,8 @@ export async function render(ctx) {
       h('div.row.col', h('span.row-text', h('span', 'Last day')), date('tripEnd')),
       h('div.row.col', h('span.row-text', h('span', 'About you (for small-talk practice)'), h('small', 'Write them in katakana or hiragana, e.g. マリア, フィリピン')), meField('name', 'Your name'), meField('from', 'Where you are from'), meField('job', 'Your job (e.g. エンジニア)'))),
     group('goal', 'Daily plan',
-      choice('Minutes a day', [[10, '10'], [15, '15'], [20, '20'], [30, '30']], 'goal')),
+      choice('Minutes a day', [[10, '10'], [15, '15'], [20, '20'], [30, '30']], 'goal'),
+      choice('New grammar points a day', [[1, '1'], [2, '2'], [3, '3']], 'newGrammar', 'Reviews of the ones you’ve learned are always in the plan too.')),
     group('gestures', 'Gestures',
       toggle('Swipe from the left edge to go back', S('edgeBack'), set('edgeBack'), 'In the installed app (Safari has its own).'),
       toggle('Pull down to reload a screen', S('pullRefresh'), set('pullRefresh'))),
