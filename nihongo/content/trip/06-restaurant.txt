@@ -1,0 +1,175 @@
+id: restaurant
+title: Restaurants
+jp: レストラン・{食堂|しょくどう}
+icon: utensils
+blurb: From the ticket machine at a ramen shop to the tablet at an izakaya: getting a table, ordering, allergies, paying.
+
+== tips
+Staff ask how many you are. Hold up fingers and say the number: 「{2人|ふたり}です」.
+At many cheap places (ramen, gyudon, soba) you buy a meal ticket at the machine ({食券機|しょっけんき}) by the door first, then hand it over.
+Call staff with 「すみません！」, a bit loud is normal, or press the call button on the table.
+Many places take orders on a tablet or with a QR code on your phone: 「タブレットからご{注文|ちゅうもん}ください」.
+Water, tea and wet towels are free. No tipping.
+Pay at the register by the door, not at the table, unless the bill comes to you. Paying separately: 「{別々|べつべつ}で」.
+Use the Allergy card (Trip → Allergy card) to show staff exactly what you can't eat.
+
+== say
+{2人|ふたり}です。 | Two people.
+{予約|よやく}していません。 | I don't have a reservation.
+{7時|しちじ}に{2人|ふたり}で{予約|よやく}しています。 | I have a reservation for two at 7.
+どのぐらい{待|ま}ちますか。 | How long is the wait?
+{英語|えいご}のメニューはありますか。 | Do you have an English menu?
+おすすめは{何|なん}ですか。 | What do you recommend?
+これを{一つ|ひとつ}と、これを{二つ|ふたつ}お{願|ねが}いします。 | One of these and two of these, please.
+{生|なま}ビールを{2つ|ふたつ}お{願|ねが}いします。 | Two draft beers, please.
+お{水|みず}をください。 | Water, please.
+{取|と}り{皿|ざら}をもらえますか。 | Could we have some small plates?
+{卵|たまご}アレルギーがあります。 | I'm allergic to eggs.
+これに{卵|たまご}は{入|はい}っていますか。 | Is there egg in this?
+ネギ{抜|ぬ}きでお{願|ねが}いします。 | No green onions, please. | 〜{抜|ぬ}き = without ~.
+{辛|から}さ{控|ひか}えめでお{願|ねが}いします。 | Not too spicy, please.
+{大盛|おおも}りにできますか。 | Can I get a large portion?
+これ、もう{一つ|ひとつ}お{願|ねが}いします。 | One more of this, please.
+すみません、{注文|ちゅうもん}いいですか。 | Excuse me, can I order?
+お{会計|かいけい}お{願|ねが}いします。 | The bill, please.
+{別々|べつべつ}に{払|はら}えますか。 | Can we pay separately?
+カードは{使|つか}えますか。 | Do you take cards?
+{持|も}ち{帰|かえ}りできますか。 | Can I take it away?
+いただきます。 | (Said before eating.) | To yourself or the people you eat with.
+ごちそうさまでした。 | Thank you for the meal. | Say it to the staff as you leave.
+とてもおいしかったです。 | It was delicious.
+
+== hear
+いらっしゃいませ。{何名様|なんめいさま}ですか。 | Welcome. How many people? | #keigo
+> {2人|ふたり}です。 | Two.
+> {1人|ひとり}です。 | Just me.
+>x {2名様|にめいさま}です。 | Two (honourable) people. | {様|さま} is respect for customers. Say {2人|ふたり}です (or {2名|にめい}です).
+ただいま{満席|まんせき}です。こちらにお{名前|なまえ}を{書|か}いてお{待|ま}ちください。 | We're full right now. Please write your name here and wait. | #keigo
+> どのぐらい{待|ま}ちますか。 | How long is the wait?
+> {分|わ}かりました。 | OK.
+カウンター{席|せき}でもよろしいですか。 | Is the counter OK? | #keigo
+> はい、{大丈夫|だいじょうぶ}です。 | Yes, that's fine.
+> テーブル{席|せき}は{空|あ}いていますか。 | Is there a table free?
+{先|さき}に{食券|しょっけん}をお{買|か}い{求|もと}めください。 | Please buy a meal ticket first. | #keigo お{買|か}い{求|もと}め = buy (respectful).
+> {食券機|しょっけんき}はどこですか。 | Where's the ticket machine?
+> あ、すみません。 | Oh, sorry.
+ご{注文|ちゅうもん}はお{決|き}まりですか。 | Are you ready to order? | #keigo
+> はい、これをお{願|ねが}いします。 | Yes, this please.
+> まだです。もう{少|すこ}し{待|ま}ってください。 | Not yet. Give us a moment, please.
+>x はい、お{決|き}まりです。 | Yes, (honourably) decided. | お{決|き}まり is about the customer. Answer はい + your order.
+お{飲|の}み{物|もの}はいかがなさいますか。 | What would you like to drink? | #keigo
+> お{水|みず}で{大丈夫|だいじょうぶ}です。 | Water is fine.
+> {生|なま}ビールをお{願|ねが}いします。 | A draft beer, please.
+ご{注文|ちゅうもん}はタブレットからお{願|ねが}いします。 | Please order from the tablet. | #keigo
+> はい。 | OK.
+> {英語|えいご}に{変|か}えられますか。 | Can I switch it to English?
+{麺|めん}の{硬|かた}さはどうしますか。 | How would you like your noodles? | Ramen shops: firm, normal or soft.
+> {普通|ふつう}でお{願|ねが}いします。 | Normal, please.
+> {硬|かた}めでお{願|ねが}いします。 | Firm, please.
+ご{飯|はん}の{量|りょう}はどうなさいますか。 | How much rice would you like? | #keigo
+> {普通|ふつう}で。 | Regular.
+> {少|すく}なめでお{願|ねが}いします。 | A little less, please.
+{以上|いじょう}でよろしいですか。 | Will that be all? | #keigo
+> はい、{以上|いじょう}です。 | Yes, that's all.
+> あと、お{水|みず}をください。 | Also, water please.
+お{待|ま}たせしました。{熱|あつ}いのでお{気|き}をつけください。 | Sorry for the wait. It's hot, so please be careful. | #keigo
+> ありがとうございます。 | Thank you.
+お{下|さ}げしてもよろしいですか。 | May I take your plate? | #keigo
+> はい、お{願|ねが}いします。 | Yes, please.
+> まだ{食|た}べています。 | I'm still eating.
+お{会計|かいけい}はご{一緒|いっしょ}でよろしいですか。 | Will that be one bill? | #keigo
+> はい、{一緒|いっしょ}で。 | Yes, together.
+> {別々|べつべつ}でお{願|ねが}いします。 | Separately, please.
+お{会計|かいけい}はレジでお{願|ねが}いします。 | Please pay at the register. | #keigo
+> はい。 | OK.
+ラストオーダーです。ご{注文|ちゅうもん}はございますか。 | It's last orders. Anything else? | #keigo
+> {大丈夫|だいじょうぶ}です。 | We're fine.
+> じゃあ、デザートをお{願|ねが}いします。 | Then a dessert, please.
+
+== roleplay: Ramen with a ticket machine
+N: You walk into a small ramen shop.
+S: いらっしゃいませ！{先|さき}に{食券|しょっけん}をお{買|か}い{求|もと}めください。 | Welcome! Please buy a meal ticket first.
+> あ、すみません。{食券機|しょっけんき}はどこですか。 | Oh, sorry. Where's the ticket machine?
+> {分|わ}かりました。 | OK.
+N: You buy a ramen ticket at the machine and hand it to the staff.
+S: ありがとうございます。{麺|めん}の{硬|かた}さはどうしますか。 | Thank you. How would you like your noodles?
+> {普通|ふつう}でお{願|ねが}いします。 | Normal, please.
+> {硬|かた}めでお{願|ねが}いします。 | Firm, please.
+S: ライスの{大盛|おおも}りは{無料|むりょう}ですが、どうしますか。 | A large rice is free. Would you like it?
+> じゃあ、{大盛|おおも}りでお{願|ねが}いします。 | Then large, please.
+> {普通|ふつう}で{大丈夫|だいじょうぶ}です。 | Regular is fine.
+>x {無料|むりょう}をお{願|ねが}いします。 | The free, please. | Say what you want: {大盛|おおも}りで or {普通|ふつう}で.
+S: お{待|ま}たせしました。{熱|あつ}いのでお{気|き}をつけください。 | Here you are. It's hot, so be careful.
+> ありがとうございます。 | Thank you.
+N: You finish and get up to leave.
+U: Thank the staff for the meal on your way out.
+> ごちそうさまでした。 | Thank you for the meal.
+>x いただきます。 | (Said before eating.) | いただきます is before eating. After eating it's ごちそうさまでした.
+S: ありがとうございました！ | Thank you very much!
+> どうも。 | Thanks.
+
+== roleplay: Izakaya with an allergy
+N: You go into an izakaya with a friend.
+S: いらっしゃいませ。{何名様|なんめいさま}ですか。 | Welcome. How many people?
+> {2人|ふたり}です。 | Two.
+>x {2名様|にめいさま}です。 | Two (honourable) people. | Never put {様|さま} on yourself.
+S: カウンター{席|せき}でもよろしいですか。 | Is the counter OK?
+> はい、{大丈夫|だいじょうぶ}です。 | Yes, that's fine.
+> テーブル{席|せき}はありますか。 | Do you have a table?
+S: こちらのお{席|せき}へどうぞ。お{飲|の}み{物|もの}はいかがなさいますか。 | This way, please. What would you like to drink?
+> {生|なま}ビールを{2つ|ふたつ}お{願|ねが}いします。 | Two draft beers, please.
+> ウーロン{茶|ちゃ}を{2つ|ふたつ}お{願|ねが}いします。 | Two oolong teas, please.
+U: Tell the staff you're allergic to shrimp.
+> エビアレルギーがあります。 | I'm allergic to shrimp.
+> エビが{食|た}べられません。 | I can't eat shrimp.
+>x エビが{好|す}きじゃないです。 | I don't like shrimp. | That's taste, not an allergy: staff may not take it seriously.
+S: かしこまりました。エビが{入|はい}っていないものをご{案内|あんない}しますね。 | Certainly. I'll show you the dishes without shrimp.
+> ありがとうございます。{助|たす}かります。 | Thank you, that really helps.
+U: Ask what they recommend.
+> おすすめは{何|なん}ですか。 | What do you recommend?
+> {何|なに}がおすすめですか。 | What's good?
+S: {今日|きょう}は{焼|や}き{鳥|とり}の{盛|も}り{合|あ}わせがおすすめです。エビは{入|はい}っていません。 | Today we recommend the mixed yakitori platter. There's no shrimp in it.
+> じゃあ、それをください。 | Then that, please.
+> それを{一つ|ひとつ}お{願|ねが}いします。 | One of those, please.
+S: {以上|いじょう}でよろしいですか。 | Will that be all?
+> はい、{以上|いじょう}です。 | Yes, that's all.
+> あと、{枝豆|えだまめ}もお{願|ねが}いします。 | And edamame too, please.
+
+== roleplay: Paying the bill
+U: Call a member of staff.
+> すみません！ | Excuse me!
+>x ありがとう！ | Thanks! | To call staff, use すみません.
+S: はい、ただいま！ | Coming!
+U: Ask for the bill.
+> お{会計|かいけい}お{願|ねが}いします。 | The bill, please.
+> お{会計|かいけい}をお{願|ねが}いできますか。 | Could we have the bill?
+S: お{会計|かいけい}はご{一緒|いっしょ}でよろしいですか。 | Will that be one bill?
+> {別々|べつべつ}でお{願|ねが}いします。 | Separately, please.
+> はい、{一緒|いっしょ}で。 | Yes, together.
+S: かしこまりました。お{会計|かいけい}はレジでお{願|ねが}いします。 | Certainly. Please pay at the register.
+> はい。 | OK.
+N: At the register by the door.
+S: {4620円|よんせんろっぴゃくにじゅうえん}になります。 | That comes to 4,620 yen.
+> カードでお{願|ねが}いします。 | By card, please.
+> PayPayで。 | With PayPay. | #tts=ペイペイで
+S: ありがとうございました。またお{越|こ}しくださいませ。 | Thank you very much. Please come again.
+> ごちそうさまでした。 | Thank you for the meal.
+
+== words
+{食券|しょっけん} | meal ticket
+{食券機|しょっけんき} | meal-ticket machine
+メニュー | menu
+{注文|ちゅうもん} | order
+お{会計|かいけい} | bill, checkout
+おすすめ | recommendation
+{大盛|おおも}り | large portion
+〜{抜|ぬ}き | without ~
+アレルギー | allergy
+{辛|から}い | spicy
+{取|と}り{皿|ざら} | small plate for sharing
+お{冷|ひや} | cold water
+おしぼり | wet towel
+{定食|ていしょく} | set meal
+{飲|の}み{放題|ほうだい} | all you can drink
+{生|なま}ビール | draft beer
+{焼|や}き{鳥|とり} | yakitori (grilled chicken)

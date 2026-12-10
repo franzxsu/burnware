@@ -1,0 +1,125 @@
+id: train
+title: Trains & IC cards
+jp: {電車|でんしゃ}
+icon: train
+blurb: Tap in, tap out, follow the line colours. Announcements repeat the same patterns: learn them and you'll always know where you are.
+
+== tips
+IC cards (Suica, PASMO, ICOCA…) work on almost all trains and buses, and in konbini. On iPhone you can keep one in Apple Wallet.
+If the gate beeps and shuts, your balance is probably too low: use the {精算機|せいさんき} (fare adjustment machine) or the staff window beside the gates.
+「まもなく」 = "shortly" (your train is coming). 「{次|つぎ}は」 = "the next stop is".
+Lines have colours and stations have numbers (JY17 and so on). Follow the colour.
+{快速|かいそく} and {急行|きゅうこう} skip stations; {各駅停車|かくえきていしゃ} and {普通|ふつう} stop everywhere. Check before you get on.
+Rush hour (about 7:30–9:30 and 17:30–19:30) is extremely crowded. Wear your backpack on your front or put it on the rack.
+Phone calls on trains are frowned upon. Quiet conversation is fine.
+
+== say
+この{電車|でんしゃ}は{渋谷|しぶや}に{行|い}きますか。 | Does this train go to Shibuya?
+{渋谷|しぶや}までいくらですか。 | How much is it to Shibuya?
+どこで{乗|の}り{換|か}えればいいですか。 | Where should I change trains?
+{何番線|なんばんせん}ですか。 | Which platform is it?
+{浅草|あさくさ}{行|ゆ}きはどの{電車|でんしゃ}ですか。 | Which train goes to Asakusa?
+{次|つぎ}の{電車|でんしゃ}は{何時|なんじ}ですか。 | What time is the next train?
+Suicaにチャージしたいんですが。 | I'd like to top up my Suica. | #tts=スイカにチャージしたいんですが
+{改札|かいさつ}を{通|とお}れないんですが。 | I can't get through the ticket gate.
+{切符|きっぷ}をなくしてしまいました。 | I've lost my ticket.
+{乗|の}り{過|す}ごしてしまいました。 | I missed my stop.
+すみません、{降|お}ります！ | Excuse me, I'm getting off! | Say it to get through a crowded car at your stop.
+{東口|ひがしぐち}はどっちですか。 | Which way is the east exit?
+この{席|せき}、{空|あ}いていますか。 | Is this seat free?
+どうぞ。 | Please (take it). | Offering your seat.
+{京都|きょうと}までの{新幹線|しんかんせん}の{切符|きっぷ}をください。 | A shinkansen ticket to Kyoto, please.
+{指定席|していせき}でお{願|ねが}いします。 | A reserved seat, please.
+{窓側|まどがわ}の{席|せき}はありますか。 | Is there a window seat?
+
+== hear
+まもなく、{2番線|にばんせん}に{電車|でんしゃ}がまいります。 | A train will soon arrive at platform 2. | #ann #keigo まいる = humble くる, used in announcements.
+{危|あぶ}ないですから、{黄色|きいろ}い{線|せん}までお{下|さ}がりください。 | For your safety, please stand behind the yellow line. | #ann #keigo
+ドアが{閉|し}まります。ご{注意|ちゅうい}ください。 | The doors are closing. Please be careful. | #ann
+{駆|か}け{込|こ}み{乗車|じょうしゃ}はおやめください。 | Please don't rush onto the train. | #ann
+{次|つぎ}は{新宿|しんじゅく}、{新宿|しんじゅく}です。 | Next is Shinjuku, Shinjuku. | #ann
+お{出口|でぐち}は{右側|みぎがわ}です。 | The doors on the right side will open. | #ann Literally "the exit is on the right".
+{中央線|ちゅうおうせん}はお{乗|の}り{換|か}えです。 | Change here for the Chuo Line. | #ann
+この{電車|でんしゃ}は{快速|かいそく}、{東京|とうきょう}{行|ゆ}きです。 | This is a rapid train bound for Tokyo. | #ann
+{人身事故|じんしんじこ}の{影響|えいきょう}で、{遅|おく}れが{出|で}ております。 | Trains are delayed because of an accident involving a person. | #ann #keigo You'll hear this often in Tokyo.
+ただいま、{運転|うんてん}を{見合|みあ}わせております。 | Service is suspended at the moment. | #ann #keigo
+お{忘|わす}れ{物|もの}のないよう、ご{注意|ちゅうい}ください。 | Please make sure you have all your belongings. | #ann #keigo
+{残高|ざんだか}が{足|た}りないですね。 | Your balance isn't enough. | Staff at the gate window.
+> チャージします。 | I'll top it up.
+> {精算機|せいさんき}はどこですか。 | Where's the fare adjustment machine?
+どちらから{乗|の}られましたか。 | Where did you get on? | #keigo {乗|の}られる = respectful {乗|の}る.
+> {新宿|しんじゅく}からです。 | From Shinjuku.
+>x {新宿|しんじゅく}までです。 | To Shinjuku. | から = from, まで = to.
+{切符|きっぷ}を{拝見|はいけん}します。 | May I see your ticket? | #keigo {拝見|はいけん}する = humble {見|み}る. Conductors on express trains.
+> はい、どうぞ。 | Here you are.
+お{客様|きゃくさま}、こちらは{女性専用車|じょせいせんようしゃ}です。 | Excuse me, sir, this is a women-only car. | #keigo
+> すみません、{移|うつ}ります。 | Sorry, I'll move.
+
+== roleplay: Which train?
+N: You're on a platform at Shinjuku and want Tokyo Station. You ask a station worker.
+U: Ask if this train goes to Tokyo.
+> すみません、この{電車|でんしゃ}は{東京|とうきょう}に{行|い}きますか。 | Excuse me, does this train go to Tokyo?
+> すみません、{東京|とうきょう}に{行|い}きたいんですが、この{電車|でんしゃ}でいいですか。 | Excuse me, I want to go to Tokyo. Is this train OK?
+>x すみません、この{電車|でんしゃ}は{東京|とうきょう}ですか。 | Excuse me, is this train Tokyo? | Understandable but odd. Ask {行|い}きますか (does it go).
+S: はい、{行|い}きますよ。{快速|かいそく}なので、{東京|とうきょう}まで{15分|じゅうごふん}ぐらいです。 | Yes, it does. It's a rapid, so about 15 minutes to Tokyo.
+> ありがとうございます。 | Thank you.
+U: Ask which exit is closest to the Imperial Palace.
+> {皇居|こうきょ}に{行|い}きたいんですが、どの{出口|でぐち}が{近|ちか}いですか。 | I want to go to the Imperial Palace. Which exit is closest?
+> {皇居|こうきょ}はどの{出口|でぐち}ですか。 | Which exit for the Imperial Palace?
+S: {東京駅|とうきょうえき}の{丸|まる}の{内|うち}{中央口|ちゅうおうぐち}が{近|ちか}いですよ。 | The Marunouchi Central Exit at Tokyo Station is close.
+> {丸|まる}の{内|うち}{中央口|ちゅうおうぐち}ですね。ありがとうございます。 | Marunouchi Central, got it. Thank you.
+N: The train is coming.
+A: まもなく、{1番線|いちばんせん}に{快速|かいそく}、{東京|とうきょう}{行|ゆ}きがまいります。{危|あぶ}ないですから、{黄色|きいろ}い{線|せん}までお{下|さ}がりください。 | The rapid train for Tokyo will soon arrive at platform 1. Please stand behind the yellow line.
+A: {次|つぎ}は{東京|とうきょう}、{東京|とうきょう}です。お{出口|でぐち}は{左側|ひだりがわ}です。 | Next is Tokyo, Tokyo. The doors on the left side will open.
+N: You get off at Tokyo Station.
+
+== roleplay: The gate won't open
+N: You tap your card at the exit gate. It beeps and shuts. You go to the staff window beside the gates.
+U: Say you can't get through the gate.
+> すみません、{改札|かいさつ}を{通|とお}れないんですが。 | Excuse me, I can't get through the gate.
+> すみません、カードが{使|つか}えません。 | Excuse me, my card doesn't work.
+>x すみません、{改札|かいさつ}を{通|とお}りません。 | Excuse me, I don't pass the gate. | Use "can't": {通|とお}れない.
+S: カードを{見|み}せていただけますか。 | Could you show me your card? | #keigo
+> はい、どうぞ。 | Here you are.
+S: {残高|ざんだか}が{足|た}りないですね。{精算機|せいさんき}でチャージしてください。 | Your balance isn't enough. Please top up at the fare adjustment machine.
+> {精算機|せいさんき}はどこですか。 | Where's the fare adjustment machine?
+> {分|わ}かりました。 | OK.
+S: そちらの{黄色|きいろ}い{機械|きかい}です。 | It's that yellow machine there.
+> ありがとうございます。 | Thank you.
+N: At the machine: choose チャージ, put in a 1,000 yen note, then tap the gate again.
+
+== roleplay: A shinkansen ticket
+N: You're at the JR ticket office (みどりの{窓口|まどぐち}).
+U: Say you want a shinkansen ticket to Kyoto.
+> {京都|きょうと}までの{新幹線|しんかんせん}の{切符|きっぷ}をお{願|ねが}いします。 | A shinkansen ticket to Kyoto, please.
+> {京都|きょうと}まで{新幹線|しんかんせん}で{行|い}きたいんですが。 | I'd like to go to Kyoto by shinkansen.
+S: {何時|なんじ}ごろの{電車|でんしゃ}がよろしいですか。 | Around what time would you like to leave? | #keigo
+> {10時|じゅうじ}ごろがいいです。 | Around 10 o'clock.
+> {一番|いちばん}{早|はや}いのをお{願|ねが}いします。 | The earliest one, please.
+S: {指定席|していせき}と{自由席|じゆうせき}、どちらにしますか。 | Reserved or non-reserved seat?
+> {指定席|していせき}でお{願|ねが}いします。 | Reserved, please.
+> {自由席|じゆうせき}で{大丈夫|だいじょうぶ}です。 | Non-reserved is fine.
+S: かしこまりました。お{支払|しはら}いはどうなさいますか。 | Certainly. How would you like to pay?
+> カードでお{願|ねが}いします。 | By card, please.
+> {現金|げんきん}でお{願|ねが}いします。 | Cash, please.
+S: こちらが{乗車券|じょうしゃけん}と{特急券|とっきゅうけん}です。{2枚|にまい}とも{改札|かいさつ}に{入|い}れてください。 | Here are your basic ticket and your express ticket. Put both through the gate.
+> {2枚|にまい}ともですね。ありがとうございます。 | Both, got it. Thank you.
+>x はい、{一枚|いちまい}だけ{入|い}れます。 | OK, I'll put in just one. | {2枚|にまい}とも = both of them. Put both in together.
+
+== words
+{電車|でんしゃ} | train
+{駅|えき} | station
+{改札|かいさつ} | ticket gate
+{切符|きっぷ} | ticket
+{乗|の}り{換|か}え | transfer
+{各駅停車|かくえきていしゃ} | local train
+{快速|かいそく} | rapid train
+{終電|しゅうでん} | last train
+{残高|ざんだか} | balance (on a card)
+{精算機|せいさんき} | fare adjustment machine
+{新幹線|しんかんせん} | bullet train
+{指定席|していせき} | reserved seat
+{自由席|じゆうせき} | non-reserved seat
+ホーム | platform
+{満員電車|まんいんでんしゃ} | packed train
+{遅|おく}れ | delay

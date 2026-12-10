@@ -1,0 +1,85 @@
+id: money
+title: ATMs & money
+jp: ATM・お{金|かね}
+icon: card
+blurb: 7-Eleven and Japan Post ATMs take foreign cards and have English screens. Cash still matters in small places.
+
+== tips
+7-Eleven (Seven Bank) and Japan Post Bank (ゆうちょ) ATMs take most foreign cards. Look for the English button on the screen.
+Small restaurants, temples, shrines and some buses want cash. Carry some.
+Coins: 1, 5, 10, 50, 100 and 500 yen. The 5 and 50 yen coins have a hole.
+Notes: 1,000, 5,000 and 10,000 yen. New designs came out in 2024; the old ones still work.
+Ways to pay: {現金|げんきん} (cash), カード, タッチ{決済|けっさい} (tap to pay), {交通系|こうつうけい}IC (Suica and friends), QRコード{決済|けっさい} (PayPay and others).
+Paying by card, you may be asked 「{一括|いっかつ}でよろしいですか」 (in one payment?). Just say はい.
+
+== say
+この{近|ちか}くにATMはありますか。 | Is there an ATM near here?
+{海外|かいがい}のカードが{使|つか}えるATMはありますか。 | Is there an ATM that takes foreign cards?
+{両替|りょうがえ}できますか。 | Can I change money here?
+ドルを{円|えん}に{両替|りょうがえ}したいです。 | I'd like to change dollars into yen.
+{細|こま}かいお{金|かね}がありません。 | I don't have small change.
+{一万円札|いちまんえんさつ}しかないんですが、{大丈夫|だいじょうぶ}ですか。 | I only have a 10,000 yen note. Is that OK?
+カードが{出|で}てきません。 | My card hasn't come out.
+カードが{使|つか}えませんでした。 | My card didn't work.
+{別|べつ}のカードで{払|はら}います。 | I'll pay with another card.
+タッチ{決済|けっさい}はできますか。 | Can I tap to pay?
+{手数料|てすうりょう}はいくらですか。 | How much is the fee?
+お{金|かね}をおろしてきます。 | I'll go and withdraw some money. | おろす = withdraw (from an ATM).
+
+== hear
+{暗証番号|あんしょうばんごう}を{入力|にゅうりょく}してください。 | Please enter your PIN. | On ATM screens and card readers.
+> はい。 | OK.
+{金額|きんがく}を{入力|にゅうりょく}してください。 | Please enter the amount.
+> はい。 | OK.
+お{取|と}り{扱|あつか}いできません。 | This transaction can't be completed. | #keigo The ATM's polite way of saying no.
+> {別|べつ}のATMを{探|さが}します。 | I'll look for another ATM.
+カードをお{取|と}りください。 | Please take your card. | #keigo
+> はい。 | OK.
+このカードはご{利用|りよう}いただけません。 | This card can't be used. | #keigo
+> {別|べつ}のカードで{払|はら}います。 | I'll pay with another card.
+> {現金|げんきん}で{払|はら}います。 | I'll pay in cash.
+{一括|いっかつ}でよろしいですか。 | In one payment? | #keigo Japanese card payments can be split into instalments. Foreign cards: always one payment.
+> はい、{一括|いっかつ}で。 | Yes, one payment.
+>x {分割|ぶんかつ}でお{願|ねが}いします。 | In instalments, please. | Foreign cards usually can't do that here. Say {一括|いっかつ}で.
+{現金|げんきん}のみとなっております。 | We only take cash. | #keigo
+> {分|わ}かりました。{近|ちか}くにATMはありますか。 | I see. Is there an ATM nearby?
+{小銭|こぜに}はございますか。 | Do you have small change? | #keigo
+> すみません、ありません。 | Sorry, I don't.
+> はい、あります。 | Yes, I do.
+お{釣|つ}りは{出|で}ませんので、ご{注意|ちゅうい}ください。 | Please note: no change is given. | #keigo On bus fare boxes and some machines.
+> {分|わ}かりました。 | Understood.
+
+== roleplay: Card declined
+S: {3200円|さんぜんにひゃくえん}になります。 | That comes to 3,200 yen.
+> カードでお{願|ねが}いします。 | By card, please.
+S: {申|もう}し{訳|わけ}ございません。このカードはご{利用|りよう}いただけないようです。 | I'm very sorry. It seems this card can't be used. | #keigo
+> {現金|げんきん}がないんですが、{近|ちか}くにATMはありますか。 | I don't have cash. Is there an ATM nearby?
+> {別|べつ}のカードを{持|も}っていないんですが…。 | I don't have another card…
+>x カードはご{利用|りよう}いただけますか。 | Can (you honourably) use a card? | That's the staff's language turned around. Explain your situation instead.
+S: {向|む}かいのセブンイレブンにATMがありますよ。 | There's an ATM in the 7-Eleven across the street.
+> じゃあ、お{金|かね}をおろしてきます。すぐ{戻|もど}ります。 | Then I'll go and get some cash. I'll be right back.
+> ありがとうございます。すぐ{戻|もど}ります。 | Thank you. I'll be right back.
+S: はい、お{待|ま}ちしております。 | Of course, we'll be waiting. | #keigo
+> すみません。 | Sorry about this.
+
+== roleplay: Cash only
+S: お{会計|かいけい}、{1850円|せんはっぴゃくごじゅうえん}です。うちは{現金|げんきん}のみとなっております。 | Your bill is 1,850 yen. We only take cash.
+> {一万円札|いちまんえんさつ}しかないんですが、{大丈夫|だいじょうぶ}ですか。 | I only have a 10,000 yen note. Is that OK?
+>x カードで{払|はら}います。 | I'll pay by card. | They just said {現金|げんきん}のみ: cash only.
+S: はい、{大丈夫|だいじょうぶ}ですよ。{一万円|いちまんえん}お{預|あず}かりします。…{8150円|はっせんひゃくごじゅうえん}のお{返|かえ}しです。 | Yes, that's fine. Out of 10,000 yen… here's 8,150 yen change.
+> ありがとうございます。ごちそうさまでした。 | Thank you. Thanks for the meal.
+
+== words
+{現金|げんきん} | cash
+お{札|さつ} | banknote
+{小銭|こぜに} | coins, small change
+お{釣|つ}り | change (money back)
+{両替|りょうがえ} | money exchange
+{引|ひ}き{出|だ}す | to withdraw
+{暗証番号|あんしょうばんごう} | PIN
+{手数料|てすうりょう} | fee
+{残高|ざんだか} | balance
+{一括|いっかつ} | one (single) payment
+{分割|ぶんかつ} | instalments
+{為替|かわせ}レート | exchange rate
+{財布|さいふ} | wallet

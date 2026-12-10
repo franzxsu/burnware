@@ -2,3 +2,8 @@
 src
 build.sh
 README.md
+# Hanasou (nihongo/): the app is served as is; its lesson sources, build tools and tests stay in the repo only
+nihongo/content
+nihongo/tools
+nihongo/tests
+nihongo/README.md

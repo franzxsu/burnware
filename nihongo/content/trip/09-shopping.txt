@@ -1,0 +1,125 @@
+id: shopping
+title: Shopping
+jp: {買|か}い{物|もの}
+icon: bag
+blurb: Browsing, sizes and colours, trying things on, tax-free (now refunded at the airport), and gift wrapping.
+
+== tips
+「{見|み}ているだけです」 politely tells staff you're just browsing. Usually a smile is enough.
+Japanese clothing sizes run small. Shoes are in centimetres (26 = 26 cm).
+Tax-free changed on 1 November 2026: you pay the full price with tax, show your passport at the shop, and get the tax back at the airport after a customs check BEFORE check-in.
+Shops wrap gifts beautifully. 「プレゼント{用|よう}です」 = it's a gift.
+Bags cost extra almost everywhere: 「{袋|ふくろ}は{大丈夫|だいじょうぶ}です」 if you don't need one.
+
+== say
+{見|み}ているだけです。 | I'm just looking.
+これの{別|べつ}の{色|いろ}はありますか。 | Do you have this in another colour?
+もう{少|すこ}し{大|おお}きいサイズはありますか。 | Do you have a slightly bigger size?
+もう{少|すこ}し{小|ちい}さいのはありますか。 | Do you have a slightly smaller one?
+{試着|しちゃく}してもいいですか。 | May I try it on?
+ちょっときついです。 | It's a bit tight.
+ちょっと{大|おお}きいです。 | It's a bit big.
+ちょうどいいです。 | It's just right.
+これにします。 | I'll take this one.
+ちょっと{考|かんが}えます。 | I'll think about it. | The polite way to leave without buying.
+{免税|めんぜい}できますか。 | Can I get tax-free (a tax refund)?
+プレゼント{用|よう}に{包|つつ}んでもらえますか。 | Could you wrap it as a gift?
+これは{税込|ぜいこみ}ですか。 | Is this price with tax?
+{26|にじゅうろく}センチはありますか。 | Do you have 26 cm? | Shoe sizes.
+これは{日本製|にほんせい}ですか。 | Is this made in Japan?
+{他|ほか}の{店|みせ}にありますか。 | Do other stores have it?
+{返品|へんぴん}できますか。 | Can I return it?
+
+== hear
+{何|なに}かお{探|さが}しですか。 | Are you looking for anything in particular? | #keigo
+> {見|み}ているだけです。 | I'm just looking.
+> はい、{手袋|てぶくろ}を{探|さが}しています。 | Yes, I'm looking for gloves.
+>x はい、お{探|さが}しです。 | Yes, I am (honourably) looking. | お〜 is respect for the customer. Not for yourself.
+よろしければ、ご{試着|しちゃく}もできますので。 | If you like, you can try it on. | #keigo
+> ありがとうございます。{試着|しちゃく}してもいいですか。 | Thank you. May I try it on?
+> ありがとうございます。 | Thank you.
+サイズはいかがですか。 | How's the size? | #keigo
+> ちょうどいいです。 | It's just right.
+> ちょっと{小|ちい}さいです。 | It's a bit small.
+{色違|いろちが}いもございます。 | We have it in other colours too. | #keigo
+> {黒|くろ}はありますか。 | Do you have black?
+ご{自宅用|じたくよう}ですか。 | Is it for yourself? | #keigo Literally "for home use": they're asking whether to gift-wrap it.
+> はい、{自分用|じぶんよう}です。 | Yes, it's for me.
+> いいえ、プレゼント{用|よう}です。 | No, it's a gift.
+>x はい、プレゼントです。 | Yes, it's a present. | ご{自宅用|じたくよう} means for yourself. If it's a gift, the answer is いいえ.
+お{包|つつ}みしましょうか。 | Shall I wrap it? | #keigo
+> はい、お{願|ねが}いします。 | Yes, please.
+> いいえ、そのままで{大丈夫|だいじょうぶ}です。 | No, it's fine as it is.
+{免税|めんぜい}のお{手続|てつづ}きをされますか。 | Will you do the tax-free procedure? | #keigo
+> はい、お{願|ねが}いします。パスポートです。 | Yes, please. Here's my passport.
+> いいえ、{大丈夫|だいじょうぶ}です。 | No, that's OK.
+>x はい、{手続|てつづ}きをされます。 | Yes, I will (honourably) do it. | される here is respect for the customer. Say はい、お{願|ねが}いします.
+{出国|しゅっこく}の{日|ひ}に、チェックインの{前|まえ}に{税関|ぜいかん}で{手続|てつづ}きをしてください。 | On the day you leave, do the customs procedure before check-in.
+> チェックインの{前|まえ}ですね。{分|わ}かりました。 | Before check-in, right. Got it.
+こちらは{免税|めんぜい}の{対象外|たいしょうがい}になります。 | This item isn't eligible for tax-free. | #keigo
+> そうですか。{分|わ}かりました。 | I see. OK.
+{在庫|ざいこ}を{確認|かくにん}してまいります。 | I'll go and check the stock. | #keigo まいる = humble {行|い}く.
+> お{願|ねが}いします。 | Thank you.
+{申|もう}し{訳|わけ}ございません。ただいま{在庫|ざいこ}を{切|き}らしております。 | We're very sorry, it's out of stock right now. | #keigo
+> そうですか。{他|ほか}の{店|みせ}にありますか。 | I see. Do other stores have it?
+
+== roleplay: Trying on a jacket
+S: いらっしゃいませ。{何|なに}かお{探|さが}しですか。 | Welcome. Are you looking for anything?
+> はい、{冬|ふゆ}のジャケットを{探|さが}しています。 | Yes, I'm looking for a winter jacket.
+> {見|み}ているだけです。 | I'm just looking.
+S: よろしければ、ご{試着|しちゃく}もできますので、お{声|こえ}がけください。 | If you like, you can try things on. Just let me know. | #keigo
+> ありがとうございます。 | Thank you.
+U: Ask if you can try this one on.
+> これを{試着|しちゃく}してもいいですか。 | May I try this on?
+> {試着|しちゃく}できますか。 | Can I try it on?
+>x これを{着|き}てください。 | Please wear this. | That asks the assistant to wear it. Ask {試着|しちゃく}してもいいですか.
+S: はい、こちらへどうぞ。…サイズはいかがですか。 | Sure, this way. … How's the size?
+> ちょっときついです。もう{少|すこ}し{大|おお}きいサイズはありますか。 | It's a bit tight. Do you have a bigger size?
+> ちょっと{大|おお}きいです。{小|ちい}さいサイズはありますか。 | It's a bit big. Do you have a smaller size?
+S: {確認|かくにん}してまいります。{少々|しょうしょう}お{待|ま}ちください。 | I'll go and check. One moment, please.
+> お{願|ねが}いします。 | Thank you.
+S: お{待|ま}たせいたしました。こちらはいかがでしょうか。 | Sorry to keep you waiting. How about this one?
+> ちょうどいいです。これにします。 | It's just right. I'll take it.
+> いいですね。これをください。 | Nice. I'll have this one.
+
+== roleplay: Tax-free at the register
+S: お{会計|かいけい}、{18700円|いちまんはっせんななひゃくえん}でございます。{免税|めんぜい}のお{手続|てつづ}きをされますか。 | That's 18,700 yen. Will you do the tax-free procedure?
+> はい、お{願|ねが}いします。 | Yes, please.
+>x はい、{免税|めんぜい}をされます。 | Yes, I will (honourably) do tax-free. | される is respect for the customer. Say はい、お{願|ねが}いします.
+S: パスポートをお{願|ねが}いします。 | Your passport, please.
+> はい、どうぞ。 | Here you are.
+S: お{支払|しはら}いは{税込|ぜいこみ}の{金額|きんがく}になります。{出国|しゅっこく}の{日|ひ}に、チェックインの{前|まえ}に{税関|ぜいかん}で{手続|てつづ}きをしてください。 | You pay the price with tax. On the day you leave, do the customs procedure before check-in.
+> {分|わ}かりました。チェックインの{前|まえ}ですね。 | Got it. Before check-in.
+> {分|わ}かりました。 | Understood.
+S: お{包|つつ}みしましょうか。 | Shall I wrap it?
+> はい、お{願|ねが}いします。 | Yes, please.
+> いいえ、{袋|ふくろ}だけで{大丈夫|だいじょうぶ}です。 | No, just a bag is fine.
+
+== roleplay: A gift
+S: ご{自宅用|じたくよう}ですか。 | Is it for yourself?
+> いいえ、プレゼント{用|よう}です。 | No, it's a gift.
+>x はい、プレゼントです。 | Yes, a present. | ご{自宅用|じたくよう} = for yourself. If it's a gift, answer いいえ.
+S: お{包|つつ}みいたしますね。リボンの{色|いろ}はどれになさいますか。 | I'll wrap it. Which ribbon colour would you like?
+> {赤|あか}でお{願|ねが}いします。 | Red, please.
+> おまかせします。 | I'll leave it to you.
+S: {紙袋|かみぶくろ}はお{付|つ}けしますか。 | Would you like a paper bag?
+> はい、お{願|ねが}いします。 | Yes, please.
+> いいえ、{大丈夫|だいじょうぶ}です。 | No, I'm fine.
+
+== words
+サイズ | size
+{色|いろ} | colour
+{試着|しちゃく} | trying on
+{試着室|しちゃくしつ} | fitting room
+きつい | tight
+ゆるい | loose
+ちょうどいい | just right
+{免税|めんぜい} | tax-free (refund)
+{税込|ぜいこみ} | tax included
+{在庫|ざいこ} | stock
+{包|つつ}む | to wrap
+{紙袋|かみぶくろ} | paper bag
+{値段|ねだん} | price
+{割引|わりびき} | discount
+お{土産|みやげ} | souvenir, gift
+{手袋|てぶくろ} | gloves

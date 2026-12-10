@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/* opened as /nihongo without the last slash: add it, or the app's files would be looked for in the wrong folder */
+if (!/\/$/.test(location.pathname) && !/\.html$/.test(location.pathname)) location.replace(location.pathname + '/' + location.search + location.hash);</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hanasou 話そう</title>
+<meta name="description" content="Hanasou: speak Japanese on your trip and pass JLPT N3. Role-plays with a Japanese voice, shadowing, signs, numbers, grammar, vocabulary and kanji. Works offline.">
+<meta name="theme-color" content="#0e0f13">
+<meta name="color-scheme" content="dark light">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Hanasou">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/study.css">
+<script>
+/* paint the saved theme and furigana choice before anything else, so there is no flash */
+try { var s = JSON.parse(localStorage.getItem('hanasou.settings') || '{}'), d = document.documentElement; d.dataset.theme = s.theme || 'dark'; d.dataset.furi = s.furi || 'n4'; d.dataset.romaji = s.romaji ? '1' : '0'; if (s.accent) d.style.setProperty('--acc', s.accent); } catch (e) {}
+</script>
+</head>
+<body>
+<main class="view" id="view"></main>
+<noscript><p style="padding:40px;text-align:center">Hanasou needs JavaScript turned on.</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

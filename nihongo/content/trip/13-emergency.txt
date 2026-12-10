@@ -1,0 +1,110 @@
+id: emergency
+title: Emergencies
+jp: {緊急|きんきゅう}
+icon: alert
+blurb: Short and loud is fine. Call 110 (police) or 119 (fire and ambulance), and know how to say where you are.
+
+== tips
+110 = police ({110番|ひゃくとおばん}). 119 = fire and ambulance. Both free from any phone. You can ask for English, but have the Japanese ready.
+The 119 operator first asks 「{火事|かじ}ですか、{救急|きゅうきゅう}ですか」: a fire or an ambulance?
+Lost something? Go to the nearest police box ({交番|こうばん}). An amazing number of lost wallets come back in Japan.
+Earthquake: protect your head, keep away from windows, don't run outside. Follow {避難|ひなん} signs to evacuation areas.
+Japanese phones sound a loud alarm ({緊急地震速報|きんきゅうじしんそくほう}) a few seconds before strong shaking.
+
+== say
+{助|たす}けて！ | Help!
+{救急車|きゅうきゅうしゃ}を{呼|よ}んでください！ | Please call an ambulance!
+{警察|けいさつ}を{呼|よ}んでください！ | Please call the police!
+{英語|えいご}が{話|はな}せる{人|ひと}はいますか。 | Is there anyone who speaks English?
+{財布|さいふ}をなくしました。 | I lost my wallet.
+パスポートをなくしました。 | I lost my passport.
+スマホを{盗|ぬす}まれました。 | My phone was stolen.
+{電車|でんしゃ}に{忘|わす}れ{物|もの}をしました。 | I left something on the train.
+{交番|こうばん}はどこですか。 | Where's the police box?
+{怪我|けが}をしました。 | I'm injured.
+{友達|ともだち}が{倒|たお}れました。 | My friend has collapsed.
+{息|いき}が{苦|くる}しいです。 | I'm having trouble breathing.
+ホテルの{住所|じゅうしょ}はこれです。 | This is my hotel's address.
+{火事|かじ}です！ | Fire!
+{避難所|ひなんじょ}はどこですか。 | Where's the evacuation shelter?
+{大使館|たいしかん}に{連絡|れんらく}したいです。 | I want to contact my embassy.
+{痴漢|ちかん}です！ | Groper! | On a crowded train, shout it if someone touches you: people around will help.
+
+== hear
+{火事|かじ}ですか、{救急|きゅうきゅう}ですか。 | Is it a fire or an ambulance? | What 119 asks first.
+> {救急|きゅうきゅう}です。 | Ambulance.
+> {火事|かじ}です。 | Fire.
+{事件|じけん}ですか、{事故|じこ}ですか。 | Is it a crime or an accident? | What 110 asks first.
+> {事故|じこ}です。 | An accident.
+> {事件|じけん}です。{財布|さいふ}を{盗|ぬす}まれました。 | A crime. My wallet was stolen.
+{場所|ばしょ}はどこですか。 | Where are you? | Literally "where is the place?"
+> {新宿駅|しんじゅくえき}の{東口|ひがしぐち}の{前|まえ}です。 | In front of the east exit of Shinjuku Station.
+> ホテルの{住所|じゅうしょ}を{言|い}います。 | I'll read out my hotel's address.
+どうしましたか。 | What happened?
+> {財布|さいふ}をなくしました。 | I lost my wallet.
+> {友達|ともだち}が{倒|たお}れました。 | My friend collapsed.
+どこでなくしましたか。 | Where did you lose it?
+> {電車|でんしゃ}の{中|なか}だと{思|おも}います。 | On the train, I think.
+> {分|わ}かりません。 | I don't know.
+{何|なに}が{入|はい}っていましたか。 | What was in it?
+> {現金|げんきん}とカードです。 | Cash and cards.
+{何線|なにせん}の、{何時|なんじ}ごろの{電車|でんしゃ}ですか。 | Which line, and about what time was the train?
+> {山手線|やまのてせん}で、{3時|さんじ}ごろです。 | The Yamanote Line, around three.
+こちらの{用紙|ようし}に{記入|きにゅう}してください。 | Please fill in this form.
+> はい。 | OK.
+{連絡先|れんらくさき}を{教|おし}えてください。 | Please give us your contact details.
+> ホテルの{電話番号|でんわばんごう}でもいいですか。 | Is the hotel's phone number OK?
+{落|お}ち{着|つ}いてください。 | Please stay calm.
+> はい。 | OK.
+{大丈夫|だいじょうぶ}ですか。{救急車|きゅうきゅうしゃ}を{呼|よ}びましょうか。 | Are you OK? Shall I call an ambulance?
+> はい、お{願|ねが}いします！ | Yes, please!
+> {大丈夫|だいじょうぶ}です。ありがとうございます。 | I'm OK. Thank you.
+
+== roleplay: Lost wallet at a police box
+U: Tell the officer you've lost your wallet.
+> すみません、{財布|さいふ}をなくしました。 | Excuse me, I've lost my wallet.
+> {財布|さいふ}をなくしてしまったんですが。 | I've lost my wallet…
+S: どこでなくしましたか。 | Where did you lose it?
+> {電車|でんしゃ}の{中|なか}だと{思|おも}います。 | On the train, I think.
+> {分|わ}かりません。 | I don't know.
+S: {何|なに}が{入|はい}っていましたか。 | What was in it?
+> {現金|げんきん}とクレジットカードです。 | Cash and a credit card.
+S: {財布|さいふ}は{何色|なにいろ}ですか。 | What colour is the wallet?
+> {黒|くろ}です。 | Black.
+> {茶色|ちゃいろ}です。 | Brown.
+S: こちらの{用紙|ようし}に、お{名前|なまえ}と{連絡先|れんらくさき}を{書|か}いてください。 | Please write your name and contact details on this form.
+> ホテルの{電話番号|でんわばんごう}でもいいですか。 | Is the hotel's phone number OK?
+> はい。 | OK.
+S: はい、{大丈夫|だいじょうぶ}です。{見|み}つかったら{連絡|れんらく}します。 | Yes, that's fine. We'll contact you if it turns up.
+> よろしくお{願|ねが}いします。 | Thank you very much.
+
+== roleplay: Calling 119
+N: Your friend has collapsed on the street. You call 119.
+S: はい、{119番|ひゃくじゅうきゅうばん}です。{火事|かじ}ですか、{救急|きゅうきゅう}ですか。 | 119. Is it a fire or an ambulance?
+> {救急|きゅうきゅう}です。 | Ambulance.
+>x {火事|かじ}です。 | A fire. | Your friend collapsed: you need an ambulance ({救急|きゅうきゅう}).
+S: どうしましたか。 | What happened?
+> {友達|ともだち}が{倒|たお}れました。{意識|いしき}がありません。 | My friend collapsed. They're unconscious.
+> {友達|ともだち}が{倒|たお}れて、{動|うご}きません。 | My friend collapsed and isn't moving.
+S: {場所|ばしょ}はどこですか。 | Where are you?
+> {渋谷駅|しぶやえき}のハチ{公口|こうぐち}の{前|まえ}です。 | In front of the Hachiko exit of Shibuya Station.
+> ここの{住所|じゅうしょ}が{分|わ}かりません。 | I don't know the address here.
+S: {落|お}ち{着|つ}いてください。すぐに{救急車|きゅうきゅうしゃ}が{行|い}きます。 | Please stay calm. An ambulance is on its way.
+> はい、お{願|ねが}いします。 | Yes, please hurry.
+
+== words
+{救急車|きゅうきゅうしゃ} | ambulance
+{警察|けいさつ} | police
+{消防|しょうぼう} | fire service
+{火事|かじ} | fire
+{事故|じこ} | accident
+{事件|じけん} | crime, incident
+{財布|さいふ} | wallet
+{盗|ぬす}まれる | to be stolen
+{落|お}とし{物|もの} | lost property
+{忘|わす}れ{物|もの} | something left behind
+{怪我|けが} | injury
+{意識|いしき} | consciousness
+{地震|じしん} | earthquake
+{避難|ひなん} | evacuation
+{大使館|たいしかん} | embassy

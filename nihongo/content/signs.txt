@@ -1,0 +1,193 @@
+# Signs and screen words. Line: [face =>] markup | English | note
+# "face" is what the sign shows when it differs from the word (押 on a door means 押す, push).
+
+== Station & trains
+{出口|でぐち} | Exit | Station exits have numbers or letters (A1, B3…); the yellow signs list what is near each one.
+{入口|いりぐち} | Entrance
+{改札|かいさつ} | Ticket gates | Touch your IC card on the reader, or put a paper ticket in the slot and take it back.
+{改札口|かいさつぐち} | Ticket gate (way in/out) | Big stations have several: {北|きた}{改札|かいさつ} (north), {中央|ちゅうおう}{改札|かいさつ} (central)…
+{乗換|のりかえ} | Transfer | Also written {乗|の}り{換|か}え or のりかえ. Follow it to change lines.
+{精算機|せいさんき} | Fare adjustment machine | Beside the gates. If the gate stops you, pay the difference here (or charge your IC card).
+{精算|せいさん} | Fare adjustment / settle up
+{乗車券|じょうしゃけん} | Train ticket (basic fare)
+{特急券|とっきゅうけん} | Limited-express ticket | Needed on top of the basic ticket for {特急|とっきゅう} trains.
+{切符|きっぷ} | Ticket | Station signs often write it in kana: きっぷ.
+{券売機|けんばいき} | Ticket machine
+{切符売場|きっぷうりば} | Ticket machines / counter | Also written きっぷうりば.
+みどりの{窓口|まどぐち} | JR ticket office | "Green window": for reserved seats, passes and questions.
+{番線|ばんせん} | Platform (track) | {3番線|さんばんせん} = platform 3.
+{方面|ほうめん} | Direction (towards…) | {新宿|しんじゅく}{方面|ほうめん} = towards Shinjuku.
+{東京|とうきょう}{行|ゆ}き | Bound for Tokyo | {行|ゆ}き after a place is read ゆき: the train's final stop.
+{各駅停車|かくえきていしゃ} | Local (stops at every station)
+{普通|ふつう} | Local (same as 各駅停車)
+{快速|かいそく} | Rapid (skips some stations) | No extra charge.
+{急行|きゅうこう} | Express | On most private lines, no extra charge.
+{特急|とっきゅう} | Limited express | Often needs an extra ticket ({特急券|とっきゅうけん}).
+{指定席|していせき} | Reserved seats
+{自由席|じゆうせき} | Non-reserved seats
+{優先席|ゆうせんせき} | Priority seats | For elderly, pregnant, disabled and injured passengers. Phones on silent here.
+{女性専用車|じょせいせんようしゃ} | Women-only car | During rush hours on many lines. Men can't ride it then.
+{始発|しはつ} | First train / starts here | On a platform it means the train starts at this station: easy to get a seat.
+{終電|しゅうでん} | Last train
+{発車|はっしゃ} | Departure (of a train)
+{到着|とうちゃく} | Arrival
+{遅延|ちえん} | Delay
+{運転|うんてん}{見合|みあ}わせ | Service suspended | Trains stopped for now. Check other lines.
+{地下鉄|ちかてつ} | Subway
+{東口|ひがしぐち} | East exit | {西口|にしぐち} west · {南口|みなみぐち} south · {北口|きたぐち} north.
+{中央口|ちゅうおうぐち} | Central exit
+{階段|かいだん} | Stairs
+{乗車口|じょうしゃぐち} | Boarding door | On buses: where you get on.
+{降車口|こうしゃぐち} | Exit door (bus)
+{整理券|せいりけん} | Numbered ticket | On local buses take one as you get on; your fare is shown by its number. Also a queue ticket.
+{運賃|うんちん} | Fare
+{両替|りょうがえ} | Change (coins / money exchange) | On buses: the coin changer next to the driver.
+{次|つぎ}{止|と}まります | Next stop requested (bus) | Lights up when someone presses the stop button.
+{回送|かいそう} | Out of service (bus or train)
+{空車|くうしゃ} | Taxi available | Literally "empty car": the red sign in the window.
+{賃走|ちんそう} | Taxi occupied (meter running)
+{迎車|げいしゃ} | Taxi on its way to a pick-up (not free)
+
+== Shops & restaurants
+{営業中|えいぎょうちゅう} | Open (for business)
+{準備中|じゅんびちゅう} | Closed for now (preparing) | Common at restaurants between lunch and dinner.
+{定休日|ていきゅうび} | Regular day off | e.g. {定休日|ていきゅうび}：{水曜日|すいようび} = closed every Wednesday.
+{本日休業|ほんじつきゅうぎょう} | Closed today
+{臨時休業|りんじきゅうぎょう} | Closed (unplanned)
+{営業時間|えいぎょうじかん} | Business hours
+押 => {押|お}す | Push | On doors. Its partner is {引|ひ}く (pull).
+引 => {引|ひ}く | Pull | On doors. Its partner is {押|お}す (push).
+{税込|ぜいこみ} | Tax included
+{税抜|ぜいぬき} | Before tax | The register adds tax. Also {本体価格|ほんたいかかく} (price before tax).
+{免税|めんぜい} | Tax-free (refund) | Since November 2026 you pay the price with tax, show your passport, and get the tax back at the airport after a customs check.
+{割引|わりびき} | Discount
+{3割引|さんわりびき} | 30% off | {割|わり} = 10%. {3割引|さんわりびき} is 30% off, not 3%.
+{半額|はんがく} | Half price | Supermarkets put these stickers on bento late in the evening.
+{値下|ねさ}げ | Price cut
+{売|う}り{切|き}れ | Sold out
+{新発売|しんはつばい} | New product
+{期間限定|きかんげんてい} | Limited time only
+{限定|げんてい} | Limited (edition, area, number)
+お{会計|かいけい} | Checkout / the bill
+{現金|げんきん}のみ | Cash only
+{食券|しょっけん} | Meal ticket | Buy it at the machine by the door first, then hand it to the staff.
+{定食|ていしょく} | Set meal (with rice, soup, sides)
+{大盛|おおも}り | Large portion
+{並盛|なみもり} | Regular portion
+{無料|むりょう} | Free (no charge)
+{有料|ゆうりょう} | There is a charge
+{飲|の}み{放題|ほうだい} | All you can drink
+{食|た}べ{放題|ほうだい} | All you can eat
+{生|なま}ビール | Draft beer
+{日替|ひが}わり | Daily special (changes every day)
+お{冷|ひや} | (Free) cold water | Water at restaurants is free; it's often self-service.
+お{持|も}ち{帰|かえ}り | Take-away
+{店内|てんない} | Eat in / inside the store
+{満席|まんせき} | All seats taken
+{禁煙|きんえん} | No smoking
+{喫煙所|きつえんじょ} | Smoking area | Smoking on the street is banned in much of Tokyo: use these.
+{最後尾|さいこうび} | End of the line | The sign staff hold at the end of a queue.
+{試着室|しちゃくしつ} | Fitting room
+{返品|へんぴん} | Returns
+
+== Streets & buildings
+{非常口|ひじょうぐち} | Emergency exit
+{立入禁止|たちいりきんし} | No entry
+{関係者以外立入禁止|かんけいしゃいがいたちいりきんし} | Staff only
+{撮影禁止|さつえいきんし} | No photos
+{駐車場|ちゅうしゃじょう} | Car park
+{駐輪場|ちゅうりんじょう} | Bicycle parking
+{案内所|あんないじょ} | Information desk
+{観光案内所|かんこうあんないじょ} | Tourist information
+{受付|うけつけ} | Reception
+{交番|こうばん} | Police box | Small local police posts. Ask for directions or report lost things.
+{郵便局|ゆうびんきょく} | Post office | Japan Post ATMs take most foreign cards.
+{横断歩道|おうだんほどう} | Pedestrian crossing
+{止|と}まれ | Stop (road sign)
+{通行止|つうこうど}め | Road closed
+{工事中|こうじちゅう} | Under construction
+{危険|きけん} | Danger
+{注意|ちゅうい} | Caution
+{足元注意|あしもとちゅうい} | Watch your step
+{頭上注意|ずじょうちゅうい} | Mind your head
+{故障中|こしょうちゅう} | Out of order
+{使用中|しようちゅう} | In use / occupied
+{空|あ}き | Vacant | On toilet doors and lockers.
+開 => {開|ひら}く | Open (door) | Lift buttons: {開|ひら}く (open) and {閉|と}じる (close).
+閉 => {閉|と}じる | Close (door) | Lift button.
+{地下|ちか}{1階|いっかい} | Basement floor 1 | Written B1 in lifts. {地下2階|ちかにかい} = B2.
+{屋上|おくじょう} | Rooftop
+
+== Machines & screens
+{取消|とりけし} | Cancel | On ATMs and ticket machines.
+{訂正|ていせい} | Correct (delete what you typed)
+{確認|かくにん} | Confirm
+お{引|ひ}き{出|だ}し | Withdrawal | ATM: take out cash.
+お{預|あず}け{入|い}れ | Deposit
+{残高照会|ざんだかしょうかい} | Balance inquiry
+{暗証番号|あんしょうばんごう} | PIN
+{金額|きんがく} | Amount
+{手数料|てすうりょう} | Fee
+{明細|めいさい} | Receipt / statement | ATM: {明細書|めいさいしょ} (the slip).
+{入金|にゅうきん} | Top up (charge) | On IC card machines: チャージ / {入金|にゅうきん}.
+{呼出|よびだし} | Call (staff) | On ticket machines and in toilets: a button to call staff.
+{大人|おとな} | Adult (fare)
+{小児|しょうに} | Child (fare)
+{片道|かたみち} | One way
+{往復|おうふく} | Round trip
+{一日乗車券|いちにちじょうしゃけん} | One-day pass
+{領収書|りょうしゅうしょ} | Receipt (formal)
+お{取|と}り{忘|わす}れにご{注意|ちゅうい}ください | Don't forget your card or cash | Said by ATMs and ticket machines.
+
+== Toilets & onsen
+お{手洗|てあら}い | Toilet
+{化粧室|けしょうしつ} | Restroom (polite)
+{男|おとこ} | Men | Red usually means women, blue men.
+{女|おんな} | Women
+{男湯|おとこゆ} | Men's bath | Often a blue curtain. Some onsen swap the men's and women's baths during the day: check again!
+{女湯|おんなゆ} | Women's bath | Often a red curtain.
+{脱衣所|だついじょ} | Changing room
+{貸切|かしきり} | Private (reserved) | {貸切風呂|かしきりぶろ}: a bath you can book for yourselves.
+{露天風呂|ろてんぶろ} | Outdoor bath
+{大浴場|だいよくじょう} | Large shared bath
+止 => {止|と}める | Stop | On the toilet panel: stops the water spray.
+{流|なが}す | Flush | {大|だい} (big flush) and {小|しょう} (small flush) on many toilets.
+{入|い}れ{墨|ずみ} | Tattoo | {入|い}れ{墨|ずみ}・タトゥーの{方|かた}のご{入浴|にゅうよく}はお{断|ことわ}りします = no bathing with tattoos.
+お{断|ことわ}り | Not allowed (we refuse) | Polite sign wording for "no".
+
+== Hotels & sightseeing
+{満室|まんしつ} | No vacancy
+{空室|くうしつ} | Vacancy
+{入場料|にゅうじょうりょう} | Admission fee
+{拝観料|はいかんりょう} | Admission fee (temples) | Literally "viewing fee".
+{最終入場|さいしゅうにゅうじょう} | Last entry
+{土足禁止|どそくきんし} | No shoes | Take your shoes off here.
+{参拝|さんぱい} | Visiting a shrine or temple to pray
+お{守|まも}り | Lucky charm
+{手水舎|ちょうずや} | Purification fountain (shrine) | Rinse your left hand, right hand, then mouth (from your cupped hand, not the ladle).
+お{賽銭|さいせん} | Offering (coins)
+
+== New Year
+{謹賀新年|きんがしんねん} | Happy New Year | Formal greeting on signs and New Year cards.
+{迎春|げいしゅん} | New Year (welcoming spring) | Seen on decorations and shop notices.
+{年末年始|ねんまつねんし} | Year-end and New Year holidays
+{年末年始休業|ねんまつねんしきゅうぎょう} | Closed over New Year | Banks, offices and many small shops close about Dec 29–Jan 3. Konbini stay open.
+{初売|はつう}り | First sale of the year | Department stores open on Jan 1 or 2 with big sales.
+{福袋|ふくぶくろ} | Lucky bag | A sealed bag of goods sold cheap at New Year.
+{元旦|がんたん} | New Year's Day (morning)
+{大晦日|おおみそか} | New Year's Eve
+{初詣|はつもうで} | First shrine visit of the year | Big shrines are packed on Jan 1–3.
+
+== Health & safety
+{病院|びょういん} | Hospital
+{薬局|やっきょく} | Pharmacy
+{薬|くすり} | Medicine | Drugstores often show it in kana: くすり.
+{診療時間|しんりょうじかん} | Consultation hours
+{休診|きゅうしん} | Clinic closed
+{救急|きゅうきゅう} | Emergency (ER)
+{避難場所|ひなんばしょ} | Evacuation area | Where to go in an earthquake or tsunami.
+{避難所|ひなんじょ} | Evacuation shelter
+{消火器|しょうかき} | Fire extinguisher
+{非常|ひじょう}ボタン | Emergency button
+{地震|じしん} | Earthquake
+{津波|つなみ} | Tsunami

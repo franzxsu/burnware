@@ -1,0 +1,119 @@
+id: smalltalk
+title: Small talk
+jp: {雑談|ざつだん}
+icon: chat
+blurb: The questions people ask travellers, and easy answers. Polite with strangers; casual lines (marked) are for people your age.
+
+== tips
+「{日本語|にほんご}、{上手|じょうず}ですね！」 is a compliment to answer modestly: 「いえいえ、まだまだです」.
+Ask back to keep it going: 「〜さんは？」 (And you?).
+While listening, nod and use little sounds: そうですね (right), へえ (oh?), なるほど (I see). Silence feels cold in Japanese.
+With people your age somewhere relaxed (a hostel, a bar), casual Japanese is normal. If unsure, stay polite.
+Change "the Philippines", "engineer" and the places to your own: practise your real answers out loud.
+
+== say
+はじめまして。 | Nice to meet you.
+フィリピンから{来|き}ました。 | I'm from the Philippines. | Literally "I came from".
+{日本|にほん}は{二回目|にかいめ}です。 | This is my second time in Japan.
+{日本|にほん}は{初|はじ}めてです。 | It's my first time in Japan.
+{一週間|いっしゅうかん}ぐらいいます。 | I'm here for about a week.
+エンジニアをしています。 | I work as an engineer.
+{日本語|にほんご}を{勉強|べんきょう}しています。 | I'm studying Japanese.
+{日本語|にほんご}はまだまだです。 | My Japanese still has a long way to go.
+{日本|にほん}の{食|た}べ{物|もの}が{大好|だいす}きです。 | I love Japanese food.
+{東京|とうきょう}と{京都|きょうと}に{行|い}きます。 | I'm going to Tokyo and Kyoto.
+おすすめの{場所|ばしょ}はありますか。 | Are there any places you'd recommend?
+この{辺|へん}でおいしいお{店|みせ}を{知|し}っていますか。 | Do you know a good place to eat around here?
+ご{出身|しゅっしん}はどちらですか。 | Where are you from? | Polite.
+お{仕事|しごと}は{何|なに}をされていますか。 | What do you do for work? | Polite.
+{寒|さむ}いですね。 | Cold, isn't it? | The safest winter small talk.
+{今日|きょう}はいい{天気|てんき}ですね。 | Lovely weather today.
+{一緒|いっしょ}に{写真|しゃしん}を{撮|と}りませんか。 | Shall we take a photo together?
+どこから{来|き}たの？ | Where are you from? | #casual
+インスタやってる？ | Are you on Instagram? | #casual
+{日本|にほん}、すごく{楽|たの}しい！ | Japan is so much fun! | #casual
+また{会|あ}いましょう。 | Let's meet again.
+{楽|たの}しかったです。ありがとうございました。 | I had a great time. Thank you.
+
+== hear
+どちらからいらっしゃいましたか。 | Where are you from? | #keigo いらっしゃる = respectful {来|く}る.
+> フィリピンから{来|き}ました。 | I'm from the Philippines.
+>x フィリピンからいらっしゃいました。 | I (honourably) came from the Philippines. | いらっしゃる is only for other people. Use {来|き}ました.
+{日本|にほん}は{初|はじ}めてですか。 | Is this your first time in Japan?
+> いいえ、{二回目|にかいめ}です。 | No, it's my second time.
+> はい、{初|はじ}めてです。 | Yes, it's my first time.
+{日本語|にほんご}、お{上手|じょうず}ですね！ | Your Japanese is great!
+> いえいえ、まだまだです。 | Oh no, I've a long way to go.
+> ありがとうございます。{勉強中|べんきょうちゅう}です。 | Thank you. I'm still learning.
+>x はい、{上手|じょうず}です。 | Yes, I'm good. | Sounds like bragging. Be modest.
+どのぐらい{日本|にほん}にいますか。 | How long are you in Japan for?
+> {一週間|いっしゅうかん}ぐらいです。 | About a week.
+> {5日間|いつかかん}です。 | Five days.
+どこに{行|い}きましたか。 | Where have you been so far?
+> {浅草|あさくさ}と{渋谷|しぶや}に{行|い}きました。 | I went to Asakusa and Shibuya.
+{日本|にほん}の{食|た}べ{物|もの}はどうですか。 | How do you like Japanese food?
+> とてもおいしいです。{特|とく}にラーメンが{好|す}きです。 | It's delicious. I especially like ramen.
+お{仕事|しごと}は{何|なん}ですか。 | What's your job?
+> エンジニアです。 | I'm an engineer.
+> ウェブ{開発|かいはつ}の{仕事|しごと}をしています。 | I work in web development.
+{何|なん}で{日本語|にほんご}を{勉強|べんきょう}しているんですか。 | Why are you studying Japanese?
+> {日本|にほん}のアニメが{好|す}きだからです。 | Because I like Japanese anime.
+> {日本|にほん}で{働|はたら}きたいからです。 | Because I'd like to work in Japan.
+{寒|さむ}くないですか。 | Aren't you cold?
+> ちょっと{寒|さむ}いです。フィリピンは{暑|あつ}いので。 | A little. The Philippines is hot, you see.
+どこから{来|き}たの？ | Where are you from? | #casual
+> フィリピンから{来|き}たよ。 | From the Philippines. | #casual
+> フィリピンです。 | The Philippines. | Polite is always fine too.
+{日本|にほん}どう？ | How's Japan? | #casual
+> すごく{楽|たの}しい！ | So much fun! | #casual
+
+== roleplay: On a bench (polite)
+N: An older man sits next to you in a park and starts chatting.
+S: どちらからいらっしゃいましたか。 | Where are you from?
+> フィリピンから{来|き}ました。 | I'm from the Philippines.
+>x フィリピンからいらっしゃいました。 | I (honourably) came from the Philippines. | いらっしゃる is only for others.
+S: そうですか。{日本|にほん}は{初|はじ}めてですか。 | Is that so. Is this your first time in Japan?
+> いいえ、{二回目|にかいめ}です。 | No, it's my second time.
+> はい、{初|はじ}めてです。 | Yes, it's my first time.
+S: {日本語|にほんご}、お{上手|じょうず}ですね。 | Your Japanese is very good.
+> いえいえ、まだまだです。 | Oh no, I've a long way to go.
+>x はい、{上手|じょうず}です。 | Yes, I'm good. | Be modest: いえいえ、まだまだです.
+U: Ask him if there's a place he'd recommend.
+> おすすめの{場所|ばしょ}はありますか。 | Is there a place you'd recommend?
+> どこかおすすめの{場所|ばしょ}はありますか。 | Is there anywhere you'd recommend?
+S: そうですね。{冬|ふゆ}なら、{夜|よる}のイルミネーションがきれいですよ。 | Let me think. In winter, the light displays at night are beautiful.
+> いいですね。{行|い}ってみます。 | That sounds great. I'll go and see.
+S: {楽|たの}しんでくださいね。 | Enjoy your trip.
+> ありがとうございます。 | Thank you.
+
+== roleplay: Hostel lounge (casual)
+N: Someone your age sits down next to you in the hostel lounge.
+S: ねえ、どこから{来|き}たの？ | Hey, where are you from? | #casual
+> フィリピンから{来|き}たよ。 | From the Philippines. | #casual
+> フィリピンです。 | The Philippines. | Polite is fine too.
+S: へえ、いいね！{日本|にほん}どう？ | Oh, nice! How's Japan? | #casual
+> すごく{楽|たの}しい！ | So much fun! | #casual
+> {寒|さむ}いけど、{楽|たの}しいよ。 | Cold, but fun. | #casual
+S: {明日|あした}はどこ{行|い}くの？ | Where are you going tomorrow? | #casual
+> {京都|きょうと}に{行|い}くよ。 | I'm going to Kyoto. | #casual
+> まだ{決|き}めてない。おすすめある？ | Haven't decided. Any ideas? | #casual
+S: いいね。じゃあ、インスタ{交換|こうかん}しない？ | Nice. Want to swap Instagrams? | #casual
+> いいよ！ | Sure! | #casual
+> ごめん、やってないんだ。 | Sorry, I'm not on it. | #casual
+
+== words
+はじめまして | nice to meet you
+{出身|しゅっしん} | where you're from
+{仕事|しごと} | job, work
+{趣味|しゅみ} | hobby
+{初|はじ}めて | first time
+{二回目|にかいめ} | second time
+{勉強|べんきょう} | study
+{上手|じょうず} | good at
+まだまだ | still a long way to go
+おすすめ | recommendation
+{天気|てんき} | weather
+{寒|さむ}い | cold (weather)
+{楽|たの}しい | fun
+{友達|ともだち} | friend
+{連絡先|れんらくさき} | contact details

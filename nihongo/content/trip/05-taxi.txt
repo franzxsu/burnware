@@ -1,0 +1,108 @@
+id: taxi
+title: Taxis
+jp: タクシー
+icon: car
+blurb: The door opens by itself. Show the address, say まで, and you're on your way. Most taxis take cards and IC cards now.
+
+== tips
+Don't touch the back door: the driver opens and closes it with a lever.
+A red 「{空車|くうしゃ}」 sign in the window means free. 「{賃走|ちんそう}」 or 「{迎車|げいしゃ}」 means taken.
+Show the address on your phone map: drivers are used to it. A big landmark or station name also works.
+No tipping, in taxis or anywhere in Japan.
+In big cities, apps such as GO and Uber call taxis for you.
+
+== say
+{東京駅|とうきょうえき}までお{願|ねが}いします。 | To Tokyo Station, please.
+この{住所|じゅうしょ}までお{願|ねが}いします。 | To this address, please. | Show the map on your phone.
+ここで{止|と}めてください。 | Please stop here.
+あの{信号|しんごう}の{手前|てまえ}で{止|と}めてください。 | Please stop just before that traffic light.
+{急|いそ}いでいます。 | I'm in a hurry.
+どのぐらいかかりますか。 | How long will it take?
+いくらぐらいかかりますか。 | About how much will it cost?
+カードで{払|はら}えますか。 | Can I pay by card?
+{領収書|りょうしゅうしょ}をください。 | A receipt, please.
+トランクを{開|あ}けてもらえますか。 | Could you open the trunk?
+ここで{降|お}ります。 | I'll get off here.
+{右|みぎ}に{曲|ま}がってください。 | Please turn right.
+{左|ひだり}に{曲|ま}がってください。 | Please turn left.
+まっすぐお{願|ねが}いします。 | Straight on, please.
+
+== hear
+どちらまでですか。 | Where to? | #keigo どちら = polite どこ.
+> {東京駅|とうきょうえき}までお{願|ねが}いします。 | To Tokyo Station, please.
+> この{住所|じゅうしょ}までお{願|ねが}いします。 | To this address, please.
+>x {東京駅|とうきょうえき}からです。 | From Tokyo Station. | から = from. Use まで (to).
+シートベルトをお{締|し}めください。 | Please fasten your seat belt. | #keigo
+> はい。 | OK.
+{高速|こうそく}を{使|つか}ってもよろしいですか。 | May I take the expressway? | #keigo It's faster but the toll is added to your fare.
+> はい、お{願|ねが}いします。 | Yes, please.
+> いいえ、{下|した}の{道|みち}でお{願|ねが}いします。 | No, ordinary roads please.
+{住所|じゅうしょ}を{見|み}せていただけますか。 | Could you show me the address? | #keigo
+> はい、これです。 | Yes, here it is.
+このあたりでよろしいですか。 | Is around here OK? | #keigo
+> はい、ここで{大丈夫|だいじょうぶ}です。 | Yes, here is fine.
+> もう{少|すこ}し{先|さき}までお{願|ねが}いします。 | A little further, please.
+{2860円|にせんはっぴゃくろくじゅうえん}になります。 | That'll be 2,860 yen.
+> カードでお{願|ねが}いします。 | By card, please.
+> {現金|げんきん}で。 | Cash.
+{領収書|りょうしゅうしょ}はご{入用|いりよう}ですか。 | Do you need a receipt? | #keigo
+> はい、お{願|ねが}いします。 | Yes, please.
+> いいえ、{大丈夫|だいじょうぶ}です。 | No, I'm fine.
+お{忘|わす}れ{物|もの}のないようにお{気|き}をつけください。 | Please make sure you haven't left anything behind. | #keigo
+> ありがとうございました。 | Thank you.
+
+== roleplay: To the hotel
+N: You get in a taxi at the station.
+S: どちらまでですか。 | Where to?
+> この{住所|じゅうしょ}までお{願|ねが}いします。 | To this address, please.
+> このホテルまでお{願|ねが}いします。 | To this hotel, please.
+>x この{住所|じゅうしょ}からです。 | From this address. | から = from. Use まで.
+S: かしこまりました。シートベルトをお{締|し}めください。 | Certainly. Please fasten your seat belt.
+> はい。 | OK.
+U: Ask how long it will take.
+> どのぐらいかかりますか。 | How long will it take?
+> {何分|なんぷん}ぐらいかかりますか。 | About how many minutes?
+>x いつかかりますか。 | When does it take? | Use どのぐらい (how long).
+S: {20分|にじゅっぷん}ぐらいですね。 | About 20 minutes.
+> ありがとうございます。 | Thank you.
+N: Near the hotel.
+S: このあたりでよろしいですか。 | Is around here OK?
+> はい、ここで{大丈夫|だいじょうぶ}です。 | Yes, here is fine.
+> ホテルの{前|まえ}までお{願|ねが}いします。 | To the front of the hotel, please.
+S: {2860円|にせんはっぴゃくろくじゅうえん}になります。 | That'll be 2,860 yen.
+> カードでお{願|ねが}いします。 | By card, please.
+> Suicaで。 | With Suica. | #tts=スイカで
+S: ありがとうございました。お{忘|わす}れ{物|もの}のないようにお{気|き}をつけください。 | Thank you very much. Please don't leave anything behind.
+> ありがとうございました。 | Thank you.
+
+== roleplay: In a hurry
+N: You flag down a taxi. The door swings open by itself.
+S: どうぞ。どちらまで？ | Hop in. Where to?
+> {浅草寺|せんそうじ}までお{願|ねが}いします。 | To Sensoji Temple, please.
+S: {浅草寺|せんそうじ}ですね。{雷門|かみなりもん}の{前|まえ}でいいですか。 | Sensoji. Is the front of Kaminarimon gate OK?
+> はい、お{願|ねが}いします。 | Yes, please.
+U: You're running late. Tell the driver you're in a hurry.
+> すみません、{急|いそ}いでいます。 | Sorry, I'm in a hurry.
+> ちょっと{急|いそ}いでいるんですが。 | I'm in a bit of a hurry…
+>x {急|いそ}いでください！ | Hurry up! | Sounds pushy. Say that YOU are in a hurry.
+S: {分|わ}かりました。{高速|こうそく}を{使|つか}ってもよろしいですか。 | Understood. May I take the expressway?
+> はい、お{願|ねが}いします。 | Yes, please.
+U: You spot your friend at the corner. Ask the driver to stop here.
+> ここで{止|と}めてください。 | Please stop here.
+> すみません、ここで{降|お}ります。 | Excuse me, I'll get off here.
+S: はい、{3480円|さんぜんよんひゃくはちじゅうえん}です。 | OK, that's 3,480 yen.
+> カードでお{願|ねが}いします。 | By card, please.
+> {現金|げんきん}でお{願|ねが}いします。 | Cash, please.
+
+== words
+{住所|じゅうしょ} | address
+{信号|しんごう} | traffic light
+{角|かど} | corner
+{手前|てまえ} | just before (this side of)
+{先|さき} | further ahead
+{高速|こうそく} | expressway
+{運転手|うんてんしゅ} | driver
+{料金|りょうきん} | fare, charge
+{領収書|りょうしゅうしょ} | receipt
+{空車|くうしゃ} | taxi available
+タクシー{乗|の}り{場|ば} | taxi stand

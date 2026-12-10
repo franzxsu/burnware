@@ -1,0 +1,112 @@
+id: newyear
+title: New Year in Japan
+jp: お{正月|しょうがつ}
+icon: torii
+blurb: Japan's biggest holiday: the greetings, the first shrine visit, lucky bags, and what's closed.
+
+== tips
+Until 31 December, say 「よいお{年|とし}を」 when you part: "have a good New Year".
+From 1 January, greet people with 「あけましておめでとうございます」 and 「{今年|ことし}もよろしくお{願|ねが}いします」. It's used until about mid-January.
+On 31 December ({大晦日|おおみそか}) people eat {年越|としこ}しそば for a long life. At midnight temples ring their bell 108 times ({除夜|じょや}の{鐘|かね}).
+1–3 January: banks, offices, many small restaurants and some museums are closed. Konbini, big stations and most department stores are open; department stores start their {初売|はつう}り sales with {福袋|ふくぶくろ} (lucky bags).
+The first shrine visit ({初詣|はつもうで}) packs big shrines on 1–3 January. Go early in the morning, or later in the week.
+Many lines run extra trains on New Year's Eve night, but not all run all night. Check before you go.
+
+== say
+よいお{年|とし}を。 | Have a good New Year. | Said before New Year, when you part.
+あけましておめでとうございます。 | Happy New Year. | From 1 January.
+{今年|ことし}もよろしくお{願|ねが}いします。 | I look forward to this year with you. | Always follows あけましておめでとうございます.
+おみくじはどこで{引|ひ}けますか。 | Where can I draw a fortune?
+お{守|まも}りを{一つ|ひとつ}ください。 | One charm, please.
+これは{何|なん}のお{守|まも}りですか。 | What is this charm for?
+{大吉|だいきち}でした！ | I got great luck!
+{凶|きょう}でした…。 | I got bad luck…
+{福袋|ふくぶくろ}はどこで{売|う}っていますか。 | Where are they selling lucky bags?
+{1月2日|いちがつふつか}は{開|あ}いていますか。 | Are you open on 2 January?
+{年末年始|ねんまつねんし}は{何日|なんにち}まで{休|やす}みですか。 | Until what date are you closed over New Year?
+{年越|としこ}しそばを{食|た}べたいです。 | I'd like to eat New Year's Eve soba.
+{初詣|はつもうで}に{行|い}きます。 | I'm going on my first shrine visit of the year.
+{除夜|じょや}の{鐘|かね}はどこで{聞|き}けますか。 | Where can I hear the New Year's Eve bells?
+
+== hear
+よいお{年|とし}を！ | Have a good New Year!
+> よいお{年|とし}を！ | You too! (Same words back.)
+>x あけましておめでとうございます！ | Happy New Year! | That's only from 1 January. Before New Year, say よいお{年|とし}を back.
+あけましておめでとうございます。 | Happy New Year.
+> あけましておめでとうございます。{今年|ことし}もよろしくお{願|ねが}いします。 | Happy New Year. I look forward to this year with you.
+>x よいお{年|とし}を。 | Have a good New Year (to come). | Too late: it's already New Year. Say あけましておめでとうございます back.
+{年末年始|ねんまつねんし}は{休業|きゅうぎょう}いたします。 | We're closed over the New Year holidays. | #keigo
+> {何日|なんにち}から{開|あ}きますか。 | From what date are you open?
+{1月4日|いちがつよっか}から{営業|えいぎょう}いたします。 | We open again on 4 January. | #keigo
+> {分|わ}かりました。 | I see.
+>x {1月8日|いちがつようか}ですね。 | The 8th of January, then. | {4日|よっか} is the 4th; {8日|ようか} is the 8th. Easy to mix up.
+{初穂料|はつほりょう}は{1000円|せんえん}です。 | The offering is 1,000 yen. | At shrines the price of a charm is called {初穂料|はつほりょう}, an offering, not a price.
+> {一つ|ひとつ}お{願|ねが}いします。 | One, please.
+{福袋|ふくぶくろ}はお{一人様|ひとりさま}{一点|いってん}までです。 | Lucky bags: one per person. | #keigo
+> {分|わ}かりました。 | Understood.
+{最後尾|さいこうび}はこちらです。 | The end of the line is here.
+> ありがとうございます。 | Thank you.
+{参拝|さんぱい}の{方|かた}は{右側|みぎがわ}をお{進|すす}みください。 | Visitors to the shrine, please keep to the right. | #keigo
+> はい。 | OK.
+
+== roleplay: Hatsumode with a friend's mother
+N: It's 2 January. Your friend's mother meets you at the shrine gate.
+S: あけましておめでとうございます。 | Happy New Year.
+> あけましておめでとうございます。{今年|ことし}もよろしくお{願|ねが}いします。 | Happy New Year. I look forward to this year with you.
+>x よいお{年|とし}を。 | Have a good New Year (to come). | It's already New Year: answer あけましておめでとうございます.
+S: {今年|ことし}もよろしくね。{初詣|はつもうで}は{初|はじ}めて？ | Same to you! Is this your first hatsumode? | #casual An older person talking warmly to someone younger.
+> はい、{初|はじ}めてです。 | Yes, it's my first time.
+> いいえ、{二回目|にかいめ}です。 | No, it's my second time.
+S: じゃあ、{一緒|いっしょ}におみくじを{引|ひ}きましょう。 | Then let's draw fortunes together.
+> はい、ぜひ！ | Yes, I'd love to!
+N: You draw a fortune slip. It says {大吉|だいきち}.
+U: Tell her you got great luck.
+> {大吉|だいきち}でした！ | I got great luck!
+> やった！{大吉|だいきち}です！ | Yes! Great luck!
+>x {大凶|だいきょう}でした！ | I got terrible luck! | {大吉|だいきち} is great luck; {大凶|だいきょう} is the worst.
+S: すごい！いい{一年|いちねん}になりますね。 | Wow! It'll be a good year.
+> ありがとうございます。 | Thank you.
+
+== roleplay: At the charm stall
+S: どうぞ、ご{覧|らん}ください。 | Please, have a look. | #keigo
+U: Ask what this charm is for.
+> すみません、これは{何|なん}のお{守|まも}りですか。 | Excuse me, what is this charm for?
+S: こちらは{健康|けんこう}のお{守|まも}りです。そちらは{交通安全|こうつうあんぜん}です。 | This one is for good health. That one is for safe travel.
+> じゃあ、{健康|けんこう}のお{守|まも}りを{一つ|ひとつ}ください。 | Then one health charm, please.
+> {両方|りょうほう}ください。 | Both, please.
+S: {初穂料|はつほりょう}は{1000円|せんえん}です。 | The offering is 1,000 yen each.
+> はい。 | OK.
+S: ありがとうございます。よい{一年|いちねん}になりますように。 | Thank you. May you have a good year.
+> ありがとうございます。 | Thank you.
+
+== roleplay: Everything is closed
+N: It's 1 January. The ramen shop you wanted is closed. You ask at the konbini next door.
+U: Ask the clerk if the ramen shop next door is closed today.
+> すみません、{隣|となり}のラーメン{屋|や}さんは{今日|きょう}お{休|やす}みですか。 | Excuse me, is the ramen shop next door closed today?
+S: はい、{年末年始|ねんまつねんし}はお{休|やす}みですね。{4日|よっか}から{開|あ}くと{思|おも}いますよ。 | Yes, it's closed for the New Year holidays. I think it opens on the 4th.
+> {4日|よっか}からですね。ありがとうございます。 | From the 4th. Thank you.
+>x {8日|ようか}からですね。 | From the 8th, then. | {4日|よっか} = the 4th; {8日|ようか} = the 8th.
+U: Ask if anywhere nearby is open to eat.
+> この{近|ちか}くで{開|あ}いているお{店|みせ}はありますか。 | Is there anywhere open near here?
+> {今日|きょう}{開|あ}いているレストランを{知|し}っていますか。 | Do you know a restaurant that's open today?
+S: {駅|えき}ビルのレストランは{開|あ}いていますよ。 | The restaurants in the station building are open.
+> {助|たす}かります。ありがとうございます。 | That really helps. Thank you.
+
+== words
+お{正月|しょうがつ} | New Year
+{大晦日|おおみそか} | New Year's Eve
+{元日|がんじつ} | New Year's Day
+{初詣|はつもうで} | first shrine visit of the year
+おみくじ | fortune slip
+{大吉|だいきち} | great luck
+{凶|きょう} | bad luck
+お{守|まも}り | lucky charm
+{神社|じんじゃ} | shrine
+お{寺|てら} | temple
+{年越|としこ}しそば | New Year's Eve soba
+お{雑煮|ぞうに} | New Year soup with rice cakes
+おせち | New Year food (in boxes)
+{福袋|ふくぶくろ} | lucky bag
+{初売|はつう}り | first sale of the year
+{年賀状|ねんがじょう} | New Year card
+{休業|きゅうぎょう} | closed (for business)

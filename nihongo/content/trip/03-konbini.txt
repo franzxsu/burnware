@@ -1,0 +1,186 @@
+id: konbini
+title: Convenience store
+jp: コンビニ
+icon: store
+blurb: 7-Eleven, Lawson, FamilyMart: the same few questions at every register, always in the same order.
+
+== tips
+Staff greet you with 「いらっしゃいませ」. You don't answer it: a small nod is enough.
+The questions come in order: heat it up? → bag? → chopsticks or spoon? → point card? → how will you pay?
+Plastic bags cost a few yen, so you will be asked about one. 「{大丈夫|だいじょうぶ}です」 is the natural "no thanks".
+Many registers are half self-service: staff scan, then you pay on a screen facing you. 「{画面|がめん}でお{願|ねが}いします」 means "pay on the screen".
+Buying alcohol? Tap the age button on the screen yourself (「{年齢|ねんれい}{確認|かくにん}」).
+Staff use keigo about YOU (ご{利用|りよう}, お{持|も}ち, {召|め}し{上|あ}がる). Never use those words about yourself.
+
+== say
+これをください。 | This one, please. | Point at it while you say it.
+{袋|ふくろ}をください。 | A bag, please.
+{袋|ふくろ}は{大丈夫|だいじょうぶ}です。 | I don't need a bag. | {大丈夫|だいじょうぶ}です = "I'm fine (without it)", the natural polite no.
+シールでお{願|ねが}いします。 | Just the sticker, please. | Instead of a bag, staff put a store sticker on the item.
+{温|あたた}めてください。 | Please heat it up.
+そのままで{大丈夫|だいじょうぶ}です。 | It's fine as it is. | No heating, no bag, no fuss.
+お{箸|はし}をください。 | Chopsticks, please.
+スプーンをください。 | A spoon, please.
+{別々|べつべつ}の{袋|ふくろ}に{入|い}れてもらえますか。 | Could you put them in separate bags?
+カードで{払|はら}えますか。 | Can I pay by card?
+カードでお{願|ねが}いします。 | By card, please.
+{現金|げんきん}でお{願|ねが}いします。 | Cash, please.
+Suicaで。 | With Suica. | #tts=スイカで Any IC card works: say its name, or 「{交通系|こうつうけい}ICで」.
+レシートは{大丈夫|だいじょうぶ}です。 | I don't need the receipt.
+{領収書|りょうしゅうしょ}をください。 | A formal receipt, please. | For expenses.
+お{湯|ゆ}はどこですか。 | Where is the hot water? | For cup noodles. There is usually a hot-water machine near the register.
+トイレをお{借|か}りしてもいいですか。 | May I use the toilet? | お{借|か}りする is the humble (polite) way to say borrow.
+ATMはどこですか。 | Where is the ATM?
+これ、いくらですか。 | How much is this?
+
+== hear
+お{弁当|べんとう}、{温|あたた}めますか。 | Shall I heat up your bento? | Often just 「{温|あたた}めますか？」
+> はい、お{願|ねが}いします。 | Yes, please.
+> いいえ、{大丈夫|だいじょうぶ}です。 | No, it's fine.
+>x はい、{温|あたた}めます。 | Yes, I will heat it. | That means YOU will heat it. Answer with お{願|ねが}いします.
+{袋|ふくろ}はご{利用|りよう}ですか。 | Will you be using a bag? | #keigo ご{利用|りよう} = your use. Bags cost a few yen.
+> はい、お{願|ねが}いします。 | Yes, please.
+> いいえ、{大丈夫|だいじょうぶ}です。 | No, I'm fine.
+>x はい、ご{利用|りよう}です。 | Yes, (your honourable) use. | ご is respect for the other person. Never use it about yourself.
+{袋|ふくろ}、お{分|わ}けしますか。 | Shall I bag them separately? | #keigo Usually hot food apart from cold drinks. お〜する = staff doing it for you.
+> はい、{分|わ}けてください。 | Yes, separate them, please.
+> いいえ、{一緒|いっしょ}で{大丈夫|だいじょうぶ}です。 | No, together is fine.
+お{箸|はし}はお{付|つ}けしますか。 | Shall I put chopsticks in? | #keigo
+> はい、お{願|ねが}いします。 | Yes, please.
+> いいえ、{結構|けっこう}です。 | No, thank you.
+>x はい、{付|つ}けます。 | Yes, I'll put them in. | Again that says YOU do it. Use お{願|ねが}いします.
+お{箸|はし}は{何膳|なんぜん}お{付|つ}けしますか。 | How many pairs of chopsticks? | #keigo {膳|ぜん} counts pairs of chopsticks.
+> {一膳|いちぜん}お{願|ねが}いします。 | One pair, please.
+> {2つ|ふたつ}お{願|ねが}いします。 | Two, please. | ふたつ is fine here, people say it all the time.
+スプーンはお{付|つ}けしますか。 | Do you need a spoon? | #keigo
+> はい、お{願|ねが}いします。 | Yes, please.
+> いいえ、{大丈夫|だいじょうぶ}です。 | No, I'm fine.
+ポイントカードはお{持|も}ちですか。 | Do you have a point card? | #keigo お{持|も}ちですか = do you have (respectful).
+> いいえ、{持|も}ってないです。 | No, I don't. | {持|も}っていません is a little more formal; both are fine.
+> いいえ。 | No. | A plain いいえ with a small shake of the head is completely normal.
+>x はい、お{持|も}ちです。 | Yes, I (honourably) have. | お{持|も}ち is respect for the customer. Never use it about yourself.
+お{支払|しはら}いはどうなさいますか。 | How would you like to pay? | #keigo なさる = respectful する.
+> カードでお{願|ねが}いします。 | By card, please.
+> {現金|げんきん}で。 | Cash.
+> Suicaで。 | With Suica. | #tts=スイカで
+>x カードをなさいます。 | I will (honourably) do card. | なさる is respect for the other person, never for yourself.
+{店内|てんない}でお{召|め}し{上|あ}がりですか。 | Will you eat it in the store? | #keigo {召|め}し{上|あ}がる = respectful "eat/drink". Eat-in and take-away can be priced differently.
+> いいえ、{持|も}ち{帰|かえ}りです。 | No, take-away.
+> はい、{店内|てんない}で。 | Yes, here.
+>x はい、{召|め}し{上|あ}がります。 | Yes, I will (honourably) eat. | {召|め}し{上|あ}がる is only for other people.
+{年齢|ねんれい}{確認|かくにん}のため、{画面|がめん}のタッチをお{願|ねが}いします。 | For age verification, please touch the screen. | For alcohol or cigarettes: tap the button that says you are 20 or older.
+> はい。 | OK.
+{合計|ごうけい}で{758円|ななひゃくごじゅうはちえん}になります。 | That comes to 758 yen. | 〜になります = "it comes to", shop language.
+> カードでお{願|ねが}いします。 | By card, please.
+> はい。 | OK.
+{1000円|せんえん}お{預|あず}かりします。 | I'll take your 1,000 yen. | {預|あず}かる = to take and hold. You don't need to answer.
+> はい。 | OK.
+{242円|にひゃくよんじゅうにえん}のお{返|かえ}しです。 | Here's your change, 242 yen.
+> ありがとうございます。 | Thank you.
+レシートはご{入用|いりよう}ですか。 | Do you need the receipt? | #keigo ご{入用|いりよう} = (do you) need, formal.
+> いいえ、{大丈夫|だいじょうぶ}です。 | No, I'm fine.
+> はい、ください。 | Yes, please.
+レシートはよろしいですか。 | You don't need the receipt, right? | Trap: literally "Is the receipt all right?" Here はい means "right, I don't need it".
+> はい、{大丈夫|だいじょうぶ}です。 | Right, I'm fine (no receipt).
+> あ、ください。 | Oh, I'll take it, please.
+お{支払|しはら}いは{画面|がめん}でお{願|ねが}いします。 | Please pay on the screen. | Half self-service register: the screen facing you takes cash and cards.
+> はい。 | OK.
+こちらにかざしてください。 | Please hold it over here. | For a phone, IC card or tap-to-pay card.
+> はい。 | OK.
+{暗証番号|あんしょうばんごう}の{入力|にゅうりょく}をお{願|ねが}いします。 | Please enter your PIN. | #keigo
+> はい。 | OK.
+ありがとうございました。またお{越|こ}しくださいませ。 | Thank you very much. Please come again. | #keigo
+> どうも。 | Thanks. | #casual Short and completely normal at a shop.
+> ありがとうございます。 | Thank you.
+
+== roleplay: Lunch to go
+N: You put a bento and a bottle of tea on the counter.
+S: いらっしゃいませ。こちら、{温|あたた}めますか。 | Welcome. Shall I heat this up?
+> はい、お{願|ねが}いします。 | Yes, please.
+> いいえ、{大丈夫|だいじょうぶ}です。 | No, it's fine.
+>x はい、{温|あたた}めます。 | Yes, I will heat it. | That means you will do it. Say お{願|ねが}いします.
+S: {袋|ふくろ}はご{利用|りよう}ですか。 | Will you be using a bag?
+> はい、お{願|ねが}いします。 | Yes, please.
+> いいえ、{大丈夫|だいじょうぶ}です。 | No, I'm fine.
+>x はい、ご{利用|りよう}です。 | Yes, (honourable) use. | Never put ご on your own actions.
+S: お{箸|はし}はお{付|つ}けしますか。 | Shall I put chopsticks in?
+> はい、{一膳|いちぜん}お{願|ねが}いします。 | Yes, one pair, please.
+> はい、お{願|ねが}いします。 | Yes, please.
+> いいえ、{大丈夫|だいじょうぶ}です。 | No, I'm fine.
+S: ポイントカードはお{持|も}ちですか。 | Do you have a point card?
+> いいえ、{持|も}ってないです。 | No, I don't.
+> いいえ。 | No.
+>x はい、お{持|も}ちです。 | Yes, I (honourably) have. | お{持|も}ち is only for the customer.
+S: {698円|ろっぴゃくきゅうじゅうはちえん}になります。お{支払|しはら}いはどうなさいますか。 | That's 698 yen. How would you like to pay?
+> カードでお{願|ねが}いします。 | By card, please.
+> {現金|げんきん}で。 | Cash.
+> Suicaで。 | With Suica. | #tts=スイカで
+S: ありがとうございます。レシートはご{入用|いりよう}ですか。 | Thank you. Do you need the receipt?
+> いいえ、{大丈夫|だいじょうぶ}です。 | No, I'm fine.
+> はい、ください。 | Yes, please.
+S: ありがとうございました。 | Thank you very much.
+> どうも。 | Thanks.
+> ありがとうございます。 | Thank you.
+N: Done: lunch heated, chopsticks in, paid.
+
+== roleplay: Coffee, eat-in or take-away
+N: You want a hot coffee from the self-service machine, and a rice ball.
+U: Ask for one regular hot coffee.
+> ホットコーヒーのレギュラーをお{願|ねが}いします。 | A regular hot coffee, please.
+> ホットコーヒーを{一つ|ひとつ}ください。 | One hot coffee, please.
+>x コーヒーを{温|あたた}めてください。 | Please heat up the coffee. | {温|あたた}める is for microwaving food. For drinks just say ホット.
+S: {店内|てんない}でお{召|め}し{上|あ}がりですか。 | Will you have it in the store?
+> いいえ、{持|も}ち{帰|かえ}りです。 | No, take-away.
+> はい、{店内|てんない}で。 | Yes, here.
+>x はい、{召|め}し{上|あ}がります。 | Yes, I will (honourably) eat. | {召|め}し{上|あ}がる is only for others.
+S: {合計|ごうけい}で{318円|さんびゃくじゅうはちえん}です。お{支払|しはら}いは{画面|がめん}でお{願|ねが}いします。 | That's 318 yen in total. Please pay on the screen.
+> はい。 | OK.
+N: You pay on the screen. The staff member hands you an empty cup.
+S: こちらカップです。あちらのマシンでどうぞ。 | Here's your cup. Please use the machine over there.
+> はい、ありがとうございます。 | OK, thank you.
+U: You can't find the right button. Ask which button is for hot coffee.
+> すみません、ホットはどのボタンですか。 | Excuse me, which button is hot?
+> すみません、どれを{押|お}せばいいですか。 | Excuse me, which one should I press?
+>x すみません、ボタンをください。 | Excuse me, give me a button. | Ask which one: どの / どれ.
+S: こちらのレギュラーのボタンを{押|お}してください。 | Press this "regular" button here.
+> ありがとうございます。 | Thank you.
+
+== roleplay: Beer, karaage and two bags
+N: You buy a can of beer and fried chicken from the hot counter by the register.
+U: Point at the fried chicken and ask for one.
+> この{唐揚|からあ}げを{一つ|ひとつ}ください。 | One of these fried chickens, please.
+> これを{一つ|ひとつ}お{願|ねが}いします。 | One of these, please.
+>x この{唐揚|からあ}げをお{持|も}ちください。 | Please (honourably) hold this karaage. | お〜ください is for asking the other person politely to do something; it doesn't ask for an item.
+S: {年齢|ねんれい}{確認|かくにん}のため、{画面|がめん}のタッチをお{願|ねが}いします。 | For age verification, please touch the screen.
+> はい。 | OK.
+S: {袋|ふくろ}はご{利用|りよう}ですか。 | Will you be using a bag?
+> はい、お{願|ねが}いします。 | Yes, please.
+>x はい、ご{利用|りよう}します。 | Yes, I'll (honourably) use. | No ご for yourself. Just お{願|ねが}いします.
+S: {袋|ふくろ}、お{分|わ}けしますか。 | Shall I bag them separately?
+> はい、{分|わ}けてください。 | Yes, separate them, please.
+> いいえ、{一緒|いっしょ}で{大丈夫|だいじょうぶ}です。 | No, together is fine.
+S: {合計|ごうけい}{531円|ごひゃくさんじゅういちえん}になります。 | That comes to 531 yen in total.
+> カードでお{願|ねが}いします。 | By card, please.
+> {現金|げんきん}でお{願|ねが}いします。 | Cash, please.
+S: ありがとうございました。またお{越|こ}しくださいませ。 | Thank you very much. Please come again.
+> どうも。 | Thanks.
+
+== words
+{弁当|べんとう} | boxed lunch (bento)
+おにぎり | rice ball
+レジ | register, checkout
+レジ{袋|ぶくろ} | plastic shopping bag
+{温|あたた}める | to heat up
+{割|わ}り{箸|ばし} | disposable chopsticks
+ポイントカード | point (loyalty) card
+{現金|げんきん} | cash
+お{支払|しはら}い | payment
+{年齢|ねんれい}{確認|かくにん} | age check
+{店内|てんない} | inside the store
+{持|も}ち{帰|かえ}り | take-away
+レシート | receipt
+{領収書|りょうしゅうしょ} | formal receipt (for expenses)
+お{釣|つ}り | change (money back)
+{電子|でんし}レンジ | microwave
+お{湯|ゆ} | hot water
+{揚|あ}げ{物|もの} | fried food

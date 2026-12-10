@@ -1,0 +1,103 @@
+id: directions
+title: Directions & getting lost
+jp: {道案内|みちあんない}
+icon: compass
+blurb: Ask, then listen for the key words: まっすぐ, {右|みぎ}, {左|ひだり}, {信号|しんごう}, {角|かど}, {突|つ}き{当|あ}たり. Station staff and police boxes are always happy to help.
+
+== tips
+Start with 「すみません」, then 「〜はどこですか」 or 「〜に{行|い}きたいんですが」.
+Listen for: まっすぐ (straight), {右|みぎ} / {左|ひだり}, {曲|ま}がる (turn), {信号|しんごう} (traffic light), {角|かど} (corner), {突|つ}き{当|あ}たり (end of the street), 〜{目|め} (the …th).
+Repeat back what you heard: 「{二つ目|ふたつめ}の{信号|しんごう}を{右|みぎ}ですね」. It confirms you understood and lets them correct you.
+Police boxes ({交番|こうばん}) give directions: it's a big part of their job.
+Most addresses are blocks, not street names. Show the place on your phone map.
+
+== say
+すみません、{駅|えき}はどこですか。 | Excuse me, where's the station?
+{浅草寺|せんそうじ}に{行|い}きたいんですが。 | I'd like to go to Sensoji.
+ここから{歩|ある}いて{行|い}けますか。 | Can I walk there from here?
+{歩|ある}いて{何分|なんぷん}ぐらいですか。 | About how many minutes on foot?
+この{近|ちか}くにトイレはありますか。 | Is there a toilet near here?
+{道|みち}に{迷|まよ}ってしまいました。 | I'm lost.
+ここはどこですか。 | Where am I? (Where is this?)
+この{地図|ちず}で{教|おし}えてもらえますか。 | Could you show me on this map?
+{右|みぎ}ですか、{左|ひだり}ですか。 | Right or left?
+{二つ目|ふたつめ}の{信号|しんごう}を{右|みぎ}ですね。 | Right at the second light, yes? | Repeat back to check.
+{一番|いちばん}{近|ちか}い{駅|えき}はどこですか。 | Where's the nearest station?
+バス{停|てい}はどこですか。 | Where's the bus stop?
+この{道|みち}で{合|あ}っていますか。 | Is this the right way?
+
+== hear
+まっすぐ{行|い}って、{二つ目|ふたつめ}の{信号|しんごう}を{右|みぎ}に{曲|ま}がってください。 | Go straight and turn right at the second traffic light.
+> {二つ目|ふたつめ}の{信号|しんごう}を{右|みぎ}ですね。ありがとうございます。 | Right at the second light. Thank you.
+>x {二つ目|ふたつめ}の{信号|しんごう}を{左|ひだり}ですね。 | Left at the second light? | They said {右|みぎ} (right).
+{突|つ}き{当|あ}たりを{左|ひだり}です。 | Turn left at the end of the street.
+> {突|つ}き{当|あ}たりを{左|ひだり}ですね。 | Left at the end, right?
+{歩|ある}いて{5分|ごふん}ぐらいです。 | About five minutes on foot.
+> ありがとうございます。 | Thank you.
+あの{建物|たてもの}の{隣|となり}です。 | It's next to that building.
+> あの{建物|たてもの}の{隣|となり}ですね。 | Next to that building, OK.
+この{道|みち}を{渡|わた}ったところです。 | It's just across this road.
+> ありがとうございます。 | Thank you.
+{駅|えき}の{反対側|はんたいがわ}です。 | It's on the other side of the station.
+> {反対側|はんたいがわ}ですね。{分|わ}かりました。 | The other side. Got it.
+ちょっと{分|わ}からないです。すみません。 | Sorry, I'm not sure.
+> いいえ、ありがとうございます。 | No problem, thank you.
+>x {分|わ}かってください。 | Please understand. | Just thank them and ask someone else.
+{交番|こうばん}で{聞|き}いてみてください。 | Try asking at the police box.
+> {交番|こうばん}はどこですか。 | Where's the police box?
+{一緒|いっしょ}に{行|い}きましょうか。 | Shall I walk you there?
+> いいんですか。ありがとうございます！ | Really? Thank you!
+> {大丈夫|だいじょうぶ}です。ありがとうございます。 | I'm fine, thank you.
+{角|かど}にコンビニがあります。その{先|さき}です。 | There's a konbini on the corner. It's just past it.
+> {分|わ}かりました。ありがとうございます。 | Got it, thank you.
+{地下|ちか}{通路|つうろ}を{通|とお}ったほうが{早|はや}いですよ。 | It's quicker through the underground passage.
+> そうですか。ありがとうございます。 | Oh, OK. Thank you.
+
+== roleplay: Finding the temple
+U: Stop someone and say you want to go to Sensoji.
+> すみません、{浅草寺|せんそうじ}に{行|い}きたいんですが。 | Excuse me, I'd like to go to Sensoji.
+> すみません、{浅草寺|せんそうじ}はどこですか。 | Excuse me, where's Sensoji?
+S: {浅草寺|せんそうじ}ですか。この{道|みち}をまっすぐ{行|い}って、{二つ目|ふたつめ}の{信号|しんごう}を{右|みぎ}に{曲|ま}がってください。 | Sensoji? Go straight along this road and turn right at the second traffic light.
+> {二つ目|ふたつめ}の{信号|しんごう}を{右|みぎ}ですね。 | Right at the second light.
+>x {一つ目|ひとつめ}の{信号|しんごう}を{右|みぎ}ですね。 | Right at the first light? | They said {二つ目|ふたつめ}: the second.
+S: はい。そうすると、{大|おお}きい{門|もん}が{見|み}えます。 | Yes. Then you'll see a big gate.
+> ありがとうございます。 | Thank you.
+U: Ask how long it takes on foot.
+> {歩|ある}いて{何分|なんぷん}ぐらいですか。 | About how many minutes on foot?
+> どのぐらいかかりますか。 | How long does it take?
+S: {10分|じゅっぷん}ぐらいですね。 | About ten minutes.
+> ありがとうございました。 | Thank you very much.
+
+== roleplay: Lost at night
+N: You're lost and your phone battery is dead.
+U: Tell a passer-by that you're lost.
+> すみません、{道|みち}に{迷|まよ}ってしまいました。 | Excuse me, I'm lost.
+> すみません、ここはどこですか。 | Excuse me, where am I?
+S: どこに{行|い}きたいんですか。 | Where do you want to go?
+U: Say you want to get back to Shinjuku Station.
+> {新宿駅|しんじゅくえき}に{戻|もど}りたいんですが。 | I want to get back to Shinjuku Station.
+> {新宿駅|しんじゅくえき}に{行|い}きたいです。 | I want to go to Shinjuku Station.
+S: {新宿駅|しんじゅくえき}は、あの{大|おお}きい{通|とお}りを{渡|わた}って、{突|つ}き{当|あ}たりを{左|ひだり}です。 | For Shinjuku Station, cross that big street, then go left at the end.
+> {突|つ}き{当|あ}たりを{左|ひだり}ですね。 | Left at the end, right?
+>x {突|つ}き{当|あ}たりを{右|みぎ}ですね。 | Right at the end? | They said {左|ひだり} (left).
+S: そうです。{一緒|いっしょ}に{行|い}きましょうか。 | That's right. Shall I walk you there?
+> {大丈夫|だいじょうぶ}です。ありがとうございます。 | I'll be fine. Thank you.
+> いいんですか。ありがとうございます。 | Really? Thank you.
+
+== words
+まっすぐ | straight on
+{右|みぎ} | right
+{左|ひだり} | left
+{曲|ま}がる | to turn
+{信号|しんごう} | traffic light
+{角|かど} | corner
+{突|つ}き{当|あ}たり | end of the street
+{隣|となり} | next to
+{向|む}かい | across from, opposite
+{反対側|はんたいがわ} | the other side
+{渡|わた}る | to cross
+{建物|たてもの} | building
+{地図|ちず} | map
+{迷|まよ}う | to get lost
+{交番|こうばん} | police box
+{近|ちか}く | nearby

@@ -1,0 +1,25 @@
+{
+  "id": "./",
+  "name": "Hanasou 話そう: Japanese for your trip and N3",
+  "short_name": "Hanasou",
+  "description": "Speak Japanese on your trip and pass JLPT N3: role-plays with a Japanese voice, shadowing, signs, numbers, grammar, vocabulary and kanji. Works offline.",
+  "lang": "en",
+  "start_url": "./#/",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "background_color": "#0e0f13",
+  "theme_color": "#0e0f13",
+  "categories": ["education", "travel"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Trip", "url": "./#/trip", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Speak", "url": "./#/speak", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Emergency", "url": "./#/emergency", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
