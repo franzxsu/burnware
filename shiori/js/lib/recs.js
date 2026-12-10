@@ -89,3 +89,17 @@ export async function known() { return new Set([...(await library.list()).map(x 
 /* the lists depend on your languages, content and hidden tags: start fresh when those change */
 export async function forget() { const all = await db.all('kv'); await Promise.all(all.filter(r => r.k.startsWith('recs:')).map(r => db.del('kv', r.k))); }
 bus.on('settings', (k) => { if (['blockedTags', 'langs', 'ratings', 'hideNoChapters', '*'].includes(k)) forget().catch(() => {}); });
+/* Trending this week: AniList's most talked-about manga right now, found on MangaDex. Kept for 12 hours. */
+export async function trending({ fresh = false } = {}) {
+  const hit = await kv.get('trending');
+  if (!fresh && hit && Date.now() - hit.t < 12 * 36e5) return hit.ids;
+  const d = await anilist('query { Page(perPage: 30) { media(type: MANGA, sort: [TRENDING_DESC], isAdult: false) { id title { english romaji native } synonyms } } }', {});
+  const list = (d.Page && d.Page.media) || [], map = (await kv.get('al2md')) || {}, ids = [];
+  for (const x of list) {
+    if (ids.length >= 24) break;
+    const id = await onMangaDex({ id: x.id, titles: [x.title.english, x.title.romaji, x.title.native, ...(x.synonyms || [])].filter(Boolean) }, map);
+    if (id && !ids.includes(id)) ids.push(id);
+  }
+  await kv.set('al2md', map); await kv.set('trending', { t: Date.now(), ids });
+  return ids;
+}

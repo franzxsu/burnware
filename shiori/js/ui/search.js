@@ -1,5 +1,6 @@
 /* Search: type, or filter by genre (tap once to include, twice to exclude), status, audience, language, sort. */
 import { h, icon, btn, sheet, debounce, haptic, esc } from '../lib/dom.js';
+import { keep } from '../lib/hide.js';
 import { MD } from '../lib/md.js';
 import { kv } from '../lib/store.js';
 import { nav } from '../lib/nav.js';
@@ -54,7 +55,7 @@ export async function render(ctx) {
       const r = await MD.search(f, offset, 30);
       if (my !== token) return;
       if (reset) out.replaceChildren(r.items.length ? grid(r.items) : empty('search', 'Nothing found', f.q ? `No titles match “${f.q}” with these filters.` : 'Try fewer filters.'));
-      else r.items.forEach(m => out.querySelector('.grid') && out.querySelector('.grid').append(card(m)));
+      else keep(r.items).forEach(m => out.querySelector('.grid') && out.querySelector('.grid').append(card(m)));
       total = r.total; offset += r.items.length;
       if (reset && f.q) remember(f.q);
     } catch (e) { if (my === token) out.replaceChildren(errorBox(e, () => load(true))); }

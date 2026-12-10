@@ -12,7 +12,7 @@ export const bus = {
 const DEFAULTS = {
   theme: 'dark', accent: '#f2542d', cols: 3, langs: ['en'], ratings: ['safe', 'suggestive'], hideNoChapters: true, blockedTags: [],
   mode: 'auto', fit: 'screen', bg: 'black', gap: true, dataSaver: false, crop: false, keepAwake: true, tapInvert: false, showPage: true, preload: 3, brightness: 100, autoScroll: 40, dbl: 'auto',
-  autoUpdate: true, updateHours: 6, markOnFinish: true, continuous: true, autoDl: 'off', autoDlWifi: true, oneRow: true, alToken: '', alClient: '', alUser: null, alSync: true, proxy: '/api', lastUpdate: 0, libSort: 'read', libView: 'grid', chapterSort: 'desc',
+  autoUpdate: true, updateHours: 6, markOnFinish: true, continuous: true, autoDl: 'off', autoDlWifi: true, oneRow: true, pageFilter: 'none', customShelves: [], hiddenTitles: [], randomPick: { tags: [], strip: false, done: false }, alToken: '', alClient: '', alUser: null, alSync: true, proxy: '/api', lastUpdate: 0, libSort: 'read', libView: 'grid', chapterSort: 'desc',
 };
 let S = {};
 try { S = JSON.parse(localStorage.getItem('shiori.settings') || '{}'); } catch (e) { S = {}; }
@@ -58,7 +58,15 @@ export const db = {
 export const kv = { get: async (k, d = null) => { const r = await db.get('kv', k); return r ? r.v : d; }, set: (k, v) => db.put('kv', { k, v }) };
 
 /* ---- the library: what you follow, on which shelf ---- */
-export const SHELVES = [{ id: 'reading', label: 'Reading' }, { id: 'plan', label: 'Plan to read' }, { id: 'done', label: 'Completed' }, { id: 'hold', label: 'On hold' }, { id: 'drop', label: 'Dropped' }];
+const BUILTIN = [{ id: 'reading', label: 'Reading' }, { id: 'plan', label: 'Plan to read' }, { id: 'done', label: 'Completed' }, { id: 'hold', label: 'On hold' }, { id: 'drop', label: 'Dropped' }];
+/* the five built-in shelves, then the ones you made (Settings key customShelves). The array is updated in place,
+   so every screen that imported it sees new shelves */
+export const SHELVES = [...BUILTIN];
+const syncShelves = () => SHELVES.splice(0, SHELVES.length, ...BUILTIN, ...(settings.get('customShelves') || []));
+syncShelves(); bus.on('settings', (k) => { if (k === 'customShelves' || k === '*') syncShelves(); });
+export const isCustomShelf = (id) => !BUILTIN.some(s => s.id === id) && SHELVES.some(s => s.id === id);
+/* a title on a shelf that no longer exists counts as Plan to read */
+export const shelfOf = (entry) => SHELVES.some(s => s.id === entry.shelf) ? entry.shelf : 'plan';
 export const brief = (m) => ({ id: m.id, title: m.title, cover: m.cover, status: m.status, tags: (m.tags || []).map(t => t.name), lang: m.lang, latest: m.latest, authors: (m.authors || []).map(a => a.name).join(', '), links: m.links || {} });
 export const library = {
   get: (id) => db.get('library', id),

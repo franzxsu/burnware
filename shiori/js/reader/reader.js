@@ -17,7 +17,7 @@ import { titleMode, autoMode, readerSettings, chapterSheet } from './rmenu.js';
 
 export async function render(ctx) {
   const id = ctx.params[0], { root } = ctx;
-  const el = h('div.reader.ui', { dataset: { bg: settings.get('bg') } });
+  const el = h('div.reader.ui', { dataset: { bg: settings.get('bg'), filter: settings.get('pageFilter') || 'none' } });
   const stage = h('div.rd-stage'), loading = h('div.rd-loading', { html: '<i></i>' }, h('span', 'Opening chapter…'));
   el.append(stage, loading); root.append(el);
   /* R.seg is the chapter you are on. R.order lists the chapters in the view, top to bottom
@@ -184,6 +184,8 @@ export async function render(ctx) {
   };
   R.reload = () => nav.go(`/read/${R.seg.c.id}?p=${R.seg.page}`, { replace: true });
   R.bright = (v) => { stage.style.filter = v < 100 ? `brightness(${v / 100})` : ''; };
+  /* night reading: warm, sepia, dark (white pages turn black) or gray; on the pages only */
+  R.filter = (v) => { el.dataset.filter = v || 'none'; };
   R.wake = async (on) => { try { if (on && 'wakeLock' in navigator && !document.hidden) { wakeLock = await navigator.wakeLock.request('screen'); } else if (!on && wakeLock) { await wakeLock.release(); wakeLock = null; } } catch (e) { /* refused */ } };
   R.open = (c) => go(c, 0);
   R.autoRestart = () => { if (R.view && R.view.autoOn) R.view.auto(settings.get('autoScroll')); };

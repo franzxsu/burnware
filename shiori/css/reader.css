@@ -112,3 +112,9 @@
 
 /* reader bookmark: filled when the title is in your library */
 .rd-top .libmark.on { color: var(--acc); } .rd-top .libmark.on .ic path { fill: currentColor; }
+
+/* night reading filters, on the pages only */
+.reader[data-filter="warm"] img.page { filter: sepia(.4) saturate(1.6) hue-rotate(-12deg) brightness(.95); }
+.reader[data-filter="sepia"] img.page { filter: sepia(.85) brightness(.93); }
+.reader[data-filter="dark"] img.page { filter: invert(1) hue-rotate(180deg) brightness(.88); }
+.reader[data-filter="gray"] img.page { filter: grayscale(1); }

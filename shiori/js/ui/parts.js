@@ -1,5 +1,6 @@
 /* Pieces most screens share: the top bar, cover cards, list rows, loading shimmer, empty states. */
 import { h, icon, esc, btn, timeAgo } from '../lib/dom.js';
+import { keep } from '../lib/hide.js';
 import { cover } from '../lib/img.js';
 import { nav } from '../lib/nav.js';
 
@@ -30,8 +31,9 @@ export function card(m, { badge = null, sub = '', size = 256, progress = null, d
     h('div.card-img', cover(m, size), badge != null && badge !== 0 ? h('span.badge', String(badge)) : null, dl ? dlPill(dl) : null, progress != null ? h('i.prog', { style: { width: Math.round(progress * 100) + '%' } }) : null),
     h('div.card-title', m.title), sub ? h('div.card-sub', sub) : null);
 }
-export const grid = (items, opts) => h('div.grid', items.map(m => card(m, typeof opts === 'function' ? opts(m) : opts)));
-export const rail = (items, opts) => h('div.rail', items.map(m => card(m, typeof opts === 'function' ? opts(m) : opts)));
+/* grids and rails leave out titles you marked "Not interested" */
+export const grid = (items, opts) => h('div.grid', keep(items).map(m => card(m, typeof opts === 'function' ? opts(m) : opts)));
+export const rail = (items, opts) => h('div.rail', keep(items).map(m => card(m, typeof opts === 'function' ? opts(m) : opts)));
 
 /* a list row: cover thumb, title, a line or two of detail, an optional trailing button */
 export function row({ m, href, title, line1 = '', line2 = '', trail = null, on = null, dim = false }) {
