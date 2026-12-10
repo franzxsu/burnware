@@ -1,7 +1,7 @@
 /* Library: your shelves, unread counts, what is saved for offline, sorting,
    selecting several titles at once, and checking for new chapters. */
-import { h, icon, esc, btn, menu, toast, haptic, ask } from '../lib/dom.js';
-import { library, history as hist, SHELVES, settings, bus, db } from '../lib/store.js';
+import { h, icon, esc, btn, menu, toast, haptic, ask, prompt } from '../lib/dom.js';
+import { library, history as hist, SHELVES, settings, bus, db, isCustomShelf, shelfOf } from '../lib/store.js';
 import { updates } from '../lib/update.js';
 import { dl } from '../lib/offline.js';
 import { nav } from '../lib/nav.js';
@@ -27,14 +27,17 @@ export async function render(ctx) {
     const [all, hl, info] = await Promise.all([library.list(), hist.list(), dl.info()]);
     items = all;
     const lastRead = new Map(hl.map(x => [x.mangaId, x.at])), has = (id) => { const x = info.get(id); return !!(x && (x.saved || x.left)); };
-    const counts = {}; items.forEach(i => counts[i.shelf] = (counts[i.shelf] || 0) + 1);
+    const counts = {}; items.forEach(i => counts[shelfOf(i)] = (counts[shelfOf(i)] || 0) + 1);
+    if (shelf !== 'all' && !SHELVES.some(s => s.id === shelf)) shelf = 'reading';
     const nDl = items.filter(i => has(i.id)).length;
     tabs.replaceChildren(
       /* saved for offline: its own switch, first in the row so it is one tap away */
       nDl || onlyDl ? h('button.chip.dlchip' + (onlyDl ? '.on' : ''), { type: 'button', html: icon('download', 14), on: { click: () => { onlyDl = !onlyDl; haptic(); paint(); } } }, 'Downloaded', h('small', ' ' + nDl)) : '',
       ...[{ id: 'all', label: 'All' }, ...SHELVES].map(s => h('button.chip' + (shelf === s.id ? '.on' : ''), { type: 'button', on: { click: () => { shelf = s.id; haptic(); history.replaceState(history.state, '', '#/library?shelf=' + s.id); paint(); } } }, s.label, h('small', ' ' + (s.id === 'all' ? items.length : counts[s.id] || 0)))),
+      /* make your own shelf */
+      h('button.chip.addshelf', { type: 'button', 'aria-label': 'New shelf', html: icon('plus', 14) + 'Shelf', on: { click: newShelf } }),
       );
-    shown = items.filter(i => (shelf === 'all' || i.shelf === shelf) && (!q || i.title.toLowerCase().includes(q)) && (!onlyUnread || i.unread > 0) && (!onlyDl || has(i.id)));
+    shown = items.filter(i => (shelf === 'all' || shelfOf(i) === shelf) && (!q || i.title.toLowerCase().includes(q)) && (!onlyUnread || i.unread > 0) && (!onlyDl || has(i.id)));
     const sort = settings.get('libSort');
     shown.sort(sort === 'title' ? (a, b) => a.title.localeCompare(b.title) : sort === 'added' ? (a, b) => b.addedAt - a.addedAt : sort === 'unread' ? (a, b) => (b.unread || 0) - (a.unread || 0) : sort === 'updated' ? (a, b) => (b.checkedAt || 0) - (a.checkedAt || 0) : (a, b) => (lastRead.get(b.id) || b.addedAt) - (lastRead.get(a.id) || a.addedAt));
     holders.clear();
@@ -120,8 +123,34 @@ export async function render(ctx) {
       ...SHELVES.filter(s => s.id !== m.shelf).map(s => ({ icon: 'folder', label: 'Move to ' + s.label, run: async () => { await library.patch(m.id, { shelf: s.id }); toast('Moved to ' + s.label); } })),
       { icon: 'trash', label: 'Remove from library', danger: true, run: async () => { const old = await library.get(m.id); await library.remove(m.id); toast('Removed', { label: 'Undo', run: () => db.put('library', old).then(() => bus.emit('library')) }); } }]);
   }
+  /* ---- your own shelves ---- */
+  const custom = () => settings.get('customShelves') || [];
+  async function newShelf() {
+    const name = await prompt('New shelf', '', 'e.g. Weekly, Favourites, Isekai');
+    if (!name) return;
+    if (SHELVES.some(s => s.label.toLowerCase() === name.toLowerCase())) return toast('You already have a shelf called that');
+    const id = 'c-' + Date.now().toString(36);
+    settings.set('customShelves', [...custom(), { id, label: name.slice(0, 30) }]);
+    shelf = id; haptic(); paint();
+    toast(`Made “${name.slice(0, 30)}”. Long-press a cover to move it here.`);
+  }
+  async function renameShelf(id) {
+    const s = custom().find(x => x.id === id); if (!s) return;
+    const name = await prompt('Rename shelf', s.label); if (!name || name === s.label) return;
+    settings.set('customShelves', custom().map(x => x.id === id ? { ...x, label: name.slice(0, 30) } : x)); paint();
+  }
+  async function deleteShelf(id) {
+    const s = custom().find(x => x.id === id); if (!s) return;
+    const on = items.filter(i => i.shelf === id);
+    if (!(await ask(`Delete “${s.label}”?`, on.length ? `${plural(on.length, 'title')} on it will move to Plan to read.` : 'It is empty.', 'Delete', true))) return;
+    for (const i of on) await library.patch(i.id, { shelf: 'plan' });
+    settings.set('customShelves', custom().filter(x => x.id !== id)); shelf = 'all'; paint(); toast('Shelf deleted');
+  }
   function options() {
-    menu('Sort and view', [...SORTS.map(([v, l]) => ({ icon: settings.get('libSort') === v ? 'check' : 'sort', label: l, run: () => { settings.set('libSort', v); paint(); } })),
+    const cur = SHELVES.find(x => x.id === shelf);
+    menu('Sort and view', [
+      ...(isCustomShelf(shelf) ? [{ icon: 'edit', label: `Rename “${cur.label}”`, run: () => renameShelf(shelf) }, { icon: 'trash', label: `Delete “${cur.label}”`, danger: true, run: () => deleteShelf(shelf) }] : []),
+      { icon: 'plus', label: 'New shelf', hint: 'Make your own, like Weekly or Favourites', run: newShelf },...SORTS.map(([v, l]) => ({ icon: settings.get('libSort') === v ? 'check' : 'sort', label: l, run: () => { settings.set('libSort', v); paint(); } })),
       { icon: settings.get('libView') === 'list' ? 'grid' : 'list', label: settings.get('libView') === 'list' ? 'Show as covers' : 'Show as a list', run: () => { settings.set('libView', settings.get('libView') === 'list' ? 'grid' : 'list'); paint(); } },
       { icon: onlyUnread ? 'check' : 'eye', label: 'Only titles with unread chapters', run: () => { onlyUnread = !onlyUnread; paint(); } },
       { icon: onlyDl ? 'check' : 'download', label: 'Only downloaded titles', run: () => { onlyDl = !onlyDl; paint(); } }]);

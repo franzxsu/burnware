@@ -18,6 +18,7 @@ import * as statsV from './ui/stats.js';
 import * as manga from './ui/manga.js';
 import * as reader from './reader/reader.js';
 import * as wrapped from './ui/wrapped.js';
+import { installQuick } from './ui/quick.js';
 
 const ROUTES = { '': home, search, library: libraryV, updates: updatesV, history: historyV, downloads, more, list, settings: settingsV, stats: statsV, manga, read: reader, wrapped };
 const TABS = [['/', 'home', 'Home', ''], ['/search', 'search', 'Search', 'search'], ['/library', 'library', 'Library', 'library'], ['/updates', 'bell', 'Updates', 'updates'], ['/more', 'dots', 'More', 'more']];
@@ -68,6 +69,7 @@ setTimeout(autoCheck, 4000); setInterval(autoCheck, 15 * 60 * 1000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(autoCheck, 1500); });
 addEventListener('offline', () => toast('You are offline. Downloads still work.'));
 
+installQuick();   // long-press any cover for quick actions
 /* keep the app working offline, and tell you when a new version is ready */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   navigator.serviceWorker.register('sw.js').then(reg => {

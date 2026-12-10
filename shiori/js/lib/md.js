@@ -8,10 +8,10 @@ const mem = new Map();   // url -> { t, data }
 const ALL_RATINGS = ['safe', 'suggestive', 'erotica', 'pornographic'];
 
 /* ---- the queue: at most 3 at once, and a gap between starts. Background lookups
-   (suggestions) wait in their own line, one at a time, behind anything you tapped. ---- */
+   (suggestions) wait in their own line, two at a time at most, behind anything you tapped. ---- */
 let active = 0, lowActive = 0, lastStart = 0; const waiting = [], later = [];
 function pump() {
-  while (active < 3 && (waiting.length || (later.length && !lowActive))) {
+  while (active < 3 && (waiting.length || (later.length && lowActive < 2))) {
     const gap = 230 - (Date.now() - lastStart);
     if (gap > 0) { setTimeout(pump, gap); return; }
     const low = !waiting.length, job = low ? later.shift() : waiting.shift();
@@ -139,6 +139,13 @@ export const MD = {
   /* for suggestions: quiet lookups in the background line */
   lookup: async (title, limit = 5) => list(await get('/manga', withLangFilter(base({ title, limit, order: { relevance: 'desc' }, 'excludedTags[]': blocked() })), { soft: SOFT, ttl: 86400, low: true })).items,
   alike: async (tagIds, limit = 24) => list(await get('/manga', withLangFilter(base({ 'includedTags[]': tagIds, 'excludedTags[]': blocked(), order: { followedCount: 'desc' }, limit })), { soft: SOFT, ttl: 3600, low: true })).items,
+  /* a random title among the 1,000 most-followed that match (your languages, content and hidden tags apply) */
+  randomFrom: async ({ tags = [], status = [] } = {}) => {
+    const p = withLangFilter(base({ 'includedTags[]': tags, 'excludedTags[]': blocked(), 'status[]': status, order: { followedCount: 'desc' }, limit: 1 }));
+    const first = await get('/manga', p, { soft: SOFT, ttl: 3600 });
+    const total = Math.min(first.total || 0, 1000); if (!total) return null;
+    return list(await get('/manga', { ...p, offset: Math.floor(Math.random() * total) }, { soft: SOFT, ttl: 600 })).items[0] || null;
+  },
   random: async () => mapManga((await get('/manga/random', { 'includes[]': ['cover_art'], 'contentRating[]': ratings() }, { ttl: 0 })).data),
   async stats(ids) {
     if (!ids.length) return {};

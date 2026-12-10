@@ -1,5 +1,6 @@
 /* Settings: how it looks, how the reader behaves, which languages, backups, AniList, credits. */
-import { h, icon, esc, btn, toggle, segmented, slider, ask, toast, fmtBytes, sheet, haptic } from '../lib/dom.js';
+import { h, icon, esc, btn, toggle, segmented, slider, ask, toast, fmtBytes, sheet, haptic, timeAgo } from '../lib/dom.js';
+import { unhide } from '../lib/hide.js';
 import { MD } from '../lib/md.js';
 import { settings, db, bus } from '../lib/store.js';
 import { AL } from '../lib/track.js';
@@ -44,6 +45,15 @@ export async function render(ctx) {
         ...[['genre', 'Genres'], ['theme', 'Themes'], ['format', 'Format'], ['content', 'Content']].map(([g, label]) => { const list = tags.filter(t => t.group === g); return list.length ? h('div.fgroup', h('h4', label), h('div.chips.wrap', list.map(chip))) : null; }));
     } catch (e) { body.replaceChildren(h('p.mini', 'Could not load the tag list: ' + e.message)); }
   }
+  /* titles you said you are not interested in: see them, and show any of them again */
+  const hiddenTitlesHint = h('small'), paintHiddenTitles = () => { const n = (S('hiddenTitles') || []).length; hiddenTitlesHint.textContent = n ? `${n} hidden from browsing` : 'None yet. Long-press any cover and tap Not interested'; };
+  const hiddenTitlesRow = h('div.row.tap', { role: 'button', tabindex: 0, on: { click: hiddenTitles } }, h('span.row-text', h('span', 'Not interested'), hiddenTitlesHint), h('span.chev', { html: icon('chevR', 18) }));
+  paintHiddenTitles();
+  function hiddenTitles() {
+    const body = h('div.hidlist');
+    const paint = () => { const list = S('hiddenTitles') || []; body.replaceChildren(list.length ? h('div.rows', list.map(x => h('div.lrow', h('div.lrow-text', h('b', x.title), h('small', 'Hidden ' + timeAgo(x.at))), btn('btn ghost sm', 'Show again', () => { unhide(x.id); paint(); })))) : h('p.mini', 'Nothing hidden. Long-press any cover while browsing and tap Not interested to hide it.')); };
+    paint(); sheet({ title: 'Not interested', body, tall: true, onClose: paintHiddenTitles });
+  }
   const store = h('small', '…'), verEl = h('p.mini', 'Version'); dl.usage().then(e => { if (e && e.quota) store.textContent = `${fmtBytes(e.usage)} used of ${fmtBytes(e.quota)} available`; });
   root.append(topbar({ title: 'Settings', back: '/more' }),
     group('look', 'Look',
@@ -56,6 +66,7 @@ export async function render(ctx) {
       choice('Fit pages', [['width', 'Width'], ['height', 'Height'], ['screen', 'Screen']], 'fit'),
       choice('Two pages side by side', [['auto', 'In landscape'], ['never', 'Never']], 'dbl'),
       choice('Background', [['black', 'Black'], ['gray', 'Grey'], ['white', 'White']], 'bg'),
+      choice('Page filter (night reading)', [['none', 'Off'], ['warm', 'Warm'], ['sepia', 'Sepia'], ['dark', 'Dark'], ['gray', 'Gray']], 'pageFilter'),
       toggle('Non-stop chapters (webtoon mode)', S('continuous') !== false, set('continuous'), 'The next chapter keeps going below the one you are reading'),
       toggle('Gap between pages (webtoon mode)', S('gap'), set('gap')),
       toggle('Trim white borders', S('crop'), set('crop'), 'Cuts plain margins off scanned pages'),
@@ -66,7 +77,7 @@ export async function render(ctx) {
     group('content', 'Languages and content',
       h('div.row.col', h('span.row-text', h('span', 'Chapter languages'), h('small', 'Only chapters in these show up')), langs),
       toggle('Hide titles with no chapters in your languages', S('hideNoChapters'), set('hideNoChapters')),
-      hiddenRow,
+      hiddenRow, hiddenTitlesRow,
       h('div.row.col', h('span.row-text', h('span', 'Content shown'), h('small', 'Applies to browsing and search')), ratings),
       toggle('Data saver', S('dataSaver'), set('dataSaver'), 'Smaller, compressed pages: faster on mobile data')),
     group('library', 'Library and updates',

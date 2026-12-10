@@ -267,3 +267,17 @@ body.reading .toast { bottom: calc(var(--sb) + 90px); }
 .libbody .card.pick.sel .card-img { box-shadow: 0 0 0 3px var(--acc); }
 .libbody .lrow.pick.sel { background: var(--tint); box-shadow: inset 3px 0 0 var(--acc); }
 .chip.dlchip .ic { color: #22c55e; } .chip.dlchip.on .ic { color: inherit; }
+
+/* long-press on covers opens Shiori's menu, not the phone's link preview */
+a.card, a.lrow, a.hero-slide { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.chip.addshelf { border: 1.5px dashed var(--line); background: transparent; color: var(--fg2); } .chip.addshelf .ic { margin-right: 3px; }
+.randpick { padding-bottom: 12px; } .randpick .hint { margin: 0 0 14px; } .randpick .chips { margin-bottom: 14px; } .randpick .btn.wide { margin-top: 16px; }
+
+/* Downloads: one row per series, chapters inside */
+.dlseries { cursor: pointer; } .dlseries .chev { color: var(--fg3); display: flex; flex: none; } .dlseries.open { background: var(--bg2); }
+.dlchs { background: var(--bg2); padding: 0 0 8px; }
+.dlch { display: flex; align-items: center; gap: 10px; padding: 7px 8px 7px 74px; color: inherit; text-decoration: none; }
+.dlch:active { background: var(--bg3); }
+.dlch-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.dlch-text b { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .dlch-text small { color: var(--fg3); font-size: 12px; }
+.dlopen { display: flex; align-items: center; gap: 4px; padding: 8px 16px 4px 74px; color: var(--acc); font-size: 13.5px; font-weight: 600; text-decoration: none; }
