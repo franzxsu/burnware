@@ -8,6 +8,7 @@ import { pageUrl } from '../lib/img.js';
 import { settings, progress, history, library, cache, db, bus, SHELVES } from '../lib/store.js';
 import { dl } from '../lib/offline.js';
 import { stats } from '../lib/stats.js';
+import { pageTools } from './pagehold.js';
 import { AL } from '../lib/track.js';
 import { neighbors, unreadCount } from '../lib/order.js';
 import { nav } from '../lib/nav.js';
@@ -105,7 +106,8 @@ export async function render(ctx) {
   const autoBtn = btn('icon-btn', icon('play'), () => toggleAuto(), { 'aria-label': 'Auto-scroll' });
   const prevBtn = btn('icon-btn', icon('skipB'), () => go(prev, -1), { 'aria-label': 'Previous chapter' });
   const nextBtn = btn('icon-btn', icon('skipF'), () => go(next, 1), { 'aria-label': 'Next chapter' });
-  el.append(top, h('div.rd-bottom', prevBtn, h('div.rd-range', range, pnum), autoBtn, nextBtn), pill);
+  const pt = pageTools(R, el);   // hold a page to save or share it; the heart saves the page you are on
+  el.append(top, h('div.rd-bottom', prevBtn, h('div.rd-range', range, pnum), pt.heart, autoBtn, nextBtn), pill);
   el.classList.toggle('nopage', !settings.get('showPage'));
   range.addEventListener('input', () => R.view && R.view.goTo(+range.value - 1));
   /* the bars show the chapter you are on */
@@ -211,7 +213,7 @@ export async function render(ctx) {
     const seg = (key != null && R.segs.get(key)) || R.seg; if (!seg) return;
     if (seg !== R.seg) enter(seg);
     seg.page = Math.max(0, Math.min(seg.n - 1, i)); R.page = seg.page; R.lastMove = Date.now();
-    range.value = seg.page + 1; pnum.textContent = `${seg.page + 1} / ${seg.n}`; pill.textContent = atEnd ? 'End' : `${seg.page + 1} / ${seg.n}`;
+    range.value = seg.page + 1; pnum.textContent = `${seg.page + 1} / ${seg.n}`; pill.textContent = atEnd ? 'End' : `${seg.page + 1} / ${seg.n}`; pt.paint();
     if (!seg.seen.has(seg.page)) { seg.seen.add(seg.page); if (seg.seen.size > 1) stats.page(); }
     clearTimeout(saveT); saveT = setTimeout(() => saveSeg(seg), 500);
     if ((seg.page >= seg.n - 1 || atEnd) && !seg.finished) finish(seg);
@@ -266,7 +268,7 @@ export async function render(ctx) {
     return () => {};
   }
   return () => {
-    alive = false; clearTimeout(saveT); saveSeg(R.seg);
+    alive = false; clearTimeout(saveT); saveSeg(R.seg); pt.off();
     if (R.view) R.view.destroy(); clearInterval(timer);
     removeEventListener('keydown', keys); removeEventListener('resize', onResize); document.removeEventListener('visibilitychange', vis);
     if (wakeLock) wakeLock.release().catch(() => {}); if (meta && oldTheme) meta.content = oldTheme;

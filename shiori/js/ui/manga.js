@@ -11,6 +11,9 @@ import { topbar, action, rail, errorBox, skeleton, section } from './parts.js';
 import { chapterList } from './chapters.js';
 import { similar } from '../lib/recs.js';
 import { downloadMenu } from './dlmenu.js';
+import { scores } from '../lib/scores.js';
+import { rateSheet } from './rate.js';
+import { estimate, everyText, nextText } from '../lib/cadence.js';
 
 const STATUS = { ongoing: 'Ongoing', completed: 'Completed', hiatus: 'On hiatus', cancelled: 'Cancelled' };
 const REL = { sequel: 'Sequel', prequel: 'Prequel', side_story: 'Side story', spin_off: 'Spin-off', main_story: 'Main story', adapted_from: 'Adapted from', alternate_story: 'Alternate story', doujinshi: 'Doujinshi', colored: 'Coloured', monochrome: 'Black & white', shared_universe: 'Same universe', same_franchise: 'Same franchise', based_on: 'Based on', preserialization: 'Pre-serialisation', serialization: 'Serialisation', alternate_version: 'Other version' };
@@ -76,10 +79,17 @@ export async function render(ctx) {
   };
   let dlT = null; const dlSoon = () => { if (!dlT) dlT = setTimeout(() => { dlT = null; if (root.isConnected) paintDl(); }, 300); };
   paintDl();
-  const actions = h('div.mactions', readBtn, h('div.mrow', libBtn, dlBtn, alBtn, btn('icon-btn', icon('share'), () => share(m), { 'aria-label': 'Share' })));
+  /* your score, 1 to 10: the star fills in and shows the number */
+  const scoreBtn = btn('icon-btn scorebtn', icon('star', 20), () => rateSheet(m));
+  const paintScore = async () => { const x = await scores.get(id); scoreBtn.classList.toggle('on', !!x); scoreBtn.innerHTML = icon('star', 20) + (x ? `<span>${x.s}</span>` : ''); scoreBtn.setAttribute('aria-label', x ? `Your score: ${x.s}. Change it` : 'Give it a score'); };
+  paintScore();
+  const actions = h('div.mactions', readBtn, h('div.mrow', libBtn, dlBtn, alBtn, scoreBtn, btn('icon-btn', icon('share'), () => share(m), { 'aria-label': 'Share' })));
+  /* when the next chapter is likely, for titles still coming out */
+  const est = m.status !== 'completed' && m.status !== 'cancelled' ? estimate(chs) : null;
+  const nextLine = est ? h('p.nextch', { html: icon('calendar', 16) }, h('span', `${nextText(est)} · new chapters ${everyText(est)}`)) : '';
   const related = h('div'), also = h('div');
   const list = chapterList({ m, chs, prog, downloaded, onChange: paintRead });
-  root.replaceChildren(bar, head, offline ? h('p.banner', { html: icon('offline', 16) + 'Offline: showing what was saved on this phone.' }) : '', actions, h('div.pad', desc, descBtn, alts, tags, links), related, list, also);
+  root.replaceChildren(bar, head, offline ? h('p.banner', { html: icon('offline', 16) + 'Offline: showing what was saved on this phone.' }) : '', actions, nextLine, h('div.pad', desc, descBtn, alts, tags, links), related, list, also);
   if (m.related.length && !offline) {
     MD.byIds(m.related.map(r => r.id)).then(map => { const items = m.related.map(r => { const x = map.get(r.id); return x ? { ...x, _rel: r.rel } : null; }).filter(Boolean); if (items.length) related.replaceChildren(section('Related', null, rail(items, (x) => ({ sub: REL[x._rel] || x._rel })), 'link')); }).catch(() => {});
   }
@@ -91,7 +101,7 @@ export async function render(ctx) {
       if (items.length >= 3 && root.isConnected) also.replaceChildren(section('You might also like', `#/list/similar/${m.id}?name=${encodeURIComponent(m.title)}`, rail(items), 'sparkle'));
     } catch (e) { /* a bonus: stay quiet */ }
   }, 600);
-  const offs = [bus.on('downloads', dlSoon), bus.on('progress', async (mid) => { if (mid !== id) return; const p = await progress.forManga(id); p.forEach((v, k) => prog.set(k, v)); paintRead(); list.repaint(); }), list._off];
+  const offs = [bus.on('scores', (mid) => { if (mid === id) paintScore(); }), bus.on('downloads', dlSoon), bus.on('progress', async (mid) => { if (mid !== id) return; const p = await progress.forManga(id); p.forEach((v, k) => prog.set(k, v)); paintRead(); list.repaint(); }), list._off];
   ctx.restore();
   return () => offs.forEach(f => f && f());
 }

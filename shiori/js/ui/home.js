@@ -17,8 +17,11 @@ export async function render(ctx) {
   const hero = h('div.hero', h('div.hero-track', h('div.hero-slide.sk')));
   const cont = h('div'), news = h('div'), latest = h('div'), trend = h('div'), because = h('div'), pop = h('div'), top = h('div'), fresh = h('div');
   const genres = section('Genres', null, h('div.chips.wrap.gpad', GENRES.map(g => h('a.chip', { href: `#/search?genre=${encodeURIComponent(g)}`, text: g }))), 'tag');
-  const off = h('div');
-  root.append(bar, off, hero, cont, news, latest, trend, because, pop, genres, top, fresh, h('p.foot', { html: 'Manga and covers come from <a href="https://mangadex.org" target="_blank" rel="noopener">MangaDex</a>. Thank the scanlation groups credited on each chapter.' }));
+  const off = h('div'), incog = h('div');
+  /* incognito: a reminder that it is on, with a way out */
+  const paintIncog = () => incog.replaceChildren(settings.get('incognito') ? h('div.incogbar', { html: icon('eye', 18) }, h('span', 'Incognito is on. What you read stays out of History, Stats and AniList.'), btn('btn ghost sm', 'Turn off', () => settings.set('incognito', false))) : '');
+  paintIncog();
+  root.append(bar, incog, off, hero, cont, news, latest, trend, because, pop, genres, top, fresh, h('p.foot', { html: 'Manga and covers come from <a href="https://mangadex.org" target="_blank" rel="noopener">MangaDex</a>. Thank the scanlation groups credited on each chapter.' }));
 
   /* continue reading, from your history */
   const showContinue = async () => {
@@ -33,7 +36,7 @@ export async function render(ctx) {
     news.replaceChildren(list.length ? section('New in your library', '#/updates', h('div.rows', list.map(u => row({ m: { id: u.mangaId, title: u.title, cover: u.cover }, href: `#/read/${u.id}`, line1: u.label, line2: when(u.at) }))), 'bell') : '');
   };
   showContinue(); showNews();
-  const offs = [bus.on('history', showContinue), bus.on('updates', showNews)];
+  const offs = [bus.on('history', showContinue), bus.on('updates', showNews), bus.on('settings', (k) => { if (k === 'incognito' || k === '*') paintIncog(); })];
 
   /* everything below needs the internet. gen goes up when the screen switches between online and offline,
      so answers that arrive late do not land in the wrong state */

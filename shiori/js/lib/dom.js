@@ -31,7 +31,7 @@ function add(el, kids) { for (const k of kids) { if (k == null || k === false) c
 export const frag = (...kids) => { const f = document.createDocumentFragment(); add(f, kids); return f; };
 export const btn = (cls, content, onClick, attrs = {}) => h('button.' + cls, { type: 'button', html: content, on: { click: onClick }, ...attrs });
 
-export const haptic = (ms = 8) => { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) { /* not supported */ } };
+export const haptic = (ms = 8) => { try { if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return; navigator.vibrate && navigator.vibrate(ms); } catch (e) { /* not supported */ } };
 export const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 export const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
 export const clamp = (x, a, b) => Math.max(a, Math.min(b, x));

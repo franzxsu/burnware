@@ -1,11 +1,11 @@
 /* Shiori's service worker: the app itself works offline, covers are kept,
    MangaDex answers are remembered (so pages you visited open without signal).
    Bump VERSION whenever any app file changes, so phones fetch the new copy. */
-const VERSION = 'shiori-v12';
+const VERSION = 'shiori-v13';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'css/app.css', 'css/reader.css', 'icons/icon-192.png', 'icons/apple-touch-icon.png',
-  'js/app.js', 'js/install.js', 'js/lib/dom.js', 'js/lib/icons.js', 'js/lib/img.js', 'js/lib/md.js', 'js/lib/nav.js', 'js/lib/offline.js', 'js/lib/recs.js', 'js/lib/hide.js', 'js/lib/order.js', 'js/lib/stats.js', 'js/lib/store.js', 'js/lib/track.js', 'js/lib/update.js',
-  'js/reader/paged.js', 'js/reader/pages.js', 'js/reader/reader.js', 'js/reader/rmenu.js', 'js/reader/scroll.js',
-  'js/ui/chapters.js', 'js/ui/downloads.js', 'js/ui/history.js', 'js/ui/home.js', 'js/ui/library.js', 'js/ui/dlmenu.js', 'js/ui/quick.js', 'js/ui/list.js', 'js/ui/manga.js', 'js/ui/more.js', 'js/ui/parts.js', 'js/ui/search.js', 'js/ui/settings.js', 'js/ui/stats.js', 'js/ui/wrapped.js', 'js/ui/updates.js'];
+  'js/app.js', 'js/install.js', 'js/lib/dom.js', 'js/lib/icons.js', 'js/lib/img.js', 'js/lib/md.js', 'js/lib/nav.js', 'js/lib/offline.js', 'js/lib/recs.js', 'js/lib/hide.js', 'js/lib/order.js', 'js/lib/stats.js', 'js/lib/store.js', 'js/lib/track.js', 'js/lib/update.js', 'js/lib/achieve.js', 'js/lib/cadence.js', 'js/lib/canvas.js', 'js/lib/gestures.js', 'js/lib/saved.js', 'js/lib/scores.js',
+  'js/reader/paged.js', 'js/reader/pages.js', 'js/reader/reader.js', 'js/reader/rmenu.js', 'js/reader/scroll.js', 'js/reader/pagehold.js',
+  'js/ui/chapters.js', 'js/ui/downloads.js', 'js/ui/history.js', 'js/ui/home.js', 'js/ui/library.js', 'js/ui/dlmenu.js', 'js/ui/quick.js', 'js/ui/list.js', 'js/ui/manga.js', 'js/ui/more.js', 'js/ui/parts.js', 'js/ui/search.js', 'js/ui/settings.js', 'js/ui/stats.js', 'js/ui/wrapped.js', 'js/ui/updates.js', 'js/ui/achieve.js', 'js/ui/flight.js', 'js/ui/rate.js', 'js/ui/saved.js', 'js/ui/tier.js', 'js/ui/upcoming.js'];
 const COVERS = 'shiori-covers', API = 'shiori-api';
 
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())); });
