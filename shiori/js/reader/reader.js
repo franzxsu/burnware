@@ -18,7 +18,7 @@ import { titleMode, autoMode, readerSettings, chapterSheet } from './rmenu.js';
 export async function render(ctx) {
   const id = ctx.params[0], { root } = ctx;
   const el = h('div.reader.ui', { dataset: { bg: settings.get('bg'), filter: settings.get('pageFilter') || 'none' } });
-  const stage = h('div.rd-stage'), loading = h('div.rd-loading', { html: '<i></i>' }, h('span', 'Opening chapter…'));
+  let stage = h('div.rd-stage'); const loading = h('div.rd-loading', { html: '<i></i>' }, h('span', 'Opening chapter…'));
   el.append(stage, loading); root.append(el);
   /* R.seg is the chapter you are on. R.order lists the chapters in the view, top to bottom
      (more than one only in non-stop webtoon mode). R.c, R.n and R.page mirror R.seg. */
@@ -169,7 +169,12 @@ export async function render(ctx) {
   /* ---- build the view for the current mode ---- */
   R.rebuild = () => {
     const keep = R.seg.page;
-    if (R.view) R.view.destroy();
+    if (R.view) {
+      R.view.destroy();
+      /* a fresh stage: the old mode's tap, swipe and pinch handlers leave with the old element.
+         (Kept, they doubled every tap, so tapping could not hide the bars after switching modes.) */
+      const fresh = stage.cloneNode(false); stage.replaceWith(fresh); stage = R.stage = fresh;
+    }
     R.mode = titleMode(R.m.id) || (settings.get('mode') === 'auto' ? autoMode(R.m) : settings.get('mode'));
     el.dataset.mode = R.mode; autoBtn.hidden = R.mode !== 'vertical'; autoBtn.innerHTML = icon('play');
     /* start again with just the chapter you are on */
