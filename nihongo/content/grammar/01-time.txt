@@ -1,0 +1,150 @@
+# id: time
+# title: Time and timing
+# jp: {時間|じかん}・タイミング
+# about: Just now, about to, while, the moment it happens, every time, ever since.
+
+== tabakari | 〜たばかり
+mean: just did (it still feels recent)
+form: V-た + ばかり
+form: V-た + ばかりの + noun
+use: everyday
+explain: Something happened a short time ago, measured by how it feels to the speaker. That can be five minutes or five months: 「{去年|きょねん}{結婚|けっこん}したばかり」 is fine if it still feels new.
+explain: In casual speech ばかり often becomes ばっか: {来|き}たばっかじゃん！
+compare: 〜たところ | 〜たところ is right after, by the clock (I've literally just arrived). 〜たばかり is "recently", by feeling.
+ex: さっき{食|た}べた[[ばかり]]だから、まだお{腹|なか}すいてない。 | I ate just a little while ago, so I'm not hungry yet. | casual
+ex: {入社|にゅうしゃ}した[[ばかり/ところ/うち/とたん]]なので、まだ{分|わ}からないことが{多|おお}いです。 | I just joined the company, so there's still a lot I don't know. | polite work
+ex: {買|か}った[[ばかりの/ところの/とたんの/{最中|さいちゅう}の]]{傘|かさ}、もうなくしちゃった。 | I've already lost the umbrella I just bought. | casual
+
+== tokoro | 〜ところだ
+mean: about to / in the middle of / just finished
+form: V-る + ところ (about to)
+form: V-ている + ところ (in the middle of)
+form: V-た + ところ (just this moment finished)
+use: everyday
+explain: ところ pins down exactly where you are in an action. 〜るところ: just about to start. 〜ているところ: right in the middle of it. 〜たところ: just this moment finished.
+explain: It's what people say on the phone or on LINE when someone asks what they're doing: {今|いま}{出|で}るところ (I'm just leaving).
+compare: 〜たばかり | 〜たばかり can be days or months ago if it still feels new. 〜たところ is right after, by the clock.
+ex: {今|いま}から{出|で}る[[ところ]]。あと{10分|じゅっぷん}で{着|つ}くよ。 | I'm just about to leave. I'll be there in 10 minutes. | casual line
+ex: ごめん、{今|いま}ご{飯|はん}{食|た}べてる[[ところ]]だから、あとでかけ{直|なお}すね。 | Sorry, I'm in the middle of eating. I'll call you back later. | casual
+ex: ちょうど{今|いま}、{資料|しりょう}を{送|おく}った[[ところ/まま/うち/とたん]]です。ご{確認|かくにん}ください。 | I've just this moment sent the documents. Please take a look. | polite work
+
+== tate | 〜たて
+mean: freshly (just made, just done)
+form: V-ます stem + たて
+form: V-ます stem + たての + noun
+use: everyday
+explain: Something is fresh from being made or done: {焼|や}きたてのパン (bread fresh from the oven), {炊|た}きたてのご{飯|はん}, {塗|ぬ}りたて (wet paint). Only for a handful of verbs, mostly about food and things being freshly done.
+ex: {焼|や}き[[たて]]のパン、いい{匂|にお}い！ | Fresh-baked bread smells so good! | casual
+ex: でき[[たて]]のピザ、{熱|あつ}いから{気|き}をつけてね。 | The pizza's fresh out of the oven, so careful, it's hot. | casual
+ex: {日本|にほん}に{来|き}[[たて/ばかり/ところ/まま]]のころは、{何|なに}も{分|わ}からなかった。 | When I'd only just come to Japan, I didn't understand anything. | casual
+
+== uchini | 〜うちに
+mean: while (it's still so) / before it changes
+form: V-る・V-ている・V-ない + うちに
+form: い-adj + うちに ・ な-adj + な + うちに ・ N + の + うちに
+use: everyday
+explain: Do something while a state lasts, because later it'll be harder or too late: {温|あたた}かいうちに{食|た}べて (eat it while it's hot). 〜ないうちに means "before ... happens": {忘|わす}れないうちに (before I forget).
+explain: A second use: while you kept doing A, B changed without you noticing: {聞|き}いているうちに{好|す}きになった.
+ex: {温|あたた}かい[[うちに]]{食|た}べて。 | Eat it while it's hot. | casual
+ex: {忘|わす}れない[[うちに/{間|あいだ}/とたん/たびに]]、メモしておきます。 | I'll write it down before I forget. | polite
+ex: {毎日|まいにち}{聞|き}いている[[うちに]]、だんだん{分|わ}かるようになってきた。 | Listening every day, I gradually started to understand. | casual
+ex: {若|わか}い[[うちに]]、いろいろな{国|くに}に{行|い}ってみたい。 | I want to travel to lots of countries while I'm young. | casual
+
+== aida | 〜{間|あいだ}・〜{間|あいだ}に
+mean: during (the whole time) / at some point during
+form: V-ている・V-る + {間|あいだ}(に)
+form: N + の + {間|あいだ}(に)
+use: everyday
+explain: 〜{間|あいだ} means the whole time: the other action goes on all the way through. 〜{間|あいだ}に means at some point inside that time: the other thing happens once.
+ex: {電車|でんしゃ}に{乗|の}っている[[{間|あいだ}]]、ずっとスマホを{見|み}ていた。 | I was looking at my phone the whole time I was on the train. | casual
+ex: {寝|ね}ている[[{間|あいだ}に/までに/とたん/たびに]]、{地震|じしん}があったらしい。 | Apparently there was an earthquake while I was asleep. | casual
+ex: {留守|るす}の[[{間|あいだ}に]]、{荷物|にもつ}が{届|とど}いていました。 | A package arrived while I was out. | polite
+ex: {夏休|なつやす}みの[[{間|あいだ}]]、{実家|じっか}に{帰|かえ}っていました。 | I was back at my parents' place for the whole summer break. | polite
+
+== saichuu | 〜{最中|さいちゅう}(に)
+mean: right in the middle of
+form: V-ている + {最中|さいちゅう}(に)
+form: N + の + {最中|さいちゅう}(に)
+use: everyday
+explain: Stronger than 〜ている{間|あいだ}: you're right in the middle of something busy or important, and something interrupts it. Usually something unwelcome.
+ex: {会議|かいぎ}の[[{最中|さいちゅう}に]]、スマホが{鳴|な}っちゃった。 | My phone went off right in the middle of the meeting. | casual
+ex: シャワーを{浴|あ}びている[[{最中|さいちゅう}に/とたんに/たびに/ついでに]]、{電気|でんき}が{消|き}えた。 | The lights went out right while I was in the shower. | casual
+ex: {今|いま}{考|かんが}えている[[{最中|さいちゅう}]]なので、もう{少|すこ}し{待|ま}ってください。 | I'm still in the middle of thinking it over, so please wait a little longer. | polite
+
+== chuu | 〜{中|ちゅう}・〜{中|じゅう}
+mean: in the middle of (ちゅう) / all through, within (じゅう)
+form: N + {中|ちゅう} (busy with it now)
+form: time/place + {中|じゅう} (all through it / by the end of it)
+use: everyday
+explain: {中|ちゅう} after an activity means it's going on now: {会議中|かいぎちゅう} (in a meeting), {電話中|でんわちゅう}, {営業中|えいぎょうちゅう} (open for business). Shop signs use it a lot.
+explain: {中|じゅう} after a time or place means "all through": {一日中|いちにちじゅう} (all day), {世界中|せかいじゅう} (all over the world). {今日中|きょうじゅう} means by the end of today.
+ex: {部長|ぶちょう}は{今|いま}、{会議|かいぎ}[[{中|ちゅう}]]です。 | The department manager is in a meeting right now. | polite work
+ex: {昨日|きのう}は{一日|いちにち}[[{中|じゅう}]]、{雨|あめ}だった。 | It rained all day yesterday. | casual
+ex: この{仕事|しごと}、{今日|きょう}[[{中|じゅう}/{間|あいだ}/{最中|さいちゅう}/うち]]に{終|お}わらせなきゃ。 | I've got to finish this job by the end of today. | casual
+
+== totan | 〜たとたん(に)
+mean: the moment (and then suddenly)
+form: V-た + とたん(に)
+use: everyday
+explain: As soon as A happened, B happened right away, often unexpectedly. B is something that happened to you, not something you chose to do, so it doesn't work for plans (×{着|つ}いたとたんに{電話|でんわ}します).
+ex: {家|いえ}を{出|で}た[[とたん]]、{雨|あめ}が{降|ふ}ってきた。 | The moment I left the house, it started raining. | casual
+ex: {立|た}ち{上|あ}がった[[とたんに/うちに/{最中|さいちゅう}に/{間|あいだ}に]]、めまいがした。 | I felt dizzy the moment I stood up. | casual
+ex: {値段|ねだん}を{聞|き}いた[[とたん]]、{買|か}う{気|き}がなくなった。 | The moment I heard the price, I didn't want to buy it anymore. | casual
+
+== tabini | 〜たびに
+mean: every time
+form: V-る + たびに
+form: N + の + たびに
+use: everyday
+explain: Every time A happens, B happens too. B is often a feeling or a habit.
+ex: この{歌|うた}を{聞|き}く[[たびに]]、{高校|こうこう}のころを{思|おも}い{出|だ}す。 | Every time I hear this song, I remember my high school days. | casual
+ex: {実家|じっか}に{帰|かえ}る[[たびに/ところに/とたんに/{最中|さいちゅう}に]]、{母|はは}に「ちゃんと{食|た}べてる？」って{聞|き}かれる。 | Every time I go home, my mom asks me "Are you eating properly?" | casual
+ex: {出張|しゅっちょう}の[[たびに]]、{会社|かいしゃ}にお{土産|みやげ}を{買|か}っていきます。 | Every time I go on a business trip, I bring back souvenirs for the office. | polite work
+
+== irai | 〜て{以来|いらい}
+mean: ever since
+form: V-て + {以来|いらい}
+form: N + {以来|いらい}
+use: written
+explain: Since a point in the past, a state has continued until now. It sounds a little formal; in conversation 〜てから、ずっと is more common.
+ex: {日本|にほん}に{来|き}て[[{以来|いらい}]]、{一度|いちど}も{国|くに}に{帰|かえ}っていない。 | I haven't been back home once since I came to Japan. | written
+ex: {大学|だいがく}を{卒業|そつぎょう}して[[{以来|いらい}/ところ/たびに/とたんに]]、{彼|かれ}とは{会|あ}っていません。 | I haven't seen him since we graduated from university. | polite
+ex: あの{事故|じこ}[[{以来|いらい}]]、{車|くるま}の{運転|うんてん}が{怖|こわ}くなった。 | Ever since that accident, I've been scared of driving. | casual
+
+== buri | 〜ぶり
+mean: for the first time in (a length of time)
+form: time + ぶり ・ time + ぶりに + V ・ time + ぶりの + N
+use: everyday
+explain: How long it's been since the last time: {3年|さんねん}ぶりに{会|あ}った (I saw them for the first time in three years). {久|ひさ}しぶり is the everyday greeting: "long time no see".
+ex: {高校|こうこう}の{友|とも}だちに{5年|ごねん}[[ぶりに]]{会|あ}った。 | I saw a high school friend for the first time in five years. | casual
+ex: {久|ひさ}し[[ぶり]]！{元気|げんき}だった？ | Long time no see! How have you been? | casual
+ex: {2週間|にしゅうかん}[[ぶりの/までの/うちの/とたんの]]{休|やす}みなので、ゆっくり{寝|ね}たいです。 | It's my first day off in two weeks, so I want to sleep in. | polite
+
+== tekarade | 〜てからでないと
+mean: not until (you've done A first)
+form: V-て + からでないと / からでなければ + (negative)
+use: everyday
+explain: B can't happen unless A is done first. The second half is negative or "hard": できない, {分|わ}からない, だめ. Casual speech: 〜てからじゃないと.
+ex: {店長|てんちょう}に{聞|き}いて[[からでないと]]、お{返事|へんじ}できません。 | I can't give you an answer until I've asked the manager. | polite work
+ex: {実際|じっさい}に{見|み}て[[からでないと/ばかりで/ついでに/たびに]]、{買|か}うかどうか{決|き}められない。 | I can't decide whether to buy it until I've actually seen it. | casual
+ex: {手|て}を{洗|あら}って[[からじゃないと]]、おやつはだめだよ。 | No snacks until you've washed your hands. | casual
+
+== tsuideni | 〜ついでに
+mean: while you're at it / on the way
+form: V-る・V-た + ついでに
+form: N + の + ついでに
+use: everyday
+explain: You're already doing A, so you take the chance to do B too. Very common for small favors: コンビニ{行|い}くなら、ついでに〜{買|か}ってきて.
+ex: コンビニ{行|い}くなら、[[ついでに]]{牛乳|ぎゅうにゅう}{買|か}ってきてくれない？ | If you're going to the konbini, could you grab some milk while you're at it? | casual
+ex: {駅|えき}に{行|い}く[[ついでに/うちに/とたんに/{最中|さいちゅう}に]]、{郵便局|ゆうびんきょく}に{寄|よ}ってきます。 | I'll stop by the post office on my way to the station. | polite
+ex: {散歩|さんぽ}の[[ついでに]]、パンを{買|か}ってきた。 | I picked up some bread while I was out for a walk. | casual
+
+== tochuu | 〜{途中|とちゅう}で・〜{途中|とちゅう}に
+mean: on the way / partway through
+form: V-る + {途中|とちゅう}で / に
+form: N + の + {途中|とちゅう}で / に
+use: everyday
+explain: Partway through a trip or an activity. 〜{途中|とちゅう}で: something happened, or you stopped, partway. 〜{途中|とちゅう}に: a place along the way: {帰|かえ}る{途中|とちゅう}にコンビニがある.
+ex: {会社|かいしゃ}に{行|い}く[[{途中|とちゅう}で]]、{財布|さいふ}を{忘|わす}れたことに{気|き}づいた。 | On my way to work, I realized I'd forgotten my wallet. | casual
+ex: {映画|えいが}がつまらなくて、[[{途中|とちゅう}で/{最中|さいちゅう}で/{間|あいだ}で/うちで]]{寝|ね}ちゃった。 | The movie was boring, so I fell asleep partway through. | casual
+ex: {帰|かえ}る[[{途中|とちゅう}に]]、おいしいパン{屋|や}さんがあるんです。 | There's a great bakery on my way home. | polite

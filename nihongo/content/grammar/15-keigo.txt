@@ -1,0 +1,76 @@
+# id: keigo
+# title: Keigo (respectful and humble speech)
+# jp: {敬語|けいご}
+# about: Respectful verbs for what others do, humble verbs for what you do, and the patterns behind them. You'll need these at work, on the phone, and in shops.
+
+== sonkeigo | {尊敬語|そんけいご} (special verbs)
+mean: respectful verbs (for what others do)
+form: いる・{行|い}く・{来|く}る → いらっしゃる
+form: {言|い}う → おっしゃる ・ {食|た}べる・{飲|の}む → {召|め}し{上|あ}がる ・ {見|み}る → ご{覧|らん}になる
+form: する → なさる ・ くれる → くださる ・ {知|し}っている → ご{存|ぞん}じだ
+use: polite
+explain: Use these for the actions of customers, bosses, teachers, and anyone you're showing respect to, never for yourself. いらっしゃいます covers three verbs, so context decides: {部長|ぶちょう}はいらっしゃいますか (Is the manager in?).
+ex: {社長|しゃちょう}は{何時|なんじ}ごろ[[いらっしゃいますか]]。 | Around what time will the president be coming in? | keigo work
+ex: どうぞ、{温|あたた}かいうちに[[{召|め}し{上|あ}がって/いただいて/{参|まい}って/{拝見|はいけん}して]]ください。 | Please, have some while it's warm. | keigo
+ex: {先生|せんせい}が[[おっしゃった]]とおり、{毎日|まいにち}{練習|れんしゅう}しています。 | Just as you said, I'm practicing every day. | keigo
+
+== oninaru | お〜になる
+mean: respectful form of most verbs
+form: お + V-ます stem + になる
+form: ご + する-noun + になる
+form: お + V-ます stem + です (lighter)
+use: polite
+explain: The regular way to make a verb respectful: お{待|ま}ちになる, お{帰|かえ}りになる, ご{利用|りよう}になる. Verbs that have their own respectful verb (いる, {行|い}く, {見|み}る…) use that one instead. Staff also use お〜です: {何|なに}をお{探|さが}しですか.
+ex: {部長|ぶちょう}はもうお{帰|かえ}り[[になりました]]。 | The department manager has already gone home. | keigo work
+ex: この{本|ほん}、もうお{読|よ}み[[になりましたか/いたしましたか/しましたか/させましたか]]。 | Have you read this book yet? | keigo
+ex: {何|なに}かお{探|さが}し[[ですか]]。 | Are you looking for something? | keigo
+
+== rareru | 〜(ら)れる (respectful)
+mean: respectful form (same shape as the passive)
+form: Group 1: V-a + れる ({書|か}かれる, {行|い}かれる)
+form: Group 2: V + られる ・ する → される ・ {来|く}る → {来|こ}られる
+use: polite
+explain: The passive form can also be respectful. It's lighter than お〜になる and very common in business: {部長|ぶちょう}は{明日|あした}{出張|しゅっちょう}に{行|い}かれます.
+ex: {課長|かちょう}は{明日|あした}、{大阪|おおさか}に{行|い}か[[れます]]。 | The section chief is going to Osaka tomorrow. | keigo work
+ex: {先生|せんせい}は{毎朝|まいあさ}{何時|なんじ}に{起|お}き[[られますか/させますか/されますか/かれますか]]。 | What time do you get up every morning? | keigo
+
+== okudasai | お〜ください
+mean: please (do) — polite request
+form: お + V-ます stem + ください
+form: ご + する-noun + ください
+use: polite
+explain: A polite, respectful request, standard in shops, on signs and at work: お{待|ま}ちください, ご{確認|かくにん}ください, お{気|き}をつけてお{帰|かえ}りください.
+ex: {少々|しょうしょう}お{待|ま}ち[[ください]]。 | Just a moment, please. | keigo
+ex: どうぞ、お{入|はい}り[[ください/いたします/まいります/もうします]]。 | Please, come in. | keigo
+ex: {添付|てんぷ}のファイルをご{確認|かくにん}[[ください]]。 | Please check the attached file. | keigo work
+
+== kenjougo | {謙譲語|けんじょうご} (special verbs)
+mean: humble verbs (for what you do)
+form: {行|い}く・{来|く}る → {参|まい}る ・ {行|い}く (visit)・{聞|き}く → {伺|うかが}う
+form: {言|い}う → {申|もう}す ・ する → いたす ・ {食|た}べる・もらう → いただく
+form: {見|み}る → {拝見|はいけん}する ・ いる → おる ・ {知|し}る → {存|ぞん}じる
+use: polite
+explain: Lower yourself (or your own company) to show respect to the listener. Only for your own actions. {伺|うかが}う also means "to ask" and "to visit".
+ex: {明日|あした}の{午後|ごご}、{御社|おんしゃ}に[[{伺|うかが}います]]。 | I'll visit your company tomorrow afternoon. | keigo work
+ex: はじめまして。サントスと[[{申|もう}します/おっしゃいます/{言|い}われます/いらっしゃいます]]。 | Nice to meet you. My name is Santos. | keigo
+ex: {資料|しりょう}を[[{拝見|はいけん}しました]]。ありがとうございます。 | I've looked over the documents. Thank you. | keigo work
+
+== osuru | お〜する・ご〜する
+mean: humble form of most verbs (doing something for someone)
+form: お + V-ます stem + する / いたす
+form: ご + する-noun + する / いたす
+use: polite
+explain: The regular humble pattern, for things you do for the other person: お{持|も}ちします (let me carry that), ご{案内|あんない}いたします (I'll show you the way). いたす is even more polite than する.
+ex: {重|おも}そうですね。お{持|も}ち[[しましょうか]]。 | That looks heavy. Shall I carry it for you? | keigo
+ex: {会議室|かいぎしつ}までご{案内|あんない}[[いたします/なさいます/になります/くださいます]]。 | I'll show you to the meeting room. | keigo work
+ex: {後|のち}ほどお{電話|でんわ}[[いたします]]。 | I'll call you back later. | keigo work
+
+== gozaimasu | ございます・でございます
+mean: very polite "there is" / "it is"
+form: ある → ございます
+form: です → でございます
+use: polite
+explain: Extra-polite versions of ある and です, used by staff in shops, hotels and on the phone: お{手洗|てあら}いはあちらでございます. In ordinary polite conversation, です and あります are plenty.
+ex: お{手洗|てあら}いは{2階|にかい}に[[ございます]]。 | The restrooms are on the second floor. | keigo
+ex: こちらが{新商品|しんしょうひん}[[でございます/でいらっしゃいます/でおります/でまいります]]。 | This is our new product. | keigo
+ex: {何|なに}かご{質問|しつもん}は[[ございますか]]。 | Do you have any questions? | keigo work

@@ -1,0 +1,78 @@
+# id: verbs
+# title: Verb forms: made to, bothered by, each other, again
+# jp: {動詞|どうし}の{形|かたち}
+# about: Causative-passive, the "suffering" passive, letting someone do, and verb endings like 合う, 直す, かける, きる, 出す.
+
+== saserareru | 〜させられる
+mean: be made to do (against your will)
+form: Group 1: V-a + せられる → usually される ({飲|の}まされる, {待|ま}たされる)
+form: Group 2: V + させられる ・ する → させられる ・ {来|く}る → {来|こ}させられる
+use: everyday
+explain: Causative plus passive: someone made you do something you didn't want to. Group 1 verbs usually take the short form: {飲|の}ませられる → {飲|の}まされる. {待|ま}たされた (I was kept waiting) is one you'll hear a lot.
+ex: {昨日|きのう}の{飲|の}み{会|かい}で、たくさんお{酒|さけ}を{飲|の}ま[[された]]。 | At yesterday's drinking party, they made me drink a lot. | casual
+ex: {子|こ}どものころ、{毎日|まいにち}ピアノを{練習|れんしゅう}[[させられた/させた/された/しられた]]。 | When I was a kid, I was made to practice piano every day. | casual
+ex: {病院|びょういん}で{2時間|にじかん}も{待|ま}た[[された]]。 | I was kept waiting two whole hours at the hospital. | casual
+
+== meiwaku | 〜(ら)れる (suffering passive)
+mean: (something happened) and it bothered me
+form: passive of any verb, even ones with no object: {雨|あめ}に{降|ふ}られる, {泣|な}かれる
+use: everyday
+explain: Japanese uses the passive to show you were affected (usually badly) by what someone or something did, even with verbs like {降|ふ}る or {泣|な}く. The person affected is the subject; the cause takes に.
+ex: {帰|かえ}りに{雨|あめ}に{降|ふ}ら[[れて]]、びしょびしょになった。 | I got caught in the rain on the way home and got soaked. | casual
+ex: {夜中|よなか}に{隣|となり}の{人|ひと}に{騒|さわ}が[[れて/せて/さられて/して]]、{眠|ねむ}れなかった。 | The people next door were noisy in the middle of the night, and I couldn't sleep. | casual
+ex: {電車|でんしゃ}で{足|あし}を{踏|ふ}ま[[れた]]。 | Someone stepped on my foot on the train. | casual
+
+== sasetekureru | 〜させてくれる・〜させてあげる
+mean: let (someone) do
+form: causative て-form + くれる / あげる / もらう
+use: everyday
+explain: The causative can mean "let" as well as "make". 〜させてくれる: someone let me. 〜させてあげる: I let someone. 〜させて！ alone means "let me!": {払|はら}わせて (let me pay).
+ex: {子|こ}どもがやりたいなら、やら[[せてあげたい]]。 | If my kid wants to do it, I want to let them. | casual
+ex: {両親|りょうしん}は{私|わたし}の{夢|ゆめ}を{応援|おうえん}して、{日本|にほん}に{留学|りゅうがく}[[させてくれた/させられた/させてもらった/してくれた]]。 | My parents supported my dream and let me study in Japan. | casual
+ex: {今日|きょう}は{私|わたし}に{払|はら}わ[[せて]]。 | Let me pay today. | casual
+
+== au | 〜{合|あ}う
+mean: each other / together
+form: V-ます stem + {合|あ}う
+use: everyday
+explain: Two or more people do the same thing to each other: {助|たす}け{合|あ}う (help each other), {話|はな}し{合|あ}う (talk it over), {知|し}り{合|あ}い (someone you know).
+ex: {困|こま}ったときは、{助|たす}け[[{合|あ}おう]]。 | When times are hard, let's help each other. | casual
+ex: {一度|いちど}、ちゃんと{話|はな}し[[{合|あ}った/きった/{出|だ}した/すぎた]]ほうがいいよ。 | You two should really sit down and talk it over. | casual
+ex: {彼|かれ}とは{大学|だいがく}で{知|し}り[[{合|あ}った]]。 | I got to know him at university. | casual
+
+== naosu | 〜{直|なお}す
+mean: redo / do again (properly)
+form: V-ます stem + {直|なお}す
+use: everyday
+explain: Doing something again to get it right: {書|か}き{直|なお}す (rewrite), {考|かんが}え{直|なお}す (reconsider), かけ{直|なお}す (call back).
+ex: {今|いま}{忙|いそが}しいから、あとでかけ[[{直|なお}す]]ね。 | I'm busy right now, so I'll call you back later. | casual
+ex: {間違|まちが}いが{多|おお}かったので、レポートを{書|か}き[[{直|なお}しました/{合|あ}いました/すぎました/{続|つづ}けました]]。 | There were a lot of mistakes, so I rewrote the report. | polite
+ex: もう{一度|いちど}{考|かんが}え[[{直|なお}して]]みて。 | Try rethinking it once more. | casual
+
+== kakeru | 〜かける・〜かけ
+mean: half-done / started but not finished / about to
+form: V-ます stem + かける
+form: V-ます stem + かけの + N ・ 〜かけだ
+use: everyday
+explain: Started but stopped partway: {読|よ}みかけの{本|ほん} (a book you're partway through), {飲|の}みかけのコーヒー. 〜かけた can also mean "almost": {言|い}いかけてやめた (I started to say it, then stopped).
+ex: {飲|の}み[[かけ]]のコーヒー、{捨|す}てないで。まだ{飲|の}むから。 | Don't throw out my coffee, I'm still drinking it. | casual
+ex: この{本|ほん}、まだ{読|よ}み[[かけ/おわり/つづけ/なおし]]だから、{読|よ}み{終|お}わったら{貸|か}すね。 | I'm still partway through this book, so I'll lend it to you when I'm done. | casual
+ex: {何|なに}か{言|い}い[[かけて]]、やめた。 | I started to say something, then stopped. | casual
+
+== kiru | 〜きる・〜きれない
+mean: do completely / can't do it all
+form: V-ます stem + きる / きれない / きった
+use: everyday
+explain: Do something all the way: {使|つか}いきる (use it all up), {走|はし}りきる (run the whole way). 〜きれない: there's too much to finish: {食|た}べきれない, {数|かぞ}えきれない (countless). 〜きった: completely: {疲|つか}れきった (worn out).
+ex: {頼|たの}みすぎて、{食|た}べ[[きれない]]よ。 | We ordered too much. I can't finish it all. | casual
+ex: このシャンプー、もうすぐ{使|つか}い[[きる/かける/{合|あ}う/{直|なお}す]]から、{新|あたら}しいの{買|か}っといて。 | This shampoo's about to run out, so pick up a new one. | casual
+ex: マラソンを{最後|さいご}まで{走|はし}り[[きった]]。 | I ran the marathon all the way to the finish. | casual
+
+== dasu | 〜{出|だ}す
+mean: suddenly start (on its own)
+form: V-ます stem + {出|だ}す
+use: everyday
+explain: Like 〜{始|はじ}める, but sudden and often out of anyone's control: {泣|な}き{出|だ}す (burst into tears), {降|ふ}り{出|だ}す, {笑|わら}い{出|だ}す. Not for planned starts: ×{明日|あした}から{勉強|べんきょう}し{出|だ}す.
+ex: {急|きゅう}に{雨|あめ}が{降|ふ}り[[{出|だ}した]]。 | It suddenly started to rain. | casual
+ex: {子|こ}どもが{急|きゅう}に{泣|な}き[[{出|だ}して/{終|お}わって/つづけて/きって]]、びっくりした。 | The kid suddenly burst into tears, and it startled me. | casual
+ex: {彼|かれ}が{変|へん}なことを{言|い}うから、みんな{笑|わら}い[[{出|だ}した]]。 | He said something weird, and everyone burst out laughing. | casual

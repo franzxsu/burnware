@@ -61,7 +61,7 @@ def units(m):
 
 
 def tokens(text):
-    """fugashi tokens with their place in the text: (start, end, kana or None, pos1, pos2, surface, lemma)"""
+    """fugashi tokens with their place in the text: (start, end, kana or None, pos1, pos2, surface, lemma, pos3, conjugation form)"""
     out, pos = [], 0
     for w in tagger()(text):
         s = w.surface
@@ -69,7 +69,7 @@ def tokens(text):
         if i < 0:
             i = pos
         f = w.feature
-        out.append((i, i + len(s), hira(f.kana) if f.kana and f.kana != "*" else None, f.pos1, f.pos2, s, f.lemma))
+        out.append((i, i + len(s), hira(f.kana) if f.kana and f.kana != "*" else None, f.pos1, f.pos2, s, f.lemma, f.pos3, f.cForm))
         pos = i + len(s)
     return out
 

@@ -1,0 +1,90 @@
+# id: if
+# title: If, even if, and regrets
+# jp: {条件|じょうけん}・{仮定|かてい}
+# about: Supposing, the more... the more, as long as, even if, in case, why don't you, I should have.
+
+== toshitara | 〜としたら・〜とすれば
+mean: if (we assume) / supposing
+form: plain form + としたら / とすれば / とすると
+use: everyday
+explain: A hypothetical: "if we assume this is true, or this happens". Often used for imagining: もし{生|う}まれ{変|か}わるとしたら、{何|なに}になりたい？
+ex: もし{宝|たから}くじが{当|あ}たった[[としたら]]、{何|なに}に{使|つか}う？ | If you won the lottery, what would you spend it on? | casual
+ex: {明日|あした}{行|い}く[[とすれば/ことには/ところで/ばかりで]]、{何時|なんじ}ごろがいいですか。 | If I were to go tomorrow, what time would be good? | polite
+ex: {彼|かれ}の{話|はなし}が{本当|ほんとう}だ[[としたら]]、ちょっと{困|こま}るね。 | If what he says is true, that's a bit of a problem. | casual
+
+== bahodo | 〜ば〜ほど
+mean: the more ... the more
+form: V-ば + V-る + ほど
+form: い-adj-ければ + い-adj + ほど ・ な-adj なら + な-adj な + ほど
+use: everyday
+explain: As one thing increases, so does another: {練習|れんしゅう}すればするほど{上手|じょうず}になる. The same word appears twice.
+ex: {日本語|にほんご}は{勉強|べんきょう}すればする[[ほど]]{面白|おもしろ}くなる。 | The more I study Japanese, the more interesting it gets. | casual
+ex: {考|かんが}えれば{考|かんが}える[[ほど/ばかり/ところ/うちに]]、{分|わ}からなくなる。 | The more I think about it, the less I understand. | casual
+ex: {早|はや}ければ{早|はや}い[[ほど]]いいです。 | The sooner the better. | polite
+
+== saeba | 〜さえ〜ば
+mean: as long as / if only
+form: N + さえ + V-ば / adj-ければ
+form: V-ます stem + さえすれば ・ V-て + さえいれば
+use: everyday
+explain: Only this one condition is needed and everything will be fine: スマホさえあれば (as long as I have my phone).
+ex: スマホ[[さえ]]あれば、どこでも{勉強|べんきょう}できる。 | As long as I have my phone, I can study anywhere. | casual
+ex: この{薬|くすり}を{飲|の}み[[さえすれば/こそすれば/だけすれば/までも]]、すぐ{治|なお}りますよ。 | As long as you take this medicine, you'll get better right away. | polite
+ex: {天気|てんき}[[さえ]]よければ、{富士山|ふじさん}が{見|み}えるんですが…。 | If only the weather were good, you'd be able to see Mt. Fuji... | polite
+
+== tatoe | たとえ〜ても
+mean: even if
+form: たとえ + V-て / い-adj-くて / な-adj・N + で + も
+use: everyday
+explain: Even if this (unlikely or extreme) thing happens, the result won't change. たとえ just makes 〜ても stronger; casual speech often leaves it out.
+ex: [[たとえ]]{反対|はんたい}されても、{日本|にほん}に{行|い}く。 | Even if they're against it, I'm going to Japan. | casual
+ex: [[たとえ/きっと/まるで/ぜひ]]{雨|あめ}が{降|ふ}っても、{試合|しあい}はやります。 | Even if it rains, the game will go ahead. | polite
+ex: [[たとえ]]{冗談|じょうだん}でも、そういうことは{言|い}わないほうがいいよ。 | Even as a joke, you shouldn't say things like that. | casual
+
+== baai | 〜{場合|ばあい}(は)
+mean: in case / if (in the case that)
+form: V-る・V-た・V-ない + {場合|ばあい}(は)
+form: N + の + {場合|ばあい}(は) ・ adj + {場合|ばあい}(は)
+use: written
+explain: A formal "if / when", used in rules, instructions and at work: {遅|おく}れる{場合|ばあい}は{連絡|れんらく}してください. It's for possible situations, not for one real event in the past.
+ex: {遅|おく}れる[[{場合|ばあい}は]]、{必|かなら}ず{連絡|れんらく}してください。 | If you're going to be late, be sure to let us know. | polite
+ex: {地震|じしん}の[[{場合|ばあい}は/ところは/ためは/うちは]]、エレベーターを{使|つか}わないでください。 | In the event of an earthquake, do not use the elevator. | polite
+ex: {雨|あめ}の[[{場合|ばあい}]]、イベントは{中止|ちゅうし}になります。 | In case of rain, the event will be cancelled. | polite
+
+== toshitemo | 〜としても
+mean: even if (assuming that)
+form: plain form + としても
+use: everyday
+explain: Even supposing something is true, the result stays the same: {今|いま}から{行|い}ったとしても{間|ま}に{合|あ}わない (even if we went now, we wouldn't make it).
+ex: {今|いま}から{急|いそ}いだ[[としても]]、{終電|しゅうでん}には{間|ま}に{合|あ}わないよ。 | Even if we hurry now, we won't make the last train. | casual
+ex: {失敗|しっぱい}した[[としても/としたら/ためにも/ばかりか]]、やってみる{価値|かち}はある。 | Even if it fails, it's worth a try. | casual
+ex: {本当|ほんとう}に{好|す}きだった[[としても]]、もう{遅|おそ}いよ。 | Even if you really did like her, it's too late now. | casual
+
+== taradou | 〜たらどう
+mean: why don't you...? (a suggestion)
+form: V-たら + どう？ / どうですか / いかがですか
+form: V-たら？ (very casual)
+use: everyday
+explain: A friendly suggestion. 〜たら？ on its own is very casual and can sound pushy. 〜てみたらどう？ softens it.
+ex: {疲|つか}れてるなら、{少|すこ}し{休|やす}ん[[だら]]？ | If you're tired, why don't you rest a bit? | casual
+ex: {分|わ}からないなら、{先生|せんせい}に{聞|き}いてみ[[たらどう/てどう/るどう/ないどう]]ですか。 | If you don't understand, why not try asking the teacher? | polite
+ex: たまには{実家|じっか}に{電話|でんわ}し[[たら]]？ | Why don't you call your parents once in a while? | casual
+
+== bayokatta | 〜ばよかった
+mean: I should have / I wish I had
+form: V-ば + よかった
+form: V-なければよかった (I shouldn't have)
+use: everyday
+explain: Regret about the past. 〜ばよかった = I wish I had. 〜なければよかった = I wish I hadn't. Casual speech also says 〜たらよかった.
+ex: もっと{早|はや}く{来|く}れ[[ばよかった]]。 | I should have come earlier. | casual
+ex: あんなこと、{言|い}わなけれ[[ばよかった/ばいい/ても/ると]]。 | I wish I hadn't said something like that. | casual
+ex: {傘|かさ}、{持|も}ってくれ[[ばよかった]]なあ。 | I should have brought an umbrella. | casual
+
+== baiinoni | 〜ばいいのに・〜たらいいのに
+mean: I wish (things were different) / you should just
+form: V-ば / V-たら + いいのに
+use: everyday
+explain: A wish about now or the future that isn't coming true, often with a bit of frustration: {雨|あめ}がやめばいいのに. Said to someone, it means "you should just...": {言|い}えばいいのに (why don't you just say it).
+ex: {明日|あした}も{休|やす}みだっ[[たらいいのに]]。 | I wish tomorrow were a day off too. | casual
+ex: {好|す}きなら、{早|はや}く{言|い}え[[ばいいのに/てもいい/ないと/るほど]]。 | If you like her, you should just tell her already. | casual
+ex: {駅|えき}がもっと{近|ちか}けれ[[ばいいのに]]なあ。 | I wish the station were closer. | casual

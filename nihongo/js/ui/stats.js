@@ -1,4 +1,4 @@
-/* Stats: your streak, minutes, what you've practised, how accurate you are in each area,
+/* Stats: your streak, minutes, what you've practiced, how accurate you are in each area,
    and your weak spots (lines you miss more than you get), with a button to drill them.
    #/stats */
 import { h, icon, btn, esc } from '../lib/dom.js';
@@ -7,6 +7,8 @@ import { activity } from '../lib/activity.js';
 import { marks, log } from '../lib/store.js';
 import { trip, allTrip, load } from '../lib/data.js';
 import { topbar, section, jtext, playBtn } from './parts.js';
+import { grammar } from '../lib/grammar.js';
+import { rubyHTML } from '../lib/ruby.js';
 
 const AREAS = { rp: 'Role-play answers', hear: 'Understanding staff', say: 'Say it in Japanese', quick: 'Quick response', qa: 'Answering questions', sign: 'Signs', num: 'Numbers', grammar: 'Grammar', vocab: 'Vocabulary', kanji: 'Kanji', reading: 'Reading', listening: 'Listening', mock: 'Mock test' };
 
@@ -31,7 +33,13 @@ export async function render(ctx) {
   /* trip progress: role-plays finished per situation */
   const idx = await trip.index(), mk = await marks.all();
   const doneRp = new Set(mk.filter(m => m.kind === 'rp' && m.ok).map(m => m.id));
-  root.append(section('Trip role-plays finished', null, h('div.hbars', idx.map(sit => { const n = sit.n.rp, d = [...Array(n).keys()].filter(k => doneRp.has(`${sit.id}.rp${k}`)).length; return h('a.hbar', { href: `#/sit/${sit.id}?t=rp` }, h('span', sit.title), h('i', { style: { width: Math.max(2, d / n * 100) + '%', opacity: d ? 1 : .25 } }), h('b', `${d}/${n}`)); })), 'plane'));
+  /* grammar points you keep missing */
+  const gweak = mk.filter(m => m.kind === 'grammar' && m.bad > m.ok).sort((a, b) => (b.bad - b.ok) - (a.bad - a.ok)).slice(0, 10);
+  if (gweak.length) {
+    const gp = new Map((await grammar.all()).map(p => [p.id, p]));
+    root.append(section('Grammar to look at again', null, h('div.glist', gweak.map(w => gp.get(w.id)).filter(Boolean).map(p => h('a.grow', { href: '#/gp/' + p.id }, h('div', h('div.jp', { lang: 'ja', html: rubyHTML(p.p) }), h('small', p.m)), h('span', { html: icon('chevR', 16) })))), 'book'));
+  }
+  root.append(section('Role-plays finished (Out and about)', null, h('div.hbars', idx.map(sit => { const n = sit.n.rp, d = [...Array(n).keys()].filter(k => doneRp.has(`${sit.id}.rp${k}`)).length; return h('a.hbar', { href: `#/sit/${sit.id}?t=rp` }, h('span', sit.title), h('i', { style: { width: Math.max(2, d / n * 100) + '%', opacity: d ? 1 : .25 } }), h('b', `${d}/${n}`)); })), 'plane'));
   /* weak spots */
   const weak = mk.filter(m => m.bad > m.ok && ['trip', 'quick', 'sign'].includes(m.kind)).sort((a, b) => (b.bad - b.ok) - (a.bad - a.ok)).slice(0, 12);
   if (weak.length) {
@@ -39,7 +47,7 @@ export async function render(ctx) {
     const signs = await load('signs.json').catch(() => []); signs.forEach(c => c.items.forEach(x => lines.set(x.id, x)));
     const found = weak.map(w => lines.get(w.id)).filter(Boolean);
     root.append(section('Your weak spots', null, h('div', h('p.hint', 'Lines you’ve missed more often than you got right.'), h('div.wlist2', found.map(x => h('div.wrow', h('div', jtext(x.j), h('div.en', x.e)), playBtn(x, { sm: true })))),
-      h('div.cta-row', btn('btn primary', icon('mic', 18) + 'Practise: say them', () => nav.go('/sayit')), btn('btn ghost', icon('bolt', 18) + 'Quick response', () => nav.go('/quick')))), 'alert'));
+      h('div.cta-row', btn('btn primary', icon('mic', 18) + 'Practice: say them', () => nav.go('/sayit')), btn('btn ghost', icon('bolt', 18) + 'Quick response', () => nav.go('/quick')))), 'alert'));
   }
   root.append(h('p.foot', esc('Everything here is counted on this phone only.')));
   ctx.restore();

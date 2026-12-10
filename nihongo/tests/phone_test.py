@@ -57,9 +57,11 @@ def routes():
               f"#/sit/{s['id']}/listen", f"#/shadow/{s['id']}"]
         for n in range(s["n"]["rp"]):
             r.append(f"#/rp/{s['id']}/{n}")
-    for extra in ("grammar", "vocab", "kanji", "reading", "listening", "mock", "stats"):
-        if os.path.exists(os.path.join(ROOT, "nihongo", "js", "ui", extra + ".js")):
-            r.append("#/" + extra)
+    gidx = json.load(open(os.path.join(ROOT, "nihongo", "data", "grammar", "index.json"), encoding="utf-8"))
+    r += ["#/g", "#/review", "#/gq/mix", "#/gq/review", "#/gq/learn/tabakari", "#/gq/group/spoken"]
+    for g in gidx["groups"]:
+        r.append(f"#/g/{g['id']}")
+        r += [f"#/gp/{p['id']}" for p in g["points"]]
     return r
 
 
@@ -87,7 +89,13 @@ def main():
                 page.wait_for_selector(".tabs")
                 tag = re.sub(r"[^a-z0-9]+", "-", dev.lower()).strip("-")
                 os.makedirs(os.path.join(SHOTS, tag), exist_ok=True)
-                for r in routes():
+                rs = routes()
+                for k, r in enumerate(rs):
+                    # every grammar point is checked on the two iPhones (the SE is the narrowest); Android gets every 5th
+                    if dev == DEVICES[-1] and r.startswith("#/gp/") and k % 5:
+                        continue
+                    if k % 60 == 0:
+                        print(f"  … {dev}: {k}/{len(rs)} screens", flush=True)
                     errs.clear()
                     page.evaluate(f"location.hash = {json.dumps(r)}")
                     page.wait_for_timeout(450)
@@ -99,7 +107,7 @@ def main():
                     if over > 1:
                         wide = page.evaluate("""() => [...document.querySelectorAll('body *')].filter(e => e.getBoundingClientRect().right > innerWidth + 1).slice(0, 3).map(e => e.tagName + '.' + e.className)""")
                         fails.append(f"{dev} {r}: {over}px wider than the screen: {wide}")
-                    stray = page.evaluate(r"""() => { const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); const out = []; while (w.nextNode()) { const t = w.currentNode.nodeValue.trim(); if (t === 'null' || t === 'undefined' || t === 'NaN' || /\{[^{}|]+\|[^{}]+\}/.test(t)) out.push(t.slice(0, 40)); } return out; }""")
+                    stray = page.evaluate(r"""() => { const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); const out = []; while (w.nextNode()) { const t = w.currentNode.nodeValue.trim(); if (t === 'null' || t === 'undefined' || t === 'NaN' || t.includes('[[') || t.includes('undefined') || /\{[^{}|]+\|[^{}]+\}/.test(t)) out.push(t.slice(0, 40)); } return out; }""")
                     if stray:
                         fails.append(f"{dev} {r}: stray text on screen: {stray[:3]}")
                     for e in errs:
@@ -121,7 +129,7 @@ def main():
                 errs.clear()
                 page.reload(wait_until="domcontentloaded")
                 page.wait_for_selector(".tabs", timeout=8000)
-                for r in ["#/trip", "#/sit/konbini?t=hear", "#/signs", "#/numbers/table", "#/emergency"] + [x for x in routes() if x.startswith("#/rp/")][:3]:
+                for r in ["#/trip", "#/sit/konbini?t=hear", "#/signs", "#/numbers/table", "#/emergency", "#/g", "#/gp/tabakari", "#/g/spoken", "#/review"] + [x for x in routes() if x.startswith("#/rp/")][:3]:
                     page.evaluate(f"location.hash = {json.dumps(r)}")
                     page.wait_for_timeout(400)
                     if page.query_selector(".empty.err"):
@@ -144,6 +152,29 @@ def main():
         return 1
     print(f"\nAll screens fine on {', '.join(DEVICES)}.")
     return 0
+
+
+def answer_all(page, limit=14, sheet_once=False):
+    """answer grammar questions until the score shows: first option for choices, pieces in any order"""
+    for _ in range(limit):
+        page.wait_for_selector(".qcard .score, .qopts .ans, .gpool .piece")
+        if page.locator(".qcard .score").count():
+            return True
+        if page.locator(".gpool .piece").count():
+            while page.locator(".gpool .piece").count():
+                page.locator(".gpool .piece").first.click()
+        else:
+            page.locator(".qopts .ans").first.click()
+        page.wait_for_selector(".gafter .gwhy")
+        if sheet_once:
+            page.locator(".gwhy .btn", has_text="Read the point").click()
+            page.wait_for_selector(".sheet.gsheet .gex")
+            page.keyboard.press("Escape")
+            page.wait_for_timeout(350)
+            sheet_once = False
+        page.locator(".gafter .cta-row .btn.primary").click()
+    page.wait_for_timeout(300)
+    return page.locator(".qcard .score").count() > 0
 
 
 def interact(page, base, dev, fails, notes):
@@ -260,7 +291,30 @@ def interact(page, base, dev, fails, notes):
     page.evaluate("location.hash = '#/'")
     page.wait_for_selector(".today .task")
     notes.append(f"{dev}: today plan has {page.locator('.today .task').count()} tasks")
+    # 12. grammar: practise a point (every kind of question, plus the "Read the point" sheet), then review it
+    page.evaluate("location.hash = '#/gq/learn/tabakari'")
+    page.wait_for_selector(".qcard .prompt")
+    if not answer_all(page, sheet_once=True):
+        fails.append(f"{dev}: grammar practice never finished")
+    page.evaluate("location.hash = '#/review'")
+    page.wait_for_selector(".rhero")
+    if "due" not in page.inner_text(".rhero"):
+        fails.append(f"{dev}: the point just practised isn't due for its first review: {page.inner_text('.rhero')[:80]}")
+    page.evaluate("location.hash = '#/gq/review'")
+    page.wait_for_selector(".qcard .prompt, .qcard .score")
+    if not answer_all(page):
+        fails.append(f"{dev}: grammar review never finished")
+    page.evaluate("location.hash = '#/gq/group/spoken'")
+    page.wait_for_selector(".qcard .prompt")
+    if not answer_all(page):
+        fails.append(f"{dev}: group quiz never finished")
+    page.evaluate("location.hash = '#/gp/tabakari'")
+    page.wait_for_selector(".gstate")
+    if "Not in your reviews" in page.inner_text(".gstate"):
+        fails.append(f"{dev}: practised point is not in reviews")
     # 11. countdowns appear only once dates are set: N3 exam and a trip
+    page.evaluate("location.hash = '#/'")
+    page.wait_for_selector(".today .task")
     if page.locator(".count").count():
         fails.append(f"{dev}: a countdown showed with no dates set")
     page.evaluate("""() => { const s = JSON.parse(localStorage.getItem('hanasou.settings') || '{}');

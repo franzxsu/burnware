@@ -1,0 +1,59 @@
+# id: change
+# title: Change over time, and "as it is"
+# jp: {変化|へんか}・{比例|ひれい}
+# about: As something changes, another changes; following; together with; it's been getting...; just as; unchanged.
+
+== tsurete | 〜につれて
+mean: as (one thing changes, another changes)
+form: V-る・N + につれて
+use: both
+explain: A gradual change brings another gradual change: {日本語|にほんご}が{上手|じょうず}になるにつれて、{生活|せいかつ}が{楽|たの}しくなった.
+ex: {年|とし}をとる[[につれて]]、{時間|じかん}が{早|はや}く{感|かん}じるようになった。 | As I get older, time seems to go faster. | casual
+ex: {寒|さむ}くなる[[につれて/について/にとって/として]]、{鍋|なべ}が{食|た}べたくなる。 | The colder it gets, the more I want hot pot. | casual
+ex: {時間|じかん}が{経|た}つ[[につれて]]、{緊張|きんちょう}がほぐれてきた。 | As time went on, my nerves settled down. | casual
+
+== shitagatte | 〜にしたがって・〜に{従|したが}って
+mean: as (changes) / following (a rule or instruction)
+form: V-る・N + にしたがって
+use: written
+explain: (1) Like につれて: as one thing changes, another changes. (2) Following a rule or an instruction: {指示|しじ}に{従|したが}って.
+ex: {係員|かかりいん}の{指示|しじ}[[に{従|したが}って]]、{避難|ひなん}してください。 | Please evacuate following the staff's instructions. | polite
+ex: {上|うえ}に{登|のぼ}る[[に{従|したが}って/について/によると/にかわって]]、{気温|きおん}が{下|さ}がる。 | The higher you climb, the lower the temperature. | written
+
+== totomoni | 〜とともに
+mean: together with / as / at the same time as
+form: N + とともに ・ V-る + とともに
+use: written
+explain: (1) Together with (a formal と{一緒|いっしょ}に). (2) As one thing changes, so does another. (3) At the same time as. Written style.
+ex: {家族|かぞく}[[とともに]]、{新|あたら}しい{年|とし}を{迎|むか}えました。 | I welcomed the new year with my family. | written
+ex: {時代|じだい}の{変化|へんか}[[とともに/にとって/として/に{関|かん}して]]、{言葉|ことば}も{変|か}わっていく。 | As the times change, language changes too. | written
+
+== tekuru | 〜てくる・〜ていく (change)
+mean: has been ...ing (up to now) / will go on ...ing (from now)
+form: V-て + くる (change up to now, or something starting)
+form: V-て + いく (change from now on)
+use: everyday
+explain: Besides "go and do / come back", these two show change over time. 〜てきた: a change that's been happening up to now: {寒|さむ}くなってきた. 〜ていく: a change that will keep going from now: これからも{増|ふ}えていく. 〜てきた also means something just started: {雨|あめ}が{降|ふ}ってきた.
+ex: だんだん{寒|さむ}くなって[[きた]]ね。 | It's getting colder, isn't it? | casual
+ex: これからも{日本語|にほんご}を{勉強|べんきょう}して[[いきたい/きたい/あげたい/しまいたい]]と{思|おも}います。 | I want to keep studying Japanese from here on. | polite
+ex: {急|きゅう}にお{腹|なか}が{痛|いた}くなって[[きた]]。 | My stomach suddenly started to hurt. | casual
+
+== toori | 〜とおり(に)・〜どおり(に)
+mean: as / just like / the way
+form: V-る・V-た + とおり(に)
+form: N + の + とおり(に) ・ N + どおり(に)
+use: everyday
+explain: Exactly as something says or shows: {説明書|せつめいしょ}のとおりに (as the manual says), {予定|よてい}どおり (on schedule), {言|い}ったとおり (just like I said).
+ex: ほら、{私|わたし}が{言|い}った[[とおり]]でしょ？ | See, it's just like I said, right? | casual
+ex: {説明書|せつめいしょ}の[[とおりに/ために/ほどに/ばかりに]]やったのに、{動|うご}かない。 | I did it exactly as the manual says, but it won't work. | casual
+ex: {電車|でんしゃ}は{予定|よてい}[[どおり]]{到着|とうちゃく}しました。 | The train arrived on schedule. | polite
+
+== mama | 〜まま
+mean: as it is / unchanged / still (in a state)
+form: V-た・V-ない + まま
+form: N + の + まま ・ adj + まま
+use: everyday
+explain: A state stays the same, often when it shouldn't: {電気|でんき}をつけたまま{寝|ね}た (fell asleep with the light on), {靴|くつ}のまま{入|はい}らないで.
+ex: {昨日|きのう}、テレビをつけた[[まま]]{寝|ね}ちゃった。 | Yesterday I fell asleep with the TV on. | casual
+ex: {靴|くつ}を{履|は}いた[[まま/ところ/ばかり/うちに]]{入|はい}らないでください。 | Please don't come in with your shoes on. | polite
+ex: {冷|つめ}たい[[まま]]でも、おいしいですよ。 | It's good even cold. | polite

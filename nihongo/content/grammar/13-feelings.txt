@@ -1,0 +1,70 @@
+# id: feelings
+# title: Feelings and sentence endings
+# jp: {気持|きも}ち・{文末|ぶんまつ}
+# about: That's how it is, see?, I wonder, I wish, I can't stand it, (others) seem to feel, I hope.
+
+== monoda | 〜ものだ
+mean: that's how it is / used to (fondly) / one should
+form: plain form + ものだ (casual: もんだ)
+form: V-た + ものだ (used to, nostalgic)
+form: V-る + ものではない (one shouldn't)
+use: both
+explain: (1) A general truth, what's normal: {時間|じかん}が{経|た}つのは{早|はや}いものだ (time sure flies). (2) 〜たものだ: fond memories of what you used to do: よく{遊|あそ}んだものだ. (3) Social rules: {人|ひと}の{悪口|わるぐち}を{言|い}うものではない (you shouldn't...).
+ex: {子|こ}どものころは、よくこの{川|かわ}で{泳|およ}いだ[[ものだ]]。 | When I was a kid, I used to swim in this river a lot. | written
+ex: {人|ひと}の{手紙|てがみ}を{勝手|かって}に{読|よ}む[[ものではない/わけではない/はずではない/ところではない]]。 | You shouldn't read other people's letters without asking. | written
+ex: {時間|じかん}が{経|た}つのは{早|はや}い[[もんだ]]ね。 | Time sure flies, doesn't it? | casual
+
+== janai | 〜じゃない
+mean: isn't it? (rising) / see! (falling)
+form: plain form + じゃない / じゃないか (casual: じゃん)
+use: everyday
+explain: Rising tone: asking for agreement ("isn't it?"). Falling tone: "see, I told you", or surprise. じゃん is the very casual short form; see Real spoken Japanese.
+ex: このカフェ、いい{感|かん}じ[[じゃない]]？ | This cafe's nice, don't you think? | casual
+ex: だから{言|い}った[[じゃない/でしょうか/ように/ために]]！ | See, I told you! | casual
+ex: {結構|けっこう}{上手|じょうず}[[じゃない]]！ | Hey, you're pretty good! | casual
+
+== kana | 〜かな・〜かしら
+mean: I wonder
+form: plain form + かな / かしら (N and な-adj: no だ)
+use: everyday
+explain: Wondering out loud, or asking softly: {明日|あした}{晴|は}れるかな. かしら sounds feminine and a little old-fashioned; かな is used by everyone. 〜てもいいかな is a softer 〜てもいい？
+ex: {明日|あした}、{晴|は}れる[[かな]]。 | I wonder if it'll be sunny tomorrow. | casual
+ex: これ、ちょっと{借|か}りてもいい[[かな]]？ | Would it be OK if I borrowed this for a bit? | casual
+ex: {彼|かれ}、もう{着|つ}いた[[かな]]。{連絡|れんらく}してみよう。 | I wonder if he's there yet. I'll message him. | casual
+
+== naikana | 〜ないかな
+mean: I wish (it would happen)
+form: V-ない + かな(あ)
+use: everyday
+explain: Wishing for something you can't control: {早|はや}く{夏休|なつやす}みにならないかな (I can't wait for summer break).
+ex: {早|はや}く{週末|しゅうまつ}になら[[ないかな]]。 | I wish it were the weekend already. | casual
+ex: {誰|だれ}か{手伝|てつだ}ってくれ[[ないかな/ないつもり/ないはず/ないこと]]…。 | I wish someone would help me... | casual
+ex: {明日|あした}、{雪|ゆき}が{降|ふ}ら[[ないかなあ]]。 | I hope it snows tomorrow. | casual
+
+== tamaranai | 〜てたまらない・〜てしょうがない
+mean: unbearably / so (much I can't stand it)
+form: V-て・い-adj-くて・な-adj-で + たまらない / しょうがない / {仕方|しかた}がない
+use: everyday
+explain: A feeling so strong you can't hold it back: {眠|ねむ}くてたまらない (I'm so sleepy), {会|あ}いたくてしょうがない (I miss them so much). しょうがない is the most casual.
+ex: {昨日|きのう}あまり{寝|ね}てないから、{眠|ねむ}くて[[たまらない]]。 | I didn't sleep much last night, so I'm unbearably sleepy. | casual
+ex: {試験|しけん}の{結果|けっか}が{気|き}になって[[しょうがない/かまわない/ほしい/みたい]]。 | I can't stop thinking about my exam results. | casual
+ex: {家族|かぞく}に{会|あ}いたくて[[{仕方|しかた}がない]]。 | I miss my family so much. | casual
+
+== garu | 〜がる・〜たがる
+mean: (someone else) seems to feel / want
+form: い-adj stem・な-adj + がる
+form: V-たい → 〜たがる
+use: everyday
+explain: Describes another person's feelings from how they act: {寒|さむ}がる, {恥|は}ずかしがる, {行|い}きたがる. Japanese doesn't state someone else's feelings flatly; がる marks them as something you can see.
+ex: うちの{犬|いぬ}、{雷|かみなり}をすごく{怖|こわ}[[がる]]んだ。 | My dog is really scared of thunder. | casual
+ex: {子|こ}どもたちが{外|そと}で{遊|あそ}び[[たがって/たくて/たそうに/たいのに]]いる。 | The kids want to go play outside. | casual
+ex: {恥|は}ずかし[[がらない]]で、{話|はな}してみて。 | Don't be shy, give it a try. | casual
+
+== toii | 〜といい
+mean: I hope / it would be good if ; you should
+form: V-る・V-ない + といい / といいね / といいんだけど
+use: everyday
+explain: Hoping things go well, for you or someone else: {晴|は}れるといいね (I hope it's sunny). As advice, 〜といいよ means "you should...".
+ex: {明日|あした}、{晴|は}れる[[といいね]]。 | I hope it's sunny tomorrow. | casual
+ex: {風邪|かぜ}、{早|はや}く{治|なお}る[[といいですね/ばかりですね/ところですね/わけですね]]。 | I hope your cold gets better soon. | polite
+ex: {分|わ}からないときは、この{辞書|じしょ}を{使|つか}う[[といい]]よ。 | When you don't know something, try using this dictionary. | casual

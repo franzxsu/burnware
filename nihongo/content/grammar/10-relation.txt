@@ -1,0 +1,129 @@
+# id: relation
+# title: About, for, as, through (mostly formal)
+# jp: {関係|かんけい}・{立場|たちば}・{手段|しゅだん}
+# about: You'll read these in emails, notices and the news more than you'll hear them. Know them well for the N3 reading section.
+
+== nikanshite | 〜に{関|かん}して・〜に{関|かん}する
+mean: about / regarding (formal)
+form: N + に{関|かん}して + V
+form: N + に{関|かん}する + N
+use: written
+explain: A formal について, common in work emails and announcements: この{件|けん}に{関|かん}して (regarding this matter).
+ex: {来週|らいしゅう}の{会議|かいぎ}[[に{関|かん}して]]、いくつか{質問|しつもん}があります。 | I have a few questions about next week's meeting. | polite work
+ex: {環境|かんきょう}[[に{関|かん}する/に{対|たい}する/によって/にとって]]{本|ほん}を{読|よ}んでいる。 | I'm reading a book about the environment. | casual
+ex: この{件|けん}[[に{関|かん}しては]]、{後|のち}ほどご{連絡|れんらく}いたします。 | Regarding this matter, I'll get back to you later. | keigo work
+
+== nitotte | 〜にとって
+mean: for (from someone's point of view)
+form: N + にとって
+use: both
+explain: From that person's or group's point of view. What follows is a judgment: {大切|たいせつ}, {難|むずか}しい, ありがたい: {私|わたし}にとって{大切|たいせつ}な{人|ひと}.
+compare: 〜に{対|たい}して | に{対|たい}して = an action aimed at someone. にとって = how something is, from their side.
+ex: {私|わたし}[[にとって]]、{家族|かぞく}が{一番|いちばん}{大切|たいせつ}です。 | For me, family is the most important thing. | polite
+ex: {外国人|がいこくじん}[[にとって/に{対|たい}して/について/に{関|かん}して]]、{敬語|けいご}はかなり{難|むずか}しい。 | For foreigners, keigo is pretty hard. | casual
+ex: この{仕事|しごと}は、{今|いま}の{僕|ぼく}[[にとって]]いい{経験|けいけん}になると{思|おも}う。 | I think this job will be good experience for me at this point. | casual
+
+== niyoruto | 〜によると・〜によれば
+mean: according to
+form: N + によると / によれば
+use: both
+explain: Gives the source of the information. The sentence usually ends with そうだ, らしい or ということだ.
+ex: {天気予報|てんきよほう}[[によると]]、{明日|あした}は{雪|ゆき}が{降|ふ}るそうだ。 | According to the forecast, it's going to snow tomorrow. | casual
+ex: ニュース[[によれば/について/にとって/として]]、{事故|じこ}の{原因|げんいん}はまだ{分|わ}かっていないそうです。 | According to the news, the cause of the accident still isn't known. | polite
+ex: {友|とも}だちの{話|はなし}[[によると]]、あの{店|みせ}はもう{閉|し}まったらしい。 | According to my friend, that shop has closed down. | casual
+
+== toshite | 〜として
+mean: as (in the role of)
+form: N + として
+form: N + としては (as for someone's position)
+use: both
+explain: In the role, position or capacity of: {通訳|つうやく}として{働|はたら}く (work as an interpreter), {趣味|しゅみ}として. 〜としては gives a position or opinion: {私|わたし}としては (as far as I'm concerned).
+ex: {今|いま}はエンジニア[[として]]{働|はたら}いています。 | I'm working as an engineer now. | polite
+ex: {留学生|りゅうがくせい}[[として/にとって/によって/について]]{日本|にほん}に{来|き}ました。 | I came to Japan as an exchange student. | polite
+ex: {趣味|しゅみ}[[として]]、{週末|しゅうまつ}にギターを{弾|ひ}いている。 | I play guitar on weekends as a hobby. | casual
+
+== nikurabete | 〜に{比|くら}べて
+mean: compared to
+form: N + に{比|くら}べて / と{比|くら}べて / に{比|くら}べると
+use: both
+explain: Compares two things: {去年|きょねん}に{比|くら}べて{暑|あつ}い (hotter than last year).
+ex: {東京|とうきょう}は{大阪|おおさか}[[に{比|くら}べて]]、{家賃|やちん}が{高|たか}い。 | Compared to Osaka, rent in Tokyo is high. | casual
+ex: {去年|きょねん}[[に{比|くら}べて/に{加|くわ}えて/について/にとって]]、{今年|ことし}の{夏|なつ}は{暑|あつ}いですね。 | This summer is hotter than last year's, isn't it? | polite
+ex: {前|まえ}[[に{比|くら}べると]]、{日本語|にほんご}が{上手|じょうず}になったね。 | Your Japanese has gotten a lot better compared to before. | casual
+
+== nikuwaete | 〜に{加|くわ}えて
+mean: in addition to
+form: N + に{加|くわ}えて
+use: written
+explain: On top of A, B too. It's formal; in conversation people say それに or 〜だけじゃなくて.
+ex: {雨|あめ}[[に{加|くわ}えて]]、{風|かぜ}も{強|つよ}くなってきた。 | On top of the rain, the wind's getting stronger too. | casual
+ex: {日本語|にほんご}[[に{加|くわ}えて/に{比|くら}べて/について/に{対|たい}して]]、{中国語|ちゅうごくご}も{勉強|べんきょう}しています。 | In addition to Japanese, I'm also studying Chinese. | polite
+
+== wohajime | 〜をはじめ
+mean: starting with / including (as the main example)
+form: N + をはじめ(として)
+use: written
+explain: Gives the main example and implies there are more: {東京|とうきょう}をはじめ、{大|おお}きな{都市|とし}では… (in big cities, Tokyo first among them...).
+ex: {社長|しゃちょう}[[をはじめ]]、{社員|しゃいん}みんなで{新年会|しんねんかい}をした。 | Everyone in the company, starting with the president, had a New Year's party together. | written
+ex: {寿司|すし}[[をはじめ/をもとに/を{通|とお}して/に{対|たい}して]]、{日本|にほん}の{料理|りょうり}は{海外|かいがい}でも{人気|にんき}がある。 | Japanese food, sushi above all, is popular overseas too. | written
+
+== wochuushinni | 〜を{中心|ちゅうしん}に
+mean: centered on / mainly
+form: N + を{中心|ちゅうしん}に(して)
+use: written
+explain: The main focus or center: {若者|わかもの}を{中心|ちゅうしん}に{人気|にんき}がある (popular mainly among young people).
+ex: このアニメは{若者|わかもの}[[を{中心|ちゅうしん}に]]{人気|にんき}がある。 | This anime is popular mainly with young people. | written
+ex: {週末|しゅうまつ}は、{会話|かいわ}[[を{中心|ちゅうしん}に/をはじめ/によって/に{比|くら}べて]]{勉強|べんきょう}しています。 | On weekends I study with a focus on conversation. | polite
+
+== womotoni | 〜をもとに
+mean: based on
+form: N + をもとに(して)
+use: both
+explain: Uses something as the source or material: {実話|じつわ}をもとにした{映画|えいが} (a movie based on a true story).
+ex: この{映画|えいが}は{実話|じつわ}[[をもとに]]{作|つく}られた。 | This movie was based on a true story. | written
+ex: {皆|みな}さんの{意見|いけん}[[をもとに/をはじめ/として/に{対|たい}して]]、{計画|けいかく}を{作|つく}り{直|なお}しました。 | We redid the plan based on everyone's opinions. | polite work
+
+== wotooshite | 〜を{通|とお}して・〜を{通|つう}じて
+mean: through / via ; throughout
+form: N + を{通|とお}して / を{通|つう}じて
+use: both
+explain: (1) Through a means or a person: {友|とも}だちを{通|とお}して{知|し}り{合|あ}った (we met through a friend). (2) All through a period: {一年|いちねん}を{通|とお}して{暖|あたた}かい (warm all year round).
+ex: {友|とも}だち[[を{通|とお}して]]、{今|いま}の{彼女|かのじょ}と{知|し}り{合|あ}った。 | I met my girlfriend through a friend. | casual
+ex: この{島|しま}は{一年|いちねん}[[を{通|とお}して/をはじめ/をもとに/に{比|くら}べて]]{暖|あたた}かい。 | This island is warm all year round. | written
+ex: アルバイト[[を{通|つう}じて]]、{敬語|けいご}を{覚|おぼ}えた。 | I learned keigo through my part-time job. | casual
+
+== nioite | 〜において・〜における
+mean: in / at (formal)
+form: N + において + V
+form: N + における + N
+use: written
+explain: A formal で for places, times and fields: {会議室|かいぎしつ}において (in the meeting room), {日本|にほん}における{問題|もんだい}. Mostly writing and speeches.
+ex: {卒業式|そつぎょうしき}は{体育館|たいいくかん}[[において]]{行|おこな}われます。 | The graduation ceremony will be held in the gym. | written
+ex: {仕事|しごと}[[における/にとって/によって/をはじめ]]ストレスについて{調|しら}べた。 | I looked into stress at work. | written
+
+== nikawatte | 〜にかわって
+mean: in place of / on behalf of
+form: N + にかわって / にかわり
+use: written
+explain: Someone or something takes the place of another: {部長|ぶちょう}にかわって{説明|せつめい}する (explain on the manager's behalf). It's like のかわりに, but more formal.
+ex: {部長|ぶちょう}[[にかわって]]、{私|わたし}がご{説明|せつめい}いたします。 | I'll explain on behalf of the department manager. | keigo work
+ex: {最近|さいきん}は{現金|げんきん}[[にかわって/について/によると/として]]、スマホで{払|はら}う{人|ひと}が{増|ふ}えた。 | These days, more people pay with their phones instead of cash. | written
+
+== wokikkakeni | 〜をきっかけに
+mean: triggered by / taking ... as the chance to
+form: N + をきっかけに
+form: V-た + のをきっかけに
+use: everyday
+explain: An event that started something new: {留学|りゅうがく}をきっかけに{料理|りょうり}を{始|はじ}めた.
+ex: アニメ[[をきっかけに]]、{日本語|にほんご}の{勉強|べんきょう}を{始|はじ}めた。 | Anime is what got me started on Japanese. | casual
+ex: {引|ひ}っ{越|こ}した[[のをきっかけに/のをもとに/のを{通|とお}して/のを{中心|ちゅうしん}に]]、{自炊|じすい}を{始|はじ}めた。 | Moving house is what got me cooking for myself. | casual
+
+== muke | 〜{向|む}け・〜{向|む}き
+mean: aimed at (向け) / suitable for (向き)
+form: N + {向|む}け / {向|む}き
+form: N + に{向|む}いている (be cut out for)
+use: everyday
+explain: {向|む}け: made for a target group: {子|こ}ども{向|む}けの{本|ほん}. {向|む}き: suits someone, or faces a direction: {初心者|しょしんしゃ}{向|む}き, {南向|みなみむ}き. 〜に{向|む}いている: be suited to: {営業|えいぎょう}に{向|む}いてない (not cut out for sales).
+ex: これは{初心者|しょしんしゃ}[[{向|む}け]]の{日本語|にほんご}の{本|ほん}です。 | This is a Japanese book for beginners. | polite
+ex: この{部屋|へや}は{南|みなみ}[[{向|む}き/{向|む}け/っぽい/がち]]で、{明|あか}るいです。 | This room faces south, so it's bright. | polite
+ex: {僕|ぼく}は{営業|えいぎょう}に[[{向|む}いてない]]と{思|おも}う。 | I don't think I'm cut out for sales. | casual

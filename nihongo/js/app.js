@@ -21,12 +21,16 @@ import * as qa from './ui/qa.js';
 import * as sayit from './ui/sayit.js';
 import * as stats from './ui/stats.js';
 import * as n3 from './ui/n3.js';
+import * as grammarV from './ui/grammar.js';
+import * as gpoint from './ui/gpoint.js';
+import * as gquiz from './ui/gquiz.js';
+import * as review from './ui/review.js';
 import * as more from './ui/more.js';
 import * as settingsV from './ui/settings.js';
 
-const ROUTES = { '': home, trip, sit, rp, shadow, signs, numbers, saved, emergency, speak, quick, qa, sayit, stats, n3, more, settings: settingsV };
-const TABS = [['/', 'home', 'Today', ''], ['/n3', 'book', 'N3', 'n3'], ['/speak', 'mic', 'Speak', 'speak'], ['/more', 'dots', 'More', 'more']];
-const TAB_OF = { trip: 'speak', sit: 'speak', rp: 'speak', signs: 'speak', numbers: 'speak', saved: 'speak', emergency: 'more', shadow: 'speak', quick: 'speak', qa: 'speak', sayit: 'speak', settings: 'more', stats: 'more' };
+const ROUTES = { '': home, trip, sit, rp, shadow, signs, numbers, saved, emergency, speak, quick, qa, sayit, stats, n3, g: grammarV, gp: gpoint, gq: gquiz, review, more, settings: settingsV };
+const TABS = [['/', 'home', 'Today', ''], ['/n3', 'book', 'N3', 'n3'], ['/review', 'cards', 'Review', 'review'], ['/speak', 'mic', 'Speak', 'speak'], ['/more', 'dots', 'More', 'more']];
+const TAB_OF = { trip: 'speak', sit: 'speak', rp: 'speak', signs: 'speak', numbers: 'speak', saved: 'speak', emergency: 'more', shadow: 'speak', quick: 'speak', qa: 'speak', sayit: 'speak', settings: 'more', stats: 'more', g: 'n3', gp: 'n3', gq: 'n3' };
 
 /* ---- looks ---- */
 const THEMES = { dark: ['#0e0f13', 'dark'], black: ['#000000', 'dark'], light: ['#f6f6f8', 'light'] };
@@ -63,7 +67,7 @@ applyTheme();
 document.body.append(tabs);
 bus.on('settings', (k) => { if (['theme', 'accent', 'furi', 'romaji', 'showEn', '*'].includes(k)) applyTheme(); });
 nav.init(route);
-const ROOTS = ['', 'n3', 'speak', 'more'];
+const ROOTS = ['', 'n3', 'review', 'speak', 'more'];
 installGestures({ canBack: () => !ROOTS.includes(parse().parts[0] || ''), back: () => history.back(), refresh: () => route({}) });
 addEventListener('keydown', (e) => { if (e.key === 'Escape') closeTopSheet(); });
 addEventListener('offline', () => toast('You are offline. Everything in Hanasou still works.'));

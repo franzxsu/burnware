@@ -1,0 +1,78 @@
+# id: degree
+# title: How much, how often
+# jp: {程度|ていど}・{頻度|ひんど}
+# about: So much that, about, nothing is as..., each, every, every other, tend to, -ic.
+
+== hodo | 〜ほど
+mean: so ... that / to the point that ; about
+form: plain form・N + ほど
+form: number + ほど (about, formal)
+use: everyday
+explain: Shows how far something goes with a vivid comparison: {泣|な}きたいほど{痛|いた}い (it hurts so much I want to cry). After a number it means "about": {10分|じゅっぷん}ほど (formal).
+ex: {死|し}ぬ[[ほど]]{疲|つか}れた。 | I'm dead tired. | casual
+ex: {涙|なみだ}が{出|で}る[[ほど/ばかり/だけ/こそ]]{笑|わら}った。 | I laughed so hard I cried. | casual
+ex: {10分|じゅっぷん}[[ほど]]お{待|ま}ちください。 | Please wait about ten minutes. | keigo
+
+== kurai | 〜くらい・〜ぐらい
+mean: about / so ... that / at least (that much)
+form: plain form・N + くらい (ぐらい)
+use: everyday
+explain: (1) Roughly: {1時間|いちじかん}くらい. (2) How far something goes, like ほど but more casual: {泣|な}きたいくらい. (3) "At least / just that much": それくらい{自分|じぶん}でやって (at least do that yourself).
+ex: {駅|えき}から{歩|ある}いて{10分|じゅっぷん}[[くらい]]です。 | It's about ten minutes' walk from the station. | polite
+ex: それ[[くらい/ほど/ばかり/しか]]{自分|じぶん}でやってよ。 | At least do that much yourself. | casual
+ex: {声|こえ}が{出|で}なくなる[[ぐらい]]{歌|うた}った。 | We sang until we lost our voices. | casual
+
+== hodowanai | 〜ほど〜はない
+mean: nothing is as ... as
+form: N + ほど + adj + N + はない
+use: everyday
+explain: The best (or the worst) of all: {家|いえ}ほど{落|お}ち{着|つ}く{場所|ばしょ}はない (there's no place as relaxing as home).
+ex: {仕事|しごと}の{後|あと}のビール[[ほど]]おいしいものはない。 | Nothing tastes as good as a beer after work. | casual
+ex: {自分|じぶん}の{家|いえ}[[ほど/だけ/まで/しか]]{落|お}ち{着|つ}く{所|ところ}はない。 | There's no place as relaxing as your own home. | casual
+ex: {彼|かれ}[[ほど]]{優|やさ}しい{人|ひと}はいません。 | There's nobody as kind as him. | polite
+
+== zutsu | 〜ずつ
+mean: each / at a time
+form: number・amount + ずつ
+use: everyday
+explain: The same amount for each person, or each time: {一人|ひとり}{2個|にこ}ずつ (two each), {少|すこ}しずつ (little by little).
+ex: {毎日|まいにち}{少|すこ}し[[ずつ]]{漢字|かんじ}を{覚|おぼ}えている。 | I'm learning kanji little by little every day. | casual
+ex: クッキー、{一人|ひとり}{2枚|にまい}[[ずつ]]ね。 | Two cookies each, OK? | casual
+ex: {一人|ひとり}[[ずつ/ごとに/までに/ほど]]{部屋|へや}に{入|はい}ってください。 | Please come into the room one at a time. | polite
+
+== gotoni | 〜ごとに
+mean: every / each
+form: N・V-る + ごとに
+use: everyday
+explain: Every unit of time or every item: {1時間|いちじかん}ごとに (every hour), {駅|えき}ごとに{止|と}まる (stops at every station).
+ex: このバスは{15分|じゅうごふん}[[ごとに]]{来|き}ます。 | This bus comes every 15 minutes. | polite
+ex: {季節|きせつ}[[ごとに/ずつ/までに/ほどに]]{景色|けしき}が{変|か}わる。 | The scenery changes with each season. | casual
+ex: {会|あ}う[[ごとに]]、{彼|かれ}の{日本語|にほんご}は{上手|じょうず}になっている。 | Every time I see him, his Japanese has gotten better. | casual
+
+== okini | 〜おきに
+mean: every other / at intervals of
+form: number + counter + おきに
+use: everyday
+explain: Skipping a fixed amount: {1日|いちにち}おきに (every other day), {2時間|にじかん}おきに (every two hours). Careful with days: {1日|いちにち}おき means every second day.
+ex: {1日|いちにち}[[おきに]]ジムに{行|い}っている。 | I go to the gym every other day. | casual
+ex: この{薬|くすり}は{6時間|ろくじかん}[[おきに/ずつ/までに/くらいに]]{飲|の}んでください。 | Take this medicine every six hours. | polite
+ex: {一行|いちぎょう}[[おきに]]{書|か}いてください。 | Please write on every other line. | polite
+
+== gachi | 〜がち・〜{気味|ぎみ}
+mean: tend to (often something bad) / a touch of
+form: V-ます stem + がち ・ N + がち
+form: N・V-ます stem + {気味|ぎみ}
+use: everyday
+explain: がち: something tends to happen, usually a bad habit or problem: {忘|わす}れがち, {遅|おく}れがち. {気味|ぎみ}: a slight sign of something: {風邪気味|かぜぎみ} (a touch of a cold), {疲|つか}れ{気味|ぎみ}.
+ex: {冬|ふゆ}は{運動不足|うんどうぶそく}になり[[がち]]だ。 | In winter I tend not to get enough exercise. | casual
+ex: {最近|さいきん}、{朝|あさ}ご{飯|はん}を{抜|ぬ}き[[がち/っぽい/らしい/だらけ]]なので、{気|き}をつけています。 | Lately I tend to skip breakfast, so I'm trying to be careful. | polite
+ex: ちょっと{風邪|かぜ}[[{気味|ぎみ}]]なので、{今日|きょう}は{早|はや}めに{帰|かえ}ります。 | I think I'm coming down with a cold, so I'll go home a bit early today. | polite work
+
+== teki | 〜{的|てき}
+mean: -ic / -al / in terms of (makes a な-adjective)
+form: N + {的|てき} + な N / に
+use: everyday
+explain: Turns a noun into an adjective: {経済的|けいざいてき} (economical), {個人的|こじんてき}に (personally), {基本的|きほんてき}に (basically). 〜{的|てき}には is popular in casual speech: {私的|わたしてき}には (for me...).
+ex: [[{個人的|こじんてき}に]]は、この{色|いろ}のほうが{好|す}きです。 | Personally, I prefer this color. | polite
+ex: [[{基本的|きほんてき}に]]、{毎日|まいにち}{家|いえ}で{仕事|しごと}をしています。 | Basically, I work from home every day. | polite
+ex: {自炊|じすい}は{外食|がいしょく}より{経済|けいざい}[[{的|てき}/らしい/っぽい/がち]]だ。 | Cooking for yourself is cheaper than eating out. | written

@@ -14,11 +14,11 @@ export async function render(ctx) {
     h('div.hello', h('div.logo', { html: '<span lang="ja" style="font:800 26px var(--jfont)">話</span>' }), h('div', h('h2', 'Hanasou 話そう'), h('p', `${s.streak ? s.streak + '-day streak' : 'Start a streak today'} · ${Math.round(s.tot.ms / 60000)} minutes studied · ${s.tot.speak} lines said`))),
     h('div.mlist',
       item('#/stats', 'chart', 'Stats', 'Streak, minutes, accuracy by area, weak spots'),
-      item('#/saved', 'star', 'My phrases', saved ? `${saved} saved` : 'Save lines with ☆ for the trip'),
+      item('#/saved', 'star', 'My phrases', saved ? `${saved} saved` : 'Save lines with ☆'),
       item('#/emergency', 'alert', 'Emergency & allergy card', '110 · 119 · show-to-staff cards'),
       item('#/numbers/table', 'hash', 'Counters & dates tables', 'Every sound change, with audio')),
     h('div.mlist',
-      item('#/settings', 'gear', 'Settings', 'Furigana, romaji, voice, speed, trip dates'),
+      item('#/settings', 'gear', 'Settings', 'Furigana, romaji, voice, speed, exam date'),
       item('#/settings?s=voice', 'volume', 'Japanese voice', 'Pick a voice, download one for offline'),
       standalone() ? null : item(null, 'plus', 'Install on your phone', 'Works offline, full screen', installHelp),
       item('#/settings?s=about', 'refresh', 'About & check for updates', 'Credits, version')));
