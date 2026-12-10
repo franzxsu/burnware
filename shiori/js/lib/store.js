@@ -12,7 +12,7 @@ export const bus = {
 const DEFAULTS = {
   theme: 'dark', accent: '#f2542d', cols: 3, langs: ['en'], ratings: ['safe', 'suggestive'], hideNoChapters: true, blockedTags: [],
   mode: 'auto', fit: 'screen', bg: 'black', gap: true, dataSaver: false, crop: false, keepAwake: true, tapInvert: false, showPage: true, preload: 3, brightness: 100, autoScroll: 40, dbl: 'auto',
-  autoUpdate: true, updateHours: 6, markOnFinish: true, continuous: true, autoDl: 'off', autoDlWifi: true, oneRow: true, pageFilter: 'none', customShelves: [], hiddenTitles: [], randomPick: { tags: [], strip: false, done: false }, alToken: '', alClient: '', alUser: null, alSync: true, proxy: '/api', lastUpdate: 0, libSort: 'read', libView: 'grid', chapterSort: 'desc',
+  autoUpdate: true, updateHours: 6, markOnFinish: true, continuous: true, autoDl: 'off', autoDlWifi: true, oneRow: true, pageFilter: 'none', customShelves: [], hiddenTitles: [], randomPick: { tags: [], strip: false, done: false }, alToken: '', alClient: '', alUser: null, alSync: true, proxy: '/api', lastUpdate: 0, libSort: 'read', libView: 'grid', chapterSort: 'desc', edgeBack: true, pullRefresh: true, incognito: false,
 };
 let S = {};
 try { S = JSON.parse(localStorage.getItem('shiori.settings') || '{}'); } catch (e) { S = {}; }
@@ -89,7 +89,8 @@ export const progress = {
 /* ---- history: the last chapter you opened in each manga ---- */
 export const history = {
   list: async () => (await db.all('history')).sort((a, b) => b.at - a.at),
-  touch: (e) => db.put('history', { ...e, at: Date.now() }).then(() => bus.emit('history')),
+  /* incognito: nothing goes into history */
+  touch: (e) => settings.get('incognito') ? Promise.resolve() : db.put('history', { ...e, at: Date.now() }).then(() => bus.emit('history')),
   remove: (mangaId) => db.del('history', mangaId).then(() => bus.emit('history')),
   clear: () => db.clear('history').then(() => bus.emit('history')),
 };

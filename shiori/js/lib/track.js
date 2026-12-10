@@ -35,7 +35,7 @@ export const AL = {
   },
   /* called when a chapter is finished: only ever moves progress forward */
   async finished(m, c) {
-    if (!AL.connected() || !settings.get('alSync')) return null;
+    if (!AL.connected() || !settings.get('alSync') || settings.get('incognito')) return null;
     const n = Math.floor(chNum(c)); if (n <= 0) return null;
     const media = await AL.entry(m); if (!media) return null;
     const cur = media.mediaListEntry ? media.mediaListEntry.progress || 0 : 0;
@@ -43,6 +43,11 @@ export const AL = {
     const done = media.chapters && n >= media.chapters;
     await q('mutation ($id: Int, $p: Int, $s: MediaListStatus) { SaveMediaListEntry(mediaId: $id, progress: $p, status: $s) { id progress status } }', { id: media.id, p: n, s: done ? 'COMPLETED' : 'CURRENT' });
     return { n, title: media.title.romaji };
+  },
+  /* your Shiori score (1-10) onto your AniList entry, only if the title is already on your AniList list. scoreRaw is out of 100 */
+  async setScore(m, score) {
+    const media = await AL.entry(m); if (!media || !media.mediaListEntry) return false;
+    await q('mutation ($id: Int, $r: Int) { SaveMediaListEntry(mediaId: $id, scoreRaw: $r) { id } }', { id: media.id, r: score * 10 }); return true;
   },
   async setStatus(m, status) { const id = await AL.mediaId(m); if (!id) throw new Error('Not found on AniList'); await q('mutation ($id: Int, $s: MediaListStatus) { SaveMediaListEntry(mediaId: $id, status: $s) { id } }', { id, s: status }); },
 };

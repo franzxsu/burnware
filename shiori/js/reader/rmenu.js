@@ -29,7 +29,8 @@ export function readerSettings(R) {
     R.mode !== 'vertical' ? toggle('Swap tap sides', S('tapInvert'), set('tapInvert', () => R.rebuild())) : null,
     toggle('Data saver (smaller pages)', S('dataSaver'), set('dataSaver', () => R.reload())),
     toggle('Keep the screen on', S('keepAwake'), set('keepAwake', (v) => R.wake(v))),
-    toggle('Show page number', S('showPage'), set('showPage', (v) => R.el.classList.toggle('nopage', !v)))];
+    toggle('Show page number', S('showPage'), set('showPage', (v) => R.el.classList.toggle('nopage', !v))),
+    toggle('Incognito', S('incognito'), set('incognito'), 'Not saved to History, Stats or AniList. Your place in the chapter is still kept.')];
   paint();
   return sheet({ title: 'Reader', body, cls: 'dark' });
 }

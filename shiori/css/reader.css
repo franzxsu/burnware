@@ -118,3 +118,6 @@
 .reader[data-filter="sepia"] img.page { filter: sepia(.85) brightness(.93); }
 .reader[data-filter="dark"] img.page { filter: invert(1) hue-rotate(180deg) brightness(.88); }
 .reader[data-filter="gray"] img.page { filter: grayscale(1); }
+/* saved pages: the heart fills in when the page you are on is saved; holding a page opens our menu, not the phone's */
+.rd-bottom .savepg.on { color: var(--acc); } .rd-bottom .savepg.on .ic path { fill: currentColor; }
+.reader img.page { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }

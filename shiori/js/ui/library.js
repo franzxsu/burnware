@@ -7,11 +7,14 @@ import { dl } from '../lib/offline.js';
 import { nav } from '../lib/nav.js';
 import { topbar, action, card, empty, row, dlPill } from './parts.js';
 import { downloadMenu } from './dlmenu.js';
+import { scores, WORDS } from '../lib/scores.js';
+import { rateSheet } from './rate.js';
 
-const SORTS = [['read', 'Last read'], ['added', 'Recently added'], ['unread', 'Most unread'], ['title', 'Title A–Z'], ['updated', 'Last updated']];
+const SORTS = [['read', 'Last read'], ['added', 'Recently added'], ['unread', 'Most unread'], ['title', 'Title A–Z'], ['updated', 'Last updated'], ['score', 'Your score']];
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 export async function render(ctx) {
   const { root } = ctx;
+  await scores.load();   // your scores: for the Your score sort and the list view
   let shelf = ctx.query.shelf || 'reading', q = '', onlyUnread = false, onlyDl = false, selecting = false, items = [], shown = [];
   const sel = new Set(), holders = new Map();   // holders: title id -> where its download pill sits
   const refresh = action('refresh', 'Check for new chapters', () => check(true));
@@ -39,14 +42,14 @@ export async function render(ctx) {
       );
     shown = items.filter(i => (shelf === 'all' || shelfOf(i) === shelf) && (!q || i.title.toLowerCase().includes(q)) && (!onlyUnread || i.unread > 0) && (!onlyDl || has(i.id)));
     const sort = settings.get('libSort');
-    shown.sort(sort === 'title' ? (a, b) => a.title.localeCompare(b.title) : sort === 'added' ? (a, b) => b.addedAt - a.addedAt : sort === 'unread' ? (a, b) => (b.unread || 0) - (a.unread || 0) : sort === 'updated' ? (a, b) => (b.checkedAt || 0) - (a.checkedAt || 0) : (a, b) => (lastRead.get(b.id) || b.addedAt) - (lastRead.get(a.id) || a.addedAt));
+    shown.sort(sort === 'score' ? (a, b) => scores.now(b.id) - scores.now(a.id) || a.title.localeCompare(b.title) : sort === 'title' ? (a, b) => a.title.localeCompare(b.title) : sort === 'added' ? (a, b) => b.addedAt - a.addedAt : sort === 'unread' ? (a, b) => (b.unread || 0) - (a.unread || 0) : sort === 'updated' ? (a, b) => (b.checkedAt || 0) - (a.checkedAt || 0) : (a, b) => (lastRead.get(b.id) || b.addedAt) - (lastRead.get(a.id) || a.addedAt));
     holders.clear();
     paintSel();
     if (!items.length) { body.replaceChildren(empty('library', 'Your library is empty', 'Tap “Add to library” on any manga (or the bookmark while reading) to keep it here and get told about new chapters.', btn('btn primary', icon('search', 18) + 'Find something to read', () => nav.go('/search')))); return; }
     if (!shown.length) { body.replaceChildren(empty('folder', 'Nothing here', q ? 'No titles match that filter.' : onlyDl ? 'Nothing on this shelf is downloaded.' : 'This shelf is empty.')); return; }
     body.classList.toggle('selecting', selecting);
     if (settings.get('libView') === 'list') body.replaceChildren(h('div.rows', shown.map(m => {
-      const x = info.get(m.id), r = row({ m, href: `#/manga/${m.id}`, line1: m.authors || '', line2: m.unread ? `${m.unread} unread` : 'Up to date', trail: dlPill(x) });
+      const x = info.get(m.id), r = row({ m, href: `#/manga/${m.id}`, line1: m.authors || '', line2: (scores.now(m.id) ? `★ ${scores.now(m.id)} · ` : '') + (m.unread ? `${m.unread} unread` : 'Up to date'), trail: dlPill(x) });
       holders.set(m.id, r); wire(r, m); return r;
     })));
     else body.replaceChildren(h('div.grid', shown.map(m => { const c = card(m, { badge: m.unread || null, dl: info.get(m.id) }); holders.set(m.id, c.querySelector('.card-img')); wire(c, m); return c; })));
@@ -119,6 +122,7 @@ export async function render(ctx) {
     const x = (await dl.info()).get(m.id);
     menu(m.title, [{ icon: 'book', label: 'Open', run: () => nav.go('/manga/' + m.id) },
       { icon: 'download', label: 'Download…', hint: x && x.left ? `${x.left} downloading` : x && x.saved ? `${x.saved} chapter${x.saved === 1 ? '' : 's'} saved` : 'Save chapters to read offline', run: () => downloadMenu(m) },
+      { icon: 'star', label: scores.now(m.id) ? `Your score: ${scores.now(m.id)} · ${WORDS[scores.now(m.id)]}` : 'Give it a score', hint: 'From 1 to 10. Shows up in your tier list', run: () => rateSheet(m) },
       { icon: 'checks', label: 'Select', hint: 'Pick several titles to download, delete or move', run: () => startSelect(m.id) },
       ...SHELVES.filter(s => s.id !== m.shelf).map(s => ({ icon: 'folder', label: 'Move to ' + s.label, run: async () => { await library.patch(m.id, { shelf: s.id }); toast('Moved to ' + s.label); } })),
       { icon: 'trash', label: 'Remove from library', danger: true, run: async () => { const old = await library.get(m.id); await library.remove(m.id); toast('Removed', { label: 'Undo', run: () => db.put('library', old).then(() => bus.emit('library')) }); } }]);
@@ -162,7 +166,7 @@ export async function render(ctx) {
     catch (e) { toast(e.message); }
     spin(false); paint();
   }
-  const offs = [bus.on('library', paint), bus.on('checking', spin), bus.on('downloads', pillsSoon)];
+  const offs = [bus.on('library', paint), bus.on('scores', paint), bus.on('checking', spin), bus.on('downloads', pillsSoon)];
   await paint(); ctx.restore();
   return () => { offs.forEach(f => f()); clearTimeout(pillT); bar._off && bar._off(); };
 }

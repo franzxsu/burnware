@@ -62,6 +62,8 @@ const P = {
   list2: 'M4 6h16M4 12h16M4 18h10',
   cloud: 'M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 9.5a4 4 0 0 1-.5 8.5z',
   bolt: 'M13 2 4 14h7l-1 8 9-12h-7z',
+  plane: 'M12 2.5c1 0 1.6 1 1.6 2.2v4.8l7.4 4.5v2l-7.4-2.3V18l2.4 1.8v1.7L12 20.6l-4 .9v-1.7l2.4-1.8v-4.3L3 16v-2l7.4-4.5V4.7c0-1.2.6-2.2 1.6-2.2z',
+  calendar: 'M4 6.5h16V20H4zM4 10.5h16M8.5 4v4M15.5 4v4',
 };
 export function icon(name, size = 22, cls = '') {
   const d = P[name] || P.info;

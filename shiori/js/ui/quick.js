@@ -5,6 +5,8 @@ import { MD } from '../lib/md.js';
 import { library, SHELVES, cache } from '../lib/store.js';
 import { hide, unhide } from '../lib/hide.js';
 import { nav } from '../lib/nav.js';
+import { scores, WORDS } from '../lib/scores.js';
+import { rateSheet } from './rate.js';
 
 const idOf = (a) => { const m = /^#\/manga\/([^/?#]+)/.exec(a.getAttribute('href') || ''); return m && m[1]; };
 const shelfName = (id) => (SHELVES.find(s => s.id === id) || { label: 'your library' }).label;
@@ -35,10 +37,11 @@ export function installQuick() {
 
 async function quickMenu(id, a) {
   const title = ((a.querySelector('.card-title, .lrow-text b, h2') || {}).textContent || 'Manga').trim();
-  const lib = await library.get(id);
+  const lib = await library.get(id), sc = await scores.get(id);
   menu(title, [
     { icon: 'book', label: 'Open', run: () => nav.go('/manga/' + id) },
     { icon: 'bookmark', label: lib ? 'In your library: ' + shelfName(lib.shelf) : 'Add to library', hint: lib ? 'Move it to another shelf' : 'Pick a shelf', run: () => shelfPick(id, lib) },
+    { icon: 'star', label: sc ? `Your score: ${sc.s} · ${WORDS[sc.s]}` : 'Give it a score', hint: 'From 1 to 10. Shows up in your tier list', run: async () => rateSheet(lib || (await cache.manga(id)) || (await MD.manga(id).catch(() => null)) || { id, title }) },
     { icon: 'eyeOff', label: 'Not interested', hint: 'Stop showing it on Home, in search and in suggestions', hidden: !!lib, run: () => notInterested(id, title) },
   ]);
 }

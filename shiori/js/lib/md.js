@@ -5,6 +5,7 @@ import { settings } from './store.js';
 
 export const API = () => (settings.get('proxy') || '/api').replace(/\/$/, '');
 const mem = new Map();   // url -> { t, data }
+export const forgetCache = () => mem.clear();   // pull-to-refresh: ask MangaDex again
 const ALL_RATINGS = ['safe', 'suggestive', 'erotica', 'pornographic'];
 
 /* ---- the queue: at most 3 at once, and a gap between starts. Background lookups
@@ -168,6 +169,8 @@ export const MD = {
       .catch(() => get(`/manga/${id}/feed`, { 'translatedLanguage[]': langs(), 'contentRating[]': ALL_RATINGS, order: { publishAt: 'desc' }, limit: n }, { ttl: 0 }));
     return (r.data || []).map(mapChapter).map(c => ({ ...c, mangaId: c.mangaId || id }));
   },
+  /* the latest releases of a title (in your languages), for guessing when the next one comes: background, cached an hour */
+  releases: async (id, n = 60) => ((await get(`/manga/${id}/feed`, { 'translatedLanguage[]': langs(), 'contentRating[]': ALL_RATINGS, order: { readableAt: 'desc' }, limit: n }, { ttl: 3600, low: true })).data || []).map(mapChapter),
   chapter: async (id) => mapChapter((await get(`/chapter/${id}`, { 'includes[]': ['scanlation_group', 'manga'] }, { ttl: 600 })).data),
   /* always ask for a server on the normal HTTPS port: our proxy (and some school or office networks) may not reach odd ports */
   async atHome(id, fresh = false) {

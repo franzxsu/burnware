@@ -6,6 +6,7 @@ import { dl } from '../lib/offline.js';
 import { chLabel } from '../lib/md.js';
 import { cover } from '../lib/img.js';
 import { topbar, action, empty } from './parts.js';
+import { flightPack } from './flight.js';
 
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 export async function render(ctx) {
@@ -23,9 +24,11 @@ export async function render(ctx) {
     if (!(await ask(`Delete ${ds[0].title}?`, `${plural(ds.length, 'saved chapter')} (${fmtBytes(bytes)}) will be removed from this phone.`, 'Delete', true))) return;
     dl.stop(mid); for (const d of ds) await dl.remove(d.id); toast('Deleted');
   }
-  const bar = topbar({ title: 'Downloads', back: '/more', actions: [action('trash', 'Delete all', deleteAll)] });
+  const bar = topbar({ title: 'Downloads', back: '/more', actions: [action('plane', 'Flight pack', flightPack), action('trash', 'Delete all', deleteAll)] });
   const usage = h('div.usage'), queue = h('div'), body = h('div');
-  root.append(bar, usage, queue, body);
+  /* the flight pack: enough reading for a trip without signal */
+  const fl = h('button.flcard', { type: 'button', on: { click: flightPack }, html: icon('plane', 24) + '<span><b>Flight pack</b><small>Going offline for a while? Download enough reading for the trip.</small></span>' + icon('chevR', 18) });
+  root.append(bar, fl, usage, queue, body);
 
   /* what is downloading: one row per series, showing the chapter being saved now */
   function paintQueue() {

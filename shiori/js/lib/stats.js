@@ -1,10 +1,11 @@
 /* Reading stats: pages, chapters and minutes per day, plus which genres you read. */
-import { db } from './store.js';
+import { db, settings, bus } from './store.js';
 import { dayKey } from './dom.js';
 
-async function bump(fn) { const d = dayKey(); const row = (await db.get('stats', d)) || { d, pages: 0, chapters: 0, ms: 0, tags: {}, titles: {} }; fn(row); await db.put('stats', row); }
+/* incognito: nothing is counted. Pages also count by hour of the day (h), for the night owl and early bird badges */
+async function bump(fn) { if (settings.get('incognito')) return; const d = dayKey(); const row = (await db.get('stats', d)) || { d, pages: 0, chapters: 0, ms: 0, tags: {}, titles: {} }; fn(row); await db.put('stats', row); bus.emit('stats'); }
 export const stats = {
-  page: () => bump(r => { r.pages++; }),
+  page: () => bump(r => { r.pages++; const hr = new Date().getHours(); r.h = r.h || {}; r.h[hr] = (r.h[hr] || 0) + 1; }),
   time: (ms) => bump(r => { r.ms += ms; }),
   chapter: (m) => bump(r => { r.chapters++; r.titles[m.id] = (r.titles[m.id] || 0) + 1; for (const t of (m.tags || []).map(t => t.name || t)) r.tags[t] = (r.tags[t] || 0) + 1; }),
   /* one calendar year, for Wrapped: totals, genres, titles, chapters per month, the longest run of days, the biggest day */
