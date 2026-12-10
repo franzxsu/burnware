@@ -229,13 +229,21 @@ def romaji(m):
 STOP = {"する", "ある", "いる", "なる", "こと", "もの", "の", "よう", "ん", "さん", "様", "方", "これ", "それ", "あれ", "ここ", "そこ", "どこ"}
 
 
+def my_kana(m, start, end):
+    """my reading for plain-text span [start, end), if the span starts and ends on brace-group edges"""
+    parts = [u for u in units(m) if u[0] < end and u[1] > start]
+    if parts and parts[0][0] == start and parts[-1][1] == end:
+        return "".join(u[2] for u in parts)
+    return None
+
+
 def keywords(m):
     """the content words of an answer, written and in kana, so a spoken answer can be matched"""
     text = plain(m)
     kws = []
     for t in tokens(text):
         if t[3] in ("名詞", "動詞", "形容詞", "形状詞", "副詞", "感動詞", "代名詞") and t[6] not in STOP and t[5] not in STOP and len(t[5]) >= 1:
-            k = t[2] or hira(t[5])
+            k = my_kana(m, t[0], t[1]) or t[2] or hira(t[5])
             if len(k) >= 2:
                 kws.append([t[5], k])
     kws.sort(key=lambda x: -len(x[1]))

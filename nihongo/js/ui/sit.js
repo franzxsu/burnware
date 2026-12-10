@@ -24,7 +24,7 @@ export async function render(ctx) {
     body.replaceChildren();
     if (cur === 'say') {
       body.append(h('p.hint', 'Tap a line to see every reading, its note, and to record yourself. Polite form unless marked.'), h('div.plist', s.say.map(x => pcard(x))));
-      body.append(h('div.cta-row', btn('btn primary', icon('repeat', 18) + 'Shadow these', () => nav.go(`/shadow/${s.id}?only=say`))));
+      body.append(h('div.cta-row', btn('btn primary', icon('swap', 18) + 'Say it in Japanese', () => nav.go(`/sayit/${s.id}`)), btn('btn ghost', icon('repeat', 18) + 'Shadow these', () => nav.go(`/shadow/${s.id}?only=say`))));
     } else if (cur === 'hear') {
       body.append(h('p.hint', 'What staff say to you, and how to answer. Tap a line for the good replies (✓) and the classic mistakes (✗).'),
         h('div.cta-row', btn('btn primary', icon('ear', 18) + 'Listening drill', () => nav.go(`/sit/${s.id}/listen`)), btn('btn ghost', icon('repeat', 18) + 'Shadow these', () => nav.go(`/shadow/${s.id}?only=hear`))),

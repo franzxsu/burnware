@@ -13,6 +13,7 @@ export async function render(ctx) {
   root.append(bar,
     h('div.hello', h('div.logo', { html: '<span lang="ja" style="font:800 26px var(--jfont)">話</span>' }), h('div', h('h2', 'Hanasou 話そう'), h('p', `${s.streak ? s.streak + '-day streak' : 'Start a streak today'} · ${Math.round(s.tot.ms / 60000)} minutes studied · ${s.tot.speak} lines said`))),
     h('div.mlist',
+      item('#/stats', 'chart', 'Stats', 'Streak, minutes, accuracy by area, weak spots'),
       item('#/saved', 'star', 'My phrases', saved ? `${saved} saved` : 'Save lines with ☆ for the trip'),
       item('#/emergency', 'alert', 'Emergency & allergy card', '110 · 119 · show-to-staff cards'),
       item('#/numbers/table', 'hash', 'Counters & dates tables', 'Every sound change, with audio')),

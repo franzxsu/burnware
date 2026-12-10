@@ -50,7 +50,8 @@ def routes():
     idx = json.load(open(os.path.join(ROOT, "nihongo", "data", "trip", "index.json"), encoding="utf-8"))
     r = ["#/", "#/trip", "#/signs", "#/signs/quiz", "#/numbers", "#/numbers/price", "#/numbers/say", "#/numbers/counter",
          "#/numbers/time", "#/numbers/date", "#/numbers/table", "#/saved", "#/emergency", "#/emergency?allergy=1",
-         "#/speak", "#/n3", "#/more", "#/settings", "#/shadow/all", "#/shadow/saved"]
+         "#/speak", "#/n3", "#/more", "#/settings", "#/shadow/all", "#/shadow/saved",
+         "#/quick", "#/qa", "#/qa/all", "#/qa/0", "#/qa/5", "#/sayit", "#/sayit/konbini", "#/stats"]
     for s in idx:
         r += [f"#/sit/{s['id']}", f"#/sit/{s['id']}?t=hear", f"#/sit/{s['id']}?t=rp", f"#/sit/{s['id']}?t=words", f"#/sit/{s['id']}?t=tips",
               f"#/sit/{s['id']}/listen", f"#/shadow/{s['id']}"]
@@ -231,10 +232,46 @@ def interact(page, base, dev, fails, notes):
     if "アレルギー" not in txt:
         fails.append(f"{dev}: allergy card text wrong: {txt[:80]}")
     page.locator(".bigcard .icon-btn").click()
-    # 9. today's plan renders tasks
+    # 9. speaking drills: quick response, answer the question, say it in Japanese
+    page.evaluate("location.hash = '#/quick'")
+    for _ in range(3):
+        page.wait_for_selector(".qopts .ans")
+        page.locator(".qopts .ans").first.click()
+        page.wait_for_selector(".cta-row .btn.primary")
+        page.locator(".cta-row .btn.primary").first.click()
+    page.evaluate("location.hash = '#/qa/0'")
+    page.wait_for_selector("text=Show model answers")
+    page.locator("text=Show model answers").click()
+    page.wait_for_selector(".plist .pc")
+    if page.locator(".plist .pc").count() < 2:
+        fails.append(f"{dev}: Q&A showed fewer than 2 model answers")
+    if "{{" in page.inner_text("#view"):
+        fails.append(f"{dev}: Q&A left a {{{{template}}}} unfilled")
+    page.locator(".cta-row .btn", has_text="Easy").click()
+    page.wait_for_selector("text=Show model answers")
+    page.evaluate("location.hash = '#/sayit/konbini'")
+    page.wait_for_selector("text=Show me")
+    page.locator("text=Show me").click()
+    page.locator(".cta-row .btn", has_text="Got it").wait_for()
+    page.locator(".cta-row .btn", has_text="Got it").click()
+    page.evaluate("location.hash = '#/stats'")
+    page.wait_for_selector(".tiles .tile")
+    # 10. today's plan renders tasks
     page.evaluate("location.hash = '#/'")
     page.wait_for_selector(".today .task")
     notes.append(f"{dev}: today plan has {page.locator('.today .task').count()} tasks")
+    # 11. countdowns appear only once dates are set: N3 exam and a trip
+    if page.locator(".count").count():
+        fails.append(f"{dev}: a countdown showed with no dates set")
+    page.evaluate("""() => { const s = JSON.parse(localStorage.getItem('hanasou.settings') || '{}');
+      const d = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+      Object.assign(s, { examDate: d(30), tripStart: d(12), tripEnd: d(18) }); localStorage.setItem('hanasou.settings', JSON.stringify(s)); }""")
+    page.reload()
+    page.wait_for_selector(".today .task")
+    if page.locator(".count").count() != 2:
+        fails.append(f"{dev}: expected 2 countdowns with dates set, got {page.locator('.count').count()}")
+    if "NaN" in page.inner_text("#view"):
+        fails.append(f"{dev}: countdown shows NaN")
 
 
 if __name__ == "__main__":

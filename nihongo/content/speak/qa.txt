@@ -1,0 +1,130 @@
+# Answer the question: real conversation questions. Say your own answer out loud first,
+# then compare with the model answers (a short one and a fuller one with N4/N3 patterns).
+# {{name}} {{from}} {{job}} are filled in from Settings → Your trip.
+# Q: question | English     A: model answer | English     P: the pattern to steal (English, may hold markup)
+
+== Introducing yourself
+Q: {自己紹介|じこしょうかい}をお{願|ねが}いします。 | Please introduce yourself.
+A: はじめまして、{{name}}です。{{from}}から{来|き}ました。どうぞよろしくお{願|ねが}いします。 | Nice to meet you, I'm {{name}}. I'm from {{from}}. Pleased to meet you.
+A: はじめまして。{{name}}と{申|もう}します。{{from}}から{参|まい}りました。{今|いま}、{日本語|にほんご}を{勉強|べんきょう}しています。どうぞよろしくお{願|ねが}いいたします。 | How do you do. My name is {{name}}. I've come from {{from}}. I'm studying Japanese now. I look forward to working with you.
+P: 〜と{申|もう}します (humble "I'm called") and {参|まい}りました (humble "came") are for teachers, interviews and business. Everyday: 〜です and {来|き}ました.
+
+Q: ご{出身|しゅっしん}はどちらですか。 | Where are you from?
+A: {{from}}です。 | {{from}}.
+A: {{from}}の{出身|しゅっしん}です。{日本|にほん}からは{飛行機|ひこうき}で{4時間|よじかん}ぐらいです。 | I'm from {{from}}. It's about four hours from Japan by plane.
+P: Add one more fact after the answer: how far, what it's famous for. That keeps a conversation going.
+
+Q: お{仕事|しごと}は{何|なん}ですか。 | What do you do?
+A: {{job}}です。 | I'm a {{job}}.
+A: IT{会社|がいしゃ}で、ウェブアプリの{画面|がめん}を{作|つく}っています。 | I build the screens of web apps at an IT company.
+P: 〜で〜ています: where you work + what you do every day.
+
+Q: {趣味|しゅみ}は{何|なん}ですか。 | What are your hobbies?
+A: {趣味|しゅみ}はゲームです。 | My hobby is games.
+A: ゲームとアニメが{好|す}きです。{週末|しゅうまつ}はよく{友達|ともだち}とオンラインでゲームをしています。 | I like games and anime. At weekends I often play online with friends.
+P: 〜が{好|す}きです + よく〜ています (habit) sounds more natural than only {趣味|しゅみ}は〜です.
+
+Q: どうして{日本語|にほんご}を{勉強|べんきょう}しているんですか。 | Why are you studying Japanese?
+A: {日本|にほん}が{好|す}きだからです。 | Because I like Japan.
+A: {日本|にほん}の{会社|かいしゃ}の{人|ひと}と{話|はな}すことが{多|おお}いので、もっと{自然|しぜん}に{話|はな}せるようになりたいんです。 | I often talk with people from Japanese companies, so I want to be able to speak more naturally.
+P: 〜ことが{多|おお}い (often ~), 〜ようになりたい (want to become able to ~), 〜んです (giving your reason).
+
+== Daily life
+Q: {毎朝|まいあさ}、{何時|なんじ}に{起|お}きますか。 | What time do you get up every morning?
+A: {6時|ろくじ}ごろ{起|お}きます。 | Around six.
+A: {平日|へいじつ}は{5時半|ごじはん}に{起|お}きますが、{休|やす}みの{日|ひ}は{昼|ひる}まで{寝|ね}ていることもあります。 | On weekdays I get up at 5:30, but on days off I sometimes sleep until noon.
+P: 〜が、〜 (contrast) and 〜こともあります (sometimes ~).
+
+Q: {週末|しゅうまつ}はたいてい{何|なに}をしていますか。 | What do you usually do at weekends?
+A: {家|いえ}でゆっくりしています。 | I relax at home.
+A: {土曜日|どようび}は{日本語|にほんご}の{勉強|べんきょう}をして、{日曜日|にちようび}は{友達|ともだち}と{出|で}かけることが{多|おお}いです。 | On Saturdays I study Japanese, and on Sundays I usually go out with friends.
+P: 〜て、〜 links two activities. 〜ことが{多|おお}いです = usually.
+
+Q: {料理|りょうり}はしますか。 | Do you cook?
+A: あまりしません。 | Not much.
+A: {時々|ときどき}します。{簡単|かんたん}なものなら{作|つく}れます。 | Sometimes. I can make simple things.
+P: 〜なら (if it's ~) narrows your answer: {簡単|かんたん}なものなら.
+
+Q: {昨日|きのう}の{夜|よる}は{何|なに}を{食|た}べましたか。 | What did you eat last night?
+A: カレーを{食|た}べました。 | I had curry.
+A: {仕事|しごと}が{遅|おそ}くまであったので、コンビニのお{弁当|べんとう}で{済|す}ませました。 | I worked late, so I made do with a konbini bento.
+P: 〜で{済|す}ませる = make do with ~ (N3).
+
+== Travel
+Q: {日本|にほん}で{一番|いちばん}{行|い}きたいところはどこですか。 | Where in Japan do you most want to go?
+A: {京都|きょうと}です。 | Kyoto.
+A: {京都|きょうと}に{行|い}ってみたいです。{古|ふる}いお{寺|てら}や{神社|じんじゃ}を{見|み}てみたいんです。 | I'd like to go to Kyoto. I want to see the old temples and shrines.
+P: 〜てみたい = want to try ~. 〜や〜 = things like ~ and ~.
+
+Q: {日本|にほん}に{来|き}たことがありますか。 | Have you been to Japan before?
+A: はい、{一度|いちど}あります。 | Yes, once.
+A: はい、{前|まえ}に{一度|いちど}{来|き}たことがあります。そのときは{東京|とうきょう}だけでした。 | Yes, I've been once before. That time it was only Tokyo.
+P: 〜たことがあります = have done ~ before.
+
+Q: {日本|にほん}の{食|た}べ{物|もの}で、{何|なに}が{一番|いちばん}{好|す}きですか。 | What's your favourite Japanese food?
+A: ラーメンです。 | Ramen.
+A: ラーメンが{一番|いちばん}{好|す}きです。{特|とく}にとんこつラーメンが{大好|だいす}きです。 | Ramen is my favourite. I especially love tonkotsu ramen.
+P: {特|とく}に〜 = especially ~.
+
+Q: {旅行|りょこう}のとき、{何|なに}に{気|き}をつけていますか。 | What do you watch out for when you travel?
+A: {財布|さいふ}に{気|き}をつけています。 | I keep an eye on my wallet.
+A: なくさないように、パスポートはいつもかばんの{内|うち}ポケットに{入|い}れています。 | So that I don't lose it, I always keep my passport in my bag's inside pocket.
+P: 〜ないように = so that ~ doesn't happen (N3).
+
+Q: {日本|にほん}にいる{間|あいだ}に、{何|なに}をしてみたいですか。 | What do you want to try while you're in Japan?
+A: {温泉|おんせん}に{入|はい}ってみたいです。 | I want to try a hot spring.
+A: {日本|にほん}にいる{間|あいだ}に、{本物|ほんもの}の{温泉|おんせん}に{入|はい}ってみたいです。それから、{一日|いちにち}{日本語|にほんご}だけで{過|す}ごしてみたいです。 | While I'm in Japan I want to try a real onsen. And I want to spend a whole day using only Japanese.
+P: 〜{間|あいだ}に = during / while (N3).
+
+== Opinions
+Q: {東京|とうきょう}とマニラと、どちらが{住|す}みやすいと{思|おも}いますか。 | Which do you think is easier to live in, Tokyo or Manila?
+A: {東京|とうきょう}のほうが{住|す}みやすいと{思|おも}います。 | I think Tokyo is easier to live in.
+A: {電車|でんしゃ}が{便利|べんり}なので、{東京|とうきょう}のほうが{住|す}みやすいと{思|おも}います。でも、{物価|ぶっか}はマニラのほうが{安|やす}いです。 | The trains are convenient, so I think Tokyo is easier. But prices are cheaper in Manila.
+P: AとBと、どちらが〜 → Aのほうが〜. 〜やすい = easy to ~. 〜と{思|おも}います softens an opinion.
+
+Q: {在宅勤務|ざいたくきんむ}と{会社|かいしゃ}に{行|い}くのと、どちらが{好|す}きですか。 | Which do you prefer, working from home or going to the office?
+A: {在宅勤務|ざいたくきんむ}のほうが{好|す}きです。 | I prefer working from home.
+A: {通勤|つうきん}がないので{在宅|ざいたく}のほうが{楽|らく}ですが、{同僚|どうりょう}と{話|はな}せるので、{会社|かいしゃ}に{行|い}くのも{悪|わる}くないです。 | Home is easier because there's no commute, but going to the office isn't bad either, since I can talk with colleagues.
+P: 〜のも{悪|わる}くない = ~ isn't bad either. A balanced answer sounds very natural in Japanese.
+
+Q: スマホを{使|つか}いすぎるのは{問題|もんだい}だと{思|おも}いますか。 | Do you think using smartphones too much is a problem?
+A: はい、{問題|もんだい}だと{思|おも}います。 | Yes, I think it's a problem.
+A: {便利|べんり}ですが、{使|つか}いすぎると{目|め}が{疲|つか}れるし、{寝|ね}る{時間|じかん}も{減|へ}るので、{気|き}をつけたほうがいいと{思|おも}います。 | They're handy, but too much tires your eyes and cuts your sleep, so I think we should be careful.
+P: 〜すぎる (too much), 〜し、〜し (and also), 〜たほうがいい (had better).
+
+== Experiences
+Q: {今|いま}までで{一番|いちばん}{楽|たの}しかった{旅行|りょこう}はどこですか。 | What's the most fun trip you've had?
+A: {前|まえ}に{行|い}った{東京|とうきょう}です。 | The time I went to Tokyo.
+A: {大学|だいがく}の{友達|ともだち}と{行|い}ったパラワンです。{海|うみ}が{本当|ほんとう}にきれいでした。 | Palawan, with my university friends. The sea was really beautiful.
+P: Describe a noun with a whole sentence: {友達|ともだち}と{行|い}ったパラワン = the Palawan (trip) I went on with friends.
+
+Q: {子|こ}どものころ、どんな{子|こ}どもでしたか。 | What were you like as a child?
+A: {元気|げんき}な{子|こ}どもでした。 | I was a lively kid.
+A: よく{外|そと}で{遊|あそ}んでいて、{家|いえ}にいることはあまりありませんでした。 | I was always out playing and hardly ever at home.
+P: 〜ころ (when I was ~), 〜ことはあまりありませんでした (hardly ever ~).
+
+Q: {最近|さいきん}、{何|なに}か{新|あたら}しいことを{始|はじ}めましたか。 | Have you started anything new recently?
+A: N3の{勉強|べんきょう}を{始|はじ}めました。 | I've started studying for N3.
+A: はい、N3の{勉強|べんきょう}を{始|はじ}めました。{毎日|まいにち}{少|すこ}しずつでも{続|つづ}けるようにしています。 | Yes, I've started studying for N3. I make sure to keep going every day, even if only a little.
+P: 〜ようにしています = I make a point of ~ (N3). {少|すこ}しずつ = little by little.
+
+== Plans and work
+Q: {今度|こんど}の{休|やす}みは、{何|なに}をするつもりですか。 | What are you planning to do on your next day off?
+A: {家|いえ}で{休|やす}むつもりです。 | I'm going to rest at home.
+A: {友達|ともだち}と{映画|えいが}を{見|み}に{行|い}く{予定|よてい}です。そのあと、ご{飯|はん}を{食|た}べに{行|い}くかもしれません。 | I'm planning to see a film with friends. We might go for dinner after.
+P: 〜つもりです (intend), 〜{予定|よてい}です (it's planned), 〜かもしれません (might).
+
+Q: {将来|しょうらい}、どんなことをしたいですか。 | What would you like to do in the future?
+A: {日本|にほん}で{働|はたら}きたいです。 | I'd like to work in Japan.
+A: いつか{日本|にほん}で{働|はたら}けるように、{日本語|にほんご}と{仕事|しごと}のスキルを{両方|りょうほう}{伸|の}ばしたいと{思|おも}っています。 | I want to grow both my Japanese and my work skills, so that I can work in Japan someday.
+P: 〜ように (so that ~ becomes possible) + 〜たいと{思|おも}っています (I've been wanting to).
+
+Q: {仕事|しごと}で{大変|たいへん}なことは{何|なん}ですか。 | What's hard about your work?
+A: {朝|あさ}が{早|はや}いことです。 | The early mornings.
+A: {朝|あさ}{早|はや}くから{夜|よる}{遅|おそ}くまで{働|はたら}くので、{勉強|べんきょう}の{時間|じかん}を{作|つく}るのが{大変|たいへん}です。 | I work from early morning to late at night, so making time to study is hard.
+P: 〜のが{大変|たいへん}です = doing ~ is hard. 〜から〜まで = from ~ until ~.
+
+Q: {日本語|にほんご}の{勉強|べんきょう}で、{一番|いちばん}{難|むずか}しいことは{何|なん}ですか。 | What's the hardest thing about studying Japanese?
+A: {会話|かいわ}です。 | Conversation.
+A: {会話|かいわ}です。{文法|ぶんぽう}は{分|わ}かっていても、{話|はな}すときにすぐ{言葉|ことば}が{出|で}てこないんです。 | Conversation. Even when I know the grammar, the words don't come out fast when I speak.
+P: 〜ていても (even if ~), すぐ〜ない (doesn't ~ right away), 〜んです (explaining).

@@ -1,28 +1,27 @@
-/* Today's plan: 15–20 minutes, picked fresh each day (the same picks all day long).
-   Each task has a key; screens call activity.done(key) when you finish that kind of practice. */
-import { trip, seeded, shuffle } from './data.js';
-import { marks, settings } from './store.js';
+/* Today's plan: 15–20 minutes (Settings → Daily plan), picked fresh each day and the same all day.
+   Each task has a key; screens call activity.done(key) when you finish that kind of practice.
+   Speaking gets a slot every day because it's the weak spot. N3 grammar and reviews join as they land. */
+import { trip, seeded } from './data.js';
+import { settings } from './store.js';
 import { dayKey } from './dom.js';
 
-const NUM_MODES = [['price', 'Prices: listen'], ['counter', 'Counters'], ['time', 'Times'], ['date', 'Dates'], ['say', 'Prices: say it']];
+const NUM_MODES = [['price', 'Prices: listen'], ['counter', 'Counters'], ['time', 'Times'], ['date', 'Dates']];
 export async function todayPlan() {
   const rnd = seeded(dayKey());
-  const idx = await trip.index(), all = await marks.all();
-  const doneRp = new Set(all.filter(m => m.kind === 'rp').map(m => m.id.split('.')[0]));
-  /* the situation of the day: one you haven't role-played yet, else any; during the trip, keep cycling */
-  const fresh = idx.filter(s => !doneRp.has(s.id)), pickFrom = fresh.length ? fresh : idx;
-  const sit = pickFrom[Math.floor(rnd() * pickFrom.length)];
-  const s = await trip.get(sit.id);
-  const rpN = Math.floor(rnd() * s.rp.length);
+  const idx = await trip.index();
+  const sit = idx[Math.floor(rnd() * idx.length)];
   const nm = NUM_MODES[Math.floor(rnd() * NUM_MODES.length)];
   const goal = +settings.get('goal') || 20;
+  const extra = (window.__planExtra || []).map(f => f(rnd)).filter(Boolean);   /* grammar, reviews… add themselves */
   const tasks = [
-    { key: 'trip', ic: s.icon || 'chat', title: `Role-play: ${s.rp[rpN].title}`, sub: s.title, min: 5, href: `#/rp/${s.id}/${rpN}` },
-    { key: 'listen', ic: 'ear', title: 'What did they just say?', sub: `Listening drill · ${s.title}`, min: 4, href: `#/sit/${s.id}/listen` },
-    { key: 'shadow', ic: 'repeat', title: 'Shadow today’s lines', sub: 'Out loud, hands-free', min: 4, href: `#/shadow/${s.id}` },
+    ...extra,
+    { key: 'quick', ic: 'bolt', title: 'Quick response', sub: '10 everyday lines: answer naturally, fast', min: 4, href: '#/quick' },
+    { key: 'qa', ic: 'mic', title: 'Answer the question', sub: 'Out loud, in your own words', min: 5, href: '#/qa/all' },
+    { key: 'listen', ic: 'ear', title: 'What did they just say?', sub: `Polite staff Japanese · ${sit.title}`, min: 4, href: `#/sit/${sit.id}/listen` },
+    { key: 'sayit', ic: 'swap', title: 'Say it in Japanese', sub: '10 phrases from English', min: 3, href: '#/sayit' },
     { key: 'numbers', ic: 'yen', title: `Numbers: ${nm[1]}`, sub: '10 rounds', min: 3, href: `#/numbers/${nm[0]}` },
   ];
-  if (goal >= 20) tasks.push({ key: 'signs', ic: 'sign', title: 'Sign quiz', sub: '15 signs you will see', min: 3, href: '#/signs/quiz' });
-  return { sit: s, tasks: tasks.slice(0, goal <= 10 ? 3 : goal <= 15 ? 4 : 5), goal };
+  let total = 0; const out = [];
+  for (const t of tasks) { if (total + t.min > goal + 2 && out.length >= 2) break; out.push(t); total += t.min; }
+  return { tasks: out, goal };
 }
-export { shuffle };
