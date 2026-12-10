@@ -1,0 +1,125 @@
+id: hotel
+title: Hotels
+jp: ホテル
+icon: bed
+blurb: Check-in, leaving your bags, problems in the room, check-out. Front desks speak very polite keigo; your answers can stay simple.
+
+== tips
+Check-in is usually from 15:00, check-out by 10:00 or 11:00. Almost every hotel will keep your bags before and after.
+Hotels copy your passport at check-in: the law requires it for foreign guests.
+Some cities add an accommodation tax ({宿泊税|しゅくはくぜい}), paid at the hotel.
+Pajamas, toothbrushes and slippers are usually provided. Business hotels often keep the extras at a counter in the lobby.
+Put the key card in the slot by the door to switch the room's power on.
+{預|あず}ける = you leave something with them. {預|あず}かる = they take care of it. Easy to mix up.
+
+== say
+チェックインをお{願|ねが}いします。 | Check-in, please.
+{予約|よやく}しています。これです。 | I have a booking. Here it is. | Show the booking on your phone.
+{荷物|にもつ}を{預|あず}かってもらえますか。 | Could you keep my luggage?
+チェックインの{前|まえ}に{荷物|にもつ}を{預|あず}けてもいいですか。 | May I leave my bags before check-in?
+{何時|なんじ}まで{預|あず}けられますか。 | Until what time can I leave them?
+{朝食|ちょうしょく}は{何時|なんじ}からですか。 | What time does breakfast start?
+Wi-Fiのパスワードを{教|おし}えてください。 | Please tell me the Wi-Fi password. | #tts=ワイファイのパスワードを教えてください
+{部屋|へや}のエアコンが{動|うご}きません。 | The air conditioner in my room doesn't work.
+お{湯|ゆ}が{出|で}ません。 | There's no hot water.
+タオルをもう{一枚|いちまい}もらえますか。 | Could I have another towel?
+{鍵|かぎ}を{部屋|へや}の{中|なか}に{忘|わす}れてしまいました。 | I left my key inside the room.
+{部屋|へや}を{変|か}えてもらえますか。 | Could I change rooms?
+タクシーを{呼|よ}んでもらえますか。 | Could you call a taxi for me?
+チェックアウトをお{願|ねが}いします。 | Check-out, please.
+レイトチェックアウトはできますか。 | Can I check out late?
+{近|ちか}くにコンビニはありますか。 | Is there a convenience store nearby?
+コインランドリーはありますか。 | Is there a coin laundry?
+
+== hear
+いらっしゃいませ。チェックインでございますか。 | Welcome. Are you checking in? | #keigo でございます = very polite です.
+> はい、お{願|ねが}いします。 | Yes, please.
+>x はい、チェックインでございます。 | Yes, it is (very politely) check-in. | Sounds stiff about yourself. Keep it simple: はい、お{願|ねが}いします.
+ご{予約|よやく}のお{名前|なまえ}をお{願|ねが}いします。 | The name on the booking, please. | #keigo
+> {予約|よやく}しています。これです。 | I have a booking. Here it is.
+パスポートをお{預|あず}かりしてもよろしいですか。 | May I take your passport for a moment? | #keigo They copy it and give it back.
+> はい、どうぞ。 | Yes, go ahead.
+こちらにご{記入|きにゅう}をお{願|ねが}いします。 | Please fill this in. | #keigo
+> はい。 | OK.
+お{部屋|へや}は{8階|はちかい}の{812号室|はっぴゃくじゅうにごうしつ}でございます。 | Your room is 812, on the 8th floor. | #keigo
+> ありがとうございます。 | Thank you.
+{朝食|ちょうしょく}は{7時|しちじ}から{10時|じゅうじ}まで、{2階|にかい}のレストランでございます。 | Breakfast is 7 to 10, in the restaurant on the 2nd floor. | #keigo
+> {分|わ}かりました。 | Got it.
+チェックアウトは{11時|じゅういちじ}でございます。 | Check-out is at 11. | #keigo
+> はい。 | OK.
+{宿泊税|しゅくはくぜい}として{200円|にひゃくえん}{頂戴|ちょうだい}しております。 | We charge 200 yen as accommodation tax. | #keigo {頂戴|ちょうだい}する = humble もらう.
+> {分|わ}かりました。 | I see.
+お{荷物|にもつ}をお{預|あず}かりしましょうか。 | Shall we keep your luggage? | #keigo
+> はい、お{願|ねが}いします。 | Yes, please.
+> {大丈夫|だいじょうぶ}です。 | I'm fine.
+こちらの{番号札|ばんごうふだ}をお{持|も}ちください。 | Please keep this number tag. | #keigo You show it to get your bags back.
+> はい。 | OK.
+{鍵|かぎ}をお{預|あず}かりします。 | I'll take your key. | #keigo At check-out.
+> はい、お{願|ねが}いします。 | Here you are.
+ご{利用|りよう}ありがとうございました。お{気|き}をつけていってらっしゃいませ。 | Thank you for staying with us. Have a safe trip. | #keigo
+> ありがとうございました。 | Thank you.
+
+== roleplay: Arriving early
+N: You reach the hotel at 11:00. Check-in is at 15:00.
+S: いらっしゃいませ。チェックインでございますか。 | Welcome. Are you checking in?
+> はい。でも、{早|はや}く{着|つ}いてしまいました。 | Yes. But I've arrived early.
+> はい、お{願|ねが}いします。 | Yes, please.
+S: {申|もう}し{訳|わけ}ございません。チェックインは{15時|じゅうごじ}からでございます。 | We're very sorry. Check-in is from 3 p.m.
+> そうですか。 | I see.
+U: Ask if they can keep your bags until then.
+> それまで{荷物|にもつ}を{預|あず}かってもらえますか。 | Could you keep my bags until then?
+> {荷物|にもつ}を{預|あず}けてもいいですか。 | May I leave my bags here?
+>x {荷物|にもつ}を{預|あず}かってもいいですか。 | May I take care of the bags? | {預|あず}かる is what the hotel does. You {預|あず}ける, or ask {預|あず}かってもらえますか.
+S: はい、お{預|あず}かりいたします。こちらの{番号札|ばんごうふだ}をお{持|も}ちください。 | Certainly, we'll keep them. Please hold on to this number tag.
+> ありがとうございます。 | Thank you.
+U: Ask if there's a convenience store nearby.
+> {近|ちか}くにコンビニはありますか。 | Is there a convenience store nearby?
+S: ホテルを{出|で}て、{左|ひだり}に{2分|にふん}ぐらいです。 | Leave the hotel and go left, about two minutes.
+> ありがとうございます。 | Thank you.
+
+== roleplay: Check-in
+S: いらっしゃいませ。ご{予約|よやく}のお{名前|なまえ}をお{願|ねが}いします。 | Welcome. The name on the booking, please.
+> {予約|よやく}しています。これです。 | I have a booking. Here it is.
+S: ありがとうございます。パスポートをお{預|あず}かりしてもよろしいですか。 | Thank you. May I take your passport for a moment?
+> はい、どうぞ。 | Yes, go ahead.
+S: {3泊|さんぱく}のご{予約|よやく}ですね。{宿泊税|しゅくはくぜい}として{600円|ろっぴゃくえん}{頂戴|ちょうだい}しております。 | Three nights. We charge 600 yen accommodation tax.
+> {分|わ}かりました。カードでお{願|ねが}いします。 | OK. By card, please.
+> {分|わ}かりました。 | OK.
+S: お{部屋|へや}は{8階|はちかい}の{812号室|はっぴゃくじゅうにごうしつ}でございます。{朝食|ちょうしょく}は{7時|しちじ}から{2階|にかい}でございます。 | Your room is 812 on the 8th floor. Breakfast is from 7 on the 2nd floor.
+> ありがとうございます。 | Thank you.
+U: Ask for the Wi-Fi password.
+> Wi-Fiのパスワードを{教|おし}えてください。 | Please tell me the Wi-Fi password. | #tts=ワイファイのパスワードを教えてください
+> Wi-Fiのパスワードは{何|なん}ですか。 | What's the Wi-Fi password? | #tts=ワイファイのパスワードは何ですか
+S: こちらのカードに{書|か}いてございます。 | It's written on this card. | #keigo
+> ありがとうございます。 | Thank you.
+
+== roleplay: A problem in the room
+N: You call the front desk from the phone in your room.
+S: はい、フロントでございます。 | Front desk. | #keigo
+U: Say the air conditioner isn't working.
+> すみません、{812号室|はっぴゃくじゅうにごうしつ}ですが、エアコンが{動|うご}きません。 | Hello, this is room 812. The air conditioner doesn't work.
+> すみません、エアコンが{壊|こわ}れているみたいです。 | Excuse me, the air conditioner seems to be broken.
+>x エアコンが{動|うご}きませんか。 | Doesn't the air conditioner work? | That asks them. Say it: {動|うご}きません.
+S: {大変|たいへん}{申|もう}し{訳|わけ}ございません。すぐに{係|かかり}の{者|もの}が{伺|うかが}います。 | We're terribly sorry. Someone will come right away. | #keigo {伺|うかが}う = humble {行|い}く.
+> ありがとうございます。 | Thank you.
+U: Also ask for another towel.
+> あと、タオルをもう{一枚|いちまい}もらえますか。 | Also, could I have another towel?
+> タオルも{一枚|いちまい}お{願|ねが}いします。 | A towel too, please.
+S: かしこまりました。{一緒|いっしょ}にお{持|も}ちします。 | Certainly. We'll bring it at the same time. | #keigo
+> よろしくお{願|ねが}いします。 | Thank you very much.
+
+== words
+{予約|よやく} | reservation, booking
+フロント | front desk
+{部屋|へや} | room
+{〜号室|ごうしつ} | room number …
+{鍵|かぎ} | key
+{朝食|ちょうしょく} | breakfast
+{荷物|にもつ} | luggage
+{預|あず}ける | to leave something (with someone)
+{預|あず}かる | to look after something (for someone)
+タオル | towel
+エアコン | air conditioner
+{宿泊税|しゅくはくぜい} | accommodation tax
+{大浴場|だいよくじょう} | large shared bath
+{非常口|ひじょうぐち} | emergency exit

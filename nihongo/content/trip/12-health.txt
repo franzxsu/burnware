@@ -1,0 +1,118 @@
+id: health
+title: Pharmacy & hospital
+jp: {薬局|やっきょく}・{病院|びょういん}
+icon: cross
+blurb: Say where it hurts, since when, and what you're allergic to. Drugstores are everywhere and pharmacists can suggest medicine.
+
+== tips
+Symptoms: 「〜が{痛|いた}いです」 (… hurts) and 「〜があります」 ({熱|ねつ} fever, {咳|せき} cough).
+Drugstores (ドラッグストア) sell cold medicine, painkillers and stomach medicine. Ask the pharmacist ({薬剤師|やくざいし}) to recommend one.
+Without Japanese health insurance you pay the full cost. Keep the receipts for your travel insurance.
+Clinics (クリニック, 〜{医院|いいん}) handle minor problems. Big hospitals may want a referral letter.
+Emergency: 119 for an ambulance. The JNTO Visitor Hotline (050-3816-2787) can help you find English-speaking clinics.
+
+== say
+{頭|あたま}が{痛|いた}いです。 | I have a headache.
+お{腹|なか}が{痛|いた}いです。 | My stomach hurts.
+{喉|のど}が{痛|いた}いです。 | I have a sore throat.
+{熱|ねつ}があります。 | I have a fever.
+{咳|せき}が{出|で}ます。 | I have a cough.
+{鼻水|はなみず}が{止|と}まりません。 | My nose won't stop running.
+{気分|きぶん}が{悪|わる}いです。 | I feel sick.
+{昨日|きのう}からです。 | Since yesterday.
+{風邪薬|かぜぐすり}はありますか。 | Do you have cold medicine?
+{痛|いた}み{止|ど}めはありますか。 | Do you have painkillers?
+この{薬|くすり}は{一日|いちにち}{何回|なんかい}{飲|の}みますか。 | How many times a day do I take this?
+{眠|ねむ}くなりますか。 | Will it make me sleepy?
+{英語|えいご}が{話|はな}せるお{医者|いしゃ}さんはいますか。 | Is there a doctor who speaks English?
+{近|ちか}くに{病院|びょういん}はありますか。 | Is there a hospital nearby?
+{日本|にほん}の{保険証|ほけんしょう}は{持|も}っていません。 | I don't have a Japanese health insurance card.
+{旅行保険|りょこうほけん}に{入|はい}っています。 | I have travel insurance.
+{診断書|しんだんしょ}をもらえますか。 | Could I get a medical certificate? | For your insurance claim.
+{足|あし}をひねりました。 | I twisted my ankle.
+ペニシリンのアレルギーがあります。 | I'm allergic to penicillin.
+
+== hear
+どうされましたか。 | What seems to be the problem? | #keigo
+> {頭|あたま}が{痛|いた}いです。 | I have a headache.
+> {熱|ねつ}があります。 | I have a fever.
+いつからですか。 | Since when?
+> {昨日|きのう}からです。 | Since yesterday.
+> {今朝|けさ}からです。 | Since this morning.
+>x {昨日|きのう}までです。 | Until yesterday. | まで = until. Use から (since).
+{熱|ねつ}は{何度|なんど}ですか。 | What's your temperature?
+> {38度|さんじゅうはちど}ぐらいです。 | About 38 degrees.
+アレルギーはありますか。 | Do you have any allergies?
+> いいえ、ありません。 | No, none.
+> はい、ペニシリンのアレルギーがあります。 | Yes, I'm allergic to penicillin.
+{他|ほか}にお{薬|くすり}を{飲|の}んでいますか。 | Are you taking any other medicine?
+> いいえ、{飲|の}んでいません。 | No, I'm not.
+> はい、これを{飲|の}んでいます。 | Yes, I'm taking this.
+{一日|いちにち}{3回|さんかい}、{食後|しょくご}に{飲|の}んでください。 | Take it three times a day, after meals.
+> {一日|いちにち}{3回|さんかい}、{食後|しょくご}ですね。 | Three times a day after meals, right.
+>x {一日|いちにち}{3回|さんかい}、{食前|しょくぜん}ですね。 | Three times a day before meals? | {食後|しょくご} = after meals. {食前|しょくぜん} = before meals.
+{保険証|ほけんしょう}はお{持|も}ちですか。 | Do you have a health insurance card? | #keigo
+> いいえ、{旅行者|りょこうしゃ}なので{持|も}っていません。 | No, I'm a tourist, so I don't.
+>x はい、お{持|も}ちです。 | Yes, I (honourably) have it. | お{持|も}ち is respect for the patient: don't use it about yourself.
+こちらの{問診票|もんしんひょう}にご{記入|きにゅう}ください。 | Please fill in this medical questionnaire. | #keigo
+> {英語|えいご}のものはありますか。 | Do you have one in English?
+> はい。 | OK.
+お{大事|だいじ}に。 | Take care. (Get well soon.)
+> ありがとうございます。 | Thank you.
+{口|くち}を{開|あ}けてください。 | Please open your mouth.
+> はい。 | OK.
+ここは{痛|いた}いですか。 | Does this hurt?
+> はい、{痛|いた}いです。 | Yes, it hurts.
+> いいえ、{痛|いた}くないです。 | No, it doesn't.
+
+== roleplay: At the drugstore
+U: Ask the pharmacist if they have cold medicine.
+> すみません、{風邪薬|かぜぐすり}はありますか。 | Excuse me, do you have cold medicine?
+> {風邪|かぜ}をひいたみたいなんですが、{何|なに}かいい{薬|くすり}はありますか。 | I think I've caught a cold. Is there a good medicine for it?
+S: どんな{症状|しょうじょう}ですか。 | What are your symptoms?
+> {喉|のど}が{痛|いた}くて、{咳|せき}が{出|で}ます。 | My throat hurts and I have a cough.
+> {熱|ねつ}があって、{頭|あたま}が{痛|いた}いです。 | I have a fever and a headache.
+S: いつからですか。 | Since when?
+> {昨日|きのう}からです。 | Since yesterday.
+>x {昨日|きのう}までです。 | Until yesterday. | まで = until. Use から.
+S: アレルギーはありますか。 | Any allergies?
+> いいえ、ありません。 | No, none.
+S: では、こちらがいいと{思|おも}います。{一日|いちにち}{3回|さんかい}、{食後|しょくご}に{飲|の}んでください。{少|すこ}し{眠|ねむ}くなるかもしれません。 | Then I think this one is good. Take it three times a day after meals. It may make you a little sleepy.
+> {一日|いちにち}{3回|さんかい}、{食後|しょくご}ですね。ありがとうございます。 | Three times a day after meals. Thank you.
+S: お{大事|だいじ}に。 | Take care.
+> ありがとうございます。 | Thank you.
+
+== roleplay: At a clinic
+S: どうされましたか。 | What seems to be the problem?
+> {昨日|きのう}からお{腹|なか}が{痛|いた}いです。 | My stomach has hurt since yesterday.
+> {熱|ねつ}があって、{気分|きぶん}が{悪|わる}いです。 | I have a fever and feel sick.
+S: {保険証|ほけんしょう}はお{持|も}ちですか。 | Do you have a health insurance card?
+> いいえ、{旅行者|りょこうしゃ}なので{持|も}っていません。 | No, I'm a tourist, so I don't.
+> {旅行保険|りょこうほけん}に{入|はい}っています。 | I have travel insurance.
+S: では、{全額|ぜんがく}{自己負担|じこふたん}になりますが、よろしいですか。 | Then you'll pay the full cost yourself. Is that OK?
+> はい、{大丈夫|だいじょうぶ}です。 | Yes, that's fine.
+U: Ask for a medical certificate and a receipt for your insurance.
+> {保険|ほけん}のために、{診断書|しんだんしょ}と{領収書|りょうしゅうしょ}をもらえますか。 | For my insurance, could I get a medical certificate and a receipt?
+> {診断書|しんだんしょ}をお{願|ねが}いできますか。 | Could I ask for a medical certificate?
+S: はい、お{作|つく}りします。{少|すこ}しお{時間|じかん}をいただきます。 | Yes, we'll prepare one. It will take a little time. | #keigo
+> {分|わ}かりました。お{願|ねが}いします。 | Understood. Thank you.
+
+== words
+{病院|びょういん} | hospital
+{薬局|やっきょく} | pharmacy
+ドラッグストア | drugstore
+{薬|くすり} | medicine
+{風邪|かぜ} | a cold
+{熱|ねつ} | fever
+{咳|せき} | cough
+{痛|いた}い | painful, it hurts
+{頭痛|ずつう} | headache
+{腹痛|ふくつう} | stomach ache
+{吐|は}き{気|け} | nausea
+{怪我|けが} | injury
+{保険証|ほけんしょう} | health insurance card
+{診断書|しんだんしょ} | medical certificate
+{処方箋|しょほうせん} | prescription
+{食後|しょくご} | after meals
+{食前|しょくぜん} | before meals
+お{大事|だいじ}に | get well soon

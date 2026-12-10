@@ -1,0 +1,97 @@
+id: sightseeing
+title: Sightseeing & tickets
+jp: {観光|かんこう}
+icon: camera
+blurb: Tickets, opening hours, photos (ask first), and shrine and temple manners.
+
+== tips
+Ask before photographing people, inside shops and in temples: 「{写真|しゃしん}を{撮|と}ってもいいですか」.
+Many temples and museums close around 16:30–17:00, and last entry is earlier.
+Take your shoes off where you see a step up or shoe shelves ({土足禁止|どそくきんし}).
+At a shrine: bow, put in a coin, bow twice, clap twice, pray, bow once ({二礼二拍手一礼|にれいにはくしゅいちれい}). At a temple, don't clap.
+Big sights sell timed tickets online; on the day, the queues can be long.
+
+== say
+{大人|おとな}{二枚|にまい}お{願|ねが}いします。 | Two adults, please.
+{入場料|にゅうじょうりょう}はいくらですか。 | How much is admission?
+{学生割引|がくせいわりびき}はありますか。 | Is there a student discount?
+{何時|なんじ}まで{開|あ}いていますか。 | Until what time is it open?
+{写真|しゃしん}を{撮|と}ってもいいですか。 | May I take photos?
+{写真|しゃしん}を{撮|と}ってもらえますか。 | Could you take a photo of us?
+ここを{押|お}してください。 | Please press here. | Hand over your phone and point at the button.
+もう{一枚|いちまい}お{願|ねが}いします。 | One more, please.
+コインロッカーはありますか。 | Are there coin lockers?
+{英語|えいご}のパンフレットはありますか。 | Do you have an English leaflet?
+{音声|おんせい}ガイドはありますか。 | Is there an audio guide?
+ここで{靴|くつ}を{脱|ぬ}ぎますか。 | Do I take my shoes off here?
+おみくじはどこで{引|ひ}けますか。 | Where can I draw a fortune slip?
+{一番|いちばん}{人気|にんき}の{場所|ばしょ}はどこですか。 | What's the most popular spot?
+
+== hear
+{撮影|さつえい}はご{遠慮|えんりょ}ください。 | Please refrain from taking photos. | #keigo The polite way of saying "no photos".
+> すみません。 | Sorry.
+{最終入場|さいしゅうにゅうじょう}は{4時半|よじはん}です。 | Last entry is at 4:30.
+> {分|わ}かりました。 | Understood.
+>x {4時|よじ}ですね。 | Four o'clock, then. | {半|はん} = half past: 4:30.
+こちらで{靴|くつ}をお{脱|ぬ}ぎください。 | Please take off your shoes here. | #keigo
+> はい。 | OK.
+{整理券|せいりけん}をお{配|くば}りしています。 | We're handing out numbered tickets. | #keigo
+> {整理券|せいりけん}を{一枚|いちまい}ください。 | One numbered ticket, please.
+ただいま{60分|ろくじゅっぷん}{待|ま}ちです。 | It's currently a 60-minute wait.
+> {分|わ}かりました。{並|なら}びます。 | OK, I'll queue.
+> じゃあ、また{後|あと}で{来|き}ます。 | Then I'll come back later.
+{大人|おとな}{一枚|いちまい}{500円|ごひゃくえん}です。 | It's 500 yen per adult.
+> {二枚|にまい}お{願|ねが}いします。 | Two, please.
+{写真|しゃしん}、お{撮|と}りしましょうか。 | Shall I take your photo? | #keigo
+> いいんですか。お{願|ねが}いします！ | Really? Yes, please!
+> {大丈夫|だいじょうぶ}です。ありがとうございます。 | That's OK, thank you.
+{撮|と}りますよ。はい、チーズ！ | I'm taking it. Say cheese!
+> ありがとうございます！ | Thank you!
+{館内|かんない}は{飲食禁止|いんしょくきんし}です。 | No eating or drinking inside.
+> すみません、しまいます。 | Sorry, I'll put it away.
+
+== roleplay: Museum tickets
+S: いらっしゃいませ。{何枚|なんまい}ですか。 | Welcome. How many tickets?
+> {大人|おとな}{二枚|にまい}お{願|ねが}いします。 | Two adults, please.
+> {大人|おとな}{一枚|いちまい}お{願|ねが}いします。 | One adult, please.
+S: {学生証|がくせいしょう}はお{持|も}ちですか。{学生|がくせい}は{割引|わりびき}があります。 | Do you have a student ID? Students get a discount.
+> いいえ、{学生|がくせい}じゃないです。 | No, I'm not a student.
+> いいえ、{持|も}っていません。 | No, I don't have one.
+S: では、{大人|おとな}{料金|りょうきん}になります。{最終入場|さいしゅうにゅうじょう}は{4時半|よじはん}です。 | Then it's the adult price. Last entry is 4:30.
+> {分|わ}かりました。 | Understood.
+U: Ask if you may take photos inside.
+> {中|なか}で{写真|しゃしん}を{撮|と}ってもいいですか。 | May I take photos inside?
+> {撮影|さつえい}はできますか。 | Is photography allowed?
+S: フラッシュなしでしたら{大丈夫|だいじょうぶ}です。{一部|いちぶ}、{撮影禁止|さつえいきんし}の{作品|さくひん}もございます。 | Without flash it's fine. A few works can't be photographed.
+> {分|わ}かりました。ありがとうございます。 | Got it. Thank you.
+
+== roleplay: Asking for a photo
+U: Ask a passer-by to take a photo of you.
+> すみません、{写真|しゃしん}を{撮|と}ってもらえますか。 | Excuse me, could you take a photo of me?
+>x すみません、{写真|しゃしん}を{撮|と}ってもいいですか。 | Excuse me, may I take a photo? | That asks permission to photograph THEM. Ask {撮|と}ってもらえますか.
+S: いいですよ。どこを{押|お}せばいいですか。 | Sure. Where do I press?
+> ここを{押|お}してください。 | Press here, please.
+S: {撮|と}りますよ。はい、チーズ！ | Here goes. Say cheese!
+> ありがとうございます！ | Thank you!
+U: Ask for one more, with the temple gate in the picture.
+> すみません、{門|もん}も{入|い}れて、もう{一枚|いちまい}お{願|ねが}いします。 | Sorry, one more with the gate in it, please.
+> もう{一枚|いちまい}お{願|ねが}いします。 | One more, please.
+S: はい、いきますよ。 | OK, here goes.
+> ありがとうございました！ | Thank you so much!
+
+== words
+{入場料|にゅうじょうりょう} | admission fee
+{大人|おとな} | adult
+{子供|こども} | child
+{学生|がくせい} | student
+{割引|わりびき} | discount
+{営業時間|えいぎょうじかん} | opening hours
+{最終入場|さいしゅうにゅうじょう} | last entry
+{撮影|さつえい} | photography
+{神社|じんじゃ} | shrine
+お{寺|てら} | temple
+{鳥居|とりい} | shrine gate
+お{守|まも}り | lucky charm
+おみくじ | fortune slip
+{行列|ぎょうれつ} | queue
+{並|なら}ぶ | to line up

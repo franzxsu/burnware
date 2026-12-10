@@ -1,0 +1,107 @@
+id: cafe
+title: Cafés
+jp: カフェ
+icon: coffee
+blurb: Size, hot or iced, here or to go. Order at the counter, then wait for your number.
+
+== tips
+Sizes are usually S, M and L (Short, Tall, Grande at Starbucks).
+「ホット」 = hot, 「アイス」 = iced. Say it before the drink: ホットコーヒー, アイスラテ.
+「{店内|てんない}」 = for here. 「お{持|も}ち{帰|かえ}り」 or 「テイクアウト」 = to go.
+You may get a buzzer or a number, and hear 「〇{番|ばん}でお{待|ま}ちのお{客様|きゃくさま}」 when it's ready.
+At busy cafés people save a seat with a bag or jacket before ordering.
+
+== say
+アイスコーヒーのMサイズをください。 | A medium iced coffee, please. | #tts=アイスコーヒーのエムサイズをください
+ホットのカフェラテを{一つ|ひとつ}お{願|ねが}いします。 | One hot café latte, please.
+{店内|てんない}で。 | For here.
+{持|も}ち{帰|かえ}りで。 | To go.
+ミルクと{砂糖|さとう}はいりません。 | No milk or sugar, thanks.
+{氷|こおり}{少|すく}なめでお{願|ねが}いします。 | Less ice, please.
+{豆乳|とうにゅう}に{変更|へんこう}できますか。 | Can I change it to soy milk?
+Wi-Fiはありますか。 | Is there Wi-Fi? | #tts=ワイファイはありますか
+コンセントは{使|つか}えますか。 | Can I use the power outlet?
+この{席|せき}、{空|あ}いていますか。 | Is this seat free?
+お{手洗|てあら}いはどこですか。 | Where is the restroom?
+おすすめはどれですか。 | Which one do you recommend?
+
+== hear
+{店内|てんない}でお{召|め}し{上|あ}がりですか。 | For here? | #keigo
+> はい、{店内|てんない}で。 | Yes, for here.
+> いいえ、{持|も}ち{帰|かえ}りで。 | No, to go.
+>x はい、{召|め}し{上|あ}がります。 | Yes, I will (honourably) eat. | {召|め}し{上|あ}がる is respect for others. Never use it about yourself.
+サイズはいかがなさいますか。 | What size would you like? | #keigo
+> Mでお{願|ねが}いします。 | Medium, please. | #tts=エムでお願いします
+> {一番|いちばん}{小|ちい}さいのをください。 | The smallest one, please.
+ホットとアイス、どちらになさいますか。 | Hot or iced? | #keigo
+> ホットで。 | Hot.
+> アイスでお{願|ねが}いします。 | Iced, please.
+ミルクとお{砂糖|さとう}はお{使|つか}いになりますか。 | Will you use milk and sugar? | #keigo
+> ミルクだけお{願|ねが}いします。 | Just milk, please.
+> {両方|りょうほう}いりません。 | I don't need either.
+{番号|ばんごう}でお{呼|よ}びしますので、あちらでお{待|ま}ちください。 | We'll call your number. Please wait over there. | #keigo
+> はい。 | OK.
+{32番|さんじゅうにばん}でお{待|ま}ちのお{客様|きゃくさま}。 | Customer with number 32. | #keigo
+> はい！ | That's me!
+ご{一緒|いっしょ}にケーキはいかがですか。 | Would you like a cake with that? | #keigo
+> いいえ、{大丈夫|だいじょうぶ}です。 | No, I'm fine.
+> じゃあ、これをください。 | Then this one, please.
+お{待|ま}たせしました。アイスラテのMサイズです。 | Thank you for waiting. A medium iced latte. | #keigo #tts=お待たせしました。アイスラテのエムサイズです。
+> ありがとうございます。 | Thank you.
+パスワードはレシートの{裏|うら}に{書|か}いてあります。 | The password is on the back of the receipt.
+> ありがとうございます。 | Thank you.
+
+== roleplay: Coffee to go
+S: いらっしゃいませ。ご{注文|ちゅうもん}をどうぞ。 | Welcome. What can I get you?
+> アイスコーヒーをお{願|ねが}いします。 | An iced coffee, please.
+> ホットのカフェラテをください。 | A hot café latte, please.
+S: サイズはいかがなさいますか。 | What size would you like?
+> Mでお{願|ねが}いします。 | Medium, please. | #tts=エムでお願いします
+> Sで。 | Small. | #tts=エスで
+S: {店内|てんない}でお{召|め}し{上|あ}がりですか。 | For here?
+> いいえ、{持|も}ち{帰|かえ}りで。 | No, to go.
+> はい、{店内|てんない}で。 | Yes, for here.
+>x はい、{召|め}し{上|あ}がります。 | Yes, I will (honourably) eat. | {召|め}し{上|あ}がる is only for others.
+S: ミルクとお{砂糖|さとう}はお{使|つか}いになりますか。 | Will you use milk and sugar?
+> ミルクだけお{願|ねが}いします。 | Just milk, please.
+> いいえ、{大丈夫|だいじょうぶ}です。 | No, I'm fine.
+S: {480円|よんひゃくはちじゅうえん}になります。 | That's 480 yen.
+> カードでお{願|ねが}いします。 | By card, please.
+> Suicaで。 | With Suica. | #tts=スイカで
+S: {番号|ばんごう}でお{呼|よ}びしますので、あちらでお{待|ま}ちください。 | We'll call your number. Please wait over there.
+> はい。 | OK.
+S: {32番|さんじゅうにばん}でお{待|ま}ちのお{客様|きゃくさま}、お{待|ま}たせしました。 | Number 32, thank you for waiting.
+> はい、ありがとうございます。 | That's me. Thank you.
+
+== roleplay: Working from a café
+U: Ask someone if the seat next to them is free.
+> すみません、この{席|せき}、{空|あ}いていますか。 | Excuse me, is this seat free?
+>x すみません、この{席|せき}は{暇|ひま}ですか。 | Excuse me, is this seat not busy? | {暇|ひま} is for people with free time. Seats are {空|あ}いている.
+S: はい、どうぞ。 | Yes, go ahead.
+> ありがとうございます。 | Thank you.
+U: At the counter, ask if there's Wi-Fi.
+> Wi-Fiはありますか。 | Is there Wi-Fi? | #tts=ワイファイはありますか
+> Wi-Fiは{使|つか}えますか。 | Can I use Wi-Fi? | #tts=ワイファイは使えますか
+S: はい、パスワードはレシートの{裏|うら}に{書|か}いてあります。 | Yes, the password is on the back of the receipt.
+> ありがとうございます。 | Thank you.
+U: Ask if you can use a power outlet.
+> コンセントは{使|つか}えますか。 | Can I use an outlet?
+> {充電|じゅうでん}してもいいですか。 | May I charge my phone?
+S: こちらのカウンター{席|せき}なら{使|つか}えますよ。 | You can at these counter seats.
+> じゃあ、こちらに{座|すわ}ります。 | Then I'll sit here.
+
+== words
+ホット | hot (drink)
+アイス | iced
+サイズ | size
+{砂糖|さとう} | sugar
+ミルク | milk
+{氷|こおり} | ice
+{豆乳|とうにゅう} | soy milk
+{店内|てんない} | for here (in the shop)
+{持|も}ち{帰|かえ}り | to go
+{番号|ばんごう} | number
+コンセント | power outlet
+{充電|じゅうでん} | charging
+{席|せき} | seat
+{空|あ}いている | free, not taken

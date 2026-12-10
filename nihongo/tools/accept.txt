@@ -1,0 +1,72 @@
+# Readings checked by a person where UniDic (fugashi) reads the word differently.
+# base | reading            accepted everywhere
+# base | reading | context  accepted only in lines that contain the context text
+入用 | いりよう            # ご入用: in speech ごいりよう is the usual reading (デジタル大辞泉)
+袋 | ぶくろ | レジ袋      # rendaku in compounds: レジぶくろ
+# station / building compounds: 口 = ぐち, 所 = じょ in these everyday words (NHK, 大辞林)
+改札口 | かいさつぐち
+中央口 | ちゅうおうぐち
+乗車口 | じょうしゃぐち
+降車口 | こうしゃぐち
+非常口 | ひじょうぐち
+定休日 | ていきゅうび
+並盛 | なみもり
+喫煙所 | きつえんじょ
+案内所 | あんないじょ
+観光案内所 | かんこうあんないじょ
+脱衣所 | だついじょ
+避難所 | ひなんじょ
+通行止め | つうこうどめ
+露天風呂 | ろてんぶろ
+貸切風呂 | かしきりぶろ
+手水舎 | ちょうずや        # also てみずや; ちょうずや is the common one
+行き | ゆき | 東京行き      # 〜行き after a destination is read ゆき
+方 | かた | タトゥーの方      # honorific "person"
+行き | ゆき | after a place is read ゆき
+水曜日 | すいようび
+# UniDic prefers にっぽん; にほん is the everyday reading
+日本 | にほん
+日本語 | にほんご
+日本製 | にほんせい
+# sound changes UniDic leaves out
+一回 | いっかい
+一週間 | いっしゅうかん
+一本 | いっぽん
+一点 | いってん
+何分 | なんぷん
+搭乗口 | とうじょうぐち
+番号札 | ばんごうふだ
+ハチ公口 | はちこうぐち
+# words where UniDic picks a rarer reading
+何時 | なんじ
+何時ごろ | なんじごろ
+何 | なに | 何か
+何 | なに | 何を
+何 | なに | 何が
+来る | くる | 来る means come
+浅草寺 | せんそうじ
+角 | かど
+辛 | から | 辛さ控えめ
+辛い | からい
+札 | さつ | お札
+山手線 | やまのてせん
+明日 | あした
+方 | かた | 参拝の方
+入れ | はいれ | 入れますか
+開い | あい | 開いて
+開き | あき | 開きますか
+開く | あく | 開くと
+行き | ゆき | 新宿行き
+行き | ゆき | 浅草行き
+私 | わたし
+日曜日 | にちようび
+土曜日 | どようび
+金曜日 | きんようび
+誕生日 | たんじょうび
+重そう | おもそう
+寝不足 | ねぶそく
+何 | なに | 何も
+何 | なに | 何に
+辛 | から | 辛すぎ
+会社 | がいしゃ | IT会社
+間 | あいだ | 間に = during

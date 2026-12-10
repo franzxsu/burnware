@@ -1,0 +1,112 @@
+id: basics
+title: Survival basics
+jp: {基本|きほん}
+icon: chat
+blurb: The lines that get you through anything: getting attention, not understanding, asking again, saying no politely.
+
+== tips
+「すみません」 does three jobs: excuse me (to call someone), sorry, and thank you (when someone goes out of their way for you).
+People rarely answer with a flat いいえ. 「{大丈夫|だいじょうぶ}です」 (I'm fine) and 「{結構|けっこう}です」 (no, thank you) are the polite ways to decline.
+Didn't catch it? 「もう{一度|いちど}お{願|ねが}いします」. Add 「ゆっくり」 to ask for it slower. Nobody minds.
+Pointing plus 「これ」 works almost everywhere: 「これ、ください」.
+When staff say 「かしこまりました」 (certainly) or 「{少々|しょうしょう}お{待|ま}ちください」 (one moment), you don't need to answer.
+Repeating back what you heard is normal and polite: it shows you understood, and gives them a chance to correct you.
+
+== say
+すみません。 | Excuse me. / Sorry. | To call staff, to get past someone, or to apologise lightly.
+ありがとうございます。 | Thank you.
+どうも。 | Thanks. | #casual Quick and normal for small things.
+すみません、{日本語|にほんご}が{少|すこ}ししか{話|はな}せません。 | Sorry, I only speak a little Japanese.
+{英語|えいご}は{話|はな}せますか。 | Do you speak English?
+もう{一度|いちど}お{願|ねが}いします。 | Once more, please.
+もう{少|すこ}しゆっくり{話|はな}してもらえますか。 | Could you speak a little more slowly?
+すみません、よく{分|わ}かりません。 | Sorry, I don't really understand.
+「{会計|かいけい}」って{何|なん}ですか。 | What does 会計 mean? | Put any word in front of って{何|なん}ですか.
+これは{何|なん}ですか。 | What is this?
+これ、ください。 | This, please. | Point at it.
+{大丈夫|だいじょうぶ}です。 | I'm fine. / No thanks. | The everyday polite no.
+{結構|けっこう}です。 | No, thank you. | Firmer than {大丈夫|だいじょうぶ}です.
+お{願|ねが}いします。 | Please. / Yes, please. | After any offer.
+ちょっと{待|ま}ってください。 | Just a moment, please.
+{書|か}いてもらえますか。 | Could you write it down? | Great for prices, times and place names.
+お{手洗|てあら}いはどこですか。 | Where is the restroom? | トイレはどこですか is fine too.
+いくらですか。 | How much is it?
+{失礼|しつれい}します。 | Excuse me (as I come in / go out). | Entering an office or a room, or squeezing past.
+{分|わ}かりました。 | I understand. / Got it.
+そうですか。 | I see. / Oh, really?
+はい、そうです。 | Yes, that's right.
+いいえ、{違|ちが}います。 | No, that's not it.
+
+== hear
+{何|なに}かお{探|さが}しですか。 | Are you looking for something? | #keigo お{探|さが}し = (your) looking for.
+> {見|み}ているだけです。 | I'm just looking.
+> はい、トイレを{探|さが}しています。 | Yes, I'm looking for the toilet.
+>x はい、お{探|さが}しです。 | Yes, I am (honourably) looking. | お〜 here is respect for the customer. Don't use it about yourself.
+{大丈夫|だいじょうぶ}ですか。 | Are you all right?
+> はい、{大丈夫|だいじょうぶ}です。ありがとうございます。 | Yes, I'm fine, thank you.
+> ちょっと{困|こま}っています。 | I'm in a bit of trouble.
+{日本語|にほんご}、お{上手|じょうず}ですね。 | Your Japanese is good!
+> いえいえ、まだまだです。 | Oh no, I still have a long way to go.
+> ありがとうございます。{勉強中|べんきょうちゅう}です。 | Thank you. I'm still learning.
+>x はい、{上手|じょうず}です。 | Yes, I'm good. | Accepting praise straight sounds like bragging in Japanese. Be modest.
+{少々|しょうしょう}お{待|ま}ちください。 | One moment, please. | #keigo
+> はい。 | OK.
+お{待|ま}たせしました。 | Sorry to keep you waiting. | #keigo
+> いえいえ。 | Not at all.
+{申|もう}し{訳|わけ}ございません。 | I'm very sorry. | #keigo The formal apology you'll hear from staff.
+> {大丈夫|だいじょうぶ}です。 | It's OK.
+かしこまりました。 | Certainly. | #keigo After you ask for something. No answer needed.
+> お{願|ねが}いします。 | Thank you (please do).
+
+== roleplay: Asking a stranger for help
+N: You stop someone on the street.
+U: Get their attention politely.
+> すみません。 | Excuse me.
+> あの、すみません。 | Um, excuse me.
+>x おい！ | Hey! | Very rude. Use すみません.
+S: はい、{何|なん}でしょうか。 | Yes, how can I help?
+U: Say you only speak a little Japanese.
+> すみません、{日本語|にほんご}が{少|すこ}ししか{話|はな}せません。 | Sorry, I only speak a little Japanese.
+> {日本語|にほんご}が{少|すこ}しだけ{話|はな}せます。 | I can speak a little Japanese.
+>x {日本語|にほんご}が{話|はな}せませんか。 | Can't you speak Japanese? | That asks THEM. State it about yourself: {少|すこ}ししか{話|はな}せません.
+S: {大丈夫|だいじょうぶ}ですよ。ゆっくり{話|はな}しますね。 | That's fine. I'll speak slowly.
+> ありがとうございます。 | Thank you.
+U: Ask where the station is.
+> すみません、{駅|えき}はどこですか。 | Excuse me, where is the station?
+> {駅|えき}に{行|い}きたいんですが。 | I'd like to go to the station.
+S: あそこの{信号|しんごう}を{右|みぎ}に{曲|ま}がって、まっすぐです。 | Turn right at that traffic light, then straight on.
+> {分|わ}かりました。 | Got it.
+U: You didn't catch all of it. Ask them to say it once more.
+> すみません、もう{一度|いちど}お{願|ねが}いします。 | Sorry, once more please.
+> すみません、もう{一度|いちど}{言|い}ってもらえますか。 | Sorry, could you say it again?
+>x すみません、もう{一回|いっかい}{来|き}てください。 | Sorry, please come once more. | {来|く}る means come. Ask with お{願|ねが}いします or {言|い}ってもらえますか.
+S: あそこの{信号|しんごう}を{右|みぎ}です。そのあと、まっすぐ{五分|ごふん}ぐらいです。 | Right at that light. Then straight on for about five minutes.
+> {右|みぎ}ですね。ありがとうございます。 | Right, then. Thank you.
+> {分|わ}かりました。ありがとうございます。 | Got it, thank you.
+
+== roleplay: Didn't catch the price
+N: At a market stall, the seller says the price too fast.
+S: こちら{1200円|せんにひゃくえん}です。 | This one is 1,200 yen.
+> すみません、{書|か}いてもらえますか。 | Sorry, could you write it down?
+> すみません、もう{一度|いちど}お{願|ねが}いします。 | Sorry, once more please.
+>x すみません、{書|か}きますか。 | Sorry, will you write? | That only asks about their plans. Ask: {書|か}いてもらえますか.
+S: はい、どうぞ。{1200円|せんにひゃくえん}です。 | Here you go. 1,200 yen.
+> じゃあ、これをください。 | Then I'll take this, please.
+> これにします。 | I'll take this one.
+>x これをもらいます。 | I'll receive this. | Sounds odd when buying. Say ください or これにします.
+S: ありがとうございます。 | Thank you.
+> どうも。 | Thanks.
+
+== words
+{英語|えいご} | English
+{日本語|にほんご} | Japanese (language)
+{少|すこ}し | a little
+ゆっくり | slowly
+もう{一度|いちど} | once more
+{大丈夫|だいじょうぶ} | fine, OK, no problem
+{結構|けっこう} | (no) thank you; quite
+{分|わ}かる | to understand
+{書|か}く | to write
+{違|ちが}う | to be different, to be wrong
+{困|こま}る | to be in trouble
+お{手洗|てあら}い | restroom

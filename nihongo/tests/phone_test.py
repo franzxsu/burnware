@@ -1,0 +1,241 @@
+"""Phone-emulation tests for Hanasou (Playwright, Chromium with iPhone and Android device settings).
+
+Run from the repository root (the folder that holds nihongo/):
+    python3 nihongo/tests/phone_test.py            all devices, all screens
+    python3 nihongo/tests/phone_test.py --quick    one device
+It serves the repo on a local port, opens every screen on each phone size, clicks through a role-play,
+the drills and quizzes, checks the console for errors and the layout for sideways overflow,
+then reloads with the network off to prove the app works offline. Screenshots go to nihongo/tests/shots/.
+"""
+import json
+import os
+import re
+import socket
+import subprocess
+import sys
+import time
+
+from playwright.sync_api import sync_playwright
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+SHOTS = os.path.join(ROOT, "nihongo", "tests", "shots")
+QUICK = "--quick" in sys.argv
+DEVICES = ["iPhone 15", "iPhone SE (3rd gen)", "Pixel 7"] if not QUICK else ["iPhone 15"]
+GROUP = re.compile(r"\{([^{}|]+)\|([^{}]+)\}")
+plain = lambda m: GROUP.sub(r"\1", m)
+
+
+FAKE_TTS = """
+(() => {
+  const voice = { name: 'Test Kyoko', lang: 'ja-JP', localService: true, default: true, voiceURI: 'test' };
+  const synth = { speaking: false, pending: false, paused: false, _q: [],
+    getVoices() { return [voice]; }, addEventListener() {}, removeEventListener() {},
+    speak(u) { this.speaking = true; const me = this; setTimeout(() => { u.onstart && u.onstart({}); setTimeout(() => { me.speaking = false; u.onend && u.onend({}); }, 60); }, 5); },
+    cancel() { this.speaking = false; }, pause() {}, resume() {} };
+  Object.defineProperty(window, 'speechSynthesis', { value: synth, configurable: true });
+  window.SpeechSynthesisUtterance = function (t) { this.text = t; };
+})();
+"""
+
+
+def free_port():
+    s = socket.socket()
+    s.bind(("127.0.0.1", 0))
+    p = s.getsockname()[1]
+    s.close()
+    return p
+
+
+def routes():
+    idx = json.load(open(os.path.join(ROOT, "nihongo", "data", "trip", "index.json"), encoding="utf-8"))
+    r = ["#/", "#/trip", "#/signs", "#/signs/quiz", "#/numbers", "#/numbers/price", "#/numbers/say", "#/numbers/counter",
+         "#/numbers/time", "#/numbers/date", "#/numbers/table", "#/saved", "#/emergency", "#/emergency?allergy=1",
+         "#/speak", "#/n3", "#/more", "#/settings", "#/shadow/all", "#/shadow/saved"]
+    for s in idx:
+        r += [f"#/sit/{s['id']}", f"#/sit/{s['id']}?t=hear", f"#/sit/{s['id']}?t=rp", f"#/sit/{s['id']}?t=words", f"#/sit/{s['id']}?t=tips",
+              f"#/sit/{s['id']}/listen", f"#/shadow/{s['id']}"]
+        for n in range(s["n"]["rp"]):
+            r.append(f"#/rp/{s['id']}/{n}")
+    for extra in ("grammar", "vocab", "kanji", "reading", "listening", "mock", "stats"):
+        if os.path.exists(os.path.join(ROOT, "nihongo", "js", "ui", extra + ".js")):
+            r.append("#/" + extra)
+    return r
+
+
+def main():
+    port = free_port()
+    srv = subprocess.Popen([sys.executable, "-m", "http.server", str(port), "--bind", "127.0.0.1"], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    time.sleep(0.8)
+    base = f"http://127.0.0.1:{port}/nihongo/"
+    fails, notes = [], []
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch(args=["--autoplay-policy=no-user-gesture-required"])
+            for dev in DEVICES:
+                d = dict(p.devices[dev])
+                d.pop("default_browser_type", None)
+                ctx = browser.new_context(**d, service_workers="allow")
+                # headless Chromium has no voices: stand in a fake Japanese voice that "speaks" in 60 ms,
+                # so role-plays run at full speed (the real voices are the phone's own)
+                ctx.add_init_script(FAKE_TTS)
+                page = ctx.new_page()
+                errs = []
+                page.on("console", lambda m: errs.append(f"console {m.type}: {m.text}") if m.type == "error" else None)
+                page.on("pageerror", lambda e: errs.append(f"pageerror: {e}"))
+                page.goto(base + "#/", wait_until="networkidle")
+                page.wait_for_selector(".tabs")
+                tag = re.sub(r"[^a-z0-9]+", "-", dev.lower()).strip("-")
+                os.makedirs(os.path.join(SHOTS, tag), exist_ok=True)
+                for r in routes():
+                    errs.clear()
+                    page.evaluate(f"location.hash = {json.dumps(r)}")
+                    page.wait_for_timeout(450)
+                    page.wait_for_load_state("networkidle")
+                    broke = page.query_selector(".empty.err")
+                    if broke:
+                        fails.append(f"{dev} {r}: error box: {broke.inner_text()[:200]}")
+                    over = page.evaluate("document.documentElement.scrollWidth - innerWidth")
+                    if over > 1:
+                        wide = page.evaluate("""() => [...document.querySelectorAll('body *')].filter(e => e.getBoundingClientRect().right > innerWidth + 1).slice(0, 3).map(e => e.tagName + '.' + e.className)""")
+                        fails.append(f"{dev} {r}: {over}px wider than the screen: {wide}")
+                    stray = page.evaluate(r"""() => { const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); const out = []; while (w.nextNode()) { const t = w.currentNode.nodeValue.trim(); if (t === 'null' || t === 'undefined' || t === 'NaN' || /\{[^{}|]+\|[^{}]+\}/.test(t)) out.push(t.slice(0, 40)); } return out; }""")
+                    if stray:
+                        fails.append(f"{dev} {r}: stray text on screen: {stray[:3]}")
+                    for e in errs:
+                        fails.append(f"{dev} {r}: {e}")
+                    name = re.sub(r"[^a-z0-9]+", "_", r.lower()).strip("_") or "home"
+                    if not QUICK or True:
+                        page.screenshot(path=os.path.join(SHOTS, tag, name + ".png"))
+                # ---- interactions ----
+                errs.clear()
+                interact(page, base, dev, fails, notes)
+                for e in errs:
+                    fails.append(f"{dev} interactions: {e}")
+                # ---- offline: the service worker must serve everything ----
+                page.goto(base + "#/", wait_until="networkidle")
+                page.evaluate("navigator.serviceWorker.ready")
+                page.wait_for_timeout(1500)
+                cached = page.evaluate("caches.keys()")
+                ctx.set_offline(True)
+                errs.clear()
+                page.reload(wait_until="domcontentloaded")
+                page.wait_for_selector(".tabs", timeout=8000)
+                for r in ["#/trip", "#/sit/konbini?t=hear", "#/signs", "#/numbers/table", "#/emergency"] + [x for x in routes() if x.startswith("#/rp/")][:3]:
+                    page.evaluate(f"location.hash = {json.dumps(r)}")
+                    page.wait_for_timeout(400)
+                    if page.query_selector(".empty.err"):
+                        fails.append(f"{dev} OFFLINE {r}: {page.query_selector('.empty.err').inner_text()[:160]}")
+                bad = [e for e in errs if "net::" not in e]
+                for e in bad:
+                    fails.append(f"{dev} OFFLINE: {e}")
+                notes.append(f"{dev}: offline OK with caches {cached}")
+                ctx.set_offline(False)
+                ctx.close()
+            browser.close()
+    finally:
+        srv.terminate()
+    for n in notes:
+        print("  ·", n)
+    if fails:
+        print(f"\n{len(fails)} PROBLEMS:")
+        for f in fails:
+            print("  ✗", f)
+        return 1
+    print(f"\nAll screens fine on {', '.join(DEVICES)}.")
+    return 0
+
+
+def interact(page, base, dev, fails, notes):
+    data = {}
+    idx = json.load(open(os.path.join(ROOT, "nihongo", "data", "trip", "index.json"), encoding="utf-8"))
+    # 1. every role-play, answered with the right answers (one wrong answer first, to see the explanation)
+    for s in idx:
+        d = json.load(open(os.path.join(ROOT, "nihongo", "data", "trip", s["id"] + ".json"), encoding="utf-8"))
+        data[s["id"]] = d
+        for n, rp in enumerate(d["rp"]):
+            page.evaluate(f"location.hash = '#/rp/{s['id']}/{n}'")
+            page.wait_for_timeout(300)
+            for k, st in enumerate(rp["steps"]):
+                if st["who"] == "A":
+                    page.wait_for_selector(".answers .btn.primary", timeout=6000)
+                    page.locator(".answers .btn.primary", has_text="Got it").first.click()
+                    page.wait_for_timeout(80)
+                    continue
+                page.wait_for_selector(".answers .ans", timeout=6000)
+                wrong = [a for a in st["a"] if not a["ok"]]
+                if wrong and k == 0:
+                    page.locator(f'.answers .ans[data-id="{wrong[0]["id"]}"]').first.click()
+                    if not page.query_selector(".why"):
+                        fails.append(f"{dev} rp {s['id']}/{n} step {k}: no explanation after a wrong answer")
+                good = [a for a in st["a"] if a["ok"]][0]
+                page.locator(f'.answers .ans[data-id="{good["id"]}"]').first.click()
+                page.wait_for_timeout(120)
+            try:
+                page.wait_for_selector(".done-card", timeout=8000)
+            except Exception:
+                fails.append(f"{dev} rp {s['id']}/{n}: never reached the end")
+    notes.append(f"{dev}: played {sum(len(d['rp']) for d in data.values())} role-plays to the end")
+    # 2. listening drill: two rounds
+    page.evaluate("location.hash = '#/sit/konbini/listen'")
+    page.wait_for_selector(".qopts .qopt")
+    for _ in range(2):
+        page.locator(".qopts .qopt").first.click()
+        page.wait_for_selector(".qopts .ans")
+        page.locator(".qopts .ans").first.click()
+        page.wait_for_selector(".cta-row .btn.primary")
+        page.locator(".cta-row .btn.primary").first.click()
+        page.wait_for_timeout(150)
+    # 3. tap a phrase card open (furigana peek)
+    page.evaluate("location.hash = '#/sit/konbini'")
+    page.wait_for_selector(".pc .pc-main")
+    page.locator(".pc .pc-main").first.click()
+    if not page.query_selector(".pc.open.peek"):
+        fails.append(f"{dev}: tapping a phrase did not open it")
+    # 4. price listening: type an answer and check
+    page.evaluate("location.hash = '#/numbers/price'")
+    page.wait_for_selector(".keypad button")
+    for k in ["1", "2", "8", "0", "OK"]:
+        page.locator(".keypad button", has_text=re.compile("^" + re.escape(k) + "$")).first.click()
+    if not page.inner_text(".feedback").strip():
+        fails.append(f"{dev}: price drill gave no feedback")
+    # 5. counters, times, dates: answer 3 each
+    for m in ("counter", "time", "date"):
+        page.evaluate(f"location.hash = '#/numbers/{m}'")
+        for _ in range(3):
+            page.wait_for_selector(".qopts .qopt:not([disabled])")
+            page.locator(".qopts .qopt").first.click()
+            page.locator(".cta-row .btn.primary").first.click()
+    # 6. sign quiz: 3 questions
+    page.evaluate("location.hash = '#/signs/quiz'")
+    for _ in range(3):
+        page.wait_for_selector(".qopts .qopt:not([disabled])")
+        page.locator(".qopts .qopt").first.click()
+        page.locator(".cta-row .btn.primary").first.click()
+    # 7. settings: switch furigana modes and check the page follows
+    page.evaluate("location.hash = '#/settings'")
+    page.wait_for_selector("#s-text .seg button")
+    for label, val in (("Everywhere", "all"), ("Off", "off"), ("N4 & harder", "n4")):
+        page.locator("#s-text .seg button", has_text=label).first.click()
+        got = page.evaluate("document.documentElement.dataset.furi")
+        if got != val:
+            fails.append(f"{dev}: furigana setting {label} gave data-furi={got}")
+    # 8. allergy card
+    page.evaluate("location.hash = '#/emergency?allergy=1'")
+    page.wait_for_selector(".allergy .chip")
+    page.locator(".allergy .chip").first.click()
+    page.locator(".allergy .chip").nth(2).click()
+    page.wait_for_selector("text=Show it to staff")
+    page.locator("text=Show it to staff").click()
+    page.wait_for_selector(".bigcard")
+    txt = page.inner_text(".bigcard .jp")
+    if "アレルギー" not in txt:
+        fails.append(f"{dev}: allergy card text wrong: {txt[:80]}")
+    page.locator(".bigcard .icon-btn").click()
+    # 9. today's plan renders tasks
+    page.evaluate("location.hash = '#/'")
+    page.wait_for_selector(".today .task")
+    notes.append(f"{dev}: today plan has {page.locator('.today .task').count()} tasks")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

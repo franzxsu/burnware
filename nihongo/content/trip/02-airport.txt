@@ -1,0 +1,139 @@
+id: airport
+title: Airport & immigration
+jp: {空港|くうこう}・{入国審査|にゅうこくしんさ}
+icon: plane
+blurb: Immigration questions are short and predictable. Then customs, then the train or bus into town.
+
+== tips
+Fill in Visit Japan Web before you fly: it gives you QR codes for immigration and customs.
+At the fingerprint machine: both index fingers on the reader, then look at the camera.
+Officers ask short questions: purpose ({観光|かんこう} = sightseeing), how long, where you are staying. Short answers are perfect.
+「{結構|けっこう}です」 from an officer means "that's fine, you're done", not "no thank you".
+After customs, follow 「{鉄道|てつどう}」 or 「{電車|でんしゃ}」 signs for trains, and 「バス」 for airport buses.
+Leaving Japan with tax-free shopping? Since November 2026 you do it at a customs counter or kiosk BEFORE check-in to get the tax back. Have your passport and the goods ready.
+
+== say
+{観光|かんこう}です。 | Sightseeing. | The answer to "what's the purpose of your visit?"
+{一週間|いっしゅうかん}です。 | One week.
+{5日間|いつかかん}です。 | Five days.
+{4泊5日|よんぱくいつか}です。 | Four nights, five days. | The usual way to say how long a trip is.
+{新宿|しんじゅく}のホテルに{泊|と}まります。 | I'm staying at a hotel in Shinjuku.
+{友達|ともだち}の{家|いえ}に{泊|と}まります。 | I'm staying at a friend's place.
+{帰|かえ}りのチケットはこれです。 | This is my return ticket.
+{申告|しんこく}するものはありません。 | I have nothing to declare.
+{荷物|にもつ}が{出|で}てきません。 | My bag hasn't come out.
+{荷物|にもつ}が{壊|こわ}れています。 | My suitcase is damaged.
+{両替|りょうがえ}できるところはどこですか。 | Where can I change money?
+{新宿|しんじゅく}{行|ゆ}きのバス{乗|の}り{場|ば}はどこですか。 | Where's the stop for the bus to Shinjuku?
+{電車|でんしゃ}の{乗|の}り{場|ば}はどこですか。 | Where do I get the train?
+SIMカードはどこで{買|か}えますか。 | Where can I buy a SIM card?
+{窓側|まどがわ}の{席|せき}をお{願|ねが}いします。 | A window seat, please.
+{通路側|つうろがわ}の{席|せき}をお{願|ねが}いします。 | An aisle seat, please.
+これは{機内|きない}に{持|も}ち{込|こ}めますか。 | Can I take this on board?
+{免税|めんぜい}の{手続|てつづ}きはどこでできますか。 | Where can I do the tax refund? | On departure: before check-in.
+
+== hear
+パスポートを{見|み}せてください。 | Please show me your passport.
+> はい、どうぞ。 | Here you go.
+{入国|にゅうこく}の{目的|もくてき}は{何|なん}ですか。 | What's the purpose of your visit?
+> {観光|かんこう}です。 | Sightseeing.
+> {友達|ともだち}に{会|あ}いに{来|き}ました。 | I came to see a friend.
+>x はい、そうです。 | Yes, that's right. | It's a "what" question ({何|なん}ですか). Answer with the purpose: {観光|かんこう}です.
+{何日|なんにち}{滞在|たいざい}しますか。 | How many days will you stay?
+> {一週間|いっしゅうかん}です。 | One week.
+> {5日間|いつかかん}です。 | Five days.
+>x {一週間|いっしゅうかん}{前|まえ}です。 | A week ago. | {前|まえ} means "ago". Just say {一週間|いっしゅうかん}です.
+どこに{泊|と}まりますか。 | Where will you stay?
+> {新宿|しんじゅく}のホテルです。 | A hotel in Shinjuku.
+> {友達|ともだち}の{家|いえ}です。 | At a friend's house.
+{帰|かえ}りのチケットはありますか。 | Do you have a return ticket?
+> はい、あります。 | Yes, I do.
+>x はい、いります。 | Yes, I need it. | いる ({要|い}る) = need. ある = have.
+{両手|りょうて}の{人差|ひとさ}し{指|ゆび}をここに{置|お}いてください。 | Please put both index fingers here.
+> はい。 | OK.
+カメラを{見|み}てください。 | Please look at the camera.
+> はい。 | OK.
+{申告|しんこく}するものはありますか。 | Anything to declare?
+> いいえ、ありません。 | No, nothing.
+>x はい、ありません。 | Yes, nothing. | Mixed signal. Say いいえ、ありません.
+スーツケースを{開|あ}けてもいいですか。 | May I open your suitcase?
+> はい、どうぞ。 | Yes, go ahead.
+QRコードを{見|み}せてください。 | Please show your QR code. | From Visit Japan Web.
+> はい、これです。 | Yes, here it is.
+お{預|あず}けになるお{荷物|にもつ}はございますか。 | Do you have bags to check in? | #keigo
+> はい、{一つ|ひとつ}です。 | Yes, one.
+> いいえ、{手荷物|てにもつ}だけです。 | No, just carry-on.
+お{席|せき}は{窓側|まどがわ}と{通路側|つうろがわ}、どちらがよろしいですか。 | Window or aisle? | #keigo
+> {窓側|まどがわ}でお{願|ねが}いします。 | Window, please.
+> {通路側|つうろがわ}でお{願|ねが}いします。 | Aisle, please.
+モバイルバッテリーはお{持|も}ちですか。 | Do you have a power bank? | #keigo Power banks must go in your carry-on, never in checked bags.
+> はい、{持|も}っています。 | Yes, I do.
+> いいえ、{持|も}っていません。 | No, I don't.
+
+== roleplay: Immigration counter
+S: こんにちは。パスポートを{見|み}せてください。 | Hello. Your passport, please.
+> はい、どうぞ。 | Here you go.
+S: {入国|にゅうこく}の{目的|もくてき}は{何|なん}ですか。 | What's the purpose of your visit?
+> {観光|かんこう}です。 | Sightseeing.
+>x はい、そうです。 | Yes, that's right. | It's a "what" question. Answer: {観光|かんこう}です.
+S: {何日|なんにち}{滞在|たいざい}しますか。 | How many days will you stay?
+> {一週間|いっしゅうかん}です。 | One week.
+> {5日間|いつかかん}です。 | Five days.
+>x {一週間|いっしゅうかん}{前|まえ}です。 | A week ago. | {前|まえ} = ago.
+S: どこに{泊|と}まりますか。 | Where will you stay?
+> {新宿|しんじゅく}のホテルです。 | A hotel in Shinjuku.
+> {友達|ともだち}の{家|いえ}です。 | At a friend's house.
+S: {両手|りょうて}の{人差|ひとさ}し{指|ゆび}をここに{置|お}いてください。 | Please put both index fingers here.
+> はい。 | OK.
+S: カメラを{見|み}てください。…はい、{結構|けっこう}です。 | Look at the camera. … OK, that's all.
+> ありがとうございます。 | Thank you.
+N: Stamped. On to baggage claim and customs.
+
+== roleplay: Customs
+S: {申告|しんこく}するものはありますか。 | Anything to declare?
+> いいえ、ありません。 | No, nothing.
+>x はい、ありません。 | Yes, nothing. | Say いいえ、ありません.
+S: お{酒|さけ}やたばこはお{持|も}ちですか。 | Do you have alcohol or cigarettes? | #keigo
+> いいえ、{持|も}っていません。 | No, I don't.
+> お{酒|さけ}が{一本|いっぽん}あります。 | I have one bottle of alcohol.
+S: {日本|にほん}には{何|なに}をしに{来|き}ましたか。 | What did you come to Japan to do?
+> {観光|かんこう}です。 | Sightseeing.
+> {友達|ともだち}に{会|あ}いに{来|き}ました。 | I came to see friends.
+S: {分|わ}かりました。どうぞ。 | All right. Go ahead.
+> ありがとうございます。 | Thank you.
+
+== roleplay: Bus into town
+N: You're in the arrivals hall and want the bus to Shinjuku.
+U: Ask where the bus to Shinjuku leaves from.
+> すみません、{新宿|しんじゅく}{行|ゆ}きのバス{乗|の}り{場|ば}はどこですか。 | Excuse me, where's the stop for the bus to Shinjuku?
+> すみません、{新宿|しんじゅく}へ{行|い}くバスはどこですか。 | Excuse me, where's the bus that goes to Shinjuku?
+>x すみません、バスは{新宿|しんじゅく}ですか。 | Excuse me, is the bus Shinjuku? | Too vague. Ask where: どこですか.
+S: {新宿|しんじゅく}{行|ゆ}きは{5番|ごばん}{乗|の}り{場|ば}です。チケットはあちらのカウンターで{買|か}えます。 | Buses to Shinjuku leave from stop 5. You can buy tickets at that counter.
+> {5番|ごばん}ですね。ありがとうございます。 | Stop 5, right. Thank you.
+N: At the ticket counter.
+U: Ask for one adult ticket to Shinjuku.
+> {新宿|しんじゅく}まで{大人|おとな}{一枚|いちまい}お{願|ねが}いします。 | One adult to Shinjuku, please.
+> {新宿|しんじゅく}までのチケットを{一枚|いちまい}ください。 | One ticket to Shinjuku, please.
+>x {新宿|しんじゅく}で{一人|ひとり}です。 | At Shinjuku, one person. | で marks where something happens. For a destination use まで.
+S: {次|つぎ}のバスは{10時20分|じゅうじにじゅっぷん}{発|はつ}です。{1500円|せんごひゃくえん}です。お{支払|しはら}いはどうなさいますか。 | The next bus leaves at 10:20. It's 1,500 yen. How would you like to pay?
+> カードでお{願|ねが}いします。 | By card, please.
+> {現金|げんきん}でお{願|ねが}いします。 | Cash, please.
+S: こちらチケットです。{5番|ごばん}{乗|の}り{場|ば}でお{待|ま}ちください。 | Here's your ticket. Please wait at stop 5.
+> ありがとうございます。 | Thank you.
+
+== words
+{空港|くうこう} | airport
+{入国審査|にゅうこくしんさ} | immigration
+{税関|ぜいかん} | customs
+{搭乗券|とうじょうけん} | boarding pass
+{搭乗口|とうじょうぐち} | boarding gate
+{出発|しゅっぱつ} | departure
+{到着|とうちゃく} | arrival
+{手荷物|てにもつ} | carry-on bag
+{預|あず}け{荷物|にもつ} | checked baggage
+{目的|もくてき} | purpose
+{滞在|たいざい} | stay
+{観光|かんこう} | sightseeing
+{乗|の}り{継|つ}ぎ | connecting flight
+{欠航|けっこう} | cancelled (flight)
+{遅延|ちえん} | delay
