@@ -31,7 +31,7 @@ export async function render(ctx) {
   try { navigator.storage && navigator.storage.estimate().then(e => { if (e && e.quota) store.textContent = `${fmtBytes(e.usage)} used on this phone`; }); } catch (e) { /* fine */ }
   const recCount = h('small', '…'); recs.count().then(n => { recCount.textContent = n ? `${n} recording${n === 1 ? '' : 's'} kept` : 'None yet'; });
   const me = S('me') || {}, meField = (k, ph) => h('input.field', { value: me[k] || '', placeholder: ph, on: { change: (e) => { settings.set('me', { ...S('me'), [k]: e.target.value.trim() }); toast('Saved'); } } });
-  const date = (k) => h('input.field', { type: 'date', value: S(k) || '', on: { change: (e) => { settings.set(k, e.target.value); bus.emit('trip'); toast('Trip dates saved'); } } });
+  const date = (k) => h('input.field', { type: 'date', value: S(k) || '', on: { change: (e) => { settings.set(k, e.target.value); bus.emit('trip'); toast('Date saved'); } } });
 
   root.append(topbar({ title: 'Settings', back: '/more' }),
     group('text', 'Japanese text',
@@ -48,8 +48,9 @@ export async function render(ctx) {
       choice('Answer out loud with speech recognition', [['auto', 'When the phone allows'], ['off', 'Never (pick answers)']], 'sr', sr.exists() ? (sr.blocked() ? 'This phone blocked it last time (normal for iPhone Home Screen apps). Hanasou will offer typing, the keyboard mic and picking instead.' : 'This browser has speech recognition.') : 'This browser has no speech recognition: answer by picking, typing, or the keyboard mic.'),
       choice('In role-play, what staff say is…', [['tap', 'Hidden until tapped'], ['after', 'Shown after I answer'], ['show', 'Always shown']], 'rpText', 'Hidden makes you listen first, like the real thing.'),
       sr.exists() && sr.blocked() ? h('div.row-btns.wrap', btn('btn ghost', 'Try speech recognition again', () => { sr.unblock(); toast('OK, Hanasou will try the mic again'); })) : null),
-    group('trip', 'Your trip',
-      h('div.row.col', h('span.row-text', h('span', 'First day in Japan'), h('small', 'For the countdown on Today')), date('tripStart')),
+    group('trip', 'Your dates, and you',
+      h('div.row.col', h('span.row-text', h('span', 'JLPT N3 exam date'), h('small', 'For the countdown on Today. The JLPT is held in early July and early December.')), date('examDate')),
+      h('div.row.col', h('span.row-text', h('span', 'First day in Japan (if you have a trip)'), h('small', 'Optional')), date('tripStart')),
       h('div.row.col', h('span.row-text', h('span', 'Last day')), date('tripEnd')),
       h('div.row.col', h('span.row-text', h('span', 'About you (for small-talk practice)'), h('small', 'Write them in katakana or hiragana, e.g. マリア, フィリピン')), meField('name', 'Your name'), meField('from', 'Where you are from'), meField('job', 'Your job (e.g. エンジニア)'))),
     group('goal', 'Daily plan',
@@ -66,7 +67,7 @@ export async function render(ctx) {
       h('div.row-btns.wrap', btn('btn ghost', icon('download', 18) + 'Back up', backup), btn('btn ghost', icon('folder', 18) + 'Restore', restore), btn('btn ghost', icon('trash', 18) + 'Reset progress', reset)),
       h('p.hint', 'Everything lives only on this phone. Back up before switching phones or clearing Safari data. Recordings are not in backups.')),
     group('about', 'About',
-      h('div.about', h('p', { html: '<b>Hanasou</b> 話そう means “let’s talk”. Trip Japanese and the JLPT N3, made for your phone, working offline.' }),
+      h('div.about', h('p', { html: '<b>Hanasou</b> 話そう means “let’s talk”. JLPT N3 and everyday spoken Japanese, made for your phone, working offline.' }),
         h('p', { html: 'Japanese lines are written for real use in Japan today: polite (です・ます) unless marked <b>casual</b>; what staff say is marked <b>keigo</b>. Every reading was checked against the UniDic dictionary, and every difference was checked by hand.' }),
         h('p', { html: 'No official JLPT word or kanji lists exist: the JLPT stopped publishing them in 2010. Level labels come from <a href="http://www.tanos.co.uk/jlpt/" target="_blank" rel="noopener">Jonathan Waller’s unofficial lists</a> (CC BY).' }),
         h('p', { html: 'Stroke order: <a href="https://kanjivg.tagaini.net" target="_blank" rel="noopener">KanjiVG</a> © Ulrich Apel, CC BY-SA 3.0. Kanji meanings and readings: KANJIDIC2 and JMdict, © the <a href="https://www.edrdg.org/edrdg/licence.html" target="_blank" rel="noopener">Electronic Dictionary Research and Development Group</a>, CC BY-SA 4.0. Voices are your phone’s own.' }),

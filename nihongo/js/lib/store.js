@@ -19,7 +19,7 @@ const DEFAULTS = {
   sr: 'auto',            // speech recognition: 'auto' (when the phone has it) or 'off'
   rpText: 'tap',         // role-play: what staff say is 'tap' (hidden until you tap), 'show', or 'after' (shown once you answer)
   autoPlay: true,
-  tripStart: '', tripEnd: '',
+  tripStart: '', tripEnd: '', examDate: '',
   goal: 20,              // minutes a day
   me: { name: '', from: '', job: '' },
   srNote: false,

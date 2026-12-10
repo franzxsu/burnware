@@ -1,4 +1,5 @@
-/* Trip: every situation you'll meet in Japan, plus signs, numbers, your saved phrases and the emergency card. */
+/* Out and about: everyday situations in Japan (shops, trains, restaurants…) with what you say, what staff say
+   to you, role-plays, plus signs, numbers, your saved phrases and the emergency card. Reached from Speak. */
 import { h, icon, esc } from '../lib/dom.js';
 import { trip } from '../lib/data.js';
 import { marks } from '../lib/store.js';
@@ -7,7 +8,7 @@ import { rubyHTML } from '../lib/ruby.js';
 
 export async function render(ctx) {
   const { root } = ctx;
-  const bar = topbar({ title: 'Trip', large: true, sub: 'Say it, hear it, answer it' });
+  const bar = topbar({ title: 'Out and about', back: '/speak', sub: 'Shops, trains, restaurants, hotels…' });
   const tool = (href, ic, label, hint, cls = '') => h('a.tool' + cls, { href, html: `${icon(ic)}<span>${esc(label)}<small>${esc(hint)}</small></span>` });
   root.append(bar,
     h('div.tools',
@@ -18,7 +19,7 @@ export async function render(ctx) {
       tool('#/emergency?allergy=1', 'utensils', 'Allergy card', 'Show it at restaurants'),
       tool('#/shadow/all', 'repeat', 'Shadow it all', 'Hands-free listening')));
   const grid = h('div.sits');
-  root.append(section('Situations', null, grid, 'plane'));
+  root.append(section('Situations', null, grid, 'store'));
   const [idx, all] = await Promise.all([trip.index(), marks.all()]);
   const done = new Set(all.filter(m => m.kind === 'rp' && m.ok).map(m => m.id.split('.')[0]));
   for (const s of idx) {

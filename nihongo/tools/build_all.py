@@ -8,8 +8,9 @@ sys.path.insert(0, os.path.dirname(__file__))
 import report  # noqa: E402
 import build_trip  # noqa: E402
 import build_signs  # noqa: E402
+import build_speak  # noqa: E402
 
-BUILDERS = [build_trip, build_signs]
+BUILDERS = [build_trip, build_signs, build_speak]
 for b in BUILDERS:
     print(b.run())
 code = report.show()

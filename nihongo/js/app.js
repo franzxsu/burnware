@@ -16,13 +16,17 @@ import * as numbers from './ui/nums.js';
 import * as saved from './ui/saved.js';
 import * as emergency from './ui/emergency.js';
 import * as speak from './ui/speak.js';
+import * as quick from './ui/quick.js';
+import * as qa from './ui/qa.js';
+import * as sayit from './ui/sayit.js';
+import * as stats from './ui/stats.js';
 import * as n3 from './ui/n3.js';
 import * as more from './ui/more.js';
 import * as settingsV from './ui/settings.js';
 
-const ROUTES = { '': home, trip, sit, rp, shadow, signs, numbers, saved, emergency, speak, n3, more, settings: settingsV };
-const TABS = [['/', 'home', 'Today', ''], ['/trip', 'plane', 'Trip', 'trip'], ['/speak', 'mic', 'Speak', 'speak'], ['/n3', 'book', 'N3', 'n3'], ['/more', 'dots', 'More', 'more']];
-const TAB_OF = { sit: 'trip', rp: 'trip', signs: 'trip', numbers: 'trip', saved: 'trip', emergency: 'trip', shadow: 'speak', settings: 'more' };
+const ROUTES = { '': home, trip, sit, rp, shadow, signs, numbers, saved, emergency, speak, quick, qa, sayit, stats, n3, more, settings: settingsV };
+const TABS = [['/', 'home', 'Today', ''], ['/n3', 'book', 'N3', 'n3'], ['/speak', 'mic', 'Speak', 'speak'], ['/more', 'dots', 'More', 'more']];
+const TAB_OF = { trip: 'speak', sit: 'speak', rp: 'speak', signs: 'speak', numbers: 'speak', saved: 'speak', emergency: 'more', shadow: 'speak', quick: 'speak', qa: 'speak', sayit: 'speak', settings: 'more', stats: 'more' };
 
 /* ---- looks ---- */
 const THEMES = { dark: ['#0e0f13', 'dark'], black: ['#000000', 'dark'], light: ['#f6f6f8', 'light'] };
@@ -59,7 +63,7 @@ applyTheme();
 document.body.append(tabs);
 bus.on('settings', (k) => { if (['theme', 'accent', 'furi', 'romaji', 'showEn', '*'].includes(k)) applyTheme(); });
 nav.init(route);
-const ROOTS = ['', 'trip', 'speak', 'n3', 'more'];
+const ROOTS = ['', 'n3', 'speak', 'more'];
 installGestures({ canBack: () => !ROOTS.includes(parse().parts[0] || ''), back: () => history.back(), refresh: () => route({}) });
 addEventListener('keydown', (e) => { if (e.key === 'Escape') closeTopSheet(); });
 addEventListener('offline', () => toast('You are offline. Everything in Hanasou still works.'));

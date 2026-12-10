@@ -18,8 +18,8 @@
     { "src": "icons/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "Trip", "url": "./#/trip", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "N3", "url": "./#/n3", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
     { "name": "Speak", "url": "./#/speak", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "Emergency", "url": "./#/emergency", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+    { "name": "Quick response", "url": "./#/quick", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
   ]
 }

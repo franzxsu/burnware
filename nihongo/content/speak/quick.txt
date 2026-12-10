@@ -1,0 +1,298 @@
+# Quick response (即時応答): hear one line, pick the reply that fits. Like JLPT N3 listening part 5,
+# and like real conversation: no time to translate, just answer.
+# Line: JP | English | note    then  > good reply | English    >x wrong reply | English | why
+
+{遅|おそ}くなってすみません。 | Sorry I'm late.
+> いえ、{私|わたし}も{今|いま}{来|き}たところです。 | No problem, I just got here too.
+>x どういたしまして。 | You're welcome. | That answers a thank-you, not an apology.
+>x いえ、{遅|おく}れてもいいですか。 | No, may I be late? | They're the one apologising.
+
+これ、よかったらどうぞ。{旅行|りょこう}のお{土産|みやげ}です。 | Here, if you like. It's a souvenir from my trip.
+> わあ、ありがとうございます。いただきます。 | Oh, thank you! I'll have one.
+>x いいえ、どういたしまして。 | No, you're welcome. | That's what you say when YOU are thanked.
+>x じゃあ、どうぞ。 | Then, here you go. | They're giving it to you.
+
+お{先|さき}に{失礼|しつれい}します。 | I'll be heading off now (before you).
+> お{疲|つか}れさまでした。 | Thanks for today. (See you.)
+>x いただきます。 | (Said before eating.) | Wrong situation.
+>x お{先|さき}にどうぞ。 | After you. | That offers to let them go first.
+
+ちょっといいですか。 | Do you have a moment?
+> はい、{何|なん}でしょう。 | Yes, what is it?
+>x はい、ちょっとです。 | Yes, a little. | ちょっといいですか means "got a minute?".
+>x いいえ、とてもいいです。 | No, very good. | It isn't asking about quality.
+
+{窓|まど}を{開|あ}けてもいいですか。 | May I open the window?
+> ええ、どうぞ。 | Sure, go ahead.
+>x はい、{開|あ}いています。 | Yes, it's open. | They asked for permission.
+>x いいえ、{開|あ}けてください。 | No, please open it. | Contradicts itself.
+
+{明日|あした}の{会議|かいぎ}、{何時|なんじ}からだっけ？ | What time does tomorrow's meeting start again? | #casual
+> {10時|じゅうじ}からだよ。 | From ten. | #casual
+>x {明日|あした}だったよ。 | It was tomorrow. | They asked for the time.
+>x {会議|かいぎ}、{長|なが}かったね。 | The meeting was long, huh. | Wrong tense, wrong topic.
+
+このペン、お{借|か}りしてもいいですか。 | May I borrow this pen?
+> はい、どうぞ{使|つか}ってください。 | Sure, please use it.
+>x はい、お{借|か}りします。 | Yes, I'll borrow it. | That's the borrower's line.
+>x いいえ、{貸|か}してください。 | No, lend it to me. | Mixed up.
+
+{昨日|きのう}はありがとうございました。 | Thank you for yesterday.
+> いえいえ、こちらこそ。 | Not at all, thank YOU.
+>x はい、ありがとうございました。 | Yes, thank you. | Sounds like you agree you did them a favour.
+>x いいえ、{昨日|きのう}は{休|やす}みです。 | No, yesterday is a day off. | Off topic.
+
+{風邪|かぜ}、もう{大丈夫|だいじょうぶ}？ | Is your cold better now? | #casual
+> うん、もうすっかり{元気|げんき}だよ。 | Yeah, I'm completely fine now. | #casual
+>x うん、{風邪|かぜ}をひくよ。 | Yeah, I'll catch a cold. | Wrong tense.
+>x お{大事|だいじ}に。 | Get well soon. | That's what you say TO a sick person.
+
+{駅|えき}まで{送|おく}りましょうか。 | Shall I take you to the station?
+> いいんですか。じゃあ、お{願|ねが}いします。 | Are you sure? Then yes, please.
+>x はい、{送|おく}ります。 | Yes, I'll take you. | They're offering; accept.
+>x いいえ、{送|おく}ってください。 | No, please take me. | Contradicts itself.
+
+{日曜日|にちようび}、{一緒|いっしょ}に{映画|えいが}を{見|み}に{行|い}きませんか。 | Would you like to see a film together on Sunday?
+> いいですね。ぜひ{行|い}きたいです。 | Sounds great. I'd love to.
+>x いいえ、{行|い}きませんでした。 | No, I didn't go. | Wrong tense.
+>x はい、{映画|えいが}は{好|す}きじゃないです。 | Yes, I don't like films. | Contradicts itself.
+
+{今度|こんど}の{土曜日|どようび}、パーティーがあるんだけど、{来|こ}られる？ | There's a party this Saturday. Can you come? | #casual
+> ごめん、{土曜日|どようび}はちょっと…。 | Sorry, Saturday's a bit… | #casual The soft way to say no: trail off after ちょっと.
+>x うん、パーティーだった。 | Yeah, it was a party. | Wrong tense.
+>x うん、{来|こ}られるよ。 | Yeah, I can come (there). | From your side it's {行|い}ける: うん、{行|い}けるよ.
+
+もしもし、{山田|やまだ}さんのお{宅|たく}ですか。 | Hello, is this the Yamada residence?
+> はい、そうです。 | Yes, it is.
+>x はい、お{宅|たく}です。 | Yes, it's (your) honourable home. | お{宅|たく} is polite for someone else's home.
+>x もしもし、{山田|やまだ}さんですか。 | Hello, is that Yamada-san? | You're the one being asked.
+
+コーヒーと{紅茶|こうちゃ}、どちらがいいですか。 | Coffee or tea, which would you like?
+> じゃあ、コーヒーをお{願|ねが}いします。 | Coffee, please.
+>x はい、いいです。 | Yes, fine. | It's an either-or question.
+>x コーヒーは{飲|の}みました。 | I drank coffee. | Doesn't answer.
+
+{荷物|にもつ}、{重|おも}そうですね。{持|も}ちましょうか。 | Your bag looks heavy. Shall I carry it?
+> すみません、{助|たす}かります。 | Thank you, that's a big help.
+>x はい、{持|も}ちます。 | Yes, I'll carry it. | They offered; accept their help.
+>x {重|おも}くなりました。 | It got heavy. | Doesn't answer the offer.
+
+このあたりに{郵便局|ゆうびんきょく}はありますか。 | Is there a post office around here?
+> ええ、あの{角|かど}を{曲|ま}がったところにありますよ。 | Yes, just around that corner.
+>x はい、{郵便局|ゆうびんきょく}に{行|い}きました。 | Yes, I went to the post office. | Doesn't answer where.
+>x いいえ、{手紙|てがみ}を{出|だ}します。 | No, I'll send a letter. | Off topic.
+
+お{茶|ちゃ}、もう{一杯|いっぱい}いかがですか。 | Would you like another cup of tea?
+> ありがとうございます。じゃあ、いただきます。 | Thank you. Yes, please.
+>x はい、{一杯|いっぱい}でした。 | Yes, it was one cup. | Doesn't answer the offer.
+>x いかがでしたか。 | How was it? | Just echoes them.
+
+{今日|きょう}は{本当|ほんとう}に{暑|あつ}いですね。 | It's really hot today, isn't it.
+> ええ、{本当|ほんとう}に。 | Yes, really.
+>x はい、{暑|あつ}くないです。 | Yes, it isn't hot. | Contradicts itself.
+>x いいえ、{今日|きょう}です。 | No, it's today. | Off topic.
+
+{先週|せんしゅう}{借|か}りた{本|ほん}、もう{読|よ}んだ？ | Have you read the book you borrowed last week yet? | #casual
+> まだ{半分|はんぶん}しか{読|よ}んでないんだ。 | I've only read half so far. | #casual
+>x うん、{借|か}りるよ。 | Yeah, I'll borrow it. | Wrong tense.
+>x もう{返|かえ}してもらったよ。 | I've already had it back. | Wrong direction.
+
+この{席|せき}、{空|あ}いていますか。 | Is this seat free?
+> ええ、どうぞ。 | Yes, go ahead.
+>x はい、{暇|ひま}です。 | Yes, I'm free. | {暇|ひま} is about a person's free time.
+>x いいえ、{座|すわ}ってください。 | No, please sit. | Contradicts itself.
+
+{試験|しけん}、どうだった？ | How was the exam? | #casual
+> {思|おも}ったより{簡単|かんたん}だったよ。 | Easier than I thought. | #casual
+>x {明日|あした}、{頑張|がんば}ってね。 | Good luck tomorrow. | That's for before the exam.
+>x うん、{試験|しけん}を{受|う}けるよ。 | Yeah, I'll take the exam. | Wrong tense.
+
+もう{少|すこ}しゆっくり{話|はな}していただけますか。 | Could you speak a little more slowly?
+> はい、{分|わ}かりました。 | Sure, of course.
+>x はい、{速|はや}く{話|はな}します。 | Yes, I'll speak fast. | The opposite.
+>x いいえ、ゆっくりです。 | No, it's slow. | Doesn't answer the request.
+
+お{誕生日|たんじょうび}おめでとう！ | Happy birthday! | #casual
+> ありがとう！ | Thanks! | #casual
+>x おめでとう！ | Congratulations! | They're congratulating YOU.
+>x どういたしまして。 | You're welcome. | Thank them instead.
+
+{鈴木|すずき}はただいま{席|せき}を{外|はず}しておりますが…。 | Suzuki is away from her desk at the moment… | #keigo On the phone at a company. Staff drop さん for their own colleagues.
+> では、また{後|あと}でお{電話|でんわ}します。 | Then I'll call back later.
+>x では、{席|せき}を{外|はず}してください。 | Then please leave your seat. | Misheard.
+>x はい、{鈴木|すずき}です。 | Yes, this is Suzuki. | You aren't Suzuki.
+
+{手伝|てつだ}いましょうか。 | Shall I help?
+> ありがとうございます。じゃあ、これをお{願|ねが}いできますか。 | Thank you. Could you do this, then?
+>x はい、{手伝|てつだ}います。 | Yes, I'll help. | They're offering help to you.
+>x {手伝|てつだ}ってもいいですか。 | May I help? | They already offered.
+
+{今|いま}、{何時|なんじ}か{分|わ}かりますか。 | Do you know what time it is?
+> えっと、{3時半|さんじはん}です。 | Um, it's three thirty.
+>x はい、{分|わ}かります。 | Yes, I do. | True but unhelpful: tell them the time.
+>x {3時間|さんじかん}です。 | It's three hours. | {時間|じかん} is a length of time.
+
+{週末|しゅうまつ}は{何|なに}をしていましたか。 | What did you do at the weekend?
+> {友達|ともだち}と{買|か}い{物|もの}に{行|い}きました。 | I went shopping with a friend.
+>x {週末|しゅうまつ}に{行|い}きます。 | I'll go at the weekend. | Wrong tense.
+>x {何|なに}もしていますか。 | Are you doing nothing? | Garbled.
+
+すみません、{写真|しゃしん}を{撮|と}っていただけませんか。 | Excuse me, would you take our picture?
+> いいですよ。はい、チーズ。 | Sure. Say cheese.
+>x はい、{撮|と}ってください。 | Yes, please take it. | You're the one being asked.
+>x {写真|しゃしん}が{好|す}きです。 | I like photos. | Off topic.
+
+{田中|たなか}さんって、どんな{人|ひと}？ | What's Tanaka like? | #casual
+> すごく{優|やさ}しくて、{面白|おもしろ}い{人|ひと}だよ。 | Really kind, and funny. | #casual
+>x {田中|たなか}さんは{会社|かいしゃ}にいるよ。 | Tanaka is at the office. | They asked what kind of person.
+>x うん、{人|ひと}だよ。 | Yeah, a person. | Ha. No.
+
+{遠慮|えんりょ}しないで、たくさん{食|た}べてね。 | Don't be shy, eat lots! | #casual
+> ありがとうございます。じゃあ、{遠慮|えんりょ}なくいただきます。 | Thank you. Then I'll help myself.
+>x いいえ、{遠慮|えんりょ}します。 | No, I'll hold back. | Refuses their kindness.
+>x ごちそうさまでした。 | Thanks for the meal. | That's for the end.
+
+{明日|あした}、{雨|あめ}が{降|ふ}るらしいよ。 | Apparently it's going to rain tomorrow. | #casual 〜らしい = apparently (N3).
+> じゃあ、{傘|かさ}を{持|も}って{行|い}かなきゃ。 | Then I'll have to take an umbrella. | #casual
+>x {昨日|きのう}は{晴|は}れだったね。 | Yesterday was sunny. | Off topic.
+>x {雨|あめ}が{降|ふ}ったらしいね。 | Seems it rained. | Wrong tense.
+
+このケーキ、{手作|てづく}りなんです。 | I made this cake myself.
+> えっ、すごい！とてもおいしそうですね。 | Wow, amazing! It looks delicious.
+>x {手|て}が{作|つく}りましたか。 | Did a hand make it? | Garbled.
+>x じゃあ、{買|か}いに{行|い}きましょう。 | Then let's go and buy it. | It's homemade.
+
+{駅|えき}に{着|つ}いたら、{電話|でんわ}してくれる？ | Can you call me when you get to the station? | #casual
+> うん、{分|わ}かった。{着|つ}いたら{電話|でんわ}するね。 | OK. I'll call when I get there. | #casual
+>x うん、{電話|でんわ}してくれたね。 | Yeah, you called. | Wrong tense, wrong person.
+>x {駅|えき}にはまだ{着|つ}かないの？ | Haven't you arrived yet? | That's their worry, not yours.
+
+{最近|さいきん}、{忙|いそが}しそうですね。 | You've looked busy lately.
+> ええ、{仕事|しごと}が{多|おお}くて。 | Yes, there's a lot of work.
+>x はい、{暇|ひま}そうです。 | Yes, looks free. | The opposite.
+>x {忙|いそが}しかったら、どうぞ。 | If busy, please. | Garbled.
+
+{間|ま}に{合|あ}ってよかったですね。 | Good thing you made it in time.
+> ええ、{走|はし}ってきたんです。 | Yes, I ran here.
+>x はい、{間|ま}に{合|あ}いませんでした。 | Yes, I didn't make it. | Contradicts.
+>x {間|ま}に{合|あ}うかもしれません。 | I might make it. | Wrong tense.
+
+お{腹|なか}すいたね。{何|なに}か{食|た}べに{行|い}かない？ | I'm hungry. Want to go and eat something? | #casual
+> いいね。ラーメンはどう？ | Sure. How about ramen? | #casual
+>x うん、もう{食|た}べに{行|い}ったよ。 | Yeah, I already went to eat. | Doesn't answer the invitation.
+>x お{腹|なか}が{痛|いた}いの？ | Does your stomach hurt? | すいた = hungry, not sore.
+
+{会議|かいぎ}の{資料|しりょう}、コピーしておいてもらえますか。 | Could you copy the meeting handouts beforehand?
+> はい、{何部|なんぶ}ですか。 | Sure. How many copies?
+>x はい、コピーしてもらいました。 | Yes, I had someone copy it. | Doesn't answer the request.
+>x {資料|しりょう}はコピーです。 | The handout is a copy. | Off.
+
+どうしたの？{元気|げんき}ないね。 | What's up? You don't seem yourself. | #casual
+> うん、ちょっと{寝不足|ねぶそく}で。 | Yeah, I didn't get much sleep. | #casual
+>x うん、{元気|げんき}だったよ。 | Yeah, I was fine. | Contradicts.
+>x どういたしまして。 | You're welcome. | Off.
+
+{道|みち}が{混|こ}んでいて、{少|すこ}し{遅|おく}れそうです。 | The roads are busy; I'm likely to be a little late.
+> {分|わ}かりました。{気|き}をつけて{来|き}てください。 | OK. Get here safely.
+>x はい、{早|はや}く{着|つ}きましたね。 | Yes, you arrived early. | The opposite.
+>x {道|みち}を{教|おし}えてください。 | Please tell me the way. | Off.
+
+この{料理|りょうり}、ちょっと{辛|から}すぎない？ | Isn't this a bit too spicy? | #casual 〜すぎる = too ~.
+> そう？{私|わたし}はちょうどいいけど。 | Is it? It's just right for me. | #casual
+>x うん、{甘|あま}すぎるね。 | Yeah, too sweet. | Wrong taste.
+>x {辛|から}いものが{食|た}べたい？ | Do you want something spicy? | Off.
+
+{傘|かさ}、{貸|か}してあげようか。 | Shall I lend you an umbrella? | #casual
+> いいの？ありがとう。 | Really? Thanks. | #casual
+>x うん、{貸|か}してあげる。 | Yeah, I'll lend it to you. | That's their line.
+>x {傘|かさ}を{借|か}りてあげる。 | I'll borrow it for you. | Garbled.
+
+{電車|でんしゃ}が{止|と}まってるみたい。 | Looks like the trains have stopped. | #casual
+> えっ、じゃあバスで{行|い}こうか。 | What? Shall we go by bus, then? | #casual
+>x うん、{電車|でんしゃ}が{来|き}たね。 | Yeah, the train's here. | The opposite.
+>x {止|と}まってください。 | Please stop. | Off.
+
+お{先|さき}にどうぞ。 | After you.
+> すみません、ありがとうございます。 | Oh, thank you.
+>x お{先|さき}に{失礼|しつれい}します。 | Excuse me for leaving first. | That's for leaving work.
+>x どうぞ、お{先|さき}に。 | No, after you. | Polite ping-pong. They offered first: accept.
+
+{日本|にほん}の{生活|せいかつ}には、もう{慣|な}れましたか。 | Have you got used to life in Japan yet?
+> ええ、だいぶ{慣|な}れました。 | Yes, I'm quite used to it now.
+>x はい、{慣|な}れるつもりです。 | Yes, I intend to get used to it. | Odd answer to "yet?".
+>x {生活|せいかつ}は{日本|にほん}です。 | Life is Japan. | Off.
+
+{冷|さ}めないうちに{食|た}べてください。 | Please eat it before it gets cold. | 〜ないうちに = before it stops being… (N3).
+> はい、いただきます。 | Thank you, I will.
+>x はい、{冷|さ}ましてから{食|た}べます。 | Yes, I'll let it cool first. | The opposite of what they said.
+>x ごちそうさまでした。 | Thanks for the meal. | Too early.
+
+あれ、{髪|かみ}{切|き}った？ | Oh, did you get your hair cut? | #casual
+> うん、{昨日|きのう}{切|き}ったんだ。 | Yeah, yesterday. | #casual
+>x うん、{切|き}ってあげる。 | Yeah, I'll cut it for you. | Off.
+>x {髪|かみ}が{長|なが}くなりたい。 | The hair wants to get long. | Garbled.
+
+ご{注文|ちゅうもん}は{以上|いじょう}でよろしいですか。 | Will that be all? | #keigo
+> はい、{以上|いじょう}です。 | Yes, that's all.
+>x はい、よろしいです。 | Yes, it is (honourably) fine. | Stiff and odd from a customer. Say はい、{以上|いじょう}です.
+>x {以下|いか}です。 | It's "below". | {以上|いじょう} ≠ {以下|いか}.
+
+{財布|さいふ}を{落|お}としましたよ。 | You dropped your wallet.
+> あっ、すみません。ありがとうございます。 | Oh! Thank you so much.
+>x はい、{落|お}としました。 | Yes, I dropped it. | Thank them!
+>x {財布|さいふ}を{拾|ひろ}いますか。 | Will you pick up the wallet? | Off.
+
+{日本語|にほんご}は、どのぐらい{勉強|べんきょう}しているんですか。 | How long have you been studying Japanese?
+> {2年|にねん}ぐらいです。 | About two years.
+>x {毎日|まいにち}{勉強|べんきょう}します。 | I study every day. | They asked how long.
+>x {日本語|にほんご}は{難|むずか}しいです。 | Japanese is hard. | Doesn't answer.
+
+そろそろ{帰|かえ}りましょうか。 | Shall we head home soon?
+> そうですね。もうこんな{時間|じかん}ですね。 | Yes, look at the time.
+>x はい、{来|き}ました。 | Yes, I came. | Off.
+>x そろそろです。 | It's soon. | Doesn't answer.
+
+よかったら、{今度|こんど}うちに{遊|あそ}びに{来|き}てください。 | If you like, come over to my place sometime.
+> ありがとうございます。ぜひ{伺|うかが}います。 | Thank you. I'd love to come. | {伺|うかが}う = humble "visit".
+>x はい、{遊|あそ}びに{来|き}てください。 | Yes, please come over. | That's their invitation: accept it.
+>x いいえ、{遊|あそ}びません。 | No, I won't play. | Off.
+
+{具合|ぐあい}はどうですか。 | How are you feeling?
+> おかげさまで、だいぶよくなりました。 | Much better, thank you. | おかげさまで = thanks to you (and everyone).
+>x {具合|ぐあい}をください。 | Please give me condition. | Garbled.
+>x はい、どうぞ。 | Yes, go ahead. | Off.
+
+ここで{写真|しゃしん}を{撮|と}らないでください。 | Please don't take photos here.
+> あ、すみません。 | Oh, sorry.
+>x はい、{撮|と}ってください。 | Yes, please take them. | The opposite.
+>x {写真|しゃしん}を{見|み}せましょうか。 | Shall I show you my photos? | Off.
+
+{来週|らいしゅう}の{金曜日|きんようび}は{都合|つごう}がいいですか。 | Does next Friday work for you? | {都合|つごう} = convenience, schedule (N3).
+> すみません、その{日|ひ}はちょっと{都合|つごう}が{悪|わる}いです。 | Sorry, that day doesn't work for me.
+>x はい、{金曜日|きんようび}でした。 | Yes, it was Friday. | Wrong tense.
+>x {都合|つごう}を{教|おし}えます。 | I'll teach convenience. | Garbled.
+
+{荷物|にもつ}が{届|とど}いたら、{連絡|れんらく}しますね。 | I'll let you know when the parcel arrives.
+> ありがとうございます。よろしくお{願|ねが}いします。 | Thank you, I appreciate it.
+>x {荷物|にもつ}を{届|とど}けてください。 | Please deliver the parcel. | Off.
+>x はい、{連絡|れんらく}しました。 | Yes, I contacted you. | Wrong tense.
+
+{最後|さいご}にもう{一度|いちど}{確認|かくにん}させてください。 | Let me check once more at the end. | 〜させてください = let me ~.
+> はい、どうぞ。 | Sure, go ahead.
+>x はい、{確認|かくにん}させます。 | Yes, I'll make someone check. | The causative turned around.
+>x {確認|かくにん}しませんでした。 | I didn't check. | Off.
+
+{今日|きょう}はおごるよ。 | It's my treat today. | #casual おごる = treat someone (pay for them).
+> ほんと？ありがとう！ごちそうさま。 | Really? Thanks! | #casual
+>x じゃあ、{割|わ}り{勘|かん}で。 | Then let's split it. | They offered to pay.
+>x {今日|きょう}は{怒|おこ}るよ。 | I'll get angry today. | おごる (treat) ≠ おこる (get angry).
+
+{結局|けっきょく}、{旅行|りょこう}はどこに{行|い}くことにしたの？ | So where did you decide to go on your trip in the end? | #casual 〜ことにする = decide to.
+> {北海道|ほっかいどう}に{行|い}くことにしたよ。 | I decided on Hokkaido. | #casual
+>x {旅行|りょこう}することにしよう。 | Let's decide to travel. | Doesn't answer where.
+>x {北海道|ほっかいどう}だったら{行|い}ったよ。 | If it's Hokkaido, I went. | Garbled.
+
+{無理|むり}しないでくださいね。 | Don't overdo it, OK?
+> はい、ありがとうございます。{気|き}をつけます。 | Thank you, I'll take care.
+>x はい、{無理|むり}します。 | Yes, I'll overdo it. | The opposite.
+>x {無理|むり}ですか。 | Is it impossible? | Misheard.
