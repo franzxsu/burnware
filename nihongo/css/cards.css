@@ -1,0 +1,44 @@
+/* Flashcards (vocabulary and kanji), stroke order, the kanji grid, the word list. */
+.fcard { margin: 6px 12px; padding: 22px 16px 16px; border-radius: 22px; background: var(--bg2); display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; min-height: 220px; }
+.fcard.flat { min-height: 0; }
+.vfront { font-size: 44px; font-weight: 750; line-height: 1.3; word-break: keep-all; }
+.kfront { font-size: 96px; font-weight: 600; line-height: 1.15; }
+.vpos { color: var(--fg3); font-size: 13px; }
+.fsep { width: 100%; height: 1px; background: var(--line); margin: 10px 0 4px; }
+.vback { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; }
+.vword { font-size: 30px; font-weight: 700; line-height: 1.9; }
+.vkana { font-size: 18px; color: var(--fg2); letter-spacing: .04em; }
+.vmean { font-size: 18px; font-weight: 650; color: var(--fg); max-width: 32ch; line-height: 1.35; }
+.kchip { min-width: 40px; height: 36px; padding: 0 10px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--bg3); color: var(--fg); font-family: var(--jfont); font-size: 20px; }
+.vexs { display: flex; flex-direction: column; gap: 2px; width: 100%; text-align: left; margin-top: 6px; }
+.vex { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: start; padding: 10px 2px; border-top: 1px solid var(--line); }
+.vex .jp { font-size: 17px; line-height: 1.9; }
+.btn.big { min-height: 54px; font-size: 17px; }
+.grades { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 4px 12px; }
+.grade { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 60px; border-radius: 16px; border: 0; font: inherit; color: #fff; }
+.grade b { font-size: 15px; } .grade small { font-size: 12px; opacity: .85; }
+.grade.again { background: #d9434b; } .grade.hard { background: #c27c1a; } .grade.good { background: #2f9e5b; } .grade.easy { background: #3b82f6; }
+.grade:active { transform: scale(.97); }
+
+/* kanji */
+.kback { display: flex; gap: 16px; align-items: flex-start; justify-content: center; flex-wrap: wrap; width: 100%; }
+.kstroke-wrap { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.kstroke { background: var(--bg3); border-radius: 16px; }
+.kguide { stroke: var(--line); stroke-width: .6; stroke-dasharray: 3 3; }
+.kghost { fill: none; stroke: var(--fg3); stroke-opacity: .28; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.kink { fill: none; stroke: var(--fg); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+.knum { font: 600 7.5px/1 var(--font); fill: var(--acc); } .knum.off { opacity: 0; }
+.kinfo { display: flex; flex-direction: column; gap: 8px; text-align: left; min-width: 150px; flex: 1; }
+.kmean { font-size: 18px; font-weight: 700; }
+.kread { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; } .kread small { color: var(--fg3); font-size: 12px; min-width: 52px; } .kread .jp { font-size: 16px; line-height: 1.7; }
+.kwords { display: flex; flex-direction: column; width: 100%; margin-top: 6px; text-align: left; }
+.kword { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 8px 2px; border-top: 1px solid var(--line); }
+.kword .jp { font-size: 19px; line-height: 1.8; } .kword small { color: var(--fg2); font-size: 13px; }
+.kseg { padding: 0 12px 10px; }
+.kgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 6px; margin: 0 12px; }
+.kcell { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; border-radius: 12px; background: var(--bg2); color: var(--fg); font-family: var(--jfont); font-size: 26px; text-decoration: none; border: 1.5px solid transparent; }
+.kcell.learning { border-color: #f5b544; } .kcell.review { border-color: var(--acc); } .kcell.known { border-color: #22c55e; background: color-mix(in srgb, #22c55e 12%, var(--bg2)); }
+.ksheet .sheet-body { padding-bottom: 28px; }
+.vsearch { padding: 0 12px 8px; } .vsearch .field { width: 100%; }
+/* the answer buttons stay in reach above the tab bar while you read the card */
+.fact { position: sticky; bottom: calc(var(--tabh) + var(--sb)); z-index: 5; padding: 10px 0 12px; background: linear-gradient(to top, var(--bg) 70%, transparent); }

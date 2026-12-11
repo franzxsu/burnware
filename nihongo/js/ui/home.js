@@ -33,7 +33,7 @@ export async function render(ctx) {
   }
   async function paintPlan() {
     const [plan, t] = await Promise.all([todayPlan(), activity.today()]);
-    const done = (k) => !!(t.tasks && t.tasks[k]);
+    const done = (k) => !!(t.tasks && t.tasks[k]) || plan.tasks.some(x => x.key === k && x.done);
     const n = plan.tasks.filter(x => done(x.key)).length, mins = Math.round(t.ms / 60000);
     planEl.replaceChildren(h('div.today', plan.tasks.map(x => {
       const row = h('a.task' + (done(x.key) ? '.done' : ''), { href: x.href }, h('i.tk', { html: icon('check', 16) }), h('span', x.title, h('small', x.sub)), h('b.min', x.min + ' min'));

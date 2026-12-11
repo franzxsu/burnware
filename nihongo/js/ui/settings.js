@@ -55,7 +55,9 @@ export async function render(ctx) {
       h('div.row.col', h('span.row-text', h('span', 'About you (for small-talk practice)'), h('small', 'Write them in katakana or hiragana, e.g. マリア, フィリピン')), meField('name', 'Your name'), meField('from', 'Where you are from'), meField('job', 'Your job (e.g. エンジニア)'))),
     group('goal', 'Daily plan',
       choice('Minutes a day', [[10, '10'], [15, '15'], [20, '20'], [30, '30']], 'goal'),
-      choice('New grammar points a day', [[1, '1'], [2, '2'], [3, '3']], 'newGrammar', 'Reviews of the ones you’ve learned are always in the plan too.')),
+      choice('New grammar points a day', [[1, '1'], [2, '2'], [3, '3']], 'newGrammar', 'Reviews of the ones you’ve learned are always in the plan too.'),
+      choice('New words a day', [[5, '5'], [10, '10'], [15, '15'], [20, '20']], 'newWords'),
+      choice('New kanji a day', [[3, '3'], [5, '5'], [10, '10']], 'newKanji')),
     group('gestures', 'Gestures',
       toggle('Swipe from the left edge to go back', S('edgeBack'), set('edgeBack'), 'In the installed app (Safari has its own).'),
       toggle('Pull down to reload a screen', S('pullRefresh'), set('pullRefresh'))),
@@ -70,8 +72,8 @@ export async function render(ctx) {
     group('about', 'About',
       h('div.about', h('p', { html: '<b>Hanasou</b> 話そう means “let’s talk”. JLPT N3 and everyday spoken Japanese, made for your phone, working offline.' }),
         h('p', { html: 'Japanese lines are written for real use in Japan today: polite (です・ます) unless marked <b>casual</b>; what staff say is marked <b>keigo</b>. Every reading was checked against the UniDic dictionary, and every difference was checked by hand.' }),
-        h('p', { html: 'No official JLPT word or kanji lists exist: the JLPT stopped publishing them in 2010. Level labels come from <a href="http://www.tanos.co.uk/jlpt/" target="_blank" rel="noopener">Jonathan Waller’s unofficial lists</a> (CC BY).' }),
-        h('p', { html: 'Stroke order: <a href="https://kanjivg.tagaini.net" target="_blank" rel="noopener">KanjiVG</a> © Ulrich Apel, CC BY-SA 3.0. Kanji meanings and readings: KANJIDIC2 and JMdict, © the <a href="https://www.edrdg.org/edrdg/licence.html" target="_blank" rel="noopener">Electronic Dictionary Research and Development Group</a>, CC BY-SA 4.0. Voices are your phone’s own.' }),
+        h('p', { html: 'No official JLPT word or kanji lists exist: the JLPT stopped publishing them in 2010. Level labels and the N3 word list come from <a href="http://www.tanos.co.uk/jlpt/" target="_blank" rel="noopener">Jonathan Waller’s unofficial lists</a> (CC BY), as cleaned up in <a href="https://github.com/jamsinclair/open-anki-jlpt-decks" target="_blank" rel="noopener">open-anki-jlpt-decks</a> (MIT). Words are ordered by how common they are, using <a href="https://github.com/rspeer/wordfreq" target="_blank" rel="noopener">wordfreq</a> (CC BY-SA 4.0). Reviews are scheduled with <a href="https://github.com/open-spaced-repetition/py-fsrs" target="_blank" rel="noopener">FSRS</a> (MIT).' }),
+        h('p', { html: 'Stroke order: <a href="https://kanjivg.tagaini.net" target="_blank" rel="noopener">KanjiVG</a> © Ulrich Apel, CC BY-SA 3.0. Kanji meanings and readings: KANJIDIC2 (via <a href="https://github.com/davidluzgouveia/kanji-data" target="_blank" rel="noopener">kanji-data</a>) and JMdict, © the <a href="https://www.edrdg.org/edrdg/licence.html" target="_blank" rel="noopener">Electronic Dictionary Research and Development Group</a>, CC BY-SA 4.0. Voices are your phone’s own.' }),
         h('p', 'No accounts, no ads, no tracking: nothing leaves your phone.'),
         h('div.row-btns.wrap', btn('btn ghost', icon('refresh', 18) + 'Check for updates', checkUpdate)), verEl)));
   /* the version is the number on the saved app files; checking asks the server for a newer Hanasou and switches to it */

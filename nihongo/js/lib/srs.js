@@ -2,8 +2,12 @@
    A card: { id, deck, state, step, s, d, due, last, reps, lapses, added } in the 'srs' store.
    "Due" means: a review card due any time today, or a learning card due within the next 20 minutes. */
 import { db, bus } from './store.js';
-import { scheduler, newCard, AGAIN, REVIEW } from './fsrs.js';
+import { scheduler, newCard, AGAIN, HARD, GOOD, EASY, REVIEW } from './fsrs.js';
 
+/* the fuzz (a little randomness so cards learned together don't stay bunched) is seeded by the card and its
+   review count, so the interval shown on a button is exactly the one you get */
+const seed = (str) => { let a = 2166136261; for (let i = 0; i < str.length; i++) a = Math.imul(a ^ str.charCodeAt(i), 16777619); return () => { a = Math.imul(a ^ (a >>> 15), 2246822507); a = Math.imul(a ^ (a >>> 13), 3266489909); a ^= a >>> 16; return (a >>> 0) / 4294967296; }; };
+const fsrsFor = (c) => scheduler({ retention: 0.9, random: seed(c.id + ':' + (c.reps || 0)) });
 const fsrs = scheduler({ retention: 0.9 });
 const AHEAD = 20 * 60e3;
 const endOfDay = (now) => { const d = new Date(now); d.setHours(23, 59, 59, 999); return +d; };
@@ -23,11 +27,18 @@ export const srs = {
   async rate(id, g, now = Date.now()) {
     const c = await db.get('srs', id);
     if (!c) return null;
-    const n = { ...c, ...fsrs.review(c, g, now), reps: (c.reps || 0) + 1, lapses: (c.lapses || 0) + (g === AGAIN && c.state === REVIEW ? 1 : 0) };
+    const n = { ...c, ...fsrsFor(c).review(c, g, now), reps: (c.reps || 0) + 1, lapses: (c.lapses || 0) + (g === AGAIN && c.state === REVIEW ? 1 : 0) };
     await db.put('srs', n); bus.emit('srs', id);
     return n;
   },
   async remove(id) { await db.del('srs', id); bus.emit('srs', id); },
+  /* when each grade would bring the card back, in ms from now (a card that isn't in the deck yet counts as new) */
+  async preview(card, now = Date.now()) {
+    const c = card && card.state ? card : { reps: 0, ...newCard(now), ...(card || {}) };
+    const f = fsrsFor(c), out = {};
+    for (const g of [AGAIN, HARD, GOOD, EASY]) out[g] = f.review(c, g, now).due - now;
+    return out;
+  },
   async due(deck, now = Date.now()) {
     const cards = deck ? await db.by('srs', 'deck', deck) : await db.all('srs');
     return cards.filter(c => isDue(c, now)).sort((a, b) => a.due - b.due);

@@ -1,0 +1,149 @@
+税 | この{値段|ねだん}は{税|ぜい}{込|こ}みですか、{税|ぜい}{抜|ぬ}きですか。 | Does this price include tax, or is tax extra? | polite
+会員 | {会員|かいいん}カードはお{持|も}ちですか。 | Do you have a membership card? | keigo
+裁判 | {裁判|さいばん}で{勝|か}つのは{簡単|かんたん}じゃない。 | Winning in court isn't easy. | written
+捜査 | {警察|けいさつ}が{事件|じけん}を{捜査|そうさ}している。 | The police are investigating the case. | written
+父親 | {彼|かれ}はもうすぐ{父親|ちちおや}になる。 | He's about to become a father. | casual
+信用 | {彼|かれ}の{言|い}うことは{信用|しんよう}できない。 | I can't trust what he says. | casual
+演奏 | {彼女|かのじょ}のピアノの{演奏|えんそう}に{感動|かんどう}した。 | Her piano playing moved me. | casual
+調子 | {最近|さいきん}、{体|からだ}の{調子|ちょうし}がいい。 | I've been feeling good lately. | casual
+比較 | {値段|ねだん}を{比較|ひかく}してから{買|か}う。 | I compare prices before I buy. | casual
+玉 | {玉|たま}ねぎを{切|き}ると、{涙|なみだ}が{出|で}る。 | Cutting onions makes me cry. | casual
+恋人 | {恋人|こいびと}と{一緒|いっしょ}にクリスマスを{過|す}ごしたい。 | I want to spend Christmas with my partner. | casual
+始まり | それが{全|すべ}ての{始|はじ}まりだった。 | That was how it all began. | written
+板 | まな{板|いた}、{洗|あら}っておいてね。 | Wash the cutting board, would you? | casual
+便 | {次|つぎ}の{便|びん}で{東京|とうきょう}に{戻|もど}ります。 | I'll fly back to Tokyo on the next flight. | polite
+組む | {彼|かれ}とチームを{組|く}むことになった。 | I've ended up teaming up with him. | casual
+券 | {前売|まえう}り{券|けん}を{買|か}っておいた。 | I bought tickets in advance. | casual
+修正 | {資料|しりょう}を{少|すこ}し{修正|しゅうせい}しました。 | I've made a few corrections to the document. | polite work
+我々 | {我々|われわれ}の{目標|もくひょう}は、お{客様|きゃくさま}の{満足|まんぞく}です。 | Our goal is customer satisfaction. | written
+道路 | {道路|どうろ}が{混|こ}んでいて、{遅|おく}れました。 | The roads were busy, so I was late. | polite
+範囲 | {試験|しけん}の{範囲|はんい}はどこからどこまでですか。 | What does the exam cover? | polite
+分析 | データを{分析|ぶんせき}して、{結果|けっか}をまとめた。 | I analyzed the data and summed up the results. | casual work
+感想 | {映画|えいが}の{感想|かんそう}、{聞|き}かせて。 | Tell me what you thought of the movie. | casual
+奪う | スマホは{人|ひと}の{時間|じかん}を{奪|うば}う。 | Phones eat up people's time. | written
+迷惑 | ご{迷惑|めいわく}をおかけして、{申|もう}し{訳|わけ}ありません。 | I'm very sorry for the trouble I've caused. | keigo
+運 | {今日|きょう}は{運|うん}がよかった。 | I got lucky today. | casual
+支える | {家族|かぞく}が{私|わたし}を{支|ささ}えてくれた。 | My family supported me. | casual
+ミス | また{同|おな}じミスをしちゃった。 | I made the same mistake again. | casual
+ビデオ | {子|こ}どもの{運動会|うんどうかい}をビデオに{撮|と}った。 | I took a video of my kid's sports day. | casual
+拡大 | {写真|しゃしん}を{拡大|かくだい}して{見|み}てみて。 | Try zooming in on the photo. | casual
+収入 | {収入|しゅうにゅう}が{増|ふ}えたら、{引|ひ}っ{越|こ}したい。 | If my income goes up, I want to move. | casual
+改善 | サービスの{改善|かいぜん}に{努|つと}めます。 | We'll work hard to improve our service. | keigo work
+劇場 | {劇場|げきじょう}の{前|まえ}で{待|ま}ち{合|あ}わせしよう。 | Let's meet in front of the theater. | casual
+訓練 | {毎朝|まいあさ}、{犬|いぬ}のトイレの{訓練|くんれん}をしている。 | Every morning I'm toilet-training my dog. | casual
+最低 | {約束|やくそく}を{破|やぶ}るなんて、{最低|さいてい}！ | Breaking a promise? That's the worst! | casual
+歓迎 | {新|あたら}しいメンバーの{歓迎会|かんげいかい}をしましょう。 | Let's have a welcome party for the new member. | polite
+暮らし | {日本|にほん}での{暮|く}らしにはもう{慣|な}れましたか。 | Have you gotten used to life in Japan? | polite
+計算 | {計算|けいさん}を{間違|まちが}えた。 | I got the calculation wrong. | casual
+現れ | {笑顔|えがお}は{心|こころ}の{余裕|よゆう}の{現|あらわ}れだ。 | A smile is a sign of a relaxed mind. | written
+デート | {週末|しゅうまつ}、デートなんだ。 | I've got a date this weekend. | casual
+お目に掛かる | またお{目|め}に{掛|か}かれるのを{楽|たの}しみにしております。 | I look forward to seeing you again. | keigo
+筋 | {彼|かれ}の{話|はなし}は{筋|すじ}が{通|とお}っている。 | What he says makes sense. | written
+候補 | {旅行先|りょこうさき}の{候補|こうほ}をいくつか{考|かんが}えておいて。 | Think up a few options for where we could travel. | casual
+規制 | この{辺|あた}りは{交通|こうつう}{規制|きせい}が{厳|きび}しい。 | Traffic rules are strict around here. | written
+不足 | {最近|さいきん}、{運動不足|うんどうぶそく}だ。 | I haven't been getting enough exercise lately. | casual
+日常 | {日本語|にほんご}は{日常|にちじょう}{会話|かいわ}くらいなら{話|はな}せます。 | I can manage everyday conversation in Japanese. | polite
+世紀 | このお{寺|てら}は{何世紀|なんせいき}も{前|まえ}に{建|た}てられた。 | This temple was built centuries ago. | written
+追う | {夢|ゆめ}を{追|お}い{続|つづ}けたい。 | I want to keep chasing my dream. | casual
+好み | この{味|あじ}、{私|わたし}の{好|この}みだ。 | This flavor is right up my alley. | casual
+高める | {日本語|にほんご}の{力|ちから}を{高|たか}めるために、{毎日|まいにち}{練習|れんしゅう}している。 | I practice every day to get better at Japanese. | casual
+興奮 | {興奮|こうふん}して{眠|ねむ}れなかった。 | I was too excited to sleep. | casual
+受け取る | {荷物|にもつ}を{受|う}け{取|と}りました。 | I received the package. | polite
+好む | {彼|かれ}は{辛|から}い{料理|りょうり}を{好|この}む。 | He likes spicy food. | written
+説 | それについては、いろいろな{説|せつ}がある。 | There are various theories about that. | casual
+住民 | この{町|まち}の{住民|じゅうみん}はみんな{親切|しんせつ}だ。 | The people who live in this town are all kind. | casual
+再び | {再|ふたた}び{日本|にほん}に{来|こ}られて、うれしいです。 | I'm happy to be back in Japan again. | polite
+模様 | このシャツの{模様|もよう}、かわいいね。 | The pattern on this shirt is cute. | casual
+質 | {量|りょう}より{質|しつ}が{大事|だいじ}だ。 | Quality matters more than quantity. | casual
+言語 | {彼|かれ}は{三|みっ}つの{言語|げんご}を{話|はな}せる。 | He can speak three languages. | casual
+肌 | {冬|ふゆ}は{肌|はだ}が{乾燥|かんそう}する。 | My skin gets dry in winter. | casual
+噂 | {彼|かれ}が{会社|かいしゃ}を{辞|や}めるって{噂|うわさ}だよ。 | Word is he's quitting the company. | casual
+気付く | {間違|まちが}いに{気付|きづ}いて、すぐ{直|なお}した。 | I noticed the mistake and fixed it right away. | casual
+ホーム | {電車|でんしゃ}が{来|く}るまで、ホームで{待|ま}っていた。 | I waited on the platform until the train came. | casual
+分野 | {専門|せんもん}{分野|ぶんや}は{何|なん}ですか。 | What's your field? | polite
+宗教 | {初対面|しょたいめん}の{人|ひと}と{宗教|しゅうきょう}の{話|はなし}は、あまりしないほうがいい。 | It's better not to talk about religion much with people you've just met. | casual
+医師 | {医師|いし}の{指示|しじ}に{従|したが}ってください。 | Please follow the doctor's instructions. | polite
+伝統 | お{正月|しょうがつ}には{伝統的|でんとうてき}な{料理|りょうり}を{食|た}べる。 | We eat traditional food at New Year. | casual
+党 | {彼|かれ}は{新|あたら}しい{党|とう}を{作|つく}った。 | He formed a new party. | written
+生命 | {生命|せいめい}{保険|ほけん}に{入|はい}った。 | I took out life insurance. | casual
+許可 | ここで{写真|しゃしん}を{撮|と}る{許可|きょか}をもらった。 | I got permission to take photos here. | casual
+巨大 | {駅|えき}の{前|まえ}に{巨大|きょだい}なビルができた。 | A huge building went up in front of the station. | casual
+図 | {図|ず}を{見|み}ながら{説明|せつめい}します。 | I'll explain while we look at the diagram. | polite
+鬼 | {子|こ}どもたちが{鬼|おに}ごっこをしている。 | The kids are playing tag. | casual
+叫ぶ | {誰|だれ}かが「{助|たす}けて！」と{叫|さけ}んだ。 | Someone shouted, "Help!" | casual
+あんまり | {辛|から}いものはあんまり{好|す}きじゃない。 | I'm not really into spicy food. | casual
+指す | {授業中|じゅぎょうちゅう}に{先生|せんせい}に{指|さ}されて、{答|こた}えられなかった。 | The teacher called on me in class and I couldn't answer. | casual
+トラック | {道|みち}に{大|おお}きなトラックが{止|と}まっている。 | There's a big truck stopped on the street. | casual
+吐く | {飲|の}みすぎて{吐|は}きそう。 | I drank too much, I think I'm going to throw up. | casual
+事情 | {家|いえ}の{事情|じじょう}で、{今日|きょう}は{早|はや}めに{帰|かえ}ります。 | I have a family matter, so I'm going home early today. | polite work
+記者 | {会場|かいじょう}の{前|まえ}に{記者|きしゃ}が{集|あつ}まっていた。 | Reporters had gathered outside the venue. | written
+建設 | {駅|えき}の{近|ちか}くで、{新|あたら}しいマンションを{建設|けんせつ}している。 | A new apartment building is going up near the station. | casual
+利益 | {今年|ことし}は{利益|りえき}が{上|あ}がった。 | Profits went up this year. | written
+大臣 | {大臣|だいじん}がテレビで{話|はな}していた。 | A government minister was talking on TV. | casual
+物質 | この{物質|ぶっしつ}は{体|からだ}に{悪|わる}い。 | This substance is bad for your body. | written
+中身 | {箱|はこ}の{中身|なかみ}は{何|なん}ですか。 | What's inside the box? | polite
+宣伝 | SNSで{店|みせ}の{宣伝|せんでん}をしている。 | I promote the shop on social media. | casual
+当たり前 | {困|こま}っている{人|ひと}を{助|たす}けるのは{当|あ}たり{前|まえ}だよ。 | Helping people in trouble is just what you do. | casual
+疑う | {自分|じぶん}の{目|め}を{疑|うたが}った。 | I couldn't believe my eyes. | casual
+正確 | {正確|せいかく}な{時間|じかん}を{教|おし}えてください。 | Please tell me the exact time. | polite
+相 | {彼|かれ}は{手相|てそう}を{見|み}るのが{得意|とくい}だ。 | He's good at reading palms. | casual
+住宅 | この{辺|あた}りは{静|しず}かな{住宅|じゅうたく}{街|がい}だ。 | This area is a quiet residential neighborhood. | casual
+銀 | {母|はは}に{銀|ぎん}のネックレスをプレゼントした。 | I gave my mom a silver necklace. | casual
+議論 | {会議|かいぎ}で{熱|あつ}い{議論|ぎろん}になった。 | The meeting turned into a heated discussion. | casual
+増加 | {外国人|がいこくじん}{観光客|かんこうきゃく}が{増加|ぞうか}している。 | The number of foreign tourists is going up. | written
+手術 | {祖母|そぼ}の{手術|しゅじゅつ}は{無事|ぶじ}に{終|お}わった。 | My grandmother's surgery went fine. | casual
+章 | {教科書|きょうかしょ}の{次|つぎ}の{章|しょう}を{読|よ}んでおいてください。 | Please read the next chapter of the textbook. | polite
+額 | {毎月|まいつき}{貯金|ちょきん}する{額|がく}を{決|き}めた。 | I decided how much to save each month. | casual
+株 | {株|かぶ}を{少|すこ}し{買|か}ってみた。 | I tried buying a few shares. | casual
+建築 | {古|ふる}い{建築|けんちく}を{見|み}るのが{好|す}きです。 | I like looking at old architecture. | polite
+単位 | {単位|たんい}が{足|た}りなくて、{卒業|そつぎょう}できなかった。 | I didn't have enough credits, so I couldn't graduate. | casual
+資格 | {仕事|しごと}のために{資格|しかく}を{取|と}りたい。 | I want to get a qualification for work. | casual
+心理 | {人|ひと}の{心理|しんり}はよく{分|わ}からない。 | People's minds are hard to figure out. | casual
+笑顔 | {彼女|かのじょ}の{笑顔|えがお}を{見|み}ると、{元気|げんき}が{出|で}る。 | Seeing her smile cheers me up. | casual
+世 | {世|よ}の{中|なか}には、いろいろな{人|ひと}がいる。 | It takes all kinds to make a world. | casual
+結ぶ | {靴|くつ}のひも、ちゃんと{結|むす}んで。 | Tie your shoelaces properly. | casual
+当てる | {私|わたし}の{年|とし}、{当|あ}ててみて。 | Guess how old I am. | casual
+美人 | {彼|かれ}のお{姉|ねえ}さん、すごい{美人|びじん}だね。 | His older sister is really beautiful. | casual
+無視 | メッセージを{送|おく}ったのに、{無視|むし}された。 | I sent a message and got ignored. | casual
+飛ばす | {時間|じかん}がないので、この{部分|ぶぶん}は{飛|と}ばします。 | We're short on time, so I'll skip this part. | polite
+悔しい | {試合|しあい}に{負|ま}けて、すごく{悔|くや}しい。 | I lost the match and I'm so frustrated. | casual
+インタビュー | {街|まち}でテレビのインタビューを{受|う}けた。 | I got interviewed on the street by a TV crew. | casual
+角|かく | {紙|かみ}を{三角|さんかく}に{折|お}ってください。 | Please fold the paper into a triangle. | polite
+核 | それが{問題|もんだい}の{核心|かくしん}だ。 | That's the core of the problem. | written
+発展 | この{町|まち}は{急|きゅう}に{発展|はってん}した。 | This town developed very quickly. | written
+出版 | {彼|かれ}は{去年|きょねん}、{初|はじ}めての{本|ほん}を{出版|しゅっぱん}した。 | He published his first book last year. | casual
+太陽 | {太陽|たいよう}がまぶしい。 | The sun is so bright. | casual
+優秀 | {彼女|かのじょ}はとても{優秀|ゆうしゅう}な{社員|しゃいん}です。 | She's an excellent employee. | polite
+得意 | {料理|りょうり}が{得意|とくい}です。 | I'm good at cooking. | polite
+離れる | {家族|かぞく}と{離|はな}れて{暮|く}らしている。 | I live apart from my family. | casual
+牛 | {北海道|ほっかいどう}には{牛|うし}がたくさんいる。 | There are lots of cows in Hokkaido. | casual
+速度 | {速度|そくど}を{落|お}としてください。 | Please slow down. | polite
+悪魔 | ケーキの{誘惑|ゆうわく}は{悪魔|あくま}のささやきだ。 | The pull of cake is the devil's whisper. | casual
+バランス | {栄養|えいよう}のバランスを{考|かんが}えて{食|た}べている。 | I try to eat a balanced diet. | casual
+どうぞよろしく | はじめまして、{山田|やまだ}です。どうぞよろしく。 | Hi, I'm Yamada. Nice to meet you. | casual
+疑問 | {何|なに}か{疑問|ぎもん}があったら、{聞|き}いてください。 | If you have any questions, please ask. | polite
+傾向 | {最近|さいきん}、{夜|よる}{遅|おそ}くまで{起|お}きている{傾向|けいこう}がある。 | Lately I tend to stay up late. | casual
+抵抗 | {人前|ひとまえ}で{話|はな}すのは、ちょっと{抵抗|ていこう}がある。 | I'm a bit uncomfortable speaking in front of people. | casual
+苦手 | {朝|あさ}{早|はや}く{起|お}きるのが{苦手|にがて}だ。 | I'm bad at getting up early. | casual
+燃える | {燃|も}えるゴミは{月曜日|げつようび}に{出|だ}してください。 | Please put out burnable trash on Mondays. | polite
+去る | {彼|かれ}は{何|なに}も{言|い}わずに{去|さ}っていった。 | He left without a word. | written
+訴える | {彼|かれ}は{頭痛|ずつう}を{訴|うった}えて、{早退|そうたい}した。 | He complained of a headache and went home early. | written
+苦しむ | {多|おお}くの{人|ひと}が{花粉症|かふんしょう}に{苦|くる}しんでいる。 | Lots of people suffer from hay fever. | written
+抱く | {彼|かれ}は{大|おお}きな{夢|ゆめ}を{抱|いだ}いている。 | He has big dreams. | written
+まとめる | {会議|かいぎ}の{内容|ないよう}をまとめて、メールで{送|おく}ります。 | I'll sum up the meeting and email it to you. | polite work
+発行 | {領収書|りょうしゅうしょ}を{発行|はっこう}してもらえますか。 | Could you issue me a receipt? | polite
+生物 | この{島|しま}には{珍|めずら}しい{生物|せいぶつ}がたくさんいる。 | There are lots of rare creatures on this island. | written
+神経 | {彼|かれ}は{神経質|しんけいしつ}な{性格|せいかく}だ。 | He's the nervous type. | casual
+職 | {新|あたら}しい{職|しょく}を{探|さが}している。 | I'm looking for a new job. | casual
+身長 | {身長|しんちょう}はどのくらいですか。 | How tall are you? | polite
+段 | {階段|かいだん}を{一段|いちだん}ずつ{上|のぼ}った。 | I climbed the stairs one step at a time. | casual
+占める | {女性|じょせい}が{社員|しゃいん}の{半分|はんぶん}を{占|し}めている。 | Women make up half of the staff. | written
+だが | {試験|しけん}は{難|むずか}しかった。だが、{全力|ぜんりょく}を{出|だ}した。 | The exam was hard. But I gave it everything. | written
+ノー | {嫌|いや}なときは、はっきりノーと{言|い}ったほうがいい。 | When you don't want to, it's better to say no clearly. | casual
+憲法 | {日本|にほん}の{憲法|けんぽう}は{1947年|せんきゅうひゃくよんじゅうななねん}に{施行|しこう}された。 | Japan's constitution took effect in 1947. | written
+共通 | {私|わたし}たちには{共通|きょうつう}の{趣味|しゅみ}がある。 | We have a hobby in common. | casual
+骨 | {転|ころ}んで、{足|あし}の{骨|ほね}を{折|お}った。 | I fell and broke a bone in my leg. | casual
+汗 | {暑|あつ}くて{汗|あせ}が{止|と}まらない。 | It's so hot I can't stop sweating. | casual
+否定 | {彼|かれ}はうわさを{否定|ひてい}した。 | He denied the rumor. | written
+感動 | この{映画|えいが}、すごく{感動|かんどう}した。 | This movie really moved me. | casual
+別れ | {別|わか}れはいつも{寂|さび}しい。 | Goodbyes are always sad. | casual

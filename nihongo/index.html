@@ -20,6 +20,7 @@ if (!/\/$/.test(location.pathname) && !/\.html$/.test(location.pathname)) locati
 <link rel="stylesheet" href="css/app.css">
 <link rel="stylesheet" href="css/study.css">
 <link rel="stylesheet" href="css/n3.css">
+<link rel="stylesheet" href="css/cards.css">
 <script>
 /* paint the saved theme and furigana choice before anything else, so there is no flash */
 try { var s = JSON.parse(localStorage.getItem('hanasou.settings') || '{}'), d = document.documentElement; d.dataset.theme = s.theme || 'dark'; d.dataset.furi = s.furi || 'n4'; d.dataset.romaji = s.romaji ? '1' : '0'; if (s.accent) d.style.setProperty('--acc', s.accent); } catch (e) {}

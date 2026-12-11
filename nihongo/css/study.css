@@ -20,7 +20,8 @@
 .tagb.polite { background: color-mix(in srgb, #22c55e 20%, transparent); color: #4ade80; }
 .tagb.keigo { background: color-mix(in srgb, #a78bfa 24%, transparent); color: #c4b5fd; }
 .tagb.humble { background: color-mix(in srgb, #60a5fa 22%, transparent); color: #93c5fd; }
-[data-theme="light"] .tagb.casual { color: #b45309; } [data-theme="light"] .tagb.polite { color: #15803d; } [data-theme="light"] .tagb.keigo { color: #6d28d9; } [data-theme="light"] .tagb.humble { color: #1d4ed8; }
+.tagb.written { background: color-mix(in srgb, #94a3b8 22%, transparent); color: #cbd5e1; }
+[data-theme="light"] .tagb.casual { color: #b45309; } [data-theme="light"] .tagb.polite { color: #15803d; } [data-theme="light"] .tagb.keigo { color: #6d28d9; } [data-theme="light"] .tagb.humble { color: #1d4ed8; } [data-theme="light"] .tagb.written { color: #475569; }
 
 /* ---- phrase cards ---- */
 .plist { display: flex; flex-direction: column; margin: 0 12px; border-radius: 16px; background: var(--bg2); overflow: hidden; }

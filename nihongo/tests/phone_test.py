@@ -57,6 +57,10 @@ def routes():
               f"#/sit/{s['id']}/listen", f"#/shadow/{s['id']}"]
         for n in range(s["n"]["rp"]):
             r.append(f"#/rp/{s['id']}/{n}")
+    words = json.load(open(os.path.join(ROOT, "nihongo", "data", "vocab", "words.json"), encoding="utf-8"))
+    kanji = json.load(open(os.path.join(ROOT, "nihongo", "data", "kanji", "kanji.json"), encoding="utf-8"))
+    r += ["#/v", "#/k", "#/cards/vocab/review", "#/cards/kanji/review"]
+    r += [f"#/v/{w['id']}" for w in words[:40:8]] + [f"#/k/{k['c']}" for k in kanji[::60]]
     gidx = json.load(open(os.path.join(ROOT, "nihongo", "data", "grammar", "index.json"), encoding="utf-8"))
     r += ["#/g", "#/review", "#/gq/mix", "#/gq/review", "#/gq/learn/tabakari", "#/gq/group/spoken"]
     for g in gidx["groups"]:
@@ -129,7 +133,7 @@ def main():
                 errs.clear()
                 page.reload(wait_until="domcontentloaded")
                 page.wait_for_selector(".tabs", timeout=8000)
-                for r in ["#/trip", "#/sit/konbini?t=hear", "#/signs", "#/numbers/table", "#/emergency", "#/g", "#/gp/tabakari", "#/g/spoken", "#/review"] + [x for x in routes() if x.startswith("#/rp/")][:3]:
+                for r in ["#/trip", "#/sit/konbini?t=hear", "#/signs", "#/numbers/table", "#/emergency", "#/g", "#/gp/tabakari", "#/g/spoken", "#/review", "#/v", "#/k", "#/k/政"] + [x for x in routes() if x.startswith("#/rp/")][:3]:
                     page.evaluate(f"location.hash = {json.dumps(r)}")
                     page.wait_for_timeout(400)
                     if page.query_selector(".empty.err"):
@@ -312,6 +316,30 @@ def interact(page, base, dev, fails, notes):
     page.wait_for_selector(".gstate")
     if "Not in your reviews" in page.inner_text(".gstate"):
         fails.append(f"{dev}: practised point is not in reviews")
+    # 13. vocabulary and kanji: learn a set (look at each, then grade yourself), play a stroke order, then they're due
+    for deck in ("vocab", "kanji"):
+        page.evaluate(f"location.hash = '#/cards/{deck}/learn'")
+        page.wait_for_selector(".fcard")
+        graded = 0
+        for _ in range(80):
+            if page.locator(".fcard .score").count():
+                break
+            if page.locator(".grades .grade").count():
+                page.locator(".grades .grade.good").click()
+                graded += 1
+            elif page.locator(".fact .btn.primary").count():
+                if deck == "kanji" and graded == 0 and page.locator(".kstroke-wrap .btn").count():
+                    page.locator(".kstroke-wrap .btn").first.click()
+                    page.wait_for_timeout(400)
+                page.locator(".fact .btn.primary").first.click()
+            page.wait_for_timeout(60)
+        if not page.locator(".fcard .score").count():
+            fails.append(f"{dev}: {deck} learning never finished")
+        notes.append(f"{dev}: {deck}: graded {graded} cards")
+    page.evaluate("location.hash = '#/review'")
+    page.wait_for_selector(".rdecks")
+    if page.locator(".rdeck").count() != 3:
+        fails.append(f"{dev}: Review should list 3 decks")
     # 11. countdowns appear only once dates are set: N3 exam and a trip
     page.evaluate("location.hash = '#/'")
     page.wait_for_selector(".today .task")
