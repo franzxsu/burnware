@@ -1,0 +1,45 @@
+# Reading: memos and signs (see 01-line.txt for the format)
+
+## r-dengon | memo | {電話|でんわ}のメモ | Phone message
+level: N3
+about: A note left on a coworker's desk.
+リーさんへ
+
+{11時|じゅういちじ}ごろ、{山田|やまだ}{商事|しょうじ}の{小林|こばやし}さんから{電話|でんわ}がありました。
+{明日|あした}の{打|う}ち{合|あ}わせで{使|つか}う{資料|しりょう}を、{今日|きょう}{中|じゅう}にメールで{送|おく}ってほしいそうです。
+{小林|こばやし}さんは{午後|ごご}{3時|さんじ}から{外出|がいしゅつ}するので、{質問|しつもん}があれば、それまでに{電話|でんわ}してほしいとのことです。
+
+{田村|たむら}
+q: リーさんがしなければならないことは{何|なん}ですか。 | {今日|きょう}{中|じゅう}に{資料|しりょう}をメールで{送|おく}る | {明日|あした}{資料|しりょう}を{持|も}って{行|い}く | {午後|ごご}{3時|さんじ}に{小林|こばやし}さんに{会|あ}う | {田村|たむら}さんに{電話|でんわ}する
+why: 〜そうです (sō desu) after a plain verb means "I hear that…", and 〜とのことです (to no koto desu) means "(they) said that…". Both are how you pass on a message. 今日中 (kyōjū) is "by the end of today".
+q: {小林|こばやし}さんに{質問|しつもん}したいとき、リーさんはどうすればいいですか。 | {午後|ごご}{3時|さんじ}までに{電話|でんわ}する | {午後|ごご}{3時|さんじ}{以降|いこう}に{電話|でんわ}する | {明日|あした}の{打|う}ち{合|あ}わせで{聞|き}く | {田村|たむら}さんに{聞|き}く
+why: 午後3時から外出するので (gogo sanji kara gaishutsu suru node): "she's going out from 3 p.m., so…", and それまでに電話してほしい (sore made ni denwa shite hoshii): "she'd like you to call before then." それまでに (sore made ni) means "by then".
+
+## r-fridge | memo | {冷蔵庫|れいぞうこ}のメモ | Note on the fridge
+level: N4
+about: A mother left this note for her son.
+はるとへ
+
+お{母|かあ}さんは{今日|きょう}、{仕事|しごと}で{遅|おそ}くなります。
+{晩|ばん}ご{飯|はん}はカレーを{作|つく}っておいたので、{温|あたた}めて{食|た}べてね。サラダは{冷蔵庫|れいぞうこ}に{入|はい}っています。
+{食|た}べ{終|お}わったら、お{皿|さら}は{洗|あら}わなくていいから、{水|みず}につけておいてね。
+あと、{雨|あめ}が{降|ふ}りそうだから、{洗濯物|せんたくもの}を{取|と}り{込|こ}んでおいてくれると{助|たす}かります。
+
+{母|はは}より
+q: はるとさんがすることはどれですか。 | {洗濯物|せんたくもの}を{家|いえ}の{中|なか}に{入|い}れる | お{皿|さら}を{洗|あら}う | カレーを{作|つく}る | サラダを{買|か}いに{行|い}く
+why: 洗濯物を取り込んでおいてくれると助かります (sentakumono o torikonde oite kureru to tasukarimasu): "it'd help if you brought the laundry in." 取り込む (torikomu) is bringing things in from outside. お皿は洗わなくていい (osara wa arawanakute ii): "you don't have to wash the dishes."
+q: カレーはどうなっていますか。 | もうできている | はるとさんが{作|つく}る | {冷蔵庫|れいぞうこ}に{入|はい}っていない | お{母|かあ}さんが{帰|かえ}ってから{作|つく}る
+why: カレーを作っておいたので (karē o tsukutte oita node): "I made curry ahead of time, so…". 〜ておく is doing something in advance.
+
+## r-kyuto | sign | {給湯室|きゅうとうしつ}の{貼|は}り{紙|がみ} | Office kitchen sign
+level: N3
+about: A sign in the kitchen at work.
+{給湯室|きゅうとうしつ}をご{利用|りよう}の{皆|みな}さんへ
+
+・{冷蔵庫|れいぞうこ}に{入|い}れるものには、{必|かなら}ず{名前|なまえ}と{日付|ひづけ}を{書|か}いてください。
+・{毎週|まいしゅう}{金曜日|きんようび}の{夕方|ゆうがた}に、{冷蔵庫|れいぞうこ}の{中|なか}を{片付|かたづ}けます。{名前|なまえ}のないものは{捨|す}てますので、ご{注意|ちゅうい}ください。
+・{電子|でんし}レンジを{使|つか}ったあとは、{中|なか}が{汚|よご}れていないか{確認|かくにん}してください。
+
+{総務部|そうむぶ}
+q: {金曜日|きんようび}の{夕方|ゆうがた}に{捨|す}てられるのはどれですか。 | {名前|なまえ}が{書|か}いていないもの | {日付|ひづけ}が{古|ふる}いもの | {電子|でんし}レンジの{中|なか}のもの | {総務部|そうむぶ}のもの
+why: 名前のないものは捨てますので、ご注意ください (namae no nai mono wa sutemasu node, go-chūi kudasai): "anything without a name will be thrown out, so please be careful." 給湯室 (kyūtōshitsu) is the small kitchen in a Japanese office.

@@ -38,6 +38,7 @@ def align(expr, reading):
 
 FIX = {
     ("唯", "たった"): ("たった", "たった"),      # the list writes たった with a kanji nobody uses for it
+    ("唯", "ただ"): ("ただ", "ただ"),            # 唯 (ただ, only) is the same word as ただ, which nobody writes in kanji
     ("清む", "すむ"): ("澄む", "すむ"),          # 澄む is the usual spelling (空が澄んでいる)
     ("可愛そう", "かわいそう"): ("可哀想", "かわいそう"),   # 可愛そう is a common misspelling (JMdict marks it irregular)
 }

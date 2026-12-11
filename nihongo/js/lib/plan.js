@@ -9,6 +9,7 @@ import { srs } from './srs.js';
 import { grammar, cardId } from './grammar.js';
 import { vocab, kanji, wordCard, kanjiCard } from './vocab.js';
 import { plain } from './ruby.js';
+import { reading, typeLabel } from './reading.js';
 
 const NUM_MODES = [['price', 'Prices: listen'], ['counter', 'Counters'], ['time', 'Times'], ['date', 'Dates']];
 const SPEAK = [
@@ -18,8 +19,9 @@ const SPEAK = [
 ];
 export async function todayPlan() {
   const day = dayKey(), rnd = seeded(day);
-  const [idx, gDue, vDue, kDue, gC, vC, kC, pts, words, kjs] = await Promise.all([trip.index(), srs.due('grammar'), srs.due('vocab'), srs.due('kanji'),
-    srs.deck('grammar'), srs.deck('vocab'), srs.deck('kanji'), grammar.all(), vocab.words().catch(() => []), kanji.all().catch(() => [])]);
+  const [idx, gDue, vDue, kDue, gC, vC, kC, pts, words, kjs, ridx, rdone] = await Promise.all([trip.index(), srs.due('grammar'), srs.due('vocab'), srs.due('kanji'),
+    srs.deck('grammar'), srs.deck('vocab'), srs.deck('kanji'), grammar.all(), vocab.words().catch(() => []), kanji.all().catch(() => []),
+    reading.index().catch(() => ({ passages: [] })), reading.results().catch(() => new Map())]);
   const sit = idx[Math.floor(rnd() * idx.length)], nm = NUM_MODES[Math.floor(rnd() * NUM_MODES.length)];
   const goal = +settings.get('goal') || 20, perG = +settings.get('newGrammar') || 2, perW = +settings.get('newWords') || 10, perK = +settings.get('newKanji') || 5;
   const has = (cards) => new Set(cards.map(c => c.id));
@@ -33,12 +35,16 @@ export async function todayPlan() {
   must.push(speak);
   if (nxtG) extra.push({ key: 'grammar', ic: 'book', title: perG > 1 ? `${perG} new grammar points` : 'A new grammar point', sub: `Next: ${plain(nxtG.p)} (${nxtG.m})`, min: 3 * perG, href: '#/gp/' + nxtG.id });
   if (nxtW.length) extra.push({ key: 'words', ic: 'cards', title: `${perW} new words`, sub: 'Next: ' + nxtW.map(w => plain(w.w)).join('、') + '…', min: Math.ceil(perW / 2), href: '#/cards/vocab/learn' });
-  if (nxtK.length) extra.push({ key: 'kanji', ic: 'pen', title: `${perK} new kanji`, sub: 'Next: ' + nxtK.map(k => k.c).join(' '), min: perK, href: '#/cards/kanji/learn' });
+  /* new kanji and a reading passage take turns at the front, so a short day still gets each every other day */
+  const nxtR = ridx.passages.find(x => !rdone.has(x.id));
+  const rTask = nxtR && { key: 'reading', ic: 'note', title: 'Read: ' + plain(nxtR.title), sub: `${typeLabel(nxtR.type)} · ${nxtR.nq} questions · tap any word`, min: 5, href: '#/r/' + nxtR.id };
+  const kTask = nxtK.length && { key: 'kanji', ic: 'pen', title: `${perK} new kanji`, sub: 'Next: ' + nxtK.map(k => k.c).join(' '), min: perK, href: '#/cards/kanji/learn' };
+  extra.push(...(Math.floor(Date.parse(day) / 864e5) % 2 ? [kTask, rTask] : [rTask, kTask]).filter(Boolean));
   extra.push({ key: 'listen', ic: 'ear', title: 'What did they just say?', sub: `Polite staff Japanese · ${sit.title}`, min: 4, href: `#/sit/${sit.id}/listen` },
     { key: 'numbers', ic: 'yen', title: `Numbers: ${nm[1]}`, sub: '10 rounds', min: 3, href: `#/numbers/${nm[0]}` });
   let total = must.reduce((n, t) => n + t.min, 0);
   const picked = new Set(must);
   for (const t of extra) { if (total + t.min > goal + 2) continue; picked.add(t); total += t.min; }
-  const order = ['reviews', 'grammar', 'words', 'kanji', 'quick', 'qa', 'sayit', 'listen', 'numbers'];
+  const order = ['reviews', 'grammar', 'words', 'kanji', 'reading', 'quick', 'qa', 'sayit', 'listen', 'numbers'];
   return { tasks: [...picked].sort((a, b) => order.indexOf(a.key) - order.indexOf(b.key)), goal };
 }

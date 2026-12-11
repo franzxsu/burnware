@@ -12,8 +12,9 @@ import build_speak  # noqa: E402
 import build_grammar  # noqa: E402
 import build_vocab  # noqa: E402
 import build_kanji  # noqa: E402
+import build_reading  # noqa: E402
 
-BUILDERS = [build_trip, build_signs, build_speak, build_grammar, build_vocab, build_kanji]
+BUILDERS = [build_trip, build_signs, build_speak, build_grammar, build_vocab, build_kanji, build_reading]   # reading links to the vocab cards, so it comes after
 for b in BUILDERS:
     print(b.run())
 code = report.show()

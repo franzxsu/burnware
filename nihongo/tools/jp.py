@@ -154,6 +154,13 @@ R = dict(zip("あいうえおかきくけこさしすせそたちつてとなに
 Y = {"ゃ": "a", "ゅ": "u", "ょ": "o"}
 
 
+# sounds written with a small vowel, mostly in loanwords: フォルダ forua → foruda, ティッシュ → tisshu
+SMALLV = set("ぁぃぅぇぉ")
+EXT = {"ふぁ": "fa", "ふぃ": "fi", "ふぇ": "fe", "ふぉ": "fo", "てぃ": "ti", "でぃ": "di", "とぅ": "tu", "どぅ": "du",
+       "うぃ": "wi", "うぇ": "we", "うぉ": "wo", "ちぇ": "che", "じぇ": "je", "しぇ": "she", "つぁ": "tsa", "つぃ": "tsi",
+       "つぇ": "tse", "つぉ": "tso", "ゔぁ": "va", "ゔぃ": "vi", "ゔぇ": "ve", "ゔぉ": "vo", "いぇ": "ye", "くぁ": "kwa", "ぐぁ": "gwa"}
+
+
 def to_romaji(k):
     k = hira(k)
     out, i = "", 0
@@ -169,6 +176,10 @@ def to_romaji(k):
             v = re.search(r"[aeiou]$", out)
             out += v.group(0) if v else "-"
             i += 1
+            continue
+        if n in SMALLV and c + n in EXT:
+            out += EXT[c + n]
+            i += 2
             continue
         if n in Y and c in R:
             b = R[c]

@@ -1,0 +1,93 @@
+# Reading: LINE chats. Format (see README, Reading):
+#   ## id | type | Japanese title | English title
+#   level / about / who (line chats: the first name is "you", shown on the right)
+#   body lines ("name: text" in chats), then  q: question | right answer | wrong | wrong | wrong  and  why: English
+
+## r-late | line | ちょっと{遅|おく}れる | Running late
+level: N4
+about: Yui's train has stopped, so she texts Ken.
+who: けん m, ゆい f
+ゆい: ごめん！{電車|でんしゃ}が{止|と}まってて、{15分|じゅうごふん}くらい{遅|おく}れそう🙏
+けん: {了解|りょうかい}！{大丈夫|だいじょうぶ}だよ。
+けん: じゃあ、{改札|かいさつ}の{前|まえ}じゃなくて、{駅前|えきまえ}のスタバで{待|ま}ってるね。
+ゆい: ありがとう！{着|つ}いたらすぐ{行|い}くね。
+けん: {急|いそ}がなくていいよ〜
+q: けんさんはどこで{待|ま}ちますか。 | {駅前|えきまえ}のカフェ | {改札|かいさつ}の{前|まえ} | {電車|でんしゃ}の{中|なか} | ゆいさんの{家|いえ}
+why: Ken writes 改札の前じゃなくて、駅前のスタバで待ってるね (kaisatsu no mae ja nakute, ekimae no Sutaba de matteru ne): "not at the ticket gates, I'll wait at the Starbucks in front of the station." 〜じゃなくて (ja nakute) means "not ~ but…", and スタバ is what everyone calls Starbucks.
+q: ゆいさんはどうして{遅|おく}れますか。 | {電車|でんしゃ}が{止|と}まっているから | {寝坊|ねぼう}したから | {道|みち}に{迷|まよ}ったから | スタバに{寄|よ}るから
+why: 電車が止まってて (densha ga tomattete) is casual for 電車が止まっていて: "the train has stopped, so…". In speech and chats, 〜ていて shrinks to 〜てて.
+
+## r-cancel | line | {急|きゅう}な{残業|ざんぎょう} | Overtime came up
+level: N3
+about: Saki has to cancel dinner with Yui.
+who: ゆい f, さき f
+さき: ゆい、ほんとにごめん！{明日|あした}の{夜|よる}、{急|きゅう}に{残業|ざんぎょう}が{入|はい}っちゃって{行|い}けなくなった…
+ゆい: えー、{残念|ざんねん}！でも{仕事|しごと}なら{仕方|しかた}ないよ。
+さき: お{店|みせ}の{予約|よやく}、キャンセルしといてもらえる？{私|わたし}の{名前|なまえ}で{取|と}ってあるから。
+ゆい: いいよ、{電話|でんわ}しとくね。
+さき: ありがとう🙏 {代|か}わりに{来週|らいしゅう}の{金曜|きんよう}はどう？
+ゆい: {金曜|きんよう}ならOK！
+q: ゆいさんはこのあと{何|なに}をしますか。 | お{店|みせ}に{電話|でんわ}して{予約|よやく}を{取|と}り{消|け}す | {新|あたら}しい{店|みせ}を{予約|よやく}する | さきさんの{会社|かいしゃ}に{行|い}く | {残業|ざんぎょう}をする
+why: Saki asks キャンセルしといてもらえる？ (kyanseru shitoite moraeru?): "could you cancel it for me?" しといて is casual for しておいて. Yui answers 電話しとくね (denwa shitoku ne): "I'll call them." 取り消す (torikesu) means to cancel.
+q: {二人|ふたり}はいつ{会|あ}うことになりましたか。 | {来週|らいしゅう}の{金曜日|きんようび} | {明日|あした}の{夜|よる} | {今週|こんしゅう}の{金曜日|きんようび} | まだ{決|き}まっていない
+why: 代わりに来週の金曜はどう？ (kawari ni raishū no kin'yō wa dō?): "how about next Friday instead?" Yui: 金曜ならOK (kin'yō nara OK), "Friday works."
+
+## r-party | line | サプライズ{計画|けいかく} | Planning a surprise
+level: N3
+about: A group chat about a friend's birthday. Ken isn't in it.
+who: あや f, たくや m, りょう m
+たくや: みんな、{来週|らいしゅう}の{土曜|どよう}って{空|あ}いてる？けんの{誕生日|たんじょうび}、サプライズでお{祝|いわ}いしたいんだけど。
+あや: いいね！{私|わたし}は{夕方|ゆうがた}からなら{行|い}けるよ。
+りょう: {俺|おれ}も{大丈夫|だいじょうぶ}。プレゼントはどうする？
+たくや: みんなでお{金|かね}を{出|だ}し{合|あ}って、ちょっといいイヤホンを{買|か}おうと{思|おも}ってる。{一人|ひとり}{2000円|にせんえん}くらいかな。
+あや: {賛成|さんせい}！ケーキは{私|わたし}が{予約|よやく}しとくね。
+りょう: じゃあ{俺|おれ}はお{店|みせ}を{探|さが}すわ。けんには{絶対|ぜったい}{言|い}うなよ{笑|わら}
+q: ケーキを{準備|じゅんび}するのは{誰|だれ}ですか。 | あやさん | たくやさん | りょうさん | けんさん
+why: Aya says ケーキは私が予約しとくね (kēki wa watashi ga yoyaku shitoku ne): "I'll order the cake." 〜とく is casual 〜ておく: doing something ahead of time.
+q: プレゼントについて、{正|ただ}しいものはどれですか。 | みんなでお{金|かね}を{集|あつ}めて{買|か}う | たくやさんが{一人|ひとり}で{買|か}う | けんさんが{自分|じぶん}で{選|えら}ぶ | まだ{何|なに}も{決|き}まっていない
+why: お金を出し合って (okane o dashiatte): "everyone chips in." 〜合う (au) after a verb stem means doing it together or to each other. 笑 (wara) at the end of a message is like "lol".
+
+## r-kaimono | line | {帰|かえ}りに{買|か}い{物|もの} | Shopping on the way home
+level: N4
+about: A mom asks her son to stop at the supermarket.
+who: はると m, ママ f
+ママ: {帰|かえ}りにスーパー{寄|よ}れる？
+はると: いいよ。{何|なに}が{要|い}る？
+ママ: {牛乳|ぎゅうにゅう}と{卵|たまご}。あと、トイレットペーパーがもうないの。
+はると: {了解|りょうかい}。{卵|たまご}はいくつ？
+ママ: ひとパックでいいよ。トイレットペーパーは{重|おも}いから、{明日|あした}でもいいからね。
+はると: {大丈夫|だいじょうぶ}、{全部|ぜんぶ}{買|か}ってく。
+q: はるとさんは{何|なに}を{買|か}いますか。 | {牛乳|ぎゅうにゅう}と{卵|たまご}とトイレットペーパー | {牛乳|ぎゅうにゅう}と{卵|たまご}だけ | トイレットペーパーだけ | {何|なに}も{買|か}わない
+why: Mom says the toilet paper can wait (明日でもいいからね, ashita demo ii kara ne: "tomorrow is fine too"), but Haruto answers 全部買ってく (zenbu katteku): "I'll buy it all on my way." 買ってく is casual 買っていく.
+q: 「スーパー{寄|よ}れる？」はどういう{意味|いみ}ですか。 | スーパーに{寄|よ}ることができるか{聞|き}いている | スーパーに{寄|よ}ったか{聞|き}いている | スーパーに{寄|よ}らないでと{言|い}っている | スーパーが{開|あ}いているか{聞|き}いている
+why: 寄れる (yoreru) is the potential form of 寄る (yoru, to drop by), so 寄れる？ asks "can you stop by?" In chats the particle に is often dropped: スーパー(に)寄れる？
+
+## r-kaigi | line | {会議|かいぎ}どうだった？ | What happened at the meeting?
+level: N3
+about: Two coworkers the same age; Daiki missed today's meeting.
+who: だいき m, みお f
+だいき: お{疲|つか}れ！{今日|きょう}の{会議|かいぎ}、{休|やす}んじゃってごめん。{何|なに}か{決|き}まった？
+みお: お{疲|つか}れさま〜。{来月|らいげつ}のイベント、{日程|にってい}が{変|か}わったよ。{10日|とおか}じゃなくて{17日|じゅうしちにち}になった。
+だいき: マジか。{準備|じゅんび}の{締|し}め{切|き}りも{変|か}わる？
+みお: うん、{資料|しりょう}は{来週|らいしゅう}の{水曜|すいよう}までに{出|だ}せばいいって。
+だいき: {助|たす}かる！{議事録|ぎじろく}、もう{共有|きょうゆう}されてる？
+みお: まだだと{思|おも}う。{明日|あした}の{朝|あさ}、{課長|かちょう}が{送|おく}るって{言|い}ってた。
+q: イベントはいつになりましたか。 | {17日|じゅうしちにち} | {10日|とおか} | {来週|らいしゅう}の{水曜日|すいようび} | {明日|あした}
+why: 10日じゃなくて17日になった (tōka ja nakute jūshichinichi ni natta): "it's the 17th now, not the 10th." 〜になった (ni natta) = "it became / it was changed to".
+q: {議事録|ぎじろく}について、{正|ただ}しいものはどれですか。 | {明日|あした}の{朝|あさ}、{課長|かちょう}が{送|おく}る | もう{共有|きょうゆう}されている | みおさんが{今日|きょう}{送|おく}る | だいきさんが{書|か}く
+why: 議事録 (gijiroku) means meeting minutes. Mio says 明日の朝、課長が送るって言ってた (ashita no asa, kachō ga okuru tte itteta): "the section chief said he'd send them tomorrow morning." 〜って言ってた (tte itteta) passes on what someone said.
+
+## r-nimotsu | line | {荷物|にもつ}お{願|ねが}い | Can you get my package?
+level: N3
+about: Sho asks his roommate Ren to receive a delivery.
+who: れん m, しょう m
+しょう: ごめん、{今日|きょう}{家|いえ}にいる？
+れん: いるよ。どうした？
+しょう: {2時|にじ}から{4時|よじ}の{間|あいだ}に{荷物|にもつ}が{届|とど}くんだけど、{俺|おれ}{仕事|しごと}で{受|う}け{取|と}れなくて。{代|か}わりに{受|う}け{取|と}ってもらえない？
+れん: いいよ。でも{3時|さんじ}ごろ、ちょっとコンビニ{行|い}くかも。
+しょう: そっか。もし{不在|ふざい}{票|ひょう}が{入|はい}ってたら、{再配達|さいはいたつ}{頼|たの}んどいてくれる？
+れん: オッケー、まかせて。
+q: れんさんが{頼|たの}まれたことは{何|なん}ですか。 | {荷物|にもつ}を{受|う}け{取|と}ること | コンビニで{荷物|にもつ}を{出|だ}すこと | しょうさんの{会社|かいしゃ}に{荷物|にもつ}を{届|とど}けること | {4時|よじ}までに{家|いえ}に{帰|かえ}ること
+why: 代わりに受け取ってもらえない？ (kawari ni uketotte moraenai?): "could you receive it for me?" 〜てもらえない？ is a soft way to ask a favor.
+q: {不在|ふざい}{票|ひょう}が{入|はい}っていたら、れんさんはどうしますか。 | {再配達|さいはいたつ}を{頼|たの}む | しょうさんに{電話|でんわ}する | {郵便局|ゆうびんきょく}に{取|と}りに{行|い}く | {何|なに}もしない
+why: 不在票 (fuzaihyō) is the "sorry we missed you" slip, and 再配達 (saihaitatsu) is redelivery. 頼んどいて (tanondoite) is casual 頼んでおいて: "request it for me."
