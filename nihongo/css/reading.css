@@ -1,0 +1,61 @@
+/* Reading: passages (chat bubbles, pages), the word you tapped, and the questions */
+.rd-intro { padding: 0 18px 4px; }
+.rd-row .rd-dot { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; flex: none; color: #fff; }
+.rd-row .rd-dot.done { background: #22c55e; border-color: #22c55e; }
+.rd-score { font-size: 13px; font-weight: 700; color: var(--fg2); }
+
+.rd-head { padding: 2px 18px 8px; display: flex; flex-direction: column; gap: 6px; }
+.rd-title { font-size: 22px; font-weight: 750; line-height: 1.7; }
+.rd-about { color: var(--fg2); font-size: 14px; margin: 0; }
+.rd-tools { display: flex; gap: 8px; flex-wrap: wrap; }
+.rd-tools .chip.on { background: var(--acc); color: var(--acc-fg); }
+.rd-tip { padding: 0 18px; }
+
+.rd-text { margin: 4px 12px 6px; }
+.rd-text .jp { font-size: 18px; line-height: 2.05; overflow-wrap: anywhere; }
+.rd-bare .jp rt { display: none !important; }
+.rw { border-radius: 6px; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background .15s; }
+.rw.on { background: color-mix(in srgb, var(--acc) 30%, transparent); }
+
+/* LINE chat */
+.rd-t-line { display: flex; flex-direction: column; gap: 4px; padding: 12px 10px 14px; border-radius: 22px; background: color-mix(in srgb, #7494c0 16%, var(--bg2)); }
+.rd-msg { display: flex; flex-direction: column; align-items: flex-start; max-width: 86%; }
+.rd-msg.me { align-self: flex-end; align-items: flex-end; }
+.rd-name { font-size: 12px; color: var(--fg2); margin: 6px 0 2px 10px; }
+.rd-text .rd-bubble { padding: 4px 12px; border-radius: 18px; background: var(--bg3); font-size: 17px; line-height: 1.95; }
+.rd-msg.me .rd-bubble { background: #06c755; color: #fff; }
+.rd-msg.me .rd-bubble rt { color: rgba(255, 255, 255, .85); }
+.rd-msg.me .rw.on { background: rgba(0, 0, 0, .22); }
+
+/* everything else: a page */
+.rd-t-notice, .rd-t-sign, .rd-t-ad, .rd-t-email, .rd-t-memo, .rd-t-essay { padding: 14px 16px 16px; border-radius: 20px; background: var(--bg2); border: 1px solid var(--line); }
+.rd-l.para { margin-top: 12px; }
+.rd-l.head { font-weight: 750; font-size: 19px; text-align: center; margin-bottom: 6px; }
+.rd-l.subject { font-weight: 700; padding-bottom: 8px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+.rd-t-memo, .rd-t-sign { background: color-mix(in srgb, #facc15 9%, var(--bg2)); }
+.rd-t-essay .rd-l { text-indent: 1em; }
+
+/* questions */
+.rd-qs { display: flex; flex-direction: column; gap: 20px; padding: 0 12px; }
+.rd-q { display: flex; flex-direction: column; gap: 8px; }
+.rd-qq { display: flex; gap: 10px; align-items: baseline; }
+.rd-qq .jp { font-size: 17px; font-weight: 650; line-height: 1.9; flex: 1; }
+.rd-qn { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--acc); color: var(--acc-fg); display: grid; place-items: center; font-size: 13px; }
+.rd-q .gwhy { margin: 2px 0 0; }
+.rd-done { margin: 16px 12px 8px; }
+
+/* the word sheet */
+.rd-sheet { display: flex; flex-direction: column; gap: 8px; padding-bottom: 6px; }
+.rd-sw { display: flex; align-items: center; gap: 10px; }
+.rd-sw .jp { font-size: 30px; font-weight: 750; line-height: 1.6; flex: 1; }
+.rd-sk { display: flex; gap: 10px; align-items: center; font-size: 17px; color: var(--fg2); }
+.rd-sk small { font-size: 12px; padding: 2px 8px; border-radius: 99px; background: var(--bg3); color: var(--fg2); }
+.rd-se { font-size: 16px; margin: 0; line-height: 1.45; }
+.rd-form { margin: 0; color: var(--fg2); font-size: 14px; } .rd-form .jp { font-size: 17px; color: var(--fg); }
+.rd-note { margin: 0; color: var(--fg2); font-size: 14px; }
+.rd-gp { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 16px; background: var(--bg3); color: var(--fg); text-decoration: none; }
+.rd-gp .jp { font-size: 18px; font-weight: 700; } .rd-gp span { color: var(--fg2); font-size: 14px; }
+.rd-gp b { color: var(--acc); display: flex; align-items: center; gap: 2px; font-size: 14px; margin-top: 4px; }
+.rd-gp small, .rd-vn small { color: var(--fg3); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.rd-vn { display: flex; flex-direction: column; gap: 6px; } .rd-vn .cta-row { padding: 0; }
+.rd-in { display: inline-flex; align-items: center; gap: 6px; color: #22c55e; font-weight: 700; }

@@ -11,7 +11,7 @@ and a full-screen manifest.
 | --- | --- | --- |
 | `index.html`, `js/`, `css/`, `icons/`, `manifest.webmanifest`, `sw.js` | the app | yes |
 | `data/` | the lessons as JSON, made from `content/` | yes |
-| `content/` | the lessons as you write them: `trip/` (one file per situation), `speak/`, `grammar/` (one file per group), `vocab/` (example sentences for the N3 words), `signs.txt` | no |
+| `content/` | the lessons as you write them: `trip/` (one file per situation), `speak/`, `grammar/` (one file per group), `vocab/` (example sentences for the N3 words), `reading/` (passages), `signs.txt` | no |
 | `tools/` | builders, reading checks, icon drawing, service-worker list | no |
 | `tests/` | number-reading tests and phone-emulation tests | no |
 
@@ -70,6 +70,29 @@ sentence borrow one from the lessons when the word is read the same way.
 can look at it. Readings a person has confirmed go in `tools/accept.txt`. Readings written over numbers
 (`{3泊|さんぱく}`) are checked against `js/lib/numbers.js`. It also bumps the service-worker version, so phones
 fetch the new files.
+
+### Reading passages (`content/reading/*.txt`)
+
+```
+## r-late | line | ちょっと{遅|おく}れる | Running late      (id | type | Japanese title | English title)
+level: N4
+about: Yui's train has stopped, so she texts Ken.
+who: けん m, ゆい f                  (chats only: the first name is "you", on the right)
+ゆい: ごめん！{電車|でんしゃ}が…        (chats: "name: text"; other types: plain lines, a blank line = new paragraph)
+q: けんさんはどこで{待|ま}ちますか。 | right answer | wrong | wrong | wrong
+why: English explanation, with romaji after any Japanese it quotes: 待ってる (matteru) …
+```
+
+Types: `line` (LINE chat), `notice`, `sign`, `email` (first line `{件名|けんめい}：…`), `memo`, `essay`, `ad` (flyers
+and price lists). Fields in a line are split by ` | ` with spaces; the `|` inside `{漢字|かな}` has none.
+
+`tools/build_reading.py` cuts every line into words with UniDic and gives each word its dictionary form, reading
+and English from JMdict (pip install jamdict jamdict-data), plus a link to its N3 word card when it is on the list.
+Words JMdict knows as one entry stay together (健康診断, 飛び出す), a verb keeps its endings (待ってる → 待つ, with a
+link to the 〜てる lesson), and potential forms point to the plain verb (眠れる → 眠る, "can …"). Where UniDic gets
+it wrong there are small tables at the top of the builder: `PHRASES` (set phrases glossed as a whole), `NAMES`,
+`GLOSS` (better English for a few words) and `FIXES`. The build also checks that the romaji in every `why:` line
+matches how the passage reads the Japanese it quotes.
 
 ## Testing
 

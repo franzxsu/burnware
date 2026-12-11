@@ -61,6 +61,8 @@ def routes():
     kanji = json.load(open(os.path.join(ROOT, "nihongo", "data", "kanji", "kanji.json"), encoding="utf-8"))
     r += ["#/v", "#/k", "#/cards/vocab/review", "#/cards/kanji/review"]
     r += [f"#/v/{w['id']}" for w in words[:40:8]] + [f"#/k/{k['c']}" for k in kanji[::60]]
+    ridx = json.load(open(os.path.join(ROOT, "nihongo", "data", "reading", "index.json"), encoding="utf-8"))
+    r += ["#/r"] + [f"#/r/{x['id']}" for x in ridx["passages"]]
     gidx = json.load(open(os.path.join(ROOT, "nihongo", "data", "grammar", "index.json"), encoding="utf-8"))
     r += ["#/g", "#/review", "#/gq/mix", "#/gq/review", "#/gq/learn/tabakari", "#/gq/group/spoken"]
     for g in gidx["groups"]:
@@ -133,7 +135,7 @@ def main():
                 errs.clear()
                 page.reload(wait_until="domcontentloaded")
                 page.wait_for_selector(".tabs", timeout=8000)
-                for r in ["#/trip", "#/sit/konbini?t=hear", "#/signs", "#/numbers/table", "#/emergency", "#/g", "#/gp/tabakari", "#/g/spoken", "#/review", "#/v", "#/k", "#/k/政"] + [x for x in routes() if x.startswith("#/rp/")][:3]:
+                for r in ["#/trip", "#/sit/konbini?t=hear", "#/signs", "#/numbers/table", "#/emergency", "#/g", "#/gp/tabakari", "#/g/spoken", "#/review", "#/v", "#/k", "#/k/政", "#/r", "#/r/r-late"] + [x for x in routes() if x.startswith("#/rp/")][:3]:
                     page.evaluate(f"location.hash = {json.dumps(r)}")
                     page.wait_for_timeout(400)
                     if page.query_selector(".empty.err"):
@@ -340,6 +342,33 @@ def interact(page, base, dev, fails, notes):
     page.wait_for_selector(".rdecks")
     if page.locator(".rdeck").count() != 3:
         fails.append(f"{dev}: Review should list 3 decks")
+    # 14. reading: tap words (each opens its meaning), answer every question, then the list shows the score
+    for pid in ("r-cancel", "r-sick"):
+        page.evaluate(f"location.hash = '#/r/{pid}'")
+        page.wait_for_selector(".rd-text .rw")
+        n = page.locator(".rd-text .rw").count()
+        for i in (0, n // 2, n - 1):
+            page.locator(".rd-text .rw").nth(i).click()
+            page.wait_for_selector(".sheet .rd-sheet")
+            if not page.locator(".sheet .rd-se, .sheet .rd-gp").count():
+                fails.append(f"{dev}: {pid}: word {i} opened a sheet with no meaning")
+            page.keyboard.press("Escape")
+            page.wait_for_timeout(300)
+        page.locator(".rd-tools .chip").nth(1).click()          # hide readings
+        if not page.locator(".rd-text.rd-bare").count():
+            fails.append(f"{dev}: {pid}: Hide readings did nothing")
+        page.locator(".rd-tools .chip").first.click()            # listen (fake voice)
+        page.wait_for_timeout(300)
+        for q in page.locator(".rd-q").all():
+            q.locator(".ans").first.click()
+            page.wait_for_timeout(150)
+        page.wait_for_selector(".rd-done")
+        if page.locator(".rd-q .gwhy").count() != page.locator(".rd-q").count():
+            fails.append(f"{dev}: {pid}: an answer showed no explanation")
+    page.evaluate("location.hash = '#/r'")
+    page.wait_for_selector(".rd-row")
+    if page.locator(".rd-score").count() != 2:
+        fails.append(f"{dev}: the reading list should show 2 scores, got {page.locator('.rd-score').count()}")
     # 11. countdowns appear only once dates are set: N3 exam and a trip
     page.evaluate("location.hash = '#/'")
     page.wait_for_selector(".today .task")

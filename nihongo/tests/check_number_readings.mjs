@@ -1,7 +1,7 @@
 /* Checks every reading written over a number in the lessons (e.g. {758円|ななひゃくごじゅうはちえん})
    against js/lib/numbers.js. Usage: node tests/check_number_readings.mjs pairs.json */
 import { readFileSync } from 'fs';
-import { num, count, yen, time, hour, date, day, days } from '../js/lib/numbers.js';
+import { num, count, yen, time, hour, date, day, days, month } from '../js/lib/numbers.js';
 const pairs = JSON.parse(readFileSync(process.argv[2], 'utf8'));
 const SPECIAL = { '110番': ['ひゃくとおばん'], '8階': ['はちかい', 'はっかい'] };
 const rules = [
@@ -11,6 +11,7 @@ const rules = [
   [/^(\d+)時$/, m => [hour(+m[1])]],
   [/^(\d+)分$/, m => [count(+m[1], 'fun')]],
   [/^(\d+)月(\d+)日$/, m => [date(+m[1], +m[2])]],
+  [/^(\d+)月$/, m => [month(+m[1])]],
   [/^(\d+)日間$/, m => [days(+m[1]) + 'かん']],
   [/^(\d+)日$/, m => [day(+m[1]), days(+m[1])]],
   [/^(\d+)番線$/, m => [count(+m[1], 'bansen')]],

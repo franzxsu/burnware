@@ -28,12 +28,13 @@ import * as review from './ui/review.js';
 import * as words from './ui/words.js';
 import * as kanjiV from './ui/kanji.js';
 import * as cards from './ui/cards.js';
+import * as readingV from './ui/reading.js';
 import * as more from './ui/more.js';
 import * as settingsV from './ui/settings.js';
 
-const ROUTES = { '': home, trip, sit, rp, shadow, signs, numbers, saved, emergency, speak, quick, qa, sayit, stats, n3, g: grammarV, gp: gpoint, gq: gquiz, review, v: words, k: kanjiV, cards, more, settings: settingsV };
+const ROUTES = { '': home, trip, sit, rp, shadow, signs, numbers, saved, emergency, speak, quick, qa, sayit, stats, n3, g: grammarV, gp: gpoint, gq: gquiz, review, v: words, k: kanjiV, cards, r: readingV, more, settings: settingsV };
 const TABS = [['/', 'home', 'Today', ''], ['/n3', 'book', 'N3', 'n3'], ['/review', 'cards', 'Review', 'review'], ['/speak', 'mic', 'Speak', 'speak'], ['/more', 'dots', 'More', 'more']];
-const TAB_OF = { trip: 'speak', sit: 'speak', rp: 'speak', signs: 'speak', numbers: 'speak', saved: 'speak', emergency: 'more', shadow: 'speak', quick: 'speak', qa: 'speak', sayit: 'speak', settings: 'more', stats: 'more', g: 'n3', gp: 'n3', gq: 'n3', v: 'n3', k: 'n3', cards: 'review' };
+const TAB_OF = { trip: 'speak', sit: 'speak', rp: 'speak', signs: 'speak', numbers: 'speak', saved: 'speak', emergency: 'more', shadow: 'speak', quick: 'speak', qa: 'speak', sayit: 'speak', settings: 'more', stats: 'more', g: 'n3', gp: 'n3', gq: 'n3', v: 'n3', k: 'n3', r: 'n3', cards: 'review' };
 
 /* ---- looks ---- */
 const THEMES = { dark: ['#0e0f13', 'dark'], black: ['#000000', 'dark'], light: ['#f6f6f8', 'light'] };
