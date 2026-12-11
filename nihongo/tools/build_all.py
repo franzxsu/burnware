@@ -10,8 +10,10 @@ import build_trip  # noqa: E402
 import build_signs  # noqa: E402
 import build_speak  # noqa: E402
 import build_grammar  # noqa: E402
+import build_vocab  # noqa: E402
+import build_kanji  # noqa: E402
 
-BUILDERS = [build_trip, build_signs, build_speak, build_grammar]
+BUILDERS = [build_trip, build_signs, build_speak, build_grammar, build_vocab, build_kanji]
 for b in BUILDERS:
     print(b.run())
 code = report.show()

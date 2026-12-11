@@ -1,0 +1,142 @@
+# Example sentences for the N3 word list, written for Hanasou: word | sentence | English | tags
+# The word must appear in the sentence (any form). Everyday Japanese first; polite or written when that's how the word is used.
+良い | {天気|てんき}が{良|よ}い{日|ひ}は、{公園|こうえん}を{散歩|さんぽ}します。 | On days with good weather, I take a walk in the park. | polite
+者 | {担当|たんとう}の{者|もの}が{参|まい}りますので、{少々|しょうしょう}お{待|ま}ちください。 | The person in charge will be right with you, so please wait a moment. | keigo work
+何でも | {困|こま}ったことがあったら、{何|なん}でも{聞|き}いてね。 | If anything's bothering you, ask me anything. | casual
+方 | こっちの{方|ほう}が{安|やす}くて{便利|べんり}だよ。 | This one is cheaper and more convenient. | casual
+日本 | {日本|にっぽん}{代表|だいひょう}の{試合|しあい}、{見|み}た？ | Did you watch the Japan national team's game? | casual
+日中 | {日中|にっちゅう}はまだ{暑|あつ}いけど、{朝晩|あさばん}は{涼|すず}しくなってきた。 | It's still hot during the day, but mornings and evenings have gotten cooler. | casual
+分 | ケーキ、{弟|おとうと}の{分|ぶん}も{残|のこ}しておいてね。 | Save your little brother's share of the cake too, OK? | casual
+性 | この{用紙|ようし}に、{名前|なまえ}と{性別|せいべつ}を{書|か}いてください。 | Please write your name and sex on this form. | polite
+数|すう | {数日|すうじつ}{前|まえ}から、ちょっと{風邪気味|かぜぎみ}なんです。 | I've had a bit of a cold for a few days. | polite
+県 | {出身|しゅっしん}はどこの{県|けん}ですか。 | Which prefecture are you from? | polite
+一人一人 | {先生|せんせい}は{生徒|せいと}{一人一人|ひとりひとり}に{声|こえ}をかけていた。 | The teacher spoke to each student one by one. | written
+情報 | その{情報|じょうほう}、どこで{見|み}たの？ | Where did you see that information? | casual
+そして | {駅|えき}を{出|で}て{右|みぎ}に{曲|ま}がってください。そして、まっすぐ{行|い}くと{左|ひだり}にあります。 | Leave the station and turn right. Then go straight, and it's on your left. | polite
+可能 | {明日|あした}の{午後|ごご}でしたら、{打|う}ち{合|あ}わせ{可能|かのう}です。 | Tomorrow afternoon works for a meeting. | polite work
+金 | このネックレス、{本物|ほんもの}の{金|きん}なんだって。 | Apparently this necklace is real gold. | casual
+間 | いつの{間|ま}にか、もう{12時|じゅうにじ}だ。 | Before I knew it, it was already twelve o'clock. | casual
+人間 | {人間|にんげん}だから、ミスをすることもあるよ。 | We're only human, so mistakes happen. | casual
+名 | この{店|みせ}は、{地元|じもと}では{名|な}の{知|し}れた{店|みせ}だ。 | This place is well known around here. | written
+位 | {会社|かいしゃ}まで{電車|でんしゃ}で{一時間|いちじかん}{位|くらい}かかります。 | It takes about an hour to get to work by train. | polite
+男の人 | あそこにいる{男|おとこ}の{人|ひと}、{誰|だれ}か{知|し}ってる？ | Do you know who that man over there is? | casual
+一度に | {一度|いちど}にそんなにたくさん{覚|おぼ}えられないよ。 | I can't memorize that much all at once. | casual
+使用 | {会議室|かいぎしつ}を{使用|しよう}する{場合|ばあい}は、{予約|よやく}してください。 | If you're going to use the meeting room, please book it. | polite work
+参加 | {明日|あした}の{飲|の}み{会|かい}、{参加|さんか}する？ | Are you coming to the drinking party tomorrow? | casual
+お前 | お{前|まえ}、また{遅刻|ちこく}かよ。 | You're late again, man? | casual
+少しも | {彼|かれ}の{言|い}っていることが{少|すこ}しも{分|わ}からない。 | I don't understand a thing he's saying. | casual
+無料 | このアプリは{無料|むりょう}で{使|つか}えます。 | You can use this app for free. | polite
+異なる | {国|くに}によって、{習慣|しゅうかん}は{異|こと}なる。 | Customs differ from country to country. | written
+元 | {元|もと}の{場所|ばしょ}に{戻|もど}しておいてください。 | Please put it back where it was. | polite
+含む | {値段|ねだん}には{税金|ぜいきん}が{含|ふく}まれていますか。 | Is tax included in the price? | polite
+そのうち | {大丈夫|だいじょうぶ}、そのうち{慣|な}れるよ。 | Don't worry, you'll get used to it eventually. | casual
+氏 | {田中|たなか}{氏|し}によると、{計画|けいかく}は{来月|らいげつ}から{始|はじ}まるそうだ。 | According to Mr. Tanaka, the plan starts next month. | written
+与える | この{映画|えいが}は、{子|こ}どもたちに{大|おお}きな{影響|えいきょう}を{与|あた}えた。 | This movie had a big influence on children. | written
+方法 | もっといい{方法|ほうほう}があると{思|おも}う。 | I think there's a better way. | casual
+辛い | {朝|あさ}{早|はや}く{起|お}きるのは{辛|つら}い。 | Getting up early is tough. | casual
+作品 | この{作品|さくひん}は、{有名|ゆうめい}な{画家|がか}が{描|か}いたものです。 | This work was painted by a famous artist. | polite
+型 | このパソコン、{型|かた}が{古|ふる}いから{動|うご}きが{遅|おそ}いんだ。 | This computer's an old model, so it's slow. | casual
+企業 | {大|おお}きい{企業|きぎょう}で{働|はたら}きたいですか。 | Do you want to work for a big company? | polite
+現在 | {現在|げんざい}、{東京|とうきょう}に{住|す}んでいます。 | I currently live in Tokyo. | polite
+かもしれない | {明日|あした}は{雨|あめ}かもしれないから、{傘|かさ}を{持|も}っていったほうがいいよ。 | It might rain tomorrow, so you'd better take an umbrella. | casual
+求める | {店|みせ}に{説明|せつめい}を{求|もと}めたけど、まだ{返事|へんじ}がない。 | I asked the store for an explanation, but they still haven't replied. | casual
+状態 | {部屋|へや}がひどい{状態|じょうたい}だから、{今日|きょう}は{掃除|そうじ}する。 | My room is in a terrible state, so I'm cleaning today. | casual
+女子 | {女子|じょし}{会|かい}って、どんなことを{話|はな}すの？ | What do you talk about at a girls' night? | casual
+なにも | {今日|きょう}はなにもしたくない。 | I don't feel like doing anything today. | casual
+絶対 | {絶対|ぜったい}に{遅|おく}れないでね。 | Make absolutely sure you're not late. | casual
+約 | {会社|かいしゃ}まで{電車|でんしゃ}で{約|やく}{1時間|いちじかん}かかります。 | It takes about an hour by train to get to work. | polite
+臭い | この{部屋|へや}、なんか{臭|くさ}くない？ | Doesn't this room smell kind of bad? | casual
+まあ | まあ、いいか。{明日|あした}やろう。 | Oh well, whatever. I'll do it tomorrow. | casual
+今回 | {今回|こんかい}だけは{許|ゆる}してあげる。 | I'll let it go just this once. | casual
+個人 | これは{個人|こじん}の{意見|いけん}ですが…。 | This is just my personal opinion, but... | polite
+法 | {法|ほう}を{守|まも}るのは{当然|とうぜん}だ。 | Obeying the law goes without saying. | written
+場 | その{場|ば}で{決|き}められなくて、{一度|いちど}{持|も}ち{帰|かえ}った。 | I couldn't decide on the spot, so I took it home to think it over. | casual
+状況 | {今|いま}の{状況|じょうきょう}を{教|おし}えてもらえますか。 | Could you tell me what the current situation is? | polite work
+活動 | {週末|しゅうまつ}はボランティア{活動|かつどう}をしています。 | I do volunteer work on weekends. | polite
+内容 | メールの{内容|ないよう}を{確認|かくにん}してから{返信|へんしん}します。 | I'll reply after checking what the email says. | polite work
+販売 | この{商品|しょうひん}は、ネットでも{販売|はんばい}しています。 | This product is also sold online. | polite
+全て | {全|すべ}て{終|お}わったら、{連絡|れんらく}します。 | I'll get in touch when everything's done. | polite
+完全 | {完全|かんぜん}に{忘|わす}れてた！ごめん！ | I totally forgot! Sorry! | casual
+全 | {全|ぜん}{商品|しょうひん}{3割引|さんわりびき}のセール{中|ちゅう}です。 | Everything is 30% off right now. | polite
+発表 | {明日|あした}の{会議|かいぎ}で{発表|はっぴょう}するので、{緊張|きんちょう}しています。 | I'm presenting at tomorrow's meeting, so I'm nervous. | polite work
+超える | {気温|きおん}が{35度|さんじゅうごど}を{超|こ}えた。 | The temperature went over 35 degrees. | casual
+起こる | {何|なに}が{起|お}こったの？ | What happened? | casual
+描く | この{小説|しょうせつ}は、{家族|かぞく}の{愛|あい}を{描|えが}いている。 | This novel depicts a family's love. | written
+自身 | {自分|じぶん}{自身|じしん}のことは、{自分|じぶん}で{決|き}めたい。 | I want to make my own decisions about myself. | casual
+一般 | {一般|いっぱん}の{人|ひと}は、ここには{入|はい}れません。 | Members of the general public can't come in here. | polite
+部分 | この{部分|ぶぶん}がよく{分|わ}からないんですが…。 | I don't quite understand this part... | polite
+示す | データが{示|しめ}すように、{売|う}り{上|あ}げは{増|ふ}えています。 | As the data shows, sales are going up. | polite work
+詳しい | もう{少|すこ}し{詳|くわ}しく{教|おし}えてください。 | Please tell me in a little more detail. | polite
+語る | {祖父|そふ}は{戦争|せんそう}の{話|はなし}をあまり{語|かた}らなかった。 | My grandfather didn't talk much about the war. | written
+無 | {今|いま}までの{努力|どりょく}が{無|む}になった。 | All my efforts so far came to nothing. | written
+愛 | {親|おや}の{愛|あい}は{深|ふか}い。 | A parent's love runs deep. | written
+全員 | {全員|ぜんいん}そろったら、{始|はじ}めましょう。 | Let's start once everyone's here. | polite
+とんでもない | 「ありがとうございます。」「いえいえ、とんでもないです。」 | "Thank you so much." "Oh no, not at all." | polite
+重要 | これは{重要|じゅうよう}な{書類|しょるい}なので、なくさないでください。 | This is an important document, so please don't lose it. | polite
+機能 | このスマホ、カメラの{機能|きのう}がすごくいい。 | This phone's camera features are really good. | casual
+調査 | アンケート{調査|ちょうさ}にご{協力|きょうりょく}ください。 | Please help us by filling out our survey. | keigo
+記事 | ネットで{面白|おもしろ}い{記事|きじ}を{読|よ}んだ。 | I read an interesting article online. | casual
+人生 | {人生|じんせい}は{一度|いちど}しかないんだから、{楽|たの}しもう。 | You only live once, so let's enjoy it. | casual
+開始 | {会議|かいぎ}は{10時|じゅうじ}{開始|かいし}です。 | The meeting starts at 10. | polite work
+際 | お{降|お}りの{際|さい}は、お{忘|わす}れ{物|もの}のないようご{注意|ちゅうい}ください。 | When getting off, please make sure you have all your belongings. | keigo
+恐ろしい | {昨日|きのう}、{恐|おそ}ろしい{夢|ゆめ}を{見|み}た。 | I had a terrible dream last night. | casual
+いつでも | {困|こま}ったら、いつでも{連絡|れんらく}してね。 | If you're ever in trouble, message me anytime. | casual
+チーム | うちのチームは、みんな{仲|なか}がいい。 | Everyone on our team gets along well. | casual
+地 | この{地|ち}に{住|す}んで、もう{10年|じゅうねん}になる。 | It's been ten years since I came to live here. | written
+学ぶ | {失敗|しっぱい}から{学|まな}ぶことは{多|おお}い。 | You learn a lot from failure. | written
+姿 | {最近|さいきん}、{彼|かれ}の{姿|すがた}を{見|み}かけない。 | I haven't seen him around lately. | casual
+管理 | パスワードの{管理|かんり}には{気|き}をつけてください。 | Please be careful with your passwords. | polite work
+期間 | キャンペーン{期間|きかん}は{今月末|こんげつまつ}までです。 | The campaign runs until the end of this month. | polite
+基本 | {基本|きほん}が{大事|だいじ}だよ。 | The basics are what matter. | casual
+地域 | この{地域|ちいき}は{雪|ゆき}がたくさん{降|ふ}る。 | It snows a lot in this area. | casual
+街 | {夜|よる}の{街|まち}を{歩|ある}くのが{好|す}き。 | I like walking around town at night. | casual
+率 | この{試験|しけん}の{合格率|ごうかくりつ}は{低|ひく}い。 | This exam has a low pass rate. | casual
+いつまでも | いつまでも{元気|げんき}でいてね。 | Stay healthy forever, OK? | casual
+決定 | {会議|かいぎ}で{新|あたら}しいルールが{決定|けってい}した。 | A new rule was decided at the meeting. | written
+記念 | {記念|きねん}に{写真|しゃしん}を{撮|と}りましょう。 | Let's take a photo to remember this. | polite
+以前 | {以前|いぜん}、どこかでお{会|あ}いしましたよね。 | We've met somewhere before, haven't we? | polite
+過去 | {過去|かこ}のことは{気|き}にしないで。 | Don't worry about the past. | casual
+期待 | {期待|きたい}してるよ！がんばって！ | I'm counting on you! Good luck! | casual
+効果 | この{薬|くすり}、{本当|ほんとう}に{効果|こうか}があるのかな。 | I wonder if this medicine really works. | casual
+行動 | {考|かんが}えるより、まず{行動|こうどう}してみよう。 | Instead of overthinking it, let's just do something first. | casual
+激しい | {雨|あめ}が{激|はげ}しくなってきた。 | The rain's getting heavier. | casual
+関連 | この{件|けん}に{関連|かんれん}する{資料|しりょう}を{送|おく}ります。 | I'll send the documents related to this matter. | polite work
+最終 | {最終|さいしゅう}{電車|でんしゃ}は{何時|なんじ}ですか。 | What time is the last train? | polite
+選手 | {好|す}きなサッカー{選手|せんしゅ}は{誰|だれ}？ | Who's your favorite soccer player? | casual
+評価 | {上司|じょうし}に{仕事|しごと}を{評価|ひょうか}されて、うれしかった。 | I was happy my boss appreciated my work. | casual
+実は | {実|じつ}は、{来月|らいげつ}{会社|かいしゃ}を{辞|や}めるんです。 | Actually, I'm leaving the company next month. | polite
+大部分 | {仕事|しごと}の{大部分|だいぶぶん}はパソコンでやっている。 | Most of my work is done on a computer. | casual
+レベル | {日本語|にほんご}のレベルを{上|あ}げたい。 | I want to raise my Japanese level. | casual
+全国 | このコンビニは{全国|ぜんこく}にある。 | This convenience store chain is all over the country. | casual
+希望 | ご{希望|きぼう}の{日時|にちじ}を{教|おし}えてください。 | Please let me know the date and time you'd prefer. | keigo work
+全く | {全|まった}く、{困|こま}った{人|ひと}だな。 | Honestly, what a pain he is. | casual
+主に | {週末|しゅうまつ}は{主|おも}に{家|いえ}で{過|す}ごしています。 | I mostly spend my weekends at home. | polite
+デザイン | このバッグ、デザインがかわいい！ | This bag has such a cute design! | casual
+成功 | プロジェクトが{成功|せいこう}して、ほっとした。 | I was relieved the project was a success. | casual
+発見 | {新|あたら}しいカフェを{発見|はっけん}した！ | I found a new cafe! | casual
+認める | {自分|じぶん}の{間違|まちが}いを{認|みと}めるのは{難|むずか}しい。 | It's hard to admit your own mistakes. | casual
+データ | データを{保存|ほぞん}するのを{忘|わす}れないでね。 | Don't forget to save the data. | casual
+協力 | ご{協力|きょうりょく}ありがとうございます。 | Thank you for your cooperation. | keigo
+程度 | {毎日|まいにち}{30分|さんじゅっぷん}{程度|ていど}、{日本語|にほんご}を{勉強|べんきょう}しています。 | I study Japanese for about thirty minutes a day. | polite
+逆 | {逆|ぎゃく}に{聞|き}くけど、どう{思|おも}う？ | Let me turn it around: what do you think? | casual
+至る | {服|ふく}から{靴|くつ}に{至|いた}るまで、{全部|ぜんぶ}{黒|くろ}だ。 | Everything, from his clothes down to his shoes, is black. | written
+品 | この{店|みせ}は{品|しな}ぞろえがいい。 | This store has a good selection. | casual
+責任 | {失敗|しっぱい}したら、{私|わたし}が{責任|せきにん}を{取|と}ります。 | If it fails, I'll take responsibility. | polite
+契約 | {携帯|けいたい}の{契約|けいやく}を{変更|へんこう}したいんですが。 | I'd like to change my phone contract. | polite
+代表 | {皆|みな}を{代表|だいひょう}して、お{礼|れい}を{申|もう}し{上|あ}げます。 | On behalf of everyone, I'd like to thank you. | keigo
+話題 | {最近|さいきん}{話題|わだい}の{映画|えいが}、もう{見|み}た？ | Have you seen that movie everyone's talking about? | casual
+組 | {二人|ふたり}{一組|ひとくみ}になってください。 | Please get into pairs. | polite
+メンバー | {新|あたら}しいメンバーを{紹介|しょうかい}します。 | Let me introduce our new member. | polite
+プロ | {彼|かれ}の{料理|りょうり}はプロみたいだ。 | His cooking is like a pro's. | casual
+商品 | この{商品|しょうひん}は{人気|にんき}があって、すぐ{売|う}り{切|き}れる。 | This product is popular and sells out fast. | casual
+対象 | このセールは{会員|かいいん}だけが{対象|たいしょう}です。 | This sale is for members only. | polite
+年間 | {年間|ねんかん}{何回|なんかい}くらい{旅行|りょこう}しますか。 | About how many times a year do you travel? | polite
+非常 | {非常口|ひじょうぐち}はあちらです。 | The emergency exit is over there. | polite
+扱う | {壊|こわ}れやすいので、{丁寧|ていねい}に{扱|あつか}ってください。 | It breaks easily, so please handle it with care. | polite
+現れる | {約束|やくそく}の{時間|じかん}を{過|す}ぎても、{彼|かれ}は{現|あらわ}れなかった。 | Even after the time we'd agreed on, he didn't show up. | casual
+試し | {試|ため}しに{一口|ひとくち}{食|た}べてみて。 | Just try a bite. | casual
+流れる | この{曲|きょく}、カフェでよく{流|なが}れてるよね。 | This song plays in cafes a lot, right? | casual
+小 | {小学生|しょうがくせい}のとき、{毎日|まいにち}{外|そと}で{遊|あそ}んでいた。 | When I was in elementary school, I played outside every day. | casual
+面 | {彼|かれ}には{意外|いがい}な{面|めん}もある。 | He has an unexpected side too. | casual
+記録 | {毎日|まいにち}の{勉強時間|べんきょうじかん}を{記録|きろく}している。 | I keep a record of how long I study each day. | casual
+報告 | {結果|けっか}が{出|で}たら、{報告|ほうこく}します。 | I'll report back once the results are in. | polite work

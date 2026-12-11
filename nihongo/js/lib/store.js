@@ -22,6 +22,8 @@ const DEFAULTS = {
   tripStart: '', tripEnd: '', examDate: '',
   goal: 20,              // minutes a day
   newGrammar: 2,         // new grammar points a day
+  newWords: 10,          // new words a day
+  newKanji: 5,           // new kanji a day
   me: { name: '', from: '', job: '' },
   srNote: false,
   edgeBack: true,        // swipe in from the left edge to go back (installed app)

@@ -29,7 +29,7 @@ export const jtext = (m, cls = '') => h('div.jp' + (cls ? '.' + cls : ''), { lan
 export const jspan = (m, cls = '') => h('span.jp' + (cls ? '.' + cls : ''), { lang: 'ja', html: rubyHTML(m) });
 /* English (or notes) that may hold bits of Japanese markup */
 export const mixed = (s, cls = 'note') => h('div.' + cls + '.jpn', { html: rubyHTML(s) });
-const TAGS = { casual: 'casual', polite: 'polite', keigo: 'keigo', humble: 'humble', formal: 'formal' };
+const TAGS = { casual: 'casual', polite: 'polite', keigo: 'keigo', humble: 'humble', formal: 'formal', written: 'written' };
 export const badges = (tags = []) => tags.some(t => TAGS[t]) ? h('span.tags', tags.filter(t => TAGS[t]).map(t => h('span.tagb.' + t, TAGS[t]))) : null;
 
 /* say a line; the button lights up while it plays */
