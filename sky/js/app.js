@@ -294,7 +294,8 @@ P.begin(app); welcome(); requestAnimationFrame(tick);
 // iOS 27.0 and 27.1 only show a home-screen icon that is part of the page itself
 if (/Version\/27\.[01]/.test(navigator.userAgent)) fetch('icons/apple-touch-icon.png').then((r) => r.blob()).then((b) => { const f = new FileReader(); f.onload = () => { $('link[rel=apple-touch-icon]').href = f.result; }; f.readAsDataURL(b); }).catch(() => {});
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || /[?&]sw/.test(location.search))) {
-  navigator.serviceWorker.register('sw.js').then((r) => document.addEventListener('visibilitychange', () => { if (!document.hidden) r.active?.postMessage('check'); })).catch(() => {});
+  // looks for a new version at every start, and when you come back to it
+  navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then((r) => { const check = () => { if (!document.hidden) r.active?.postMessage('check'); }; check(); document.addEventListener('visibilitychange', check); }).catch(() => {});
   // a new version is ready: switch to it, but never while you're looking around
   navigator.serviceWorker.addEventListener('message', (e) => { if (e.data === 'updated' && !start.hidden) location.reload(); });
 }
