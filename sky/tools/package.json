@@ -1,0 +1,8 @@
+{
+  "name": "sky-tools",
+  "private": true,
+  "type": "module",
+  "description": "Only needed to rebuild sky/lib and sky/data/earth.json. The app itself installs nothing.",
+  "scripts": { "build": "node build-lib.mjs && node build-files.mjs" },
+  "devDependencies": { "astronomy-engine": "2.1.19", "satellite.js": "7.2.0", "geomagnetism": "0.2.0", "egm96-universal": "1.1.1", "esbuild": "0.28.2" }
+}

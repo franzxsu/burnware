@@ -7,3 +7,7 @@ nihongo/content
 nihongo/tools
 nihongo/tests
 nihongo/README.md
+# Sky (sky/): the same, its build tools, tests and notes stay in the repo only
+sky/tools
+sky/tests
+sky/README.md

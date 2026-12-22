@@ -24,6 +24,10 @@ Plus the built-in programs: Paint, Minesweeper, Solitaire, Snake, Notepad, Comma
 
 Everything you make (files, paintings, high scores) is saved in your own browser only.
 
+## Apps that live next to it
+
+These are separate web apps for a phone's home screen: [Shiori](shiori/) (manga reader), [Hanasou](nihongo/) (Japanese practice) and [Sky](sky/) (point your phone at the sky and it names the planes, satellites, planets and stars).
+
 ## How it's put together
 
 It's a plain static site: no framework, no packages, no build server.

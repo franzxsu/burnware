@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Sky",
+  "short_name": "Sky",
+  "description": "Point your phone at the sky and it names the planes, satellites, planets and stars you’re looking at.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d2740",
+  "theme_color": "#0d2740",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
