@@ -87,15 +87,16 @@ function land(names) {
 }
 
 // ---------- stars, planets, Sun and Moon ----------
+// `hide` leaves only the Sun and the Moon, which help to line up the compass
 export function starry(o) {
   const dark = Math.max(o.all ? 0.6 : 0, clamp((-heaven.sun - 3) / 9, 0, 1)), found = []; // on the Stars list they show in daylight too, so you know where they are
-  if (dark > 0.05 && o.lines) {
+  if (dark > 0.05 && o.lines && !o.hide) {
     const lit = o.all && heaven.sun > -4; g.strokeStyle = lit ? 'rgba(255,255,255,.5)' : `rgba(150,190,255,${0.34 * dark})`; g.lineWidth = 1; g.beginPath();
     for (const l of heaven.lines) for (const s of l.segs) { let on = false; for (const q of s) { const p = q.v[2] > -0.02 && spot(q.v); if (!p) { on = false; continue; } if (on) g.lineTo(...p); else g.moveTo(...p); on = true; } }
     g.stroke();
     for (const l of heaven.lines) { if (l.rank > 2 || l.v[2] < 0.03) continue; const p = spot(l.v); if (inside(p)) text(l.name, p[0], p[1], { size: 12, align: 'center', color: lit ? '#fff' : `rgba(170,200,255,${0.62 * dark})`, edge: lit ? INK : null }); }
   }
-  if (dark > 0.05) for (const s of heaven.stars) {
+  if (dark > 0.05 && !o.hide) for (const s of heaven.stars) {
     if (s.v[2] < -0.01) continue; const p = spot(s.v); if (!inside(p, 4)) continue;
     const r = clamp(2.9 - s.mag * 0.46, 0.55, 3.6); g.globalAlpha = dark * clamp(1.15 - s.mag * 0.14, 0.35, 1); g.fillStyle = tint(s.bv); g.beginPath(); g.arc(p[0], p[1], r, 0, 7); if (o.all && heaven.sun > -4 && s.mag < 2.6) { g.strokeStyle = INK; g.lineWidth = 2; g.stroke(); } g.fill(); g.globalAlpha = 1;
     if (s.name && s.mag < 2.1) found.push({ kind: 'star', o: s, p, name: s.name, rank: 60 + s.mag * 10 });
@@ -104,7 +105,7 @@ export function starry(o) {
     if (b.el < -1.5) continue; const p = spot(b.v); if (!inside(p, 60)) continue;
     if (b.kind === 'sun') { const r = Math.max(9, frame.f * 0.0047 * 1.8); g.fillStyle = '#fff6d8'; g.beginPath(); g.arc(p[0], p[1], r, 0, 7); g.fill(); g.strokeStyle = SUN; g.lineWidth = 2; g.stroke(); found.push({ kind: 'sun', o: b, p, name: 'Sun', rank: 30 }); continue; }
     if (b.kind === 'moon') { moon(b, p); found.push({ kind: 'moon', o: b, p, name: 'Moon', rank: 20 }); continue; }
-    if (b.mag > 2.5 || (!o.all && heaven.sun > -3 && !(b.name === 'Venus' && heaven.sun < 3))) continue;
+    if (o.hide || b.mag > 2.5 || (!o.all && heaven.sun > -3 && !(b.name === 'Venus' && heaven.sun < 3))) continue;
     g.fillStyle = b.name === 'Mars' ? '#ffb48a' : '#fff3d0'; g.beginPath(); g.arc(p[0], p[1], clamp(4.6 - b.mag * 0.5, 3, 6.5), 0, 7); g.fill(); found.push({ kind: 'planet', o: b, p, name: b.name, rank: 25 });
   }
   return found;

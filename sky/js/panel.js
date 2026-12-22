@@ -120,6 +120,7 @@ function settings() {
   const s = app.spot;
   return `<div class="one"><h1>Settings</h1>
 <div class="set"><span>Plane height in</span><span class="two"><button data-set="feet:1" aria-pressed="${set.feet}">feet</button><button data-set="feet:0" aria-pressed="${!set.feet}">metres</button></span></div>
+<div class="set"><span>Stars and planets<small>Off hides them, except on the Stars list</small></span><span class="two"><button data-set="stars:1" aria-pressed="${set.stars}">On</button><button data-set="stars:0" aria-pressed="${!set.stars}">Off</button></span></div>
 <div class="set"><span>Lines between stars<small>Orion, Scorpius and the others</small></span><span class="two"><button data-set="lines:1" aria-pressed="${set.lines}">On</button><button data-set="lines:0" aria-pressed="${!set.lines}">Off</button></span></div>
 <div class="set"><span>Where you are<small>${s ? (app.city ? esc(app.city) : `From your phone, ${clock(app.spotAt)}`) : 'Not known yet'}</small></span><button class="btn" data-do="place">Change</button></div>
 <div class="set"><span>Labels in the wrong spot?<small>Point at the Moon, the Sun or a plane once, and everything lines up</small></span><button class="btn" data-do="aim">Line up</button></div>

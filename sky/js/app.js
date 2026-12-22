@@ -210,7 +210,7 @@ function tick(t) {
   D.clear(camera);
   const aiming = P.ui.page === 'aim', pick = P.ui.page === 'one' ? P.ui.pick : null, tab = P.ui.tab;
   items = [];
-  if (heaven.state === 'ok' && !(P.ui.page === 'aim' && camera)) items.push(...D.starry({ lines: set.lines, all: tab === 'stars' }));
+  if (heaven.state === 'ok' && !(P.ui.page === 'aim' && camera)) items.push(...D.starry({ lines: set.lines, all: tab === 'stars', hide: !set.stars && tab !== 'stars' }));
   if (!camera) D.ground(start.hidden);
   if (spot) {
     const dark = heaven.sun < -4;
