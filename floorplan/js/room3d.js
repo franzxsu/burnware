@@ -65,7 +65,7 @@ function where() {
   outline(A.room).forEach((p, i) => { const k = A.order.indexOf(i); if (k < 0 || k > A.taps.length) return; const q = toScreen(v, p); x.beginPath(); x.arc(q[0], q[1], k === A.taps.length ? 9 : 6, 0, 7); x.fillStyle = k === A.taps.length ? '#ff4b5c' : '#0f8a5f'; x.fill(); x.strokeStyle = '#fff'; x.lineWidth = 2.500; x.stroke(); });
 }
 function shot(at) {
-  if (!A?.feel || A.pose) return; const a = A.feel.aim(at); if (!a || a.speed > 22 * RAD) return; if (a.el > -4 * RAD) { say('Aim at the floor, where the two walls end.'); return; } buzz(); A.taps.push({ p: outline(A.room)[A.order[A.taps.length]], az: a.az, el: a.el });
+  if (!A?.feel || A.pose || performance.now() - A.shot < 400) return; A.shot = performance.now(); const a = A.feel.aim(at); if (!a || a.speed > 22 * RAD) return; if (a.el > -4 * RAD) { say('Aim at the floor, where the two walls end.'); return; } buzz(); A.taps.push({ p: outline(A.room)[A.order[A.taps.length]], az: a.az, el: a.el });
   if (A.taps.length === Math.min(3, A.order.length)) { const r = locate(A.taps, S.set.height ? [S.set.height, 0.09] : undefined); if (r.off > 3.2) { say('That doesn’t match this room. Check which corner is red on the little map, and try again.', { ms: 6000 }); A.taps = []; } else A.pose = r; } controls();
 }
 /** The camera's place and directions in the plan, for a way of holding the phone. */

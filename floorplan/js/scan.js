@@ -18,7 +18,7 @@ const seconds = (e) => (e.timeStamp > 0 ? e.timeStamp : performance.now()) / 100
 export function measure() {
   if (!matchMedia('(any-pointer: coarse)').matches) { refused(true); return; }
   if (S.set.seen) { begin(); return; }
-  open(html`<div class="sh"><div class="sheethead"><h2>How it works</h2><button data-do="shut" class="ib" aria-label="Close">${icon.close}</button></div><ol><li>Put your phone flat on the floor, then pick it up. That tells it how high you hold it.</li><li>Stand in the middle of the room and turn on the spot.</li><li>Tap at every corner where two walls meet the floor, in order, all the way around.</li></ol><p>Your phone will ask for motion and for the camera. The picture never leaves your phone.</p><button data-do="scan" class="go wide">Start</button></div>`);
+  open(html`<div class="sh"><div class="sheethead"><h2>How it works</h2><button data-do="shut" class="ib" aria-label="Close">${icon.close}</button></div><ol><li>Put your phone flat on the floor, then pick it up. That tells it how high you hold it.</li><li>Stand in the middle of the room and turn on the spot.</li><li>Tap at every corner where two walls meet the floor, in order, all the way around. If furniture is in the way, switch to the ceiling.</li></ol><p>Your phone will ask for motion and for the camera. The picture never leaves your phone.</p><button data-do="scan" class="go wide">Start</button></div>`);
 }
 act('scan', () => begin());
 async function begin() {
@@ -58,8 +58,9 @@ const target = (a) => quick(grip(), a.az, a.el, Z.top ? Z.roof : null, Z.d);
 // ---------- step 2: corners. Step 3: doors and windows ----------
 const steady = (a) => { if (!a) return false; if (a.speed > 22 * RAD) { hint('Hold it still for a moment, then tap.'); return false; } return true; };
 function shoot(at) {
-  if (!Z || (Z.step !== 'corners' && Z.step !== 'holes')) return; const f = Z.feel, a = f.aim(at); if (!steady(a)) return; if (Z.step === 'holes') { point(a); return; }
+  if (!Z || (Z.step !== 'corners' && Z.step !== 'holes') || performance.now() - Z.shot < 400) return; Z.shot = performance.now(); const f = Z.feel, a = f.aim(at); if (!steady(a)) return; if (Z.step === 'holes') { point(a); return; }
   const high = Z.top || Z.pair; if (!high && a.el > -4 * RAD) { hint('Aim lower, at the floor where the two walls end.'); return; } if (high && a.el < 4 * RAD) { hint('Aim up, at the ceiling.'); return; }
+  const last = Z.got?.pts.at(-1), here = last && !Z.pair && !Z.near && target(a); if (here && dist(here, last) < 0.12) { hint('That’s the corner you just tapped. Turn to the next one.'); return; }
   let m = f.since(); if (Z.carry !== null && m) m = Z.carry ? [m[0] + Z.carry[0], m[1] + Z.carry[1], m[2] + Z.carry[2], Math.hypot(m[3], Z.carry[3]), Math.hypot(m[4], Z.carry[4])] : null;
   if (!Z.taps.length && Z.lifted) { if (m && Math.abs(m[2]) < 0.3 && m[4] < 0.06) Z.height = [Z.height[0] + m[2], Math.hypot(Z.height[1], m[4]), clamp(a.el, -60 * RAD, 0)]; Z.lifted = false; }
   const closing = Z.near && !Z.pair, c = Z.pair ? Z.n - 1 : closing ? 0 : Z.n; Z.taps.push({ c, top: high, az: a.az, el: a.el, t: f.t, move: Z.taps.length ? m : null }); Z.carry = null; buzz(); Z.lens.start(a);
