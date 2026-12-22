@@ -1,7 +1,7 @@
 // Starts everything, and draws the view many times a second.
-import { cam, close as camOff, focal, open as camOn, stuck } from './camera.js';
+import { angle, cam, close as camOff, focal, open as camOn, stuck } from './camera.js';
 import * as D from './draw.js';
-import { DEG, RAD, azOf, clamp, declination, elOf, km, place, seaLevel, setGrid, turn, wrap } from './geo.js';
+import { DEG, RAD, azOf, clamp, declination, dot, elOf, km, place, seaLevel, setGrid, turn, wrap } from './geo.js';
 import { Look, facing } from './look.js';
 import * as P from './panel.js';
 import { cities, doing, feed, fetchPlanes, loadNames, planes, route, spotAt } from './planes.js';
@@ -40,7 +40,7 @@ const app = {
   go(a) { settle(a.lat, a.lon, 30, a.city); P.list(); say(`Looking from ${a.city}.`); },
   async gps() { if (await locate()) P.list(); },
   say, aimAt, aimed,
-  forget() { change({ trimUp: 0, fov: 69 }); look.trimUp = 0; look.reset(); },
+  forget() { change({ trimUp: 0, fov: 69, wide: false }); look.trimUp = 0; look.reset(); },
   readings: () => JSON.stringify({ app: 'sky', agent: navigator.userAgent, live, kind: look.kind, acc: look.acc, sure: look.sure, off: look.off && +look.off.toFixed(1), bias: +look.bias.toFixed(1), trimUp: +look.trimUp.toFixed(1), decl: +look.decl.toFixed(1), last: last.e, facing: view && [+azOf(view.ahead).toFixed(1), +elOf(view.ahead).toFixed(1)], turned: screen.orientation?.angle ?? window.orientation, size: [innerWidth, innerHeight, devicePixelRatio], cam: { on: cam.on, why: cam.why, label: cam.label, w: video.videoWidth, h: video.videoHeight, ...(cam.track?.getSettings?.() ?? {}), deviceId: undefined, groupId: undefined }, planes: [feed.state, feed.from, planes.size], sats: [sats.state, sats.list.length] }),
 };
 
@@ -152,12 +152,19 @@ function aimAt(pick) {
   for (const b of heaven.bodies) if (b.el > 8 && (b.kind === 'moon' ? b.part > 0.08 : b.kind === 'sun')) can.push({ name: b.name, kind: b.kind, o: b });
   if (heaven.sun < -5) for (const b of heaven.bodies) if (b.kind === 'planet' && b.el > 12 && b.mag < 0.5) can.push({ name: b.name, kind: b.kind, o: b });
   const q = app.around().find((x) => x.el > 10 && x.d < 25e3); if (q) can.push({ name: q.p.title, kind: 'plane', o: q.p });
-  app.aim = live && look.kind ? can.find((c) => vec(c, Date.now())?.[2] > 0.05) ?? null : null; P.page('aim');
+  app.aim = live && look.kind ? can.find((c) => vec(c, Date.now())?.[2] > 0.05) ?? null : null; zoom = 1; P.page('aim');
+  if (app.aim && !cam.on) picture(true).then(() => { if (!cam.on) { app.aim = null; P.list(); say('Lining up needs the camera, so you can see the real thing.', 6000); } });
 }
 function aimed() {
-  const v = app.aim && vec(app.aim, Date.now()); if (!v || !view) return;
-  const by = look.aim(view, azOf(v), elOf(v)); change({ trimUp: look.trimUp }); app.aim = null; P.list();
-  say(Math.abs(by) < 1 ? 'It was already lined up.' : `Lined up. It was ${Math.round(Math.abs(by))}° off.`);
+  const a = app.aim, v = a && vec(a, Date.now()); if (!v || !view) return;
+  if (a.second) {
+    // the angle between the middle and the upper cross is known now, so this camera's width is too
+    const deep = dot(v, view.ahead), f = D.frame.h * D.HIGH / (dot(v, view.up) / deep), wide = deep > 0 && f > 0 ? angle(video, D.frame.w, D.frame.h, f) : 0;
+    app.aim = null; P.list(); if (wide > 52 && wide < 95) { change({ fov: +wide.toFixed(1), wide: true }); say('Done. Labels fit your camera now, up to the edges.'); } else say('That second one didn’t fit, so I left it out. The middle is lined up.', 6000);
+    return;
+  }
+  const by = Math.abs(look.aim(view, azOf(v), elOf(v))), was = by < 1 ? 'It was already lined up.' : `Lined up, it was ${Math.round(by)}° off.`; change({ trimUp: look.trimUp });
+  if (!set.wide && cam.on && elOf(v) > 5) { a.second = was; P.paint(); } else { app.aim = null; P.list(); say(was); }
 }
 /** The direction of anything right now. */
 function vec(i, now) {
@@ -203,7 +210,7 @@ function tick(t) {
   D.clear(camera);
   const aiming = P.ui.page === 'aim', pick = P.ui.page === 'one' ? P.ui.pick : null, tab = P.ui.tab;
   items = [];
-  if (heaven.state === 'ok') items.push(...D.starry({ lines: set.lines, all: tab === 'stars' }));
+  if (heaven.state === 'ok' && !(P.ui.page === 'aim' && camera)) items.push(...D.starry({ lines: set.lines, all: tab === 'stars' }));
   if (!camera) D.ground(start.hidden);
   if (spot) {
     const dark = heaven.sun < -4;
@@ -219,6 +226,7 @@ function tick(t) {
       items.push({ kind: 'plane', o: q.p, q: q.p, p, name: q.p.title, sub: what === 'landing' || what === 'taking off' ? what : P.height(q.p.ft), far: q.d / 1000, low: !clear, rank: mine ? 0 : q.d / 1000 / 3 + (clear ? 0 : 60), ang: p2 ? Math.atan2(p2[1] - p[1], p2[0] - p[0]) + Math.PI / 2 : 0, sel: mine, tail: tail(q.p, p, now) });
     }
   }
+  if (aiming) items = []; // only the real thing counts now, so nothing drawn gets in the way
   for (const i of items) if (!i.sel && pick && i.kind === pick[0] && i.o.name === pick[1]) { i.sel = true; i.rank = 0; }
 
   // low, far planes are usually behind something: with many around, they get a mark but no name
@@ -235,7 +243,7 @@ function tick(t) {
   for (const i of items) if (i.kind === 'sat') D.satellite(i); else if (i.kind !== 'plane') D.starName(i);
   for (const i of items.filter((x) => x.kind === 'plane').sort((a, b) => b.far - a.far)) D.plane(i, { camera });
   if (f) D.corners(...f.p, size, f.sel ? '#ffd23c' : '#fff');
-  if (aiming && app.aim) D.cross();
+  if (aiming && app.aim) D.cross(app.aim.second);
   const az = azOf(view.ahead); D.tape(az, tab === 'planes' || !spot ? app.around().filter((q) => q.el > 4 && q.d < 80e3).map((q) => ({ az: q.az, sel: pick?.[1] === q.p.hex })) : []);
 
   // the way to something you picked that isn't in the picture
@@ -243,7 +251,7 @@ function tick(t) {
   if (pick && spot) { const o = P.thing(pick), v2 = o && vec({ kind: pick[0], o }, now); if (v2) { const p = D.spot(v2), seen = p && p[0] > 24 && p[1] > D.frame.top + 50 && p[0] < w - 24 && p[1] < visible(h) - 24; if (!seen) { D.pointer(v2); way = turnText(v2, az); } } }
   if (turnto.textContent !== way) { turnto.textContent = way; turnto.hidden = !way; }
   if (now - (last.card ?? 0) > 200) { last.card = now; showCard(); P.arrows(); }
-  if (now - (last.list ?? 0) > 1000) { last.list = now; P.paint(); if (live) checkCompass(now); if (now - (last.pass ?? now) > 3600e3) { last.pass = now; findPasses(spot, P.paint); } last.pass ??= now; }
+  if (now - (last.list ?? 0) > 1000) { last.list = now; P.paint(); if (live) checkCompass(); if (now - (last.pass ?? now) > 3600e3) { last.pass = now; findPasses(spot, P.paint); } last.pass ??= now; }
 }
 const visible = (h) => (P.isWide() ? h : Math.min(h, innerHeight - $('#panel').offsetHeight));
 let topbar = null; const top = () => (topbar ??= parseFloat(getComputedStyle(sayer).top) - 74 || 0); addEventListener('resize', () => { topbar = null; });
@@ -265,7 +273,8 @@ function showCard() {
   if (html !== shownCard) { shownCard = html; card.innerHTML = html; card.hidden = !html; }
 }
 let unsure = 0;
-function checkCompass(now) {
+function checkCompass() {
+  if (look.lost) { look.lost = false; say('You were away for a moment. If the labels are off, line up again.', 6000); }
   if (look.kind !== 'iphone') return;
   if (look.acc == null || look.acc < 0) { if (++unsure === 4) say('No answer from the compass. Check that Location Services is on in Settings, under Privacy & Security.', 9000); } else if (look.acc > 35) { if (++unsure === 4) say('The compass is unsure. Move the phone in a figure 8, away from metal.', 6000); } else unsure = 0;
 }

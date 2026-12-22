@@ -48,6 +48,8 @@ export class Look {
     this.based = false;   // the made-up north came from the compass, and isn't only a guess or the person's own correction
     this.acc = null;      // what the phone says about its compass (degrees, -1 = no idea)
     this.kind = null;     // 'iphone' or 'absolute'
+    this.held = false;    // lined up by hand, and the phone hasn't lost its place since
+    this.lost = false;    // it was lined up, but then the app was away for a while
     this.speed = 0; this.t = 0; this.t0 = 0; this.far = 0; this.good = 0;
   }
 
@@ -62,7 +64,7 @@ export class Look {
     if (this.kind === 'absolute' && iphone) this.reset();
     this.kind = iphone ? 'iphone' : 'absolute';
     const q = quat(e.alpha, e.beta, e.gamma), dt = clamp((t - this.t) / 1000, 0.001, 1);
-    if (!this.t || t - this.t > 3000) { this.t0 = t; this.speed = 0; this.q = null; this.past = []; this.shown = null; if (iphone) { this.off = null; this.sure = false; this.based = false; this.good = 0; } }
+    if (!this.t || t - this.t > 3000) { this.t0 = t; this.speed = 0; this.q = null; this.past = []; this.shown = null; this.lost ||= this.held; this.held = false; if (iphone) { this.off = null; this.sure = false; this.based = false; this.good = 0; } }
     if (this.q) this.speed += (between(this.q, q) / dt - this.speed) * Math.min(1, dt / 0.15);
     this.q = q; this.t = t;
     this.past.push([t, q]); while (this.past.length > 2 && this.past[0][0] < t - 400) this.past.shift();
@@ -85,6 +87,9 @@ export class Look {
     if (this.off == null) { this.off = wrap(seen + this.bias); this.sure = trust; this.good = 0; return; }
     if (!trust) { if (!this.sure) this.off = wrap(seen + this.bias); return; }
     const err = wrap(seen + this.bias - this.off);
+    // Lined up by hand: near steel a compass is wrong by a different amount in every direction, while the phone's own sense
+    // of turning only drifts a little. So from then on the compass may nudge north by no more than 0.3 degrees a minute.
+    if (this.held) { this.off = wrap(this.off + clamp(err / 60, -0.005, 0.005) * dt); return; }
     if (!this.sure) { this.off = wrap(this.off + err); this.sure = true; this.good = 0; return; }
     // a moving phone's compass lags behind, so it counts for less then
     const calm = 1 / (1 + (this.speed / 8) ** 2);
@@ -119,7 +124,7 @@ export class Look {
   aim(view, az, el) {
     const f = view.ahead, now = turn(Math.atan2(f[0], f[1]) * DEG), e = Math.asin(clamp(f[2], -1, 1)) * DEG;
     const by = wrap(az - now); // clockwise
-    this.off = wrap(this.off - by); this.bias = wrap(this.bias - by); this.sure = true; this.good = 99; this.far = 0;
+    this.off = wrap(this.off - by); this.bias = wrap(this.bias - by); this.sure = true; this.held = true; this.lost = false; this.good = 99; this.far = 0;
     this.trimUp = clamp(this.trimUp + (el - e), -12, 12);
     return by;
   }

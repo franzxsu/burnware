@@ -19,8 +19,8 @@ export async function open(video) {
 export function close(video) { video.srcObject?.getTracks().forEach((t) => t.stop()); video.srcObject = null; video.hidden = true; cam.on = false; cam.track = null; }
 /** After coming back to the app the picture can be frozen. Then it has to be started again. */
 export const stuck = (video) => cam.on && (!cam.track || cam.track.readyState === 'ended' || cam.track.muted || video.paused);
+const half = (video, w, h) => { const vw = video.videoWidth || (h > w ? 1080 : 1920), vh = video.videoHeight || (h > w ? 1920 : 1080); return Math.max(vw, vh) / 2 * Math.max(w / vw, h / vh); };
 /** Focal length in screen pixels, for a picture that fills the view. `fov` is the angle along the long side. */
-export function focal(video, w, h, fov) {
-  const vw = video.videoWidth || (h > w ? 1080 : 1920), vh = video.videoHeight || (h > w ? 1920 : 1080);
-  return Math.max(vw, vh) / 2 / Math.tan(fov * Math.PI / 360) * Math.max(w / vw, h / vh);
-}
+export const focal = (video, w, h, fov) => half(video, w, h) / Math.tan(fov * Math.PI / 360);
+/** The other way around: the angle that belongs to a focal length. */
+export const angle = (video, w, h, f) => Math.atan(half(video, w, h) / f) * 360 / Math.PI;

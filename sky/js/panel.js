@@ -123,7 +123,7 @@ function settings() {
 <div class="set"><span>Lines between stars<small>Orion, Scorpius and the others</small></span><span class="two"><button data-set="lines:1" aria-pressed="${set.lines}">On</button><button data-set="lines:0" aria-pressed="${!set.lines}">Off</button></span></div>
 <div class="set"><span>Where you are<small>${s ? (app.city ? esc(app.city) : `From your phone, ${clock(app.spotAt)}`) : 'Not known yet'}</small></span><button class="btn" data-do="place">Change</button></div>
 <div class="set"><span>Labels in the wrong spot?<small>Point at the Moon, the Sun or a plane once, and everything lines up</small></span><button class="btn" data-do="aim">Line up</button></div>
-${set.trimUp || set.fov !== 69 ? '<div class="set"><span>Your corrections</span><button class="btn" data-do="forget">Undo them</button></div>' : ''}
+${set.trimUp || set.wide ? '<div class="set"><span>Your corrections</span><button class="btn" data-do="forget">Undo them</button></div>' : ''}
 <p class="note">Compasses in phones can be a few degrees off, more near metal, cars and magnets. Moving the phone in a figure 8 helps.</p>
 <h2>Where it all comes from</h2>
 <p class="small">Planes: <a href="https://adsb.fi" target="_blank" rel="noopener">adsb.fi</a> and <a href="https://adsb.lol" target="_blank" rel="noopener">adsb.lol</a> (ODbL), people around the world who receive planes’ signals. Flights and airports: <a href="https://github.com/vradarserver/standing-data" target="_blank" rel="noopener">Virtual Radar Server</a>. Photos: <a href="https://www.planespotters.net" target="_blank" rel="noopener">Planespotters.net</a>.</p>
@@ -136,7 +136,10 @@ function places() {
   return `<div class="one"><h1>Where are you?</h1><div class="acts"><button class="go" data-do="gps">Use my location</button></div><input class="field" id="city" type="search" placeholder="Or type a city" autocomplete="off" autocorrect="off" enterkeyhint="search" value="${esc(ui.city)}"><div id="hits">${hits.map(cityRow).join('')}${q.length > 1 && !hits.length ? '<p class="note">No airport city with that name. Try a bigger one nearby.</p>' : ''}</div></div>`;
 }
 const cityRow = (a) => `<button class="row" data-city="${esc(a.code)}"><span class="what"><span><b>${esc(a.city)}</b></span><span class="sub">${esc(a.name)}</span></span></button>`;
-const aiming = () => `<div id="aimbar"><p>${app.aim ? `Put the real <b>${esc(app.aim.name)}</b> in the middle of the cross, then tap Done.` : 'Nothing good to aim at right now. Try again when the Moon, the Sun or a close plane is up.'}</p><div class="acts">${app.aim ? '<button class="go" data-do="aimed">Done</button>' : ''}<button class="btn" data-do="aimoff">Cancel</button></div></div>`;
+const aiming = () => {
+  const a = app.aim; if (!a) return `<div id="aimbar"><p>Nothing good to aim at right now. Try again when the Moon, the Sun or a close plane is up.</p><div class="acts"><button class="btn" data-do="aimoff">Close</button></div></div>`;
+  return `<div id="aimbar"><p>${a.second ? `${esc(a.second)} Last step, just this once: tip the phone down until the <b>${esc(a.name)}</b> is on the upper cross.` : `Put the real <b>${esc(a.name)}</b> in the middle of the cross, then tap Done.`}</p><div class="acts"><button class="go" data-do="aimed">Done</button><button class="btn" data-do="aimoff">${a.second ? 'Skip' : 'Cancel'}</button></div></div>`;
+};
 
 // ---------- putting it together ----------
 export function thing(pick = ui.pick) {

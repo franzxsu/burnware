@@ -160,7 +160,9 @@ export function corners(x, y, r, color, k = 1) {
   for (const [col, wd] of [[INK, 6], [color, 3]]) { g.strokeStyle = col; g.lineWidth = wd; g.beginPath(); for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { g.moveTo(x + a * r, y + b * (r - c)); g.lineTo(x + a * r, y + b * r); g.lineTo(x + a * (r - c), y + b * r); } g.stroke(); }
   g.globalAlpha = 1;
 }
-export function cross() { const { cx: x, cy: y } = frame; for (const [col, wd] of [[INK, 5], [SUN, 2]]) { g.strokeStyle = col; g.lineWidth = wd; g.beginPath(); g.moveTo(x - 26, y); g.lineTo(x - 5, y); g.moveTo(x + 5, y); g.lineTo(x + 26, y); g.moveTo(x, y - 26); g.lineTo(x, y - 5); g.moveTo(x, y + 5); g.lineTo(x, y + 26); g.stroke(); } }
+/** Where the second cross goes, to measure how wide this camera sees. */
+export const HIGH = 0.3;
+export function cross(second) { const { cx: x, cy } = frame, y = second ? cy - frame.h * HIGH : cy; for (const [col, wd] of [[INK, 5], [SUN, 2]]) { g.strokeStyle = col; g.lineWidth = wd; g.beginPath(); g.moveTo(x - 26, y); g.lineTo(x - 5, y); g.moveTo(x + 5, y); g.lineTo(x + 26, y); g.moveTo(x, y - 26); g.lineTo(x, y - 5); g.moveTo(x, y + 5); g.lineTo(x, y + 26); g.stroke(); } }
 /** Points to something that isn't on the screen. */
 export function pointer(v) {
   const { right: r, up: u } = frame.v, x = v[0] * r[0] + v[1] * r[1] + v[2] * r[2], y = -(v[0] * u[0] + v[1] * u[1] + v[2] * u[2]), a = Math.atan2(y, x), R = Math.min(frame.w, frame.h) * 0.33;

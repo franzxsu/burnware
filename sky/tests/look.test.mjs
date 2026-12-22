@@ -90,6 +90,14 @@ test('a wrong compass is fixed by lining up once, and stays fixed', () => {
   }
   assert.ok(worst < 1, `worst ${worst}`); assert.ok(Math.abs(look.trimUp - 4) < 0.01);
 });
+test('between steel buildings: lined up once, it stays right in every direction', () => {
+  // wrong by up to 35 degrees, and differently wherever you turn
+  class Bent extends Phone { read(az, el, roll, dt) { this.wrong = 10 + 25 * Math.sin((az - 40) * RAD); return super.read(az, el, roll, dt); } }
+  const phone = new Bent({ noise: 3, lag: 0.2 }), look = new Look(); play(phone, () => [190, 30], 6, { look }); look.aim(look.view(7000), 190, 30);
+  let worst = 0; for (let i = 0; i < 60 * 180; i++) { const s = i / 60, az = 190 + 170 * Math.sin(s / 25), el = 25 + 20 * Math.sin(s / 9); look.feed(phone.read(az, el, 0, 1 / 60), 7100 + s * 1000); const v = look.view(7100 + s * 1000); if (s > 0.5) worst = Math.max(worst, Math.abs(wrap(azOf(v.ahead) - az))); }
+  assert.ok(worst < 1.6, `worst ${worst} after three minutes`); assert.equal(look.lost, false);
+  look.restart(); look.feed(phone.read(200, 20, 0, 1 / 60), 300e3); assert.equal(look.lost, true, 'says so after a break'); assert.equal(look.held, false);
+});
 test('true north, not magnetic north', () => {
   const look = new Look(); look.decl = -7.9; // Tokyo
   play(new Phone(), () => [100, 0, 0], 4, { look, from: 9 });
