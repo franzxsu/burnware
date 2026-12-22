@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Floor Plan</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Stand in a room, tap its corners through the camera, and get a floor plan with sizes. Then see which furniture fits.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1f33" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Floor Plan">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="/floorplan/manifest.webmanifest">
+<link rel="icon" href="/floorplan/icons/icon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="/floorplan/icons/icon-180.png">
+<link rel="preload" href="/floorplan/fonts/wix-madefor-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/floorplan/css/app.css">
+</head>
+<body>
+<main id="app"></main>
+<section id="scan" aria-label="Measure a room" hidden></section>
+<section id="room3d" aria-label="The room in 3D" hidden></section>
+<dialog id="sheet"></dialog>
+<p id="toast" role="status" hidden></p>
+<noscript>This page needs JavaScript.</noscript>
+<script type="module" src="/floorplan/js/app.js"></script>
+</body>
+</html>

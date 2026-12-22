@@ -1,0 +1,30 @@
+// A pretend phone for the browser: a camera picture of a made-up room, and the readings a phone would give while someone
+// measures it. Loaded only by tests:  pretend({ room, ... }) takes the place of the real camera and sensors.
+import { Person, hold, reseed } from './person.mjs';
+
+const SHADE = `precision highp float; uniform vec2 S; uniform float F; uniform vec3 C; uniform mat3 R; uniform vec2 P[8]; uniform int N; uniform float H; uniform vec4 O[4]; uniform vec4 Q[4];
+float hash(vec2 p) { return fract(sin(dot(floor(p), vec2(12.9898, 78.233))) * 43758.5453); }
+void main() { vec2 q = gl_FragCoord.xy - S * .5; vec3 d = normalize(R * vec3(q / F, -1.)); float best = 1e9; vec3 col = vec3(.1); 
+  if (d.z < -1e-4) { float t = -C.z / d.z; vec2 p = C.xy + d.xy * t; best = t; float w = .14; vec2 g = vec2(p.x / w, p.y / 1.3 + hash(vec2(p.x / w, 3.)) * 7.); float edge = min(fract(g.x), 1. - fract(g.x)) * w; col = mix(vec3(.72, .5, .31), vec3(.84, .62, .4), hash(g)) * (edge < .004 + t * .0012 ? .72 : 1.); }
+  if (d.z > 1e-4) { best = (H - C.z) / d.z; col = vec3(.95); }
+  for (int i = 0; i < 8; i++) { if (i >= N) break; vec2 a = P[i], b = i + 1 == N ? P[0] : vec2(0.); for (int j = 1; j < 8; j++) if (j == i + 1 && j < N) b = P[j]; vec2 e = b - a, r = a - C.xy; float k = d.x * e.y - d.y * e.x; if (abs(k) < 1e-6) continue; float t = (r.x * e.y - r.y * e.x) / k, s = (r.x * d.y - r.y * d.x) / k; if (t > .02 && t < best && s >= 0. && s <= 1.) { float z = C.z + d.z * t; if (z < 0. || z > H) continue; best = t; float l = length(e) * s; float sh = .8 + .2 * abs(normalize(e).x); col = vec3(.83, .87, .91) * sh; if (z < .09) col = vec3(.98) * sh; if (min(l, length(e) - l) < .006 + t * .001) col *= .8;
+    for (int o = 0; o < 4; o++) if (int(O[o].x) == i && l > O[o].y && l < O[o].y + O[o].z && z > Q[o].x && z < Q[o].y) { float m = min(min(l - O[o].y, O[o].y + O[o].z - l), min(z - Q[o].x, Q[o].y - z)); col = m < .05 ? vec3(1.) : Q[o].z > .5 ? vec3(.45, .7, .88) : vec3(.55, .36, .24); } } }
+  col *= .94 + .06 * hash(gl_FragCoord.xy); gl_FragColor = vec4(col, 1.); }`;
+
+export function pretend({ room, seed = 1, fov = 64, size = [540, 960], ios = true, denied = {}, ...o }) {
+  reseed(seed); const me = new Person(room, { ios, ...o }), c = document.createElement('canvas'), W = c.width = size[0], H = c.height = size[1], gl = c.getContext('webgl', { preserveDrawingBuffer: true, antialias: false }), P = gl.createProgram();
+  for (const [t, s] of [[gl.VERTEX_SHADER, 'attribute vec2 a; void main() { gl_Position = vec4(a, 0., 1.); }'], [gl.FRAGMENT_SHADER, SHADE]]) { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); gl.attachShader(P, x); }
+  gl.linkProgram(P); gl.useProgram(P); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(P, 0, 'a'); gl.vertexAttribPointer(gl.getAttribLocation(P, 'a'), 2, gl.FLOAT, false, 0, 0);
+  const u = (n) => gl.getUniformLocation(P, n), pts = room.pts, holes = room.holes ?? [], pad = [...holes, ...Array(4).fill({ wall: -9, at: 0, w: 0 })].slice(0, 4); gl.uniform2f(u('S'), W, H); gl.uniform1f(u('F'), H / 2 / Math.tan(fov * Math.PI / 360)); gl.uniform2fv(u('P'), new Float32Array(Array.from({ length: 8 }, (_, i) => pts[i] ?? [0, 0]).flat())); gl.uniform1i(u('N'), pts.length); gl.uniform1f(u('H'), room.roof ?? 2.6); gl.uniform4fv(u('O'), new Float32Array(pad.flatMap((h) => [h.wall, h.at, h.w, 0]))); gl.uniform4fv(u('Q'), new Float32Array(pad.flatMap((h) => [h.sill ?? 0, (h.sill ?? 0) + (h.h ?? 0), h.kind === 'window' ? 1 : 0, 0])));
+  const queue = [], poses = []; let base = null, feeling = false;
+  const draw = () => { const want = performance.now() - 50; while (poses.length > 1 && poses[1].at <= want) poses.shift(); look(poses[0]?.pose ?? me.b.pose); }, look = (p) => { const m = hold(p.az, p.el - me.lens, p.roll); gl.uniform3f(u('C'), ...p.p); gl.uniformMatrix3fv(u('R'), false, new Float32Array([0, 1, 2].flatMap((j) => [m[0][j], m[1][j], m[2][j]]))); gl.drawArrays(gl.TRIANGLES, 0, 3); return c; };
+  const say = (type, more, at) => { const e = new Event(type); for (const [k, v] of Object.entries({ ...more, timeStamp: at })) Object.defineProperty(e, k, { value: v }); dispatchEvent(e); };
+  setInterval(() => { const now = performance.now(); while (queue.length && queue[0].at <= now) { const { e, at, pose } = queue.shift(); poses.push({ at, pose }); if (feeling) { say('deviceorientation', { ...e.o, absolute: false }, at + Math.random() * 3); say('devicemotion', { ...e.m, rotationRate: null, interval: ios ? 1 / 60 : 16 }, at + Math.random() * 3); } } }, 4); setInterval(draw, 33);
+  const out = (e) => { base ??= performance.now() + 60 - e.t * 1000; let at = base + e.t * 1000; if (at < performance.now() - 40) { base += performance.now() + 20 - at; at = base + e.t * 1000; } queue.push({ e, at, pose: structuredClone(me.b.now.pose) }); }, idle = () => new Promise((r) => { const k = () => (queue.length ? setTimeout(k, 15) : r()); k(); });
+  // when nothing happens, the hand still trembles a little
+  let still = true; const live = setInterval(() => { if (still && queue.length < 6) me.b.go({}, 0.1, out); }, 40);
+  const act = async (f) => { still = false; await idle(); f(); await idle(); still = true; };
+  for (const n of ['DeviceOrientationEvent', 'DeviceMotionEvent']) { const X = window[n] ?? (window[n] = class extends Event {}); X.requestPermission = async () => { feeling = !denied.motion; return denied.motion ? 'denied' : 'granted'; }; }
+  Object.defineProperty(navigator, 'mediaDevices', { configurable: true, value: { getUserMedia: async () => { if (denied.camera) throw Object.assign(new Error('no'), { name: 'NotAllowedError' }); draw(); return c.captureStream(30); } } });
+  return { me, room, look, lift: () => act(() => me.lift(out)), aim: (p, wait) => act(() => me.aim(p, out, wait)), rest: (s) => act(() => me.b.go({}, s, out)), end: () => clearInterval(live) };
+}
