@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Subs</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.youtube.com; style-src 'self'; font-src 'self'; img-src 'self' data: https://i.ytimg.com https://dearrow-thumb.ajay.app https://yt3.googleusercontent.com https://yt3.ggpht.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="New videos from the channels you pick, without sponsor ads, clickbait titles or Shorts. Then it ends.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161616" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Subs">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="/subs/manifest.webmanifest">
+<link rel="icon" href="/subs/icons/icon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="/subs/icons/icon-180.png">
+<link rel="preload" href="/subs/fonts/familjen-grotesk-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/subs/css/app.css">
+</head>
+<body>
+<main id="app" tabindex="-1"></main>
+<main id="watch" aria-label="Video" hidden>
+  <div id="stage"><div id="yt"></div></div>
+  <div id="strip"></div>
+  <div id="about"></div>
+</main>
+<nav id="bar" aria-label="Pages"></nav>
+<dialog id="sheet"></dialog>
+<p id="toast" role="status" hidden></p>
+<noscript>This page needs JavaScript.</noscript>
+<script type="module" src="/subs/js/app.js"></script>
+</body>
+</html>
