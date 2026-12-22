@@ -110,6 +110,7 @@ async function picture(on) {
   toggleLook();
 }
 function toggleLook() { $('#camtoggle').setAttribute('aria-pressed', cam.on); $('#camtoggle').hidden = !live; $('#camtoggle').setAttribute('aria-label', cam.on ? 'Turn the camera picture off' : 'Turn the camera picture on'); }
+$('#startoggle').addEventListener('click', () => { change({ stars: !set.stars }); say(set.stars ? 'Stars and planets are back.' : 'Stars and planets are hidden.', 2600); P.paint(); });
 $('#camtoggle').addEventListener('click', async () => { const on = !cam.on; await picture(on); change({ camera: on ? cam.on : false }); });
 
 let lock = null;
@@ -237,6 +238,7 @@ function tick(t) {
   const best = aiming || pick || !start.hidden ? null : items.map((i) => [i, mid(i)]).filter((x) => x[1] < 88).sort((a, b) => a[1] - b[1])[0]?.[0] ?? null;
   focus = best; const f = sel ?? focus, size = f ? (f.kind === 'plane' ? clamp(70 - f.far * 0.9, 30, 62) : 30) : 0; if (f) { f.framed = size; f.quiet = !f.sel; } // the card already says what the one in the middle is
   const taken = f ? [[f.p[0] - size - 4, f.p[1] - size - 4, f.p[0] + size + 4, f.p[1] + size + 4]] : [];
+  if (start.hidden) taken.push([w - 74, h - $('#tools').offsetHeight - 22, w, h]); // no names under the round buttons
   if (!card.hidden || !turnto.hidden) taken.push([0, h - (card.hidden ? turnto : card).offsetHeight - 20, w - 70, h]);
   D.settle(items, taken, visible(h));
   if (pick?.[0] === 'pass') { const p = P.thing(pick); if (p) D.arc(p.path, P.clock, now); }
@@ -250,9 +252,11 @@ function tick(t) {
   let way = '';
   if (pick && spot) { const o = P.thing(pick), v2 = o && vec({ kind: pick[0], o }, now); if (v2) { const p = D.spot(v2), seen = p && p[0] > 24 && p[1] > D.frame.top + 50 && p[0] < w - 24 && p[1] < visible(h) - 24; if (!seen) { D.pointer(v2); way = turnText(v2, az); } } }
   if (turnto.textContent !== way) { turnto.textContent = way; turnto.hidden = !way; }
-  if (now - (last.card ?? 0) > 200) { last.card = now; showCard(); P.arrows(); }
+  if (now - (last.card ?? 0) > 200) { last.card = now; showCard(); P.arrows(); starButton(tab); }
   if (now - (last.list ?? 0) > 1000) { last.list = now; P.paint(); if (live) checkCompass(); if (now - (last.pass ?? now) > 3600e3) { last.pass = now; findPasses(spot, P.paint); } last.pass ??= now; }
 }
+/** The stars have their own button, because it's what people switch off most. On the Stars list they always show, so it goes away there. */
+function starButton(tab) { const b = $('#startoggle'); if (b.hidden !== (tab === 'stars')) b.hidden = tab === 'stars'; if (b.getAttribute('aria-pressed') !== String(set.stars)) { b.setAttribute('aria-pressed', set.stars); b.setAttribute('aria-label', set.stars ? 'Hide the stars' : 'Show the stars'); } }
 const visible = (h) => (P.isWide() ? h : Math.min(h, innerHeight - $('#panel').offsetHeight));
 let topbar = null; const top = () => (topbar ??= parseFloat(getComputedStyle(sayer).top) - 74 || 0); addEventListener('resize', () => { topbar = null; });
 function tail(p, at, now) {

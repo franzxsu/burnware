@@ -31,7 +31,7 @@ svg { display: block; width: 24px; height: 24px; fill: none; stroke: currentColo
 #turnto { position: absolute; left: 16px; bottom: 16px; max-width: calc(100% - 96px); padding: 10px 16px; border-radius: 8px; background: rgba(9, 29, 50, .86); font-weight: 700; font-size: 17px; }
 #tools { position: absolute; right: 16px; bottom: 16px; display: grid; gap: 10px; }
 #tools button { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: rgba(9, 29, 50, .86); }
-#camtoggle[aria-pressed=true] .slash { display: none; }
+#tools [aria-pressed=true] .slash { display: none; }
 #say { position: absolute; left: 16px; right: 16px; top: calc(var(--topbar) + 74px); padding: 10px 14px; border-radius: 8px; background: rgba(9, 29, 50, .92); font-size: 15px; line-height: 1.4; text-align: center; }
 #start { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; padding: 24px 24px 28px; }
 #start h1 { font-size: clamp(30px, 9.4vw, 40px); line-height: 1.08; letter-spacing: -.01em; max-width: 9em; text-shadow: 0 1px 10px rgba(4, 16, 30, .45); }
