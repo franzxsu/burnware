@@ -31,6 +31,7 @@ export function take(d, now) {
   // a phone with a wrong clock would think every plane is old
   const at = Math.abs(d.now - now) > 20e3 ? now - 700 : Math.min(d.now, now);
   for (const a of d.planes) {
+    if (a.f) a.f = a.f.replace(/[^a-z0-9-]/gi, '') || undefined;
     const t = at - (a.s ?? 0) * 1000, old = planes.get(a.h);
     if (old && t < old.t - 500) continue; // an older position than the one we have
     const before = old && spotAt(old, now);

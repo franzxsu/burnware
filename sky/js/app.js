@@ -28,6 +28,8 @@ const app = {
     const now = Date.now(); if (!spot) return [];
     return [...planes.values()].filter((p) => !p.ground && p.h != null).map((p) => { const q = spotAt(p, now), s = spot.see(q.lat, q.lon, q.h); return { p, d: s.d, el: elOf(s.v), az: azOf(s.v) }; }).filter((q) => q.el > 0).sort((a, b) => a.d - b.d);
   },
+  /** High and close enough that you could really see it. */
+  clear: (q) => q.el >= 6 && q.d < 80e3,
   /** The same for the list, which only changes its order now and then, so rows don't swap while you read. */
   listed() {
     const all = app.around(), now = Date.now(); if (now - (last.order ?? 0) > 6000) { last.order = now; order = new Map(all.map((q, i) => [q.p.hex, i])); }
@@ -201,28 +203,34 @@ function tick(t) {
   D.clear(camera);
   const aiming = P.ui.page === 'aim', pick = P.ui.page === 'one' ? P.ui.pick : null, tab = P.ui.tab;
   items = [];
-  if (heaven.state === 'ok') items.push(...D.starry({ lines: set.lines, camera }));
+  if (heaven.state === 'ok') items.push(...D.starry({ lines: set.lines, all: tab === 'stars' }));
   if (!camera) D.ground(start.hidden);
   if (spot) {
     const dark = heaven.sun < -4;
     for (const s of sats.list) {
-      const mine = pick?.[0] === 'sat' && s.id === +pick[1]; if (!s.v || (!mine && (s.el < 5 || !(tab === 'sats' || (dark && s.lit && s.mag < 3.2))))) continue;
+      const mine = pick?.[0] === 'sat' && s.id === +pick[1]; if (!s.v || (!mine && (s.el < 5 || !(tab === 'sats' || (tab === 'planes' && dark && s.lit && s.mag < 3.2))))) continue;
       const p = D.spot(glide(s, now)); if (D.inside(p, 20)) items.push({ kind: 'sat', o: s, p, name: s.name, rank: mine ? 0 : s.star ? 8 : s.lit && dark ? 40 + s.mag : 75, lit: s.lit && dark, star: s.star, sel: mine });
     }
+    // the lists also decide what you see: planes on the first one, and only what the other two are about on those
     for (const q of app.around()) {
-      const mine = pick?.[0] === 'plane' && q.p.hex === pick[1]; if (!mine && (q.el < 0.7 || q.d > 115e3)) continue;
+      const mine = pick?.[0] === 'plane' && q.p.hex === pick[1], clear = app.clear(q); if (!mine && (tab !== 'planes' || q.el < 0.7 || q.d > 115e3)) continue;
       const a = spotAt(q.p, now), v1 = spot.see(a.lat, a.lon, a.h), p = D.spot(v1.v); if (!D.inside(p, 30)) continue;
       const b = spotAt(q.p, now + 2500), p2 = D.spot(spot.see(b.lat, b.lon, b.h).v), what = doing(q.p);
-      items.push({ kind: 'plane', o: q.p, q: q.p, p, name: q.p.title, sub: what === 'landing' || what === 'taking off' ? what : P.height(q.p.ft), far: q.d / 1000, rank: mine ? 0 : q.d / 1000 / 3 + (q.el < 5 ? 25 : 0), ang: p2 ? Math.atan2(p2[1] - p[1], p2[0] - p[0]) + Math.PI / 2 : 0, sel: mine, tail: tail(q.p, p, now) });
+      items.push({ kind: 'plane', o: q.p, q: q.p, p, name: q.p.title, sub: what === 'landing' || what === 'taking off' ? what : P.height(q.p.ft), far: q.d / 1000, low: !clear, rank: mine ? 0 : q.d / 1000 / 3 + (clear ? 0 : 60), ang: p2 ? Math.atan2(p2[1] - p[1], p2[0] - p[0]) + Math.PI / 2 : 0, sel: mine, tail: tail(q.p, p, now) });
     }
   }
   for (const i of items) if (!i.sel && pick && i.kind === pick[0] && i.o.name === pick[1]) { i.sel = true; i.rank = 0; }
 
+  // low, far planes are usually behind something: with many around, they get a mark but no name
+  const near = items.filter((i) => i.kind === 'plane'); if (near.length > 4) for (const i of near) if (i.low && !i.sel) i.quiet = true;
+
   // what's in the middle
-  const sel = items.find((i) => i.sel), mid = (i) => Math.hypot(i.p[0] - D.frame.cx, i.p[1] - D.frame.cy) + (i.kind === 'star' ? 45 : i.kind === 'sat' && !i.lit ? 30 : 0) - (focus && i.o === focus.o ? 22 : 0);
+  const sel = items.find((i) => i.sel), mid = (i) => Math.hypot(i.p[0] - D.frame.cx, i.p[1] - D.frame.cy) + (i.kind === 'star' ? 45 : (i.kind === 'sat' && !i.lit) || i.low ? 30 : 0) - (focus && i.o === focus.o ? 22 : 0);
   const best = aiming || pick || !start.hidden ? null : items.map((i) => [i, mid(i)]).filter((x) => x[1] < 88).sort((a, b) => a[1] - b[1])[0]?.[0] ?? null;
   focus = best; const f = sel ?? focus, size = f ? (f.kind === 'plane' ? clamp(70 - f.far * 0.9, 30, 62) : 30) : 0; if (f) { f.framed = size; f.quiet = !f.sel; } // the card already says what the one in the middle is
-  D.settle(items, card.hidden && turnto.hidden ? [] : [[0, h - (card.hidden ? turnto : card).offsetHeight - 20, w - 70, h]], visible(h));
+  const taken = f ? [[f.p[0] - size - 4, f.p[1] - size - 4, f.p[0] + size + 4, f.p[1] + size + 4]] : [];
+  if (!card.hidden || !turnto.hidden) taken.push([0, h - (card.hidden ? turnto : card).offsetHeight - 20, w - 70, h]);
+  D.settle(items, taken, visible(h));
   if (pick?.[0] === 'pass') { const p = P.thing(pick); if (p) D.arc(p.path, P.clock, now); }
   for (const i of items) if (i.kind === 'sat') D.satellite(i); else if (i.kind !== 'plane') D.starName(i);
   for (const i of items.filter((x) => x.kind === 'plane').sort((a, b) => b.far - a.far)) D.plane(i, { camera });
@@ -253,7 +261,7 @@ function showCard() {
   let html = ''; const i = focus;
   if (i && i.kind === 'plane') { const p = i.o, q = app.around().find((x) => x.p === p), t = P.trip(p), what = doing(p), l3 = [p.v > 1 && `${Math.round(p.v * 3.6)} km/h`, q && `${P.away(q.d)} from here`].filter(Boolean).join(', '); html = `<b>${P.esc(p.title)}</b>${t ? `<span>${t}</span>` : ''}<small>${P.esc([p.line, p.model].filter(Boolean).join(', '))}<br>${P.height(p.ft) ?? ''}${what ? `, ${what}` : ''}<br>${l3}</small>`; }
   else if (i && i.kind === 'sat') html = `<b>${P.esc(i.name)}</b><small>${P.esc(i.o.about)}<br>${Math.round(i.o.high)} km up${i.lit ? '' : heaven.sun < -5 ? ', in the Earth’s shadow' : ', hidden by daylight'}</small>`;
-  else if (i) html = `<b>${P.esc(i.name)}</b><small>${P.esc(i.o.about)}</small>`;
+  else if (i) html = `<b>${P.esc(i.name)}</b><small>${P.esc(i.o.about)}${heaven.sun > -4 && i.kind !== 'sun' && i.kind !== 'moon' ? '<br>Hidden by daylight right now' : ''}</small>`;
   if (html !== shownCard) { shownCard = html; card.innerHTML = html; card.hidden = !html; }
 }
 let unsure = 0;

@@ -12,6 +12,7 @@ const rest = new Map(), last = new Map(), kept = new Map(); // when to leave a s
 
 const json = (data, status = 200, cache = 'no-store') => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': cache } });
 const num = (v, d = 0) => (Number.isFinite(v) ? +v.toFixed(d) : undefined);
+const call = (v) => (typeof v === 'string' ? v.replace(/[^a-z0-9-]/gi, '').slice(0, 8) || undefined : undefined); // a crew that typed nothing sends @@@@@@@@
 const text = (v, n) => (typeof v === 'string' && v.trim() ? v.trim().slice(0, n) : undefined);
 
 /** Keeps only what the app uses. Short names, because this is sent every few seconds. */
@@ -25,7 +26,7 @@ export function slim(d) {
     const age = p.seen_pos ?? a.seen ?? 0;
     if (!(age < 60)) continue;
     out.push({
-      h: a.hex.replace('~', '').slice(0, 6), f: text(a.flight, 8), r: text(a.r, 10), t: text(a.t, 4), d: text(a.desc, 48), o: text(a.ownOp, 48),
+      h: a.hex.replace('~', '').slice(0, 6), f: call(a.flight), r: text(a.r, 10), t: text(a.t, 4), d: text(a.desc, 48), o: text(a.ownOp, 48),
       la: num(p.lat, 5), lo: num(p.lon, 5), s: num(age, 1),
       g: a.alt_baro === 'ground' ? 1 : undefined, ab: num(a.alt_baro), ag: num(a.alt_geom),
       v: num(a.gs), k: num(a.track, 1), w: num(a.track_rate, 2), c: num(a.geom_rate ?? a.baro_rate),

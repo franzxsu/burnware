@@ -88,23 +88,23 @@ function land(names) {
 
 // ---------- stars, planets, Sun and Moon ----------
 export function starry(o) {
-  const dark = clamp((-heaven.sun - 3) / 9, 0, 1), found = [];
+  const dark = Math.max(o.all ? 0.6 : 0, clamp((-heaven.sun - 3) / 9, 0, 1)), found = []; // on the Stars list they show in daylight too, so you know where they are
   if (dark > 0.05 && o.lines) {
-    g.strokeStyle = `rgba(150,190,255,${0.34 * dark})`; g.lineWidth = 1; g.beginPath();
+    const lit = o.all && heaven.sun > -4; g.strokeStyle = lit ? 'rgba(255,255,255,.5)' : `rgba(150,190,255,${0.34 * dark})`; g.lineWidth = 1; g.beginPath();
     for (const l of heaven.lines) for (const s of l.segs) { let on = false; for (const q of s) { const p = q.v[2] > -0.02 && spot(q.v); if (!p) { on = false; continue; } if (on) g.lineTo(...p); else g.moveTo(...p); on = true; } }
     g.stroke();
-    for (const l of heaven.lines) { if (l.rank > 2 || l.v[2] < 0.03) continue; const p = spot(l.v); if (inside(p)) text(l.name, p[0], p[1], { size: 12, align: 'center', color: `rgba(170,200,255,${0.62 * dark})`, edge: null }); }
+    for (const l of heaven.lines) { if (l.rank > 2 || l.v[2] < 0.03) continue; const p = spot(l.v); if (inside(p)) text(l.name, p[0], p[1], { size: 12, align: 'center', color: lit ? '#fff' : `rgba(170,200,255,${0.62 * dark})`, edge: lit ? INK : null }); }
   }
   if (dark > 0.05) for (const s of heaven.stars) {
     if (s.v[2] < -0.01) continue; const p = spot(s.v); if (!inside(p, 4)) continue;
-    const r = clamp(2.9 - s.mag * 0.46, 0.55, 3.6); g.globalAlpha = dark * clamp(1.15 - s.mag * 0.14, 0.35, 1); g.fillStyle = tint(s.bv); g.beginPath(); g.arc(p[0], p[1], r, 0, 7); g.fill(); g.globalAlpha = 1;
+    const r = clamp(2.9 - s.mag * 0.46, 0.55, 3.6); g.globalAlpha = dark * clamp(1.15 - s.mag * 0.14, 0.35, 1); g.fillStyle = tint(s.bv); g.beginPath(); g.arc(p[0], p[1], r, 0, 7); if (o.all && heaven.sun > -4 && s.mag < 2.6) { g.strokeStyle = INK; g.lineWidth = 2; g.stroke(); } g.fill(); g.globalAlpha = 1;
     if (s.name && s.mag < 2.1) found.push({ kind: 'star', o: s, p, name: s.name, rank: 60 + s.mag * 10 });
   }
   for (const b of heaven.bodies) {
     if (b.el < -1.5) continue; const p = spot(b.v); if (!inside(p, 60)) continue;
     if (b.kind === 'sun') { const r = Math.max(9, frame.f * 0.0047 * 1.8); g.fillStyle = '#fff6d8'; g.beginPath(); g.arc(p[0], p[1], r, 0, 7); g.fill(); g.strokeStyle = SUN; g.lineWidth = 2; g.stroke(); found.push({ kind: 'sun', o: b, p, name: 'Sun', rank: 30 }); continue; }
     if (b.kind === 'moon') { moon(b, p); found.push({ kind: 'moon', o: b, p, name: 'Moon', rank: 20 }); continue; }
-    if (b.mag > 2.5 || (heaven.sun > -3 && !(b.name === 'Venus' && heaven.sun < 3))) continue;
+    if (b.mag > 2.5 || (!o.all && heaven.sun > -3 && !(b.name === 'Venus' && heaven.sun < 3))) continue;
     g.fillStyle = b.name === 'Mars' ? '#ffb48a' : '#fff3d0'; g.beginPath(); g.arc(p[0], p[1], clamp(4.6 - b.mag * 0.5, 3, 6.5), 0, 7); g.fill(); found.push({ kind: 'planet', o: b, p, name: b.name, rank: 25 });
   }
   return found;
@@ -121,7 +121,7 @@ function moon(b, p) {
 export const PLANE = 'M0-12c1.100 0 1.700 1.300 1.700 3v4.600l9.600 6v2.300l-9.600-2.700v5l3 2.400v1.700L0 8.200l-4.700 1.100V7.600l3-2.400v-5l-9.600 2.700V.6l9.600-6V-9c0-1.700.6-3 1.700-3z';
 const JET = new Path2D(PLANE), COPTER = new Path2D('M-1-11h2v5.200c1.600.5 2.400 1.700 2.400 3.700 0 2.600-1 4-2.200 4.500L1 9h3v1.600h-8V9h3l-.2-6.600C-2.400 1.900-3.400.5-3.400-2.100c0-2 .8-3.200 2.400-3.700zM-11-3.400 11-1.200v1.600L-11-1.800z');
 export function plane(it, o) {
-  const { p, ang, far, sel, name, sub, q } = it, big = q.size === 'w' ? 1.15 : q.size === 'l' ? 0.8 : 1, s = clamp(1.35 - far / 90, 0.62, 1.15) * big, dim = clamp(1.25 - far / 130, 0.55, 1);
+  const { p, ang, far, sel, name, sub, q } = it, big = q.size === 'w' ? 1.15 : q.size === 'l' ? 0.8 : 1, s = clamp(1.35 - far / 90, 0.62, 1.15) * big * (it.low && !sel ? 0.8 : 1), dim = it.low && !sel ? 0.6 : clamp(1.25 - far / 130, 0.75, 1);
   g.globalAlpha = dim;
   if (it.tail?.length > 1) { // where it has been
     const a = it.tail[0], b = it.tail.at(-1), gr = g.createLinearGradient(a[0], a[1], b[0], b[1]); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(1, 'rgba(255,255,255,.75)');
@@ -129,7 +129,7 @@ export function plane(it, o) {
   }
   if (!it.framed || !o.camera) { g.save(); g.translate(...p); g.rotate(ang); g.scale(s, s); const shape = q.size === 'h' ? COPTER : JET; g.strokeStyle = INK; g.lineWidth = 3; g.lineJoin = 'round'; g.stroke(shape); g.fillStyle = sel ? SUN : '#fff'; g.fill(shape); g.restore(); }
   g.globalAlpha = 1;
-  if (it.label) { text(name, it.label[0], it.label[1], { size: 14, bold: true, align: 'center', color: sel ? SUN : `rgba(255,255,255,${dim})` }); if (sub) text(sub, it.label[0], it.label[1] + 16, { size: 12.5, align: 'center', color: `rgba(255,255,255,${dim * 0.92})` }); }
+  if (it.label) { text(name, it.label[0], it.label[1], { size: 14, bold: true, align: 'center', color: sel ? SUN : '#fff' }); if (sub) text(sub, it.label[0], it.label[1] + 16, { size: 12.5, align: 'center', color: 'rgba(255,255,255,.95)' }); }
 }
 export function satellite(it) {
   const { p, sel, lit } = it, c = sel ? SUN : lit ? '#a9e2ff' : 'rgba(150,185,215,.7)';
@@ -183,7 +183,7 @@ export function clear(camera) { g.setTransform(dpr, 0, 0, dpr, 0, 0); g.globalAl
 export const ground = land;
 /** Gives each name a free place under (or over) its mark, the most important first. Names that don't fit are left out. */
 export function settle(items, keepOut, low) {
-  const used = [...keepOut];
+  const used = [...keepOut, ...items.filter((i) => i.kind === 'plane').map((i) => [i.p[0] - 11, i.p[1] - 11, i.p[0] + 11, i.p[1] + 11])]; // names don't cover other planes either
   for (const it of items.sort((a, b) => a.rank - b.rank)) {
     if (it.quiet) { it.label = null; continue; }
     const size = it.kind === 'plane' ? 14 : 12.5, w = Math.max(width(it.name, size, it.kind === 'plane'), it.sub ? width(it.sub, 12.5) : 0) + 8, h = it.sub ? 34 : 17, gap = it.framed ? it.framed + 8 : it.kind === 'moon' || it.kind === 'sun' ? 18 : 14;

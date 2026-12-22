@@ -9,8 +9,16 @@ const LIST = [
   ['FDX5011', 'N869FD', 'B77L', -24, 38, 12800, 310, 170, -1500], ['', 'RP-C2868', 'EC30', 3.2, -5.5, 900, 95, 20, 0], ['RPC1172', 'RP-C1172', 'C172', -9, -14, 2100, 98, 80, 0],
   ['QTR932', 'A7-BEV', 'B77W', 88, -40, 38000, 490, 305, 0], ['PAL9999', 'RP-C8764', 'A320', 40, -60, 26000, 420, 330, -900], ['CEB1804', 'RP-C4100', 'A320', -5, -9, 0, 12, 60, 0],
 ];
-export const HOME = { lat: 14.5086, lon: 121.02 };
 const t0 = Date.now();
+export const HOME = { lat: 14.5086, lon: 121.02 };
+/** A sky as full as Tokyo's: most of it far away and low, some without a flight number. */
+export function crowd(now = Date.now()) {
+  let s = 11; const r = () => (s = (s * 16807) % 2147483647) / 2147483647, who = ['ANA', 'JAL', 'SKY', 'KAL', 'SFJ', 'CPA', 'JJP', 'APJ'], t = (now - t0) / 1000 % 600;
+  return { msg: 'No error', now, ac: Array.from({ length: 64 }, (_, i) => {
+    const d = 8 + r() ** 0.6 * 100, a = r() * 6.283, k = r() * 360, kt = 260 + r() * 220, go = kt * KT * t / 1000, n = d * Math.cos(a) + go * Math.cos(k * Math.PI / 180), e = d * Math.sin(a) + go * Math.sin(k * Math.PI / 180), ft = d < 30 ? 2500 + r() * 9000 : 9000 + r() * 30000, f = r();
+    return { hex: (0x840000 + i * 11).toString(16), flight: f < 0.12 ? '@@@@@@@@' : f < 0.24 ? `JA${800 + i}E ` : `${who[i % 8]}${10 + i * 7}`.padEnd(8), r: `JA${800 + i}A`, t: ['B738', 'A20N', 'DH8D', 'B789', 'A35K'][i % 5], alt_baro: Math.round(ft / 25) * 25, alt_geom: Math.round(ft / 25) * 25 + 300, gs: kt, track: k, track_rate: 0, geom_rate: Math.round((r() - 0.5) * 3000), category: 'A3', lat: 35.6717 + n / 111.19, lon: 139.765 + e / (111.19 * Math.cos(35.6717 * Math.PI / 180)), seen_pos: 1, seen: 0.1 };
+  }) };
+}
 export function traffic(now = Date.now(), late = 1.2) {
   const s = (now - t0) / 1000 % 240 - late; // starts over every four minutes
   return {

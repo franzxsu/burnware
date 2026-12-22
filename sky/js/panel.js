@@ -49,7 +49,7 @@ const trip = (p) => (p.route ? `${esc(p.route.from.city)} to ${esc(p.route.to.ci
 function planeRow(q) { const { p, d, az } = q, t = trip(p), what = doing(p); return row('plane', p.hex, `<b>${esc(p.title)}</b>&ensp;${t || esc(p.line || p.model)}`, '', what === 'landing' || what === 'taking off' ? what : away(d), az); }
 function listPlanes() {
   if (!app.spot) return `<p class="note">Tap Start and allow your location to see what’s flying near you. Or <button data-do="place">pick a city</button> instead.</p>`;
-  const all = app.listed(), high = all.filter((q) => q.el >= 6 && q.d < 80e3), low = all.filter((q) => !high.includes(q));
+  const all = app.listed(), high = all.filter(app.clear), low = all.filter((q) => !high.includes(q));
   if (!all.length) {
     if (feed.state === 'offline') return `<p class="note">Can’t reach the plane data. Check your internet. It keeps trying.</p>`;
     if (feed.state === 'busy') return `<p class="note">The plane data is busy right now. It tries again by itself in a moment.</p>`;
@@ -81,8 +81,8 @@ function listStars() {
   if (!app.spot) return `<p class="note">Tap Start and allow your location first. Or <button data-do="place">pick a city</button>.</p>`;
   const now = Date.now(), one = (b) => { const t = b.body && upDown(b, now); return row(b.kind, b.name, `<b>${esc(b.name)}</b>`, b.kind === 'moon' ? b.look : '', b.el > 0 ? low(whereabouts(b.az, b.el)) : t?.up ? `up at ${clock(t.up)}` : '', b.el > 0 ? b.az : null); };
   const all = heaven.bodies.filter((b) => b.name !== 'Mercury' || b.el > 0), up = all.filter((b) => b.el > 0), later = all.filter((b) => b.el <= 0).sort((a, b) => (upDown(a, now)?.up ?? 9e15) - (upDown(b, now)?.up ?? 9e15));
-  const stars = heaven.stars.filter((s) => s.name && s.mag < 1.6 && s.v[2] > 0.09).slice(0, 12);
-  return (up.length ? `<h2>Up now</h2>${up.map(one).join('')}` : '') + (stars.length ? `<h2>${heaven.sun < -4 ? 'Brightest stars' : 'Brightest stars, hidden by daylight'}</h2>${stars.map((s) => { const h = here(s); return row('star', s.name, `<b>${esc(s.name)}</b>`, '', low(whereabouts(h.az, h.el)), h.az); }).join('')}` : '') + (later.length ? `<h2>Not up yet</h2>${later.map(one).join('')}` : '');
+  const stars = heaven.stars.filter((s) => s.name && s.mag < 1.6 && s.v[2] > 0.09).slice(0, 12), day = heaven.sun > -4, seen = up.filter((b) => !day || b.kind !== 'planet'), hid = up.filter((b) => day && b.kind === 'planet');
+  return (seen.length ? `<h2>Up now</h2>${seen.map(one).join('')}` : '') + (hid.length || stars.length ? `<h2>${day ? 'Up too, but hidden by daylight' : 'Brightest stars'}</h2>${hid.map(one).join('')}${stars.map((s) => { const h = here(s); return row('star', s.name, `<b>${esc(s.name)}</b>`, '', low(whereabouts(h.az, h.el)), h.az); }).join('')}` : '') + (later.length ? `<h2>Not up yet</h2>${later.map(one).join('')}` : '');
 }
 
 // ---------- one thing up close ----------
