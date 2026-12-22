@@ -19,3 +19,7 @@ subs/README.md
 floorplan/tools
 floorplan/tests
 floorplan/README.md
+# Landmarks (landmarks/): the same
+landmarks/tools
+landmarks/tests
+landmarks/README.md

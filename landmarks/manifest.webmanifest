@@ -1,0 +1,29 @@
+{
+  "id": "./",
+  "name": "Landmarks",
+  "short_name": "Landmarks",
+  "description": "Point your phone at a skyline or a mountain, and it names what you see.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#2a2140",
+  "theme_color": "#2a2140",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

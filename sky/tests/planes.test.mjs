@@ -13,7 +13,7 @@ const PAL = { hex: '758507', type: 'adsb_icao', flight: 'PAL730  ', r: 'RP-C7777
 let calls = [], answer;
 globalThis.fetch = async (u, o) => { calls.push([String(u), o]); return answer(String(u)); };
 const ok = (d, h) => new Response(JSON.stringify(d), { headers: { 'content-type': 'application/json', ...h } });
-const ask = async (mod, q = 'lat=14.4512&lon=120.9876', h = {}) => { const r = await mod.GET(new Request(`https://x/api/planes?${q}`, { headers: h })); return [r.status, await r.json(), r.headers]; };
+const ask = async (mod, q = 'lat=14.5112&lon=121.0198', h = {}) => { const r = await mod.GET(new Request(`https://x/api/planes?${q}`, { headers: h })); return [r.status, await r.json(), r.headers]; };
 let n = 0; const fresh = () => import(`../../api/planes.mjs?${n++}`);
 
 test('lookup: rounds the place, keeps only what is needed', async () => {
