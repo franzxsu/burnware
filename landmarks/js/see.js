@@ -20,6 +20,11 @@ export function local(list, x, y, spot, had) {
   return out;
 }
 export const inside = (p, x, y) => { let ok = false; for (let i = 0, j = p.length - 2; i < p.length; j = i, i += 2) if (p[i + 1] > y !== p[j + 1] > y && x < (p[j] - p[i]) * (y - p[i + 1]) / (p[j + 1] - p[i + 1]) + p[i]) ok = !ok; return ok; };
+/** In a street you'd only see the next wall. So a place you look up is seen from just above the roofs around it. 0 = nothing in the way. */
+export function over(list) {
+  const near = list.filter((b) => b.near < 260 && b.h > 5), walls = new Set(near.filter((b) => b.near < 150).map((b) => Math.floor((Math.atan2(b.e, b.n) / RAD + 360) % 360 / 10)));
+  return walls.size < 6 ? 0 : Math.round(Math.min(260, Math.max(30, near.reduce((m, b) => Math.max(m, b.h), 0) + 14)));
+}
 /** A place some metres east and north of the spot. */
 export const spotOf = (spot, e, n) => [spot.lat + n / R * DEG, wrap(spot.lon + e / (R * Math.cos(spot.lat * RAD)) * DEG)];
 

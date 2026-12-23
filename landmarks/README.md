@@ -36,7 +36,7 @@ node landmarks/tools/build-api.mjs        # after a change to geo.js, files.js, 
 node landmarks/tools/build-files.mjs      # after every change, so phones update all files together
 ```
 
-In the made-up world tap "Look from somewhere else" and type Testville.
+In the made-up world tap "Look from another place" and type Testville.
 
 The icon is `tools/icon.html`, photographed at 180, 192 and 512 pixels. `data/compass.json` is made from the World Magnetic Model 2025.
 

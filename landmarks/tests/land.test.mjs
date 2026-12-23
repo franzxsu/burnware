@@ -9,6 +9,7 @@ import { Maps, claims, houses, named } from '../js/boil.js';
 import { Ground, needed } from '../js/ground.js';
 import { COLS, STEP, Wall } from '../js/match.js';
 import { facing } from '../js/look.js';
+import { over } from '../js/see.js';
 import { HOME, HOUSES, archive, at, height, peaks, picture, piece, world } from './world.mjs';
 import { build } from '../tools/build-api.mjs';
 
@@ -87,4 +88,10 @@ test('the function on the server', async () => {
 test('api/land.mjs and files.json belong to these files', () => {
   assert.equal(readFileSync(new URL('../../api/land.mjs', import.meta.url), 'utf8'), build(), 'run node landmarks/tools/build-api.mjs'); const { files } = JSON.parse(readFileSync(new URL('files.json', root)));
   for (const [f, want] of Object.entries(files)) assert.equal(createHash('sha256').update(readFileSync(new URL(f === '/landmarks/' ? 'index.html' : f.slice(11), root))).digest('hex').slice(0, 16), want, `${f} has changed: run node landmarks/tools/build-files.mjs`); for (const f of readdirSync(new URL('js/', root))) assert.ok(files[`/landmarks/js/${f}`], f); assert.ok(HOUSES.length > 60);
+});
+
+test('a place in a street is seen from above the roofs, and a viewpoint stays where it is', () => {
+  const ring = (n, far, h) => Array.from({ length: n }, (_, i) => { const a = (i / 36) * 2 * Math.PI; return { e: Math.sin(a) * far, n: Math.cos(a) * far, near: far, h }; });
+  assert.equal(over(ring(36, 20, 31)), 45); assert.equal(over([...ring(20, 20, 9), { e: 0, n: 240, near: 230, h: 120 }]), 134, 'a tower a bit farther off counts too'); assert.equal(over([...ring(20, 20, 9), { e: 0, n: 900, near: 880, h: 300 }]), 30, 'but not one far away');
+  assert.equal(over([]), 0, 'a mountain top'); assert.equal(over(ring(4, 30, 12)), 0, 'a few houses on one side'); assert.equal(over(ring(36, 20, 3)), 0, 'sheds'); assert.equal(over(ring(36, 20, 800)), 260, 'never higher than this');
 });

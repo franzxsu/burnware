@@ -41,10 +41,13 @@ svg { display: block; width: 24px; height: 24px; fill: none; stroke: currentColo
 #where span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #where svg { flex: none; width: 20px; height: 20px; stroke-width: 2.400; }
 #turnto { position: absolute; left: 14px; bottom: 14px; max-width: calc(100% - 96px); padding: 10px 16px; border-radius: 12px; background: var(--plum); color: #fff; font-weight: 900; font-size: 18px; }
-#tools { position: absolute; right: 14px; bottom: 14px; display: grid; gap: 10px; }
+#tools { position: absolute; right: 14px; bottom: 14px; display: grid; gap: 10px; justify-items: end; }
 #tools button { width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; background: rgba(42, 33, 64, .86); color: #fff; }
-#tools [aria-pressed=true] .slash { display: none; }
+#tools [aria-pressed=true] .slash, #tools [aria-pressed=true] :is(.cam, span), #tools [aria-pressed=false] svg:not(.cam), #shoot.save svg:not(.down), #shoot:not(.save) .down { display: none; }
+/* while the view is drawn, the way to the real one is the biggest button on it */
+#tools #camtoggle[aria-pressed=false] { width: auto; height: 54px; display: flex; align-items: center; gap: 10px; padding: 0 20px 0 16px; border-radius: 27px; background: #fff; color: #2a2140; font-weight: 900; font-size: 17px; }
 #say { position: absolute; left: 14px; right: 76px; bottom: 14px; padding: 12px 16px; border-radius: 12px; background: var(--plum); color: #fff; font-size: 16px; line-height: 1.35; }
+#stage:has(#camtoggle[aria-pressed=false]:not([hidden])) :is(#say, #turnto) { bottom: 80px; }
 
 /* ---------- the first screen ---------- */
 #start { position: fixed; inset: 0; display: flex; flex-direction: column; background: var(--paper); }
@@ -56,6 +59,7 @@ svg { display: block; width: 24px; height: 24px; fill: none; stroke: currentColo
 .go, .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 22px; border-radius: 14px; font-weight: 700; font-size: 17px; text-decoration: none; }
 .go { background: var(--go); color: var(--ongo); }
 .btn { background: var(--raise); color: var(--ink); }
+.quiet { min-height: 46px; color: var(--soft); font-size: 16px; text-decoration: underline; text-underline-offset: 3px; }
 .go:active, .btn:active { opacity: .82; }
 #hello .go { min-height: 56px; font-size: 19px; font-weight: 900; }
 

@@ -1,7 +1,7 @@
 // Works out what can be seen, away from the screen so nothing stutters. It gets a place and sends back a scene, first a quick
 // one with what's near, then better ones as more of the land and the buildings arrive.
 import { Ground, RINGS, needed } from './ground.js';
-import { BANDS, gather, inside as isIn, local, look } from './see.js';
+import { BANDS, gather, inside as isIn, local, look, over } from './see.js';
 import { each } from './boil.js';
 import { R, RAD, metres, mx, my, pieces, wide } from './geo.js';
 import * as load from './load.js';
@@ -40,8 +40,8 @@ async function start(m) {
 
 /** The buildings around: every one of them close by, only tall or well-known ones farther out. */
 async function buildings(me, on) {
-  const { lat, lon } = me, high = me.spot.up > 25, jobs = pieces(lat, lon, 14, 0, high ? 8200 : 4200).map((t) => ({ ...t, min: t.d < 420 ? 0 : t.d < 2500 ? 22 : high && t.d < 4200 ? 40 : 60 })); let n = 0; const bad = [];
-  await each(jobs, 6, async (t) => { if (!on()) return; try { const d = await load.houses(t.x, t.y, t.min); me.houses.set(`${t.x}/${t.y}`, { ...t, list: d.b }); } catch { bad.push(t.d); } if (on() && (++n === Math.min(4, jobs.length) || (n % 6 === 0 && performance.now() - (me.drawn ?? 0) > 1400))) { me.towers = null; scene(me, false); } });
+  const { lat, lon } = me, high = me.spot.up > 25 || me.rise, jobs = pieces(lat, lon, 14, 0, high ? 8200 : 4200).map((t) => ({ ...t, min: t.d < 420 ? 0 : t.d < 2500 ? 22 : high && t.d < 4200 ? 40 : 60 })); let n = 0; const bad = []; me.close = jobs.filter((t) => t.d < 270).length; // how many pieces are right around the spot
+  await each(jobs, 6, async (t) => { if (!on()) return; try { const d = await load.houses(t.x, t.y, t.min); me.houses.set(`${t.x}/${t.y}`, { ...t, list: d.b }); } catch { bad.push(t.d); } if (t.d < 270) me.close--; if (on() && (++n === Math.min(4, jobs.length) || (n % 6 === 0 && performance.now() - (me.drawn ?? 0) > 1400))) { me.towers = null; scene(me, false); } });
   me.towers = null; me.noHouses = bad.length > jobs.length / 4 || bad.some((d) => d < 800);
 }
 
@@ -50,6 +50,7 @@ function scene(me, final, more = {}) {
   const had = new Set(), near = me.towers ? null : [...me.houses.values()].sort((a, b) => a.d - b.d).map((t) => [t, local(t.list, t.x, t.y, spot, had)]);
   // between houses the heights are partly roofs, on a mountain they are right as they are
   if (near?.length) { const f = ground.floor(spot.lat, spot.lon, near.reduce((n, [, l]) => n + l.filter((b) => b.near < 130).length, 0) > 3); if (Math.abs(f - spot.floor) > 0.3) { Object.assign(spot, { floor: f, phone: false }, eyes(f, me)); me.land = null; } }
+  if (me.rise && near && (me.close === 0 || final)) { me.rise = false; const up = over(near.flatMap(([, l]) => l)); if (up) { me.up = up; me.risen = true; Object.assign(spot, { phone: false }, eyes(spot.floor, me)); me.land = null; } }
   me.land ??= ground.around(spot, LINES, BANDS); const t1 = performance.now();
   if (!me.towers) {
     const out = [], grid = new Map(), k = wide(lat(spot), 0), floor = (e, n) => { const i = Math.round(e / 90), j = Math.round(n / 90), key = i * 1e4 + j; let v = grid.get(key); if (v === undefined) { const la = spot.lat + j * 90 / R / RAD, lo = spot.lon + i * 90 / k * 360; v = ground.floor(la, lo); grid.set(key, v === v ? v : spot.floor); } return grid.get(key); };
@@ -62,7 +63,7 @@ function scene(me, final, more = {}) {
   const shown = me.towers.map((b, i) => [b, i]).filter(([b]) => b.seen > 0).sort((a, b) => b[0].seen - a[0].seen).slice(0, 2200).map(([b, i]) => ({ i, p: b.p, z: b.z, h: b.tall || b.h, floors: b.floors, sure: b.sure, cls: b.cls, name: b.wiki?.t ?? (me.latin !== false && b.en ? b.en : b.name), near: b.near, e: b.e, n: b.n, seen: b.seen }));
   // famous towers that aren't in the building map (it's only loaded close by) get a simple shape, so the drawn view has them
   let q = -1; for (const t of things) if (t.thin && t.seen && t.tall > 30 && t.kind === 'building') { const w = Math.min(34, t.tall * (/tower|mast|needle/i.test(`${t.wiki?.d} ${t.name}`) && !/skyscraper/i.test(t.wiki?.d) ? 0.045 : 0.07)), e = Math.sin(t.az * RAD) * t.d, n = Math.cos(t.az * RAD) * t.d; shown.push({ i: q--, p: Float32Array.of(e - w, n - w, e + w, n - w, e + w, n + w, e - w, n + w), z: t.top - t.tall, h: t.tall, floors: t.floors, sure: true, cls: '', name: t.name, near: Math.max(1, t.d - w), e, n, seen: 1 }); }
-  tell({ is: 'scene', id: me.id, final, spot, things: things.length > 450 ? things.filter((t, i) => i < 450 || (t.seen && t.area > 0.5)) : things, houses: shown, sky: view.sky, view: { from: view.from, id: view.id, lo: view.lo, hi: view.hi, far: view.far }, land: { n: me.land.n, bands: me.land.bands, layers: me.land.layers, tops: me.land.tops, sky: me.land.sky, away: me.land.away }, inIt: me.towers.find((b) => b.near < 60 && isIn(b.p, 0, 0))?.name ?? null, miss: { land: more.bad ?? 0, names: !!me.noNames, known: !!me.noKnown, houses: !!me.noHouses }, ms: [t1 - t0, t2 - t1, t3 - t2].map(Math.round), talk: final ? { ...load.talk, towers: me.towers.length } : undefined });
+  tell({ is: 'scene', id: me.id, final, spot, risen: !!me.risen && spot.up >= 12, things: things.length > 450 ? things.filter((t, i) => i < 450 || (t.seen && t.area > 0.5)) : things, houses: shown, sky: view.sky, view: { from: view.from, id: view.id, lo: view.lo, hi: view.hi, far: view.far }, land: { n: me.land.n, bands: me.land.bands, layers: me.land.layers, tops: me.land.tops, sky: me.land.sky, away: me.land.away }, inIt: me.towers.find((b) => b.near < 60 && isIn(b.p, 0, 0))?.name ?? null, miss: { land: more.bad ?? 0, names: !!me.noNames, known: !!me.noKnown, houses: !!me.noHouses }, ms: [t1 - t0, t2 - t1, t3 - t2].map(Math.round), talk: final ? { ...load.talk, towers: me.towers.length } : undefined });
 }
 const lat = (s) => s.lat;
 
@@ -81,7 +82,7 @@ async function shops(m) {
 
 self.onmessage = ({ data: m }) => {
   if (m.do === 'go') start(m).catch((e) => tell({ is: 'fail', id: m.id, why: String(e?.message ?? e) }));
-  else if (m.do === 'up' && job?.spot) { const e = eyes(job.spot.floor, { ...job, up: m.up }); job.up = m.up; const was = job.spot.up; Object.assign(job.spot, { phone: false }, e); job.land = null; for (const b of job.towers ?? []) { delete b.wiki; delete b.tall; } tell({ is: 'here', id: job.id, floor: job.spot.floor, up: job.spot.up, phone: !!job.spot.phone }); scene(job, true); const me = job; if ((e.up > 25) !== (was > 25)) buildings(me, () => job === me).then(() => { if (job === me) scene(me, true); }); }
+  else if (m.do === 'up' && job?.spot) { const e = eyes(job.spot.floor, { ...job, up: m.up }); job.up = m.up; job.rise = false; const was = job.spot.up; Object.assign(job.spot, { phone: false }, e); job.land = null; for (const b of job.towers ?? []) { delete b.wiki; delete b.tall; } tell({ is: 'here', id: job.id, floor: job.spot.floor, up: job.spot.up, phone: !!job.spot.phone }); scene(job, true); const me = job; if ((e.up > 25) !== (was > 25)) buildings(me, () => job === me).then(() => { if (job === me) scene(me, true); }); }
   else if (m.do === 'inside') shops(m);
 };
 export { metres };

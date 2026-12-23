@@ -12,7 +12,8 @@ import { sunAt } from './sun.js';
 const $ = (s) => document.querySelector(s), stage = $('#stage'), canvas = $('#view'), video = $('#cam'), start = $('#start'), sayer = $('#say'), turnto = $('#turnto'), dialog = $('#photo'), chips = $('#kinds'), where = $('#where');
 const look = new Look(); look.trimUp = set.trimUp;
 const drag = { az: 0, el: 10 }, LAG = 60; // where you look when you drag instead of pointing; milliseconds the camera picture is behind the motion sensor
-let live = false, zoom = 1, view = null, items = [], shot = null, sight = null, lastSun = -1e9, sun = { az: 240, el: 6 };
+let live = false, opening = false, zoom = 1, view = null, items = [], shot = null, sight = null, lastSun = -1e9, sun = { az: 240, el: 6 };
+const phone = matchMedia('(pointer: coarse)').matches && !!navigator.mediaDevices?.getUserMedia; // only something you can point has use for its camera
 const KIND = { hills: ['peak', 'volcano', 'island'], houses: ['building', 'bridge'], towns: ['city', 'town', 'water', 'airport'] };
 const group = (t) => (KIND.hills.includes(t.kind) ? 'hills' : KIND.houses.includes(t.kind) ? 'houses' : 'towns');
 
@@ -23,7 +24,7 @@ const app = {
   lists() { const all = (app.scene?.things ?? []).filter((t) => set[group(t)] && !t.here); return { seen: all.filter((t) => t.seen), hidden: all.filter((t) => !t.seen && t.rank > 4) }; },
   thing: (key) => app.scene?.things.find((t) => t.key === key) ?? (app.focus?.key === key ? app.focus : null) ?? (app.picked?.key === key ? app.picked : null) ?? app.kept?.[key] ?? null,
   missing() { const m = app.scene?.miss; if (!m) return ''; const w = [m.names && 'mountains and towns', m.houses && 'buildings', m.known && 'Wikipedia', m.land > 2 && 'parts of the land'].filter(Boolean); return w.length ? `Couldn’t load ${w.join(', ').replace(/, ([^,]*)$/, ' and $1')}.` : ''; },
-  learn, face, find: (q) => search(q), gps: () => locate(true), again: () => { app.scene = null; go(app.place); P.paint(); }, visit, climb,
+  learn, face, find: (q) => search(q), gps: () => locate(true), stand, again: () => { app.scene = null; go(app.place); P.paint(); }, visit, climb,
   changed() { D.forget(); chipState(); },
   forget() { change({ trimUp: 0, fov: 69, wide: false }); look.trimUp = 0; look.reset(); sight?.postMessage({ do: 'clear' }); say('Done. The compass decides again.'); },
   readings: () => JSON.stringify({ app: 'landmarks', agent: navigator.userAgent, live, kind: look.kind, acc: look.acc, held: look.held, north: look.north && +look.north.toFixed(1), trimUp: +look.trimUp.toFixed(1), decl: +look.decl.toFixed(1), last: last.e, facing: view && [+azOf(view.ahead).toFixed(1), +elOf(view.ahead).toFixed(1)], fov: set.fov, wide: set.wide, fit: last.fit, size: [innerWidth, innerHeight, devicePixelRatio], cam: { on: cam.on, why: cam.why, label: cam.label, w: video.videoWidth, h: video.videoHeight }, gps: app.spot && { acc: Math.round(app.spot.acc ?? 0), alt: app.spot.alt && Math.round(app.spot.alt), altAcc: app.spot.altAcc && Math.round(app.spot.altAcc) }, scene: app.scene && { up: app.scene.spot.up, floor: Math.round(app.scene.spot.floor), things: app.scene.things.length, seen: app.scene.things.filter((t) => t.seen).length, miss: app.scene.miss, ms: app.scene.ms, talk: app.scene.talk }, there: !!app.there }),
@@ -45,7 +46,7 @@ worker.onmessage = ({ data: m }) => {
     const old = app.scene; if (old?.final && !m.final && old.place === app.place) return; // no going back to a half finished one
     m.place = app.place; const had = new Map(old?.things.map((t) => [t.key, t])); for (const t of m.things) { t.key = `${t.kind}:${t.name}:${t.lat.toFixed(3)},${t.lon.toFixed(3)}`; const o = had.get(t.key); if (o) { t.facts = o.facts; t.inside = o.inside; } t.v = [Math.sin(t.az * RAD), Math.cos(t.az * RAD), Math.tan(t.el * RAD)]; }
     app.kept = Object.fromEntries((old?.things ?? []).filter((t) => t.key === P.ui.pick).map((t) => [t.key, t])); app.scene = m; app.trouble = null; if (app.picked) samePlace(app.picked, m); app.byId = new Map(m.things.filter((t) => t.id != null).map((t) => [t.id, t])); app.house = new Map(m.houses.map((h) => [h.i, h]));
-    if (!old || old.place !== m.place) first(m); chipState(); P.paint(); skyline(m); if (m.final) { app.busy = null; keep('spot', { ...app.place, there: app.there }); }
+    if (!old || old.place !== m.place) first(m); if (app.there && m.risen !== !!old?.risen) sign(); chipState(); P.paint(); skyline(m); if (m.final) { app.busy = null; keep('spot', { ...app.place, there: app.there }); }
   }
 };
 /** A tapped building keeps its page when the view is worked out again, but it can have another number then. */
@@ -59,14 +60,15 @@ function first(m) { if (app.live() && !app.there) return; const az = app.place.a
 // ---------- where you are ----------
 let watch = null;
 const heard = ({ coords: c }) => {
-  const p = { lat: c.latitude, lon: c.longitude, alt: c.altitude ?? undefined, altAcc: c.altitudeAccuracy ?? undefined, acc: c.accuracy }, old = app.spot; app.spot = p; if (app.there) return; if (p.acc > 400 && !last.rough) last.rough = setTimeout(() => { if (app.spot?.acc > 400 && !app.there) say('Your phone only gives a rough location. For buildings close by, turn on Precise Location for this app in the Settings app.', 9000); }, 9000);
+  const p = { lat: c.latitude, lon: c.longitude, alt: c.altitude ?? undefined, altAcc: c.altitudeAccuracy ?? undefined, acc: c.accuracy }; if (app.spot?.hand && p.acc > 150) return; // what you typed is better than that
+  const old = app.spot?.hand ? null : app.spot; app.spot = p; if (app.there) return; if (!old) { app.trouble = null; sign(); } if (p.acc > 400 && !last.rough) last.rough = setTimeout(() => { if (app.spot?.acc > 400 && !app.there) say('Your phone only gives a rough location. For buildings close by, turn on Precise Location for this app in the Settings app.', 9000); }, 9000);
   // a new view only when you really moved, or when the first guess was much worse
   const moved = old ? metres(old.used?.lat ?? old.lat, old.used?.lon ?? old.lon, p.lat, p.lon) : 1e9, was = old?.used; p.used = was;
   if (!was || (moved > Math.max(18, Math.min(60, p.acc * 0.8)) && Date.now() - (last.go ?? 0) > 5000) || (was.acc > 80 && p.acc < 30)) { p.used = { lat: p.lat, lon: p.lon, acc: p.acc }; last.go = Date.now(); go({ lat: p.lat, lon: p.lon, alt: p.alt, altAcc: p.altAcc, acc: p.acc, up: app.up }); }
 };
 function locate(again) {
   return new Promise((ok) => {
-    app.trouble = null; if (again) { app.spot = null; if (app.there) visit(null, true); P.home(); }
+    app.trouble = null; if (again) { app.spot = null; app.scene = null; if (app.there) visit(null, true); sign(); P.home(); }
     if (!navigator.geolocation) { lost(); ok(false); return; }
     const no = (e) => { if (!app.spot) { app.deny = e.code === 1; lost(); } ok(false); };
     navigator.geolocation.getCurrentPosition((g) => { heard(g); ok(true); }, no, { enableHighAccuracy: true, maximumAge: 60e3, timeout: 15e3 });
@@ -74,14 +76,23 @@ function locate(again) {
   });
 }
 function lost() {
-  const old = kept('spot'); if (old && !app.scene && !app.deny) { say('Couldn’t find where you are, so this is from last time.', 6000); if (old.there) visit(old.there); else go(old); return; }
-  app.trouble = ['Couldn’t find where you are', app.deny ? 'Location is off for this app. Turn it on in the Settings app, under Privacy & Security, Location Services, Safari Websites. Or pick a place yourself.' : 'Try again near a window or outside, or pick a place yourself.', [['gps', 'Try again'], ['places', 'Pick a place']]]; P.paint();
+  if (app.spot || app.there) return; const old = kept('spot'); if (old && !old.there && !app.scene && !app.deny) { say('Couldn’t find where you are, so this is from last time.', 6000); go(old); return; }
+  app.trouble = ['Couldn’t find where you are', app.deny ? 'Location is off for this app. Turn it on in the Settings app, under Privacy & Security, Location Services, Safari Websites. Or type where you are.' : 'Try again near a window or outside, or type where you are.', [['gps', 'Try again'], ['stand', 'Type where I am']]]; P.paint();
 }
-/** Look from another place, or from your own again. */
+/** Look from another place, or from your own again: then the camera comes back too. */
 function visit(p, quiet) {
-  app.there = p; app.up = undefined; app.scene = null; app.focus = null; zoom = 1; where.hidden = !p; if (p) { where.querySelector('span').textContent = `From ${p.name}`; if (cam.on) camOff(video); go({ lat: p.lat, lon: p.lon, up: p.up ?? 0, acc: 1, az: p.az }); } else if (!quiet) { if (app.spot) { app.spot.used = { lat: app.spot.lat, lon: app.spot.lon, acc: app.spot.acc }; go({ ...app.spot, up: undefined, used: undefined }); if (set.camera && live) picture(true); } else begin(); }
-  start.hidden = true; tools(); P.paint();
+  app.there = p; app.up = undefined; app.scene = null; app.focus = null; app.trouble = null; zoom = 1; start.hidden = true;
+  if (p) { if (cam.on) camOff(video); go({ lat: p.lat, lon: p.lon, up: p.up ?? 0, rise: p.up == null, acc: 1, az: p.az }); }
+  else if (!quiet) { const s = app.spot; if (s) { s.used = { lat: s.lat, lon: s.lon, acc: s.acc }; go({ lat: s.lat, lon: s.lon, alt: s.alt, altAcc: s.altAcc, acc: s.acc }); } if (s && live) { if (set.camera) picture(true); } else begin(); }
+  sign(); tools(); P.paint();
 }
+/** The phone doesn't say where you are, so you typed it. It counts as your own place, with the camera, until the phone finds out after all. */
+function stand(p) {
+  Object.assign(app, { there: null, up: undefined, scene: null, focus: null, trouble: null, spot: { lat: p.lat, lon: p.lon, acc: 40, hand: p.name, used: { lat: p.lat, lon: p.lon, acc: 40 } } }); zoom = 1; go({ lat: p.lat, lon: p.lon, acc: 40 });
+  if (!live) begin(); else if (set.camera && !cam.on) picture(true); sign(); tools(); P.paint();
+}
+/** The label at the top: where you're looking from, unless that's simply where you are. */
+function sign() { const t = app.there ? `${app.scene?.risen ? 'Above' : 'From'} ${app.there.name}` : app.spot?.hand ? `At ${app.spot.hand}` : ''; where.hidden = !t; where.querySelector('span').textContent = t; where.setAttribute('aria-label', app.there ? `${t}. Go back to where you are` : `${t}. Find where you are again`); }
 /** Higher up or lower: the first steps are floors, then bigger ones. */
 function climb(by) { const S = app.scene; if (!S) return; const steps = [0, 4, 8, 12, 16, 20, 26, 33, 40, 50, 65, 80, 100, 125, 150, 180, 220, 260, 300, 350, 400, 450, 500, 600, 800], now = S.spot.up ?? 0, i = by > 0 ? steps.findIndex((s) => s > now + 0.5) : steps.findLastIndex((s) => s < now - 0.5); if (i < 0) return; app.up = steps[i]; S.spot.up = app.up; P.paint(); clearTimeout(climb.t); climb.t = setTimeout(() => worker.postMessage({ do: 'up', up: app.up }), 160); }
 async function search(q) { const near = app.place ? `&near=${app.place.lat.toFixed(1)},${app.place.lon.toFixed(1)}` : ''; try { const r = await ask(`/api/land?find=${encodeURIComponent(q)}${near}`, { ms: 7000 }); if (r.ok) return (await r.json()).list; } catch { /* then the phone asks by itself */ } return (await new Maps(ask).find(q, app.place?.lat, app.place?.lon)).list; }
@@ -116,7 +127,8 @@ async function learn(key) {
 // ---------- starting ----------
 function welcome() {
   const used = kept('used'), home = matchMedia('(display-mode: standalone)').matches || navigator.standalone, iphone = /iPhone|iPad/.test(navigator.userAgent);
-  $('#hello').innerHTML = used ? '<button class="go" data-go="1">Point at the view</button><button class="btn" data-go="2">Look from somewhere else</button>' : `<h1>What am I looking at?</h1><p>Point your phone at a skyline or a mountain, and it names what you see.</p><button class="go" data-go="1">Point at the view</button><button class="btn" data-go="2">Look from somewhere else</button><p class="small">Your phone will ask for motion, location and the camera. The camera picture never leaves your phone.</p>${iphone && !home ? '<p class="small">To keep it as an app: tap Share, then Add to Home Screen.</p>' : ''}`;
+  const go1 = `<button class="go" data-go="1">${phone ? 'Open the camera' : 'Look around'}</button>`, go2 = `<button class="quiet" data-go="2">${phone ? 'No camera, look from another place' : 'Look from another place'}</button>`;
+  $('#hello').innerHTML = used ? go1 + go2 : `<h1>What am I looking at?</h1><p>Point your phone at a skyline or a mountain, and it names what you see.</p>${go1}${phone ? '<p class="small">Your phone will ask for motion, location and the camera. The camera picture never leaves your phone.</p>' : ''}${iphone && !home ? '<p class="small">To keep it as an app: tap Share, then Add to Home Screen.</p>' : ''}${go2}`;
   start.hidden = false; document.body.classList.add('fresh'); frameArt(); $('#hello').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.go === '1') begin(); else { leave(); P.page('places'); } };
 }
 /** The picture on the start screen keeps its names in view: a tall space gets more sky, a wide one loses some at the top. */
@@ -125,19 +137,19 @@ addEventListener('resize', () => { if (!start.hidden) frameArt(); });
 function leave() { start.hidden = true; document.body.classList.remove('fresh'); keep('used', true); tools(); }
 async function begin() {
   // the question about motion has to come straight from the tap, so it goes first
-  const O = window.DeviceOrientationEvent, may = O?.requestPermission ? O.requestPermission().catch(() => 'denied') : 'granted'; leave(); P.paint(); const motion = await may;
+  const O = window.DeviceOrientationEvent, may = O?.requestPermission ? O.requestPermission().catch(() => 'denied') : 'granted'; opening = phone && set.camera; leave(); P.paint(); const motion = await may;
   if (motion === 'granted' && O) { if (!live) { live = true; addEventListener('deviceorientation', feel); addEventListener('deviceorientationabsolute', feel); setTimeout(() => { if (!look.kind) { live = false; if (look.acc !== -1) say('This device has no compass, so drag to look around.', 6000); tools(); } }, 2500); } }
-  else if (O) say('Motion is off, so drag to look around. To turn it on, close the app completely and open it again.', 8000); else say('Drag to look around.');
-  const found = app.there ? null : locate(); if (set.camera && live && !app.there) await picture(true); await found; stayAwake(); tools();
+  else if (O && phone) say('Motion is off, so drag to look around. To turn it on, close the app completely and open it again.', 8000); else say('Drag to look around.');
+  const found = app.there || app.spot?.hand ? null : locate(); if (set.camera && live && !app.there) await picture(true); opening = false; tools(); await found; stayAwake(); tools();
 }
 function feel(e) { last.e = [e.alpha, e.beta, e.gamma, e.webkitCompassHeading, e.webkitCompassAccuracy].map((v) => (typeof v === 'number' ? +v.toFixed(1) : null)); if (!live) { if (typeof e.webkitCompassHeading !== 'number' && !e.absolute) return; live = true; tools(); } look.feed(e, performance.now()); }
 async function picture(on) {
-  if (on && !(await camOn(video)) && cam.why) say(cam.why === 'denied' ? 'The camera is off, so the view is drawn instead. Everything else works.' : cam.why === 'none' ? 'No camera here, so the view is drawn instead.' : 'Another app is using the camera. The view is drawn for now.', 6000);
+  if (on && !(await camOn(video)) && cam.why) say(cam.why === 'denied' ? `The camera isn’t allowed, so the view is drawn. ${matchMedia('(display-mode: standalone)').matches || navigator.standalone ? 'Close the app completely, open it again' : 'Reload the page'} and allow the camera.` : cam.why === 'none' ? 'No camera here, so the view is drawn instead.' : 'Another app is using the camera. The view is drawn for now.', 6000);
   if (!on) camOff(video); tools();
 }
-function tools() { const on = !start.hidden; $('#tools').hidden = on; chips.hidden = on; const c = $('#camtoggle'); c.hidden = !live || !!app.there; c.setAttribute('aria-pressed', cam.on); c.setAttribute('aria-label', cam.on ? 'Turn the camera picture off' : 'Turn the camera picture on'); }
-$('#camtoggle').addEventListener('click', async () => { const on = !cam.on; await picture(on); change({ camera: on ? cam.on : false }); });
-where.addEventListener('click', () => visit(null));
+function tools() { const on = !start.hidden; $('#tools').hidden = on; chips.hidden = on; const c = $('#camtoggle'), real = (cam.on || opening) && !app.there; c.hidden = !phone; c.setAttribute('aria-pressed', real); c.setAttribute('aria-label', real ? 'Turn the camera picture off' : 'Use my camera'); const s = $('#shoot'); s.classList.toggle('save', phone && !real); s.setAttribute('aria-label', phone && !real ? 'Save this picture' : 'Take a picture'); }
+$('#camtoggle').addEventListener('click', () => { if (cam.on && !app.there) { change({ camera: false }); picture(false); return; } change({ camera: true }); if (app.there) visit(null); else if (live) picture(true); else begin(); }); // straight from the tap, or the phone won't ask for motion
+where.addEventListener('click', () => (app.there ? visit(null) : locate(true)));
 chips.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; change({ [b.dataset.kind]: !set[b.dataset.kind] }); chipState(); P.paint(); });
 /** Mountains, Buildings and Places can be switched off right on the view. Only the ones there are around here show up. */
 function chipState() { const has = new Set((app.scene?.things ?? []).filter((t) => !t.here && (t.seen || t.rank > 4)).map(group)); for (const b of chips.children) { const k = b.dataset.kind; b.setAttribute('aria-pressed', set[k]); b.hidden = !has.has(k) && set[k]; } }
@@ -218,7 +230,7 @@ const tick = (t) => { requestAnimationFrame(tick); if (!document.hidden && start
 /** One picture of the view. `plain` leaves out what only helps while you're pointing: that's for photos. */
 function draw(t, plain) {
   const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return; D.setup(canvas, w, h);
-  const S = app.scene, camera = cam.on && !video.hidden && video.videoWidth > 0 && !app.there; D.frame.top = app.there && !where.hidden && !P.isWide() ? Math.max(top(), where.getBoundingClientRect().bottom + 10) : top();
+  const S = app.scene, camera = cam.on && !video.hidden && video.videoWidth > 0 && !app.there; D.frame.top = !where.hidden && !P.isWide() ? Math.max(top(), where.getBoundingClientRect().bottom + 10) : top();
   D.frame.f = (camera ? focal(video, w, h, set.fov) : Math.max(h, w * 0.9) / 2 / Math.tan(26 * RAD)) * zoom; const z = camera && zoom > 1 ? `scale(${zoom.toFixed(3)})` : ''; if (video.style.transform !== z) video.style.transform = z;
   if (app.turning) turnTo(t); const v = live && !app.there ? look.view(t, screen.orientation?.angle ?? window.orientation ?? 0, camera ? LAG : 0) : null; view = v ?? facing(drag.az, drag.el); if (v) { drag.az = azOf(v.ahead); drag.el = clamp(elOf(v.ahead), -60, 80); } D.frame.v = view;
   if (S && t - lastSun > 60e3) { lastSun = t; sun = app.there ? { az: S.spot.lat >= 0 ? 238 : 302, el: 3.5 } : sunAt(S.spot.lat, S.spot.lon); }
@@ -246,7 +258,7 @@ function names(S, t, w, h, plain) {
   const seen = all.filter((i) => !i.ghost).length, most = Math.round(clamp(w / 34, 9, 26)), ghosts = set.hidden === 'on' ? most : seen > 1 ? 0 : 3 - seen; let g = 0, n = 0; const low = 7 - 9 * Math.log2(zoom); items = all.filter((i) => i.sel || i.t === f || (i.ghost ? g++ < ghosts : n++ < 5 || i.rank > low)).slice(0, most); // the small ones show up when you zoom in
   if (f && f.kind !== 'house' && !items.some((i) => i.t === f)) { const i = all.find((o) => o.t === f); if (i) items.push(i); } let big = 0;
   for (const i of items) { const o = i.t, on = i.sel || (!pick && o === f); i.sel = on; i.big = on || (!i.ghost && big < 4); if (i.big) big++; i.name = o.name; i.sub = i.ghost ? `${far(o.d)} away, hidden` : group(o) === 'hills' || !o.tall ? `${far(o.d)} away` : `${tall(o.tall)} high`; }
-  items.sort((a, b) => b.sel - a.sel || b.rank - a.rank); const taken = []; if (P.isWide()) for (const b of [...chips.children, where]) { const r = b.getBoundingClientRect(); if (r.width) taken.push([r.left - 4, 0, r.right + 4, r.bottom + 4]); } if (!$('#tools').hidden) taken.push([w - 74, bottom - $('#tools').offsetHeight - 24, w, bottom]); if (!sayer.hidden) taken.push([0, sayer.getBoundingClientRect().top - 6, w, bottom]); D.settle(items, taken, t);
+  items.sort((a, b) => b.sel - a.sel || b.rank - a.rank); const taken = []; if (P.isWide()) for (const b of [...chips.children, where]) { const r = b.getBoundingClientRect(); if (r.width) taken.push([r.left - 4, 0, r.right + 4, r.bottom + 4]); } if (!$('#tools').hidden) taken.push([w - $('#tools').offsetWidth - 24, bottom - $('#tools').offsetHeight - 24, w, bottom]); if (!sayer.hidden) taken.push([0, sayer.getBoundingClientRect().top - 6, w, bottom]); D.settle(items, taken, t);
   const sel = pick ? S.things.find((o) => o.key === pick) ?? app.thing(pick) : null, h0 = (sel ?? f)?.id != null ? app.house.get((sel ?? f).id) : null; if (h0 && !plain && (sel || h0.near < 900)) D.around(h0, S.spot.eye, sel ? 1 : 0.55);
   if (!plain) D.ring(!!f); D.tags(items);
   let way = ''; if (sel && !sel.here) { const p = sel.v && D.spot(sel.v), on = p && p[0] > 20 && p[0] < w - 20 && p[1] > D.frame.top && p[1] < bottom - 10; if (sel.v && !on) { D.pointer(sel.az, sel.el, bottom); const s = wrap(sel.az - azOf(view.ahead)); way = Math.abs(s) > 150 ? 'It’s behind you' : Math.abs(s) > 12 ? `Turn ${s > 0 ? 'right' : 'left'} ${Math.round(Math.abs(s) / 5) * 5}°` : elOf(view.ahead) < sel.el ? 'Look higher' : 'Look lower'; } } if (turnto.textContent !== way) { turnto.textContent = way; turnto.hidden = !way; }
