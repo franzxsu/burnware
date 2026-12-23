@@ -9,7 +9,7 @@ import { Maps, claims, houses, named } from '../js/boil.js';
 import { Ground, needed } from '../js/ground.js';
 import { COLS, STEP, Wall } from '../js/match.js';
 import { facing } from '../js/look.js';
-import { over } from '../js/see.js';
+import { gather, look as see, over } from '../js/see.js';
 import { HOME, HOUSES, archive, at, height, peaks, picture, piece, world } from './world.mjs';
 import { build } from '../tools/build-api.mjs';
 
@@ -94,4 +94,13 @@ test('a place in a street is seen from above the roofs, and a viewpoint stays wh
   const ring = (n, far, h) => Array.from({ length: n }, (_, i) => { const a = (i / 36) * 2 * Math.PI; return { e: Math.sin(a) * far, n: Math.cos(a) * far, near: far, h }; });
   assert.equal(over(ring(36, 20, 31)), 45); assert.equal(over([...ring(20, 20, 9), { e: 0, n: 240, near: 230, h: 120 }]), 134, 'a tower a bit farther off counts too'); assert.equal(over([...ring(20, 20, 9), { e: 0, n: 900, near: 880, h: 300 }]), 30, 'but not one far away');
   assert.equal(over([]), 0, 'a mountain top'); assert.equal(over(ring(4, 30, 12)), 0, 'a few houses on one side'); assert.equal(over(ring(36, 20, 3)), 0, 'sheds'); assert.equal(over(ring(36, 20, 800)), 260, 'never higher than this');
+});
+
+test('in a street only what you can plainly see gets a name', () => {
+  // a street that runs north, 12 m wide: a row of houses on both sides, and a second row right behind each
+  const land = { n: 1440, from: new Uint32Array(1441), steps: new Float32Array(0), sky: new Float32Array(1440).fill(-0.0005) }, spot = { eye: 1.7, floor: 0, lat: 35.67, lon: 139.7 }, box = (name, x0, y0, x1, y1, h) => ({ p: Float32Array.of(x0, y0, x1, y0, x1, y1, x0, y1), e: (x0 + x1) / 2, n: (y0 + y1) / 2, near: Math.hypot(Math.max(x0, -x1, 0), Math.max(y0, -y1, 0)), z: 0, h, name, en: '', cls: '', floors: 0, sure: false });
+  const T = []; for (let k = -6; k < 6; k++) for (const s of [-1, 1]) { const x = (a, b) => (s > 0 ? [a, b] : [-b, -a]), [a, b] = x(6, 22), [c, d] = x(23, 40); const side = s > 0 ? 'east' : 'west', no = 'abcdefghijkl'[k + 6]; T.push(box(`front ${side} ${no}`, a, k * 12 + 2, b, k * 12 + 13.5, 18), box(`back ${side} ${no}`, c, k * 12 + 2, d, k * 12 + 13.5, 21)); }
+  T.push(box('tower', 14, 190, 40, 215, 160), box('end of the street', -10, 160, 10, 175, 30));
+  const list = () => gather({ spot, ground: { height: () => 0, around: () => land }, land, view: see(spot, land, T, 4), towers: T, names: [], known: [], skip: 4 }).filter((o) => o.seen).map((o) => o.name), all = list();
+  assert.ok(!all.some((n) => n.startsWith('back')), `${all}`); for (const n of ['front east g', 'front west g', 'front east h', 'front west f', 'tower', 'end of the street']) assert.ok(all.includes(n), `${n} is missing: ${all}`); assert.ok(all.length <= 14, `${all.length} names`); // 12 in front, the tower and the end
 });
