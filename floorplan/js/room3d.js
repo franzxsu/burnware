@@ -4,6 +4,7 @@ import { FONT, LIGHT, fit, paint, size, toScreen } from './draw.js';
 import { floors, thingMesh, wallMesh } from './build.js';
 import { Mesh, Painter, camera, hex } from './gl.js';
 import { RAD, add, axes, clamp, dist, inside, mulp, rot, slerp, sub } from './math.js';
+import { headset } from './headset.js';
 import { wake } from './phone.js';
 import { E, colors, done, draw as drawPlan, mark } from './plan.js';
 import { bounds, corners, outline, snap, walls } from './shape.js';
@@ -16,7 +17,7 @@ const norm = (v) => { const n = Math.hypot(...v) || 1; return v.map((x) => x / n
 
 // ---------- the model ----------
 export function open3d() {
-  put(el, html`<canvas class="gl" role="img" aria-label="The plan in 3D. Drag to turn it."></canvas><header class="hud3"><button data-do="shut3d" class="ib" aria-label="Back to the plan">${icon.close}</button></header><footer class="low3">${'ontouchstart' in window || navigator.maxTouchPoints ? html`<button data-do="ar" class="go">See it in the real room</button>` : html`<p>Drag to turn it. Scroll to come closer.</p>`}</footer>`); el.hidden = false; const canvas = $('.gl', el);
+  put(el, html`<canvas class="gl" role="img" aria-label="The plan in 3D. Drag to turn it."></canvas><header class="hud3"><button data-do="shut3d" class="ib" aria-label="Back to the plan">${icon.close}</button></header><footer class="low3">${!headset && ('ontouchstart' in window || navigator.maxTouchPoints) ? html`<button data-do="ar" class="go">See it in the real room</button>` : html`<p>Drag to turn it. Scroll to come closer.</p>`}</footer>`); el.hidden = false; const canvas = $('.gl', el);
   let g; try { g = new Painter(canvas); } catch { el.hidden = true; say('This browser can’t show 3D.'); return; }
   const P = E.plan, b = bounds(P), mid = [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2, 0.9]; V = { g, canvas, mid, centre: [...mid], box: [0, 2.6].flatMap((z) => [[b[0], b[1], z], [b[2], b[1], z], [b[2], b[3], z], [b[0], b[3], z]]), yaw: -90 * RAD, pitch: 86 * RAD, far: 1, wide: Math.max(b[2] - b[0], b[3] - b[1], 1), walls: [] };
   g.load('floor', floors(P)); for (const r of P.rooms) for (const w of walls(r)) { const n = `${r.id}.${w.i}`; g.load(`${n}t`, wallMesh(r, w.i, false)); g.load(`${n}l`, wallMesh(r, w.i, true)); V.walls.push({ n, a: w.a, out: w.out }); }
@@ -41,7 +42,7 @@ function fingers(c) {
 
 // ---------- in the real room ----------
 let A = null; const box = $('#scan');
-act('ar', () => { const rooms = E.plan.rooms.filter((r) => r.pts.length > 2); if (!E.plan.things.length) { say('Add some furniture to the plan first.'); return; } if (rooms.length === 1) { real(rooms[0]); return; } open(html`<div class="sh"><h2>Which room are you in?</h2><div class="big">${rooms.map((r) => html`<button data-do="arroom" data-id="${r.id}"><span>${r.name}</span></button>`)}</div></div>`); });
+act('ar', () => { const rooms = E.plan.rooms.filter((r) => r.pts.length > 2); if (!E.plan.things.some((t) => !t.real)) { say(E.plan.things.length ? 'All of this is in your room already. Add something new to the plan first.' : 'Add some furniture to the plan first.', { ms: 6000 }); return; } if (rooms.length === 1) { real(rooms[0]); return; } open(html`<div class="sh"><h2>Which room are you in?</h2><div class="big">${rooms.map((r) => html`<button data-do="arroom" data-id="${r.id}"><span>${r.name}</span></button>`)}</div></div>`); });
 act('arroom', (b) => { const r = E.plan.rooms.find((o) => o.id === b.dataset.id); real(r); });
 async function real(room) {
   put(box, html`<video playsinline muted autoplay hidden></video><canvas class="over gl2" aria-hidden="true"></canvas><canvas class="over top2" aria-hidden="true"></canvas><div class="hud"><header><p class="tip" role="status"></p><button data-do="stopar" class="ib" aria-label="Stop">${icon.close}</button></header><canvas class="where" aria-hidden="true"></canvas><div class="ctl"></div></div>`); box.hidden = false; document.body.classList.add('scanning'); close();
@@ -50,7 +51,7 @@ async function real(room) {
 }
 /** Three corners to line up with, the ones furthest apart, going around. */
 function order(r) { const n = r.pts.length, pts = outline(r); let i = 0; pts.forEach((p, k) => { if (p[1] - p[0] * 0.2 > pts[i][1] - pts[i][0] * 0.2) i = k; }); const step = Math.max(1, Math.floor(n / 3)); return n === 4 ? [i, (i + 3) % 4, (i + 2) % 4] : [i, (i + n - step) % n, (i + n - 2 * step) % n]; }
-function meshes() { const m = new Mesh(); for (const t of E.plan.things) if (inside([t.x, t.y], outline(A.room)) || A.drag?.t === t) thingMesh(m, t); A.g.load('things', m); const l = new Mesh(), W = 0.014; for (const w of walls(A.room)) { const q = (p, o) => [...add(p, mulp(w.out, o)), 0.003]; l.quad(q(w.a, W), q(w.b, W), q(w.b, -W), q(w.a, -W), hex('#ff4b5c', 0.75)); } A.g.load('lines', l); }
+function meshes() { const m = new Mesh(); for (const t of E.plan.things) if (!t.real && (inside([t.x, t.y], outline(A.room)) || A.drag?.t === t)) thingMesh(m, t); A.g.load('things', m); const l = new Mesh(), W = 0.014; for (const w of walls(A.room)) { const q = (p, o) => [...add(p, mulp(w.out, o)), 0.003]; l.quad(q(w.a, W), q(w.b, W), q(w.b, -W), q(w.a, -W), hex('#ff4b5c', 0.75)); } A.g.load('lines', l); }
 function endReal() { cancelAnimationFrame(A?.raf); A?.off?.(); A?.g?.free(); A = null; box.hidden = true; box.replaceChildren(); document.body.classList.remove('scanning'); }
 act('stopar', endReal); act('again', () => { A.taps = []; A.pose = null; controls(); });
 function sizeReal() { if (!A?.gl) return; const b = box.getBoundingClientRect(), d = Math.min(2.5, devicePixelRatio || 1); Object.assign(A, { w: b.width, h: b.height, d }); for (const c of [A.gl, A.top]) { c.width = Math.round(b.width * d); c.height = Math.round(b.height * d); } }
@@ -81,7 +82,7 @@ function view(now) {
 /** Moving furniture by dragging it in the picture. */
 function hold(c) {
   const ray = (e) => { const b = c.getBoundingClientRect(), v = A.view, x = (e.clientX - b.left - A.w / 2) / A.f, y = -(e.clientY - b.top - A.h / 2) / A.f; return v.F.map((n, i) => n + v.R[i] * x + v.U[i] * y); }, on = (D, z) => { const C = A.view.C, t = (z - C[2]) / D[2]; return t > 0 && t < 40 ? [C[0] + D[0] * t, C[1] + D[1] * t] : null; };
-  c.addEventListener('pointerdown', (e) => { if (!A) return; if (!A.pose) { shot((e.timeStamp || performance.now()) / 1000); return; } const D = ray(e); let best = null; for (const t of E.plan.things) for (let k = 0; k <= 8; k++) { const z = t.h * k / 8, p = on(D, z); if (p && corners(t).some((q) => inside(p, q))) { const far = dist(p, A.view.C); if (!best || far < best.far) best = { t, z, far, off: [t.x - p[0], t.y - p[1]] }; } } if (!best) return; c.setPointerCapture(e.pointerId); mark(); A.drag = best; });
+  c.addEventListener('pointerdown', (e) => { if (!A) return; if (!A.pose) { shot((e.timeStamp || performance.now()) / 1000); return; } const D = ray(e); let best = null; for (const t of E.plan.things) if (!t.real) for (let k = 0; k <= 8; k++) { const z = t.h * k / 8, p = on(D, z); if (p && corners(t).some((q) => inside(p, q))) { const far = dist(p, A.view.C); if (!best || far < best.far) best = { t, z, far, off: [t.x - p[0], t.y - p[1]] }; } } if (!best) return; c.setPointerCapture(e.pointerId); mark(); A.drag = best; });
   c.addEventListener('pointermove', (e) => { if (!A?.drag) return; const g = A.drag, p = on(ray(e), g.z); if (!p) return; g.t.x = p[0] + g.off[0]; g.t.y = p[1] + g.off[1]; const m = snap(E.plan, g.t, 0.09); g.t.x += m[0]; g.t.y += m[1]; meshes(); });
   const up = () => { if (A?.drag) { A.drag = null; done(); } }; c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
 }

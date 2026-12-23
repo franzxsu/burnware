@@ -19,14 +19,16 @@ export class Mesh {
   tube(T, x, y, z0, z1, r0, r1, col, line, n = 22) { const at = (i, r, z) => [...T(x + r * Math.cos(i * 2 * Math.PI / n), y + r * Math.sin(i * 2 * Math.PI / n)), z]; for (let i = 0; i < n; i++) { this.quad(at(i, r0, z0), at(i + 1, r0, z0), at(i + 1, r1, z1), at(i, r1, z1), col); this.tri([...T(x, y), z1], at(i, r1, z1), at(i + 1, r1, z1), [0, 0, 1], col); if (line) this.edge(at(i, r1, z1), at(i + 1, r1, z1), line); } }
   shadow(T, w, d, col) { const p = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, y]) => ({ p: [...T(x * (w / 2 + 0.16), y * (d / 2 + 0.16)), 0.004], n: [x, y, 0] })); for (const i of [0, 1, 2, 0, 2, 3]) this.t.push(...p[i].p, ...p[i].n, ...col, 3); }
 }
-const mul = (A, B) => { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) o[c * 4 + r] = A[r] * B[c * 4] + A[4 + r] * B[c * 4 + 1] + A[8 + r] * B[c * 4 + 2] + A[12 + r] * B[c * 4 + 3]; return o; };
+/** One transformation after another: first B, then A. */
+export const times = (A, B) => { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) o[c * 4 + r] = A[r] * B[c * 4] + A[4 + r] * B[c * 4 + 1] + A[8 + r] * B[c * 4 + 2] + A[12 + r] * B[c * 4 + 3]; return o; };
 /** From a camera spot, its right, up and forward directions, and its focal lengths (as shares of half the picture). */
 export function camera(eye, R, U, F, fx, fy, near = 0.05, far = 90, shift = 0) {
-  const d = (v) => -(v[0] * eye[0] + v[1] * eye[1] + v[2] * eye[2]), V = [R[0], U[0], -F[0], 0, R[1], U[1], -F[1], 0, R[2], U[2], -F[2], 0, d(R), d(U), -d(F), 1], P = [fx, 0, 0, 0, 0, fy, 0, 0, 0, shift, (far + near) / (near - far), -1, 0, 0, 2 * far * near / (near - far), 0]; return mul(P, V);
+  const d = (v) => -(v[0] * eye[0] + v[1] * eye[1] + v[2] * eye[2]), V = [R[0], U[0], -F[0], 0, R[1], U[1], -F[1], 0, R[2], U[2], -F[2], 0, d(R), d(U), -d(F), 1], P = [fx, 0, 0, 0, 0, fy, 0, 0, 0, shift, (far + near) / (near - far), -1, 0, 0, 2 * far * near / (near - far), 0]; return times(P, V);
 }
 export class Painter {
-  constructor(canvas) {
-    const g = this.g = canvas.getContext('webgl', { antialias: true, alpha: true, premultipliedAlpha: true }); if (!g) throw new Error('no 3D here'); const P = this.P = g.createProgram(); for (const [t, s] of [[g.VERTEX_SHADER, VS], [g.FRAGMENT_SHADER, FS]]) { const x = g.createShader(t); g.shaderSource(x, s); g.compileShader(x); g.attachShader(P, x); }
+  /** `more` can hold settings for the canvas, for example that a headset will show it. */
+  constructor(canvas, more = {}) {
+    const g = this.g = canvas.getContext('webgl', { antialias: true, alpha: true, premultipliedAlpha: true, ...more }); if (!g) throw new Error('no 3D here'); const P = this.P = g.createProgram(); for (const [t, s] of [[g.VERTEX_SHADER, VS], [g.FRAGMENT_SHADER, FS]]) { const x = g.createShader(t); g.shaderSource(x, s); g.compileShader(x); g.attachShader(P, x); }
     ['p', 'n', 'c', 'k'].forEach((n, i) => g.bindAttribLocation(P, i, n)); g.linkProgram(P); if (!g.getProgramParameter(P, g.LINK_STATUS)) throw new Error(g.getProgramInfoLog(P) || 'shader'); this.M = g.getUniformLocation(P, 'M'); this.L = g.getUniformLocation(P, 'L'); this.parts = new Map();
   }
   /** Keeps a mesh under a name, so it can be drawn again and again. */

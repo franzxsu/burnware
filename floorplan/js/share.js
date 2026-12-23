@@ -9,16 +9,19 @@ const cm = (v) => Math.round(v * 1000), title = () => E.plan.name || 'Floor plan
 // ---------- the link ----------
 const KIND = ['door', 'window', 'gap'];
 /** Everything needed to draw the plan again, as small as possible. Lengths in whole millimetres. */
-export const pack = (p) => [1, p.name, p.rooms.map((r) => [r.name, r.pts.flatMap((q) => q.map(cm)), cm(r.x), cm(r.y), cm(r.turn), r.roof == null ? 0 : cm(r.roof), r.holes.map((h) => [KIND.indexOf(h.kind), h.wall, cm(h.at), cm(h.w), cm(h.h), cm(h.sill ?? 0), (h.flip ? 1 : 0) + (h.away ? 2 : 0) + (h.style === 'slide' ? 4 : 0)])]), p.things.map((t) => [t.kind, cm(t.x), cm(t.y), cm(t.turn), cm(t.w), cm(t.d), cm(t.h), t.flip ? 1 : 0, ...(t.name ? [t.name] : [])])];
+export const pack = (p) => [1, p.name, p.rooms.map((r) => [r.name, r.pts.flatMap((q) => q.map(cm)), cm(r.x), cm(r.y), cm(r.turn), r.roof == null ? 0 : cm(r.roof), r.holes.map((h) => [KIND.indexOf(h.kind), h.wall, cm(h.at), cm(h.w), cm(h.h), cm(h.sill ?? 0), (h.flip ? 1 : 0) + (h.away ? 2 : 0) + (h.style === 'slide' ? 4 : 0)])]), p.things.map((t) => [t.kind, cm(t.x), cm(t.y), cm(t.turn), cm(t.w), cm(t.d), cm(t.h), (t.flip ? 1 : 0) + (t.real ? 2 : 0), ...(t.name ? [t.name] : [])])];
 export function unpack(a) {
   if (!Array.isArray(a) || a[0] !== 1) return null; const m = (v) => v / 1000;
-  return { name: a[1], rooms: a[2].map(([name, q, x, y, turn, roof, holes]) => ({ name, pts: Array.from({ length: q.length / 2 }, (_, i) => [m(q[2 * i]), m(q[2 * i + 1])]), x: m(x), y: m(y), turn: near(m(turn)), roof: roof ? m(roof) : null, holes: holes.map(([k, wall, at, w, h, sill, f]) => ({ kind: KIND[k], wall, at: m(at), w: m(w), h: m(h), sill: m(sill), flip: !!(f & 1), away: !!(f & 2), style: f & 4 ? 'slide' : undefined })) })), things: a[3].map(([kind, x, y, turn, w, d, h, flip, name]) => ({ kind, x: m(x), y: m(y), turn: near(m(turn)), w: m(w), d: m(d), h: m(h), flip: !!flip, name })) };
+  return { name: a[1], rooms: a[2].map(([name, q, x, y, turn, roof, holes]) => ({ name, pts: Array.from({ length: q.length / 2 }, (_, i) => [m(q[2 * i]), m(q[2 * i + 1])]), x: m(x), y: m(y), turn: near(m(turn)), roof: roof ? m(roof) : null, holes: holes.map(([k, wall, at, w, h, sill, f]) => ({ kind: KIND[k], wall, at: m(at), w: m(w), h: m(h), sill: m(sill), flip: !!(f & 1), away: !!(f & 2), style: f & 4 ? 'slide' : undefined })) })), things: a[3].map(([kind, x, y, turn, w, d, h, flip, name]) => ({ kind, x: m(x), y: m(y), turn: near(m(turn)), w: m(w), d: m(d), h: m(h), flip: !!(flip & 1), real: !!(flip & 2), name })) };
 }
 const near = (a) => { const q = Math.round(a / (Math.PI / 2)) * Math.PI / 2; return Math.abs(a - q) < 0.002 ? q : a; };
 const b64 = (u) => { let s = ''; for (const b of u) s += String.fromCharCode(b); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }, un64 = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
 const through = async (u, s) => new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(s)).arrayBuffer());
-export async function toLink(p) { const u = new TextEncoder().encode(JSON.stringify(pack(p))); try { return `${location.origin}${location.pathname}#p=z${b64(await through(u, new CompressionStream('deflate-raw')))}`; } catch { return `${location.origin}${location.pathname}#p=j${b64(u)}`; } }
-export async function fromLink(s) { try { const u = un64(decodeURIComponent(s.slice(1))), d = s[0] === 'z' ? await through(u, new DecompressionStream('deflate-raw')) : u; return unpack(JSON.parse(new TextDecoder().decode(d))); } catch { return null; } }
+/** The whole plan as a short row of letters, and back. */
+export async function squeeze(p) { const u = new TextEncoder().encode(JSON.stringify(pack(p))); try { return `z${b64(await through(u, new CompressionStream('deflate-raw')))}`; } catch { return `j${b64(u)}`; } }
+export async function unsqueeze(s) { try { const u = un64(s.slice(1)), d = s[0] === 'z' ? await through(u, new DecompressionStream('deflate-raw')) : u; return unpack(JSON.parse(new TextDecoder().decode(d))); } catch { return null; } }
+export const toLink = async (p) => `${location.origin}${location.pathname}#p=${await squeeze(p)}`;
+export const fromLink = (s) => { try { return unsqueeze(decodeURIComponent(s)); } catch { return null; } };
 
 // ---------- pictures ----------
 const blobOf = (c, type, q) => new Promise((r) => c.toBlob(r, type, q));
@@ -53,9 +56,10 @@ async function give(f) {
 let ready = null;
 export async function shareSheet() {
   if (!E.plan.rooms.length) { say('There’s nothing to share yet.'); return; } await document.fonts.load(`800 16px ${FONT}`).catch(() => {}); await document.fonts.load(`400 16px ${FONT}`).catch(() => {});
-  open(html`<div class="sh"><div class="sheethead"><h2>Share this plan</h2><button data-do="shut" class="ib" aria-label="Close">${icon.close}</button></div><div class="big"><button data-do="aspng"><span>Picture</span></button><button data-do="aspdf"><span>PDF to print, to scale</span></button><button data-do="aslink"><span>Link to open or edit it on any device</span></button></div><p class="hint">The link holds the whole plan itself. Nothing is stored on a server, and changes made later don’t travel with it.</p></div>`);
+  open(html`<div class="sh"><div class="sheethead"><h2>Share this plan</h2><button data-do="shut" class="ib" aria-label="Close">${icon.close}</button></div><div class="big"><button data-do="aspng"><span>Picture</span></button><button data-do="aspdf"><span>PDF to print, to scale</span></button><button data-do="aslink"><span>Link to open or edit it on any device</span></button><button data-do="givecode"><span>Code to type on another device</span></button></div><p class="hint">The link holds the whole plan itself and isn’t stored anywhere. A code works for 15 minutes. Changes made later don’t travel with either.</p></div>`);
   // made ahead of time, because a phone only lets a tap share something that is ready
   ready = { png: blobOf(image(), 'image/png').then((b) => new File([b], file('png'), { type: 'image/png' })), pdf: pdf().then(({ blob }) => new File([blob], file('pdf'), { type: 'application/pdf' })), link: toLink(E.plan) }; const mine = ready; for (const k of Object.keys(mine)) mine[k].then((v) => { mine[`${k}Now`] = v; }, () => {});
 }
 act('aspng', async () => { const f = ready.pngNow ?? await ready.png; close(); give(f); }); act('aspdf', async () => { const f = ready.pdfNow ?? await ready.pdf; close(); give(f); });
 act('aslink', async () => { const url = ready.linkNow ?? await ready.link; close(); if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ title: title(), url }); return; } catch (e) { if (e.name === 'AbortError') return; } } copy(url, 'Link copied, ready to paste.'); });
+act('copylink', async () => { const url = await toLink(E.plan); close(); copy(url, 'Link copied, ready to paste.'); });

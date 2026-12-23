@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Floor Plan on a pretend Quest 3</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Scanning with a headset, on a computer without one: the app runs on a pretend Quest 3 that stands in a real scanned room.
+     Open it through serve.mjs. ?room= can be living_room, meeting_room, music_room, office_small or office_large.
+     The pretending is done by Meta's simulator (iwer), which comes from the internet. Only for trying things out, never part of the app. -->
+<link rel="stylesheet" href="/floorplan/css/app.css">
+<script src="https://cdn.jsdelivr.net/npm/iwer@2.10.0/build/iwer.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@iwer/devui@2.10.0/build/iwer-devui.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@iwer/sem@2.10.0/build/iwer-sem.min.js"></script>
+</head>
+<body>
+<script type="module">
+const room = new URLSearchParams(location.search).get('room') ?? 'living_room', quest = new IWER.XRDevice(IWER.metaQuest3), get = async (url) => { const r = await fetch(url); if (!r.ok) throw new Error(`${url} isn’t there`); return r; };
+quest.installRuntime({ forceInstall: true }); quest.installDevUI(IWER_DevUI.DevUI); quest.installSEM(IWER_SEM.SyntheticEnvironmentModule);
+quest.sem.loadEnvironment(await (await get(`https://cdn.jsdelivr.net/npm/@iwer/sem@2.10.0/captures/${room}.json`)).json());
+document.body.innerHTML = new DOMParser().parseFromString(await (await get('/floorplan/')).text(), 'text/html').body.innerHTML;
+await import('/floorplan/js/app.js');
+</script>
+</body>
+</html>

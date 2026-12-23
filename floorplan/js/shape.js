@@ -68,8 +68,12 @@ export function overlap(A, B) {
   for (const [P, Q] of [[A, B], [B, A]]) for (let i = 0; i < P.length; i++) { const e = unit(sub(P[(i + 1) % P.length], P[i])), n = [e[1], -e[0]]; let pm = -Infinity, qm = Infinity; for (const p of P) pm = Math.max(pm, dotp(p, n)); for (const q of Q) qm = Math.min(qm, dotp(q, n)); if (pm - qm <= 0) return 0; least = Math.min(least, pm - qm); }
   return least;
 }
-/** Whether a piece fits where it is: null, or what is in the way and by how much. */
+/**
+ * Whether a piece fits where it is: null, or what is in the way and by how much.
+ * Furniture that a headset saw standing there (`real`) obviously fits, even when the scan is a few centimetres off.
+ */
 export function trouble(plan, t) {
+  if (t.real) return null;
   const parts = corners(t), all = parts.flat(), home = plan.rooms.length ? roomAt(plan, [t.x, t.y]) ?? plan.rooms.find((r) => all.some((p) => inside(p, outline(r)))) : null;
   if (plan.rooms.length && !home) return { why: 'outside' };
   if (home) {
