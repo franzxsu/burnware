@@ -15,9 +15,17 @@ export function local(list, x, y, spot, had) {
     if (r[5]) { const key = `${r[5]}${r.length}`; if (had.has(r[5])) continue; had.add(r[5]); void key; }
     const c = (r.length - 6) / 2, p = new Float32Array(c * 2); let px = 0, py = 0, near = 1e9, sx = 0, sy = 0;
     for (let i = 0; i < c; i++) { px += r[6 + i * 2]; py += r[7 + i * 2]; const e = ox + px * k, no = oy - py * k; p[i * 2] = e; p[i * 2 + 1] = no; sx += e; sy += no; near = Math.min(near, e * e + no * no); }
-    out.push({ p, h: Math.abs(r[0]) / 10, sure: r[0] > 0, floors: r[1] || 0, cls: r[2] || '', name: r[3] || '', en: r[4] || '', e: sx / c, n: sy / c, near: Math.sqrt(near) });
+    out.push({ p, h: Math.abs(r[0]) / 10, sure: r[0] > 0, floors: r[1] || 0, cls: r[2] || '', name: r[3] || '', en: r[4] || '', e: sx / c, n: sy / c, near: Math.sqrt(near), raw: r });
   }
   return out;
+}
+/**
+ * Many houses come without a height, and then the map only guesses from what they are used for. The ones around that do have one know
+ * better what's usual here: those with a similar floor space count.
+ */
+export function guess(list) {
+  const known = list.filter((b) => b.sure && b.near < 420 && b.h > 2.5 && b.h < 60); if (known.length < 8) return; const area = (b) => { let a = 0; const p = b.p; for (let i = 0, j = p.length - 2; i < p.length; j = i, i += 2) a += p[j] * p[i + 1] - p[i] * p[j + 1]; return Math.log(Math.max(12, Math.abs(a) / 2)); }, all = known.map((b) => [area(b), b.h]).sort((a, b) => a[0] - b[0]);
+  for (const b of list) { if (b.sure || b.near > 420) continue; const a = area(b); let i = all.findIndex((k) => k[0] >= a); if (i < 0) i = all.length; const n = Math.min(all.length, 9), from = clamp(i - (n >> 1), 0, all.length - n), usual = all.slice(from, from + n).map((k) => k[1]).sort((x, y) => x - y)[n >> 1], w = b.cls ? 0.5 : 0.85; b.h = Math.exp(Math.log(b.h) * (1 - w) + Math.log(usual) * w); }
 }
 export const inside = (p, x, y) => { let ok = false; for (let i = 0, j = p.length - 2; i < p.length; j = i, i += 2) if (p[i + 1] > y !== p[j + 1] > y && x < (p[j] - p[i]) * (y - p[i + 1]) / (p[j + 1] - p[i + 1]) + p[i]) ok = !ok; return ok; };
 /** In a street you'd only see the next wall. So a place you look up is seen from just above the roofs around it. 0 = nothing in the way. */
@@ -60,8 +68,8 @@ export function look(spot, land, towers, skip = 5) {
     const row = Array.from(ord.subarray(a, b)).sort((x, y) => D[x] - D[y]);
     for (const o of row) {
       const t = towers[I[o]], d = D[o]; while (k < end && land.steps[k * 2] < d - 40) { if (land.steps[k * 2 + 1] > cur) { cur = land.steps[k * 2 + 1]; doubt = 2 / Math.max(60, land.steps[k * 2]); } k++; }
-      const up = t.z + t.h - spot.eye - DROP * d * d, top = up / d, foot = (t.z - spot.eye - DROP * d * d) / d; t.full += (top - foot) * W[o]; if (top <= cur) continue; const base = Math.max(cur, foot);
-      id.push(I[o]); lo.push(base); hi.push(top); far.push(d); const v = (top - base) * W[o]; t.seen += v; t.clear += Math.max(0, top - base - (base > foot ? doubt : 0)) * W[o]; if (top - base > t.max * 1.02) { t.max = top - base; } cur = top; doubt = (t.sure ? 2 : 2 + Math.min(6, t.h * 0.15)) / Math.max(4, d); roof[s] = Math.max(roof[s], top);
+      const up = t.z + (t.roof ?? t.h) - spot.eye - DROP * d * d, top = up / d, foot = (t.z - spot.eye - DROP * d * d) / d; t.full += (top - foot) * W[o]; if (top <= cur) continue; const base = Math.max(cur, foot);
+      id.push(I[o]); lo.push(base); hi.push(top); far.push(d); const v = (top - base) * W[o]; t.seen += v; t.clear += Math.max(0, top - base - (base > foot ? doubt : 0)) * W[o]; if (top - base > t.max * 1.02) { t.max = top - base; } cur = top; doubt = (t.roof ? 1 : t.sure ? 2 : 2 + Math.min(6, t.h * 0.15)) / Math.max(4, d); roof[s] = Math.max(roof[s], top);
     }
     sky[s] = Math.max(cur, land.sky[L]);
   }
@@ -126,7 +134,7 @@ export function gather({ spot, ground, land, view, towers, names, known, latin =
   towers.forEach((b, i) => {
     if (!b.wiki && ((!b.name && !b.en) || (!(b.seen > 0) && b.near > 90 && !(b.h > 90 && b.near < 2500)))) return; const w = b.wiki, // hidden houses are only interesting when they're huge or right here
       h = b.tall || b.h, name = w ? w.t.replace(/ \(.*\)$/, '') : pick(b.name, b.en) || b.en; if (!name) return; const [la, lo] = spotOf(spot, b.e, b.n), d = Math.max(b.near, Math.hypot(b.e, b.n) * 0.9), o = { kind: 'building', name, other: w ? (b.name && !like(b.name, w.t) ? b.name : '') : b.en && latin ? b.name : '', lat: la, lon: lo, wiki: w, tall: b.sure || b.tall ? h : 0, floors: b.floors || w?.f || 0, cls: b.cls, id: i };
-    if (b.here) { o.here = true; } const t = place(o, spot, view, land, ground, la, lo, b.z + h, d); t.id = i; t.area = b.seen; t.wide = b.w * 360 / SLICES;
+    if (b.here) { o.here = true; } const t = place(o, spot, view, land, ground, la, lo, b.z + (b.roof ?? h), d); t.id = i; t.area = b.seen; t.wide = b.w * 360 / SLICES;
     // the slices know better than one line to the middle whether some of it shows
     const s = peek(view, i, h, b, spot); if (s) { t.az = s.az; t.el = s.el; t.seen = s.show > 0.0021 && plainly(b, d); t.low = s.low; t.show = s.show; if (t.seen) t.by = null; } else if (!b.here) { t.seen = false; t.show = Math.min(t.show, -0.001); t.by ??= 'house'; }
     out.push(t);
@@ -139,11 +147,12 @@ export function gather({ spot, ground, land, view, towers, names, known, latin =
  * rule 28 % of the names belonged to something you could really see, with it 87 %.
  */
 const plainly = (b, d) => { const near = clamp((1000 - d) / 700, 0, 1); return b.clear > 0.012 + 1.9 * near && b.clear > b.full * ((b.wiki ? 0.02 : 0.05) + (b.wiki ? 0.08 : 0.05) * near); }; // the tip of a famous tower counts when it's far away
-/** The best slice of a building to point at: its highest visible part, near its middle. */
+/** The best slice of a building to point at: the middle of the widest part that can be seen well, so that a small mistake doesn't move the name onto the neighbour. */
 function peek(view, i, h, b, spot) {
-  const mid = Math.floor(turn(Math.atan2(b.e, b.n) * DEG) * SLICES / 360), half = Math.min(900, Math.ceil((b.w ?? 1) / 2) + 2); let best = null, top = -9;
-  for (let q = -half; q <= half; q++) { const s = ((mid + q) % SLICES + SLICES) % SLICES; for (let k = view.from[s]; k < view.from[s + 1]; k++) if (view.id[k] === i) { const show = view.hi[k] - view.lo[k], v = Math.min(show, 0.05) - Math.abs(q) / half * 0.006; if (v > top) { top = v; best = { az: (s + 0.5) * 360 / SLICES, el: deg(view.hi[k]), low: deg(view.lo[k]), show }; } } }
-  return best;
+  const mid = Math.floor(turn(Math.atan2(b.e, b.n) * DEG) * SLICES / 360), half = Math.min(900, Math.ceil((b.w ?? 1) / 2) + 2), all = []; let most = 0;
+  for (let q = -half; q <= half; q++) { const s = ((mid + q) % SLICES + SLICES) % SLICES; let k = view.from[s]; while (k < view.from[s + 1] && view.id[k] !== i) k++; const show = k < view.from[s + 1] ? view.hi[k] - view.lo[k] : 0; all.push([k, show]); most = Math.max(most, show); }
+  if (!most) return null; const enough = Math.min(most * 0.5, 0.06); let best = null, top = -1e9; for (let a = 0; a < all.length; a++) { if (all[a][1] < enough) continue; let z = a; while (z + 1 < all.length && all[z + 1][1] >= enough) z++; const v = z - a - Math.abs((a + z) / 2 - half) * 0.1; if (v > top) { top = v; best = (a + z) >> 1; } a = z; }
+  const [k, show] = all[best], s = ((mid + best - half) % SLICES + SLICES) % SLICES; return { az: (s + 0.5) * 360 / SLICES, el: deg(view.hi[k]), low: deg(view.lo[k]), show };
 }
 /** Direction, height in the view and whether anything stands in front. */
 function place(o, spot, view, land, ground, lat, lon, top, d) {

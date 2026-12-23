@@ -43,6 +43,7 @@ export class Look {
     this.past = [];       // the last moments, so the labels can wait for the slower camera picture
     this.shown = null;
     this.off = null;      // the made-up north, in degrees
+    this.heard = null;    // the same as the compass alone would have it, whatever was lined up
     this.bias = 0;        // how wrong the compass was when the person lined things up
     this.sure = false;    // north was read in a pose where the compass can be trusted
     this.based = false;   // the made-up north came from the compass, and isn't only a guess or the person's own correction
@@ -64,12 +65,12 @@ export class Look {
     if (this.kind === 'absolute' && iphone) this.reset();
     this.kind = iphone ? 'iphone' : 'absolute';
     const q = quat(e.alpha, e.beta, e.gamma), dt = clamp((t - this.t) / 1000, 0.001, 1);
-    if (!this.t || t - this.t > 3000) { this.t0 = t; this.speed = 0; this.q = null; this.past = []; this.shown = null; this.lost ||= this.held; this.held = false; if (iphone) { this.off = null; this.sure = false; this.based = false; this.good = 0; } }
+    if (!this.t || t - this.t > 3000) { this.t0 = t; this.speed = 0; this.q = null; this.past = []; this.shown = null; this.lost ||= this.held; this.held = false; if (iphone) { this.off = null; this.heard = null; this.sure = false; this.based = false; this.good = 0; } }
     if (this.q) this.speed += (between(this.q, q) / dt - this.speed) * Math.min(1, dt / 0.15);
     this.q = q; this.t = t;
     this.past.push([t, q]); while (this.past.length > 2 && this.past[0][0] < t - 400) this.past.shift();
     if (iphone) this.compass(e.webkitCompassHeading, e.webkitCompassAccuracy ?? 0, dt);
-    else { this.off = this.bias; this.sure = true; this.acc = 0; }
+    else { this.off = this.bias; this.heard = 0; this.sure = true; this.acc = 0; }
   }
 
   /** Uses one compass reading to correct the made-up north. */
@@ -81,6 +82,7 @@ export class Look {
     // past 45° the phone reports the compass as if it were turned around
     const seen = -heading - (back ? twist(mul(this.q, [0, 0, 1, 0])) : twist(this.q));
     const trust = up < 0.6 && up > -0.94; // well away from that switch, and not flat on its face
+    if (trust) this.heard = this.heard == null ? wrap(seen) : wrap(this.heard + wrap(seen - this.heard) * (1 - Math.exp(-dt / (1 + (this.speed / 8) ** 2) / 5)));
     // lined up by hand before the compass had anything to say: from now on only its changes count
     if (this.sure && !this.based) { this.bias = wrap(this.off - seen); this.based = true; return; }
     this.based = true;
@@ -128,9 +130,13 @@ export class Look {
     if (!this.q) return null; const [x, y, z] = axes(this.at(t - lag)), c = Math.cos(angle * RAD), s = Math.sin(angle * RAD);
     return { right: x.map((v, i) => v * c - y[i] * s), up: x.map((v, i) => v * s + y[i] * c), ahead: z.map((v) => -v) };
   }
+  /** How fast the camera swings to the side at that moment, in degrees a second (clockwise). */
+  swing(t, lag = 0) { if (this.past.length < 4) return 0; const az = (when) => { const z = axes(this.at(when))[2]; return Math.atan2(-z[0], -z[1]) * DEG; }, d = Math.min(45, lag); return wrap(az(t - lag + d) - az(t - lag - 45)) / (d + 45) * 1000; }
   /** What to add to a direction in raw() to get the true one, and how sure that is, in degrees. */
   get north() { return this.off == null ? null : wrap(this.decl - this.off); }
   set north(d) { this.off = wrap(this.decl - d); }
+  /** The compass on its own, for a search that shouldn't lean on what was found before: [north, how far off it can be]. */
+  get compassOnly() { return this.heard == null ? [this.north ?? 0, 180] : [wrap(this.decl - this.heard), this.acc > 0 ? clamp(this.acc * 1.6, 25, 60) : 32]; }
   get doubt() { return this.held ? 5 : this.off == null || !this.based ? 180 : this.acc > 0 ? clamp(this.acc * 1.6, 18, 60) : 32; }
 }
 

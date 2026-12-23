@@ -1,7 +1,7 @@
 // Starts everything, listens to the phone, and draws the view many times a second.
 import { cam, close as camOff, focal, grab, open as camOn, stuck } from './camera.js';
 import * as D from './draw.js';
-import { DEG, RAD, azOf, clamp, declination, elOf, metres, setGrid, turn, wrap } from './geo.js';
+import { DEG, RAD, apart, azOf, beside, clamp, declination, elOf, metres, setGrid, turn, wrap } from './geo.js';
 import { ask } from './load.js';
 import { Maps } from './boil.js';
 import { Look, facing } from './look.js';
@@ -11,7 +11,7 @@ import { sunAt } from './sun.js';
 
 const $ = (s) => document.querySelector(s), stage = $('#stage'), canvas = $('#view'), video = $('#cam'), start = $('#start'), sayer = $('#say'), turnto = $('#turnto'), dialog = $('#photo'), chips = $('#kinds'), where = $('#where');
 const look = new Look(); look.trimUp = set.trimUp;
-const drag = { az: 0, el: 10 }, LAG = 60; // where you look when you drag instead of pointing; milliseconds the camera picture is behind the motion sensor
+const drag = { az: 0, el: 10 }; // where you look when you drag instead of pointing
 let live = false, opening = false, zoom = 1, view = null, items = [], shot = null, sight = null, lastSun = -1e9, sun = { az: 240, el: 6 };
 const phone = matchMedia('(pointer: coarse)').matches && !!navigator.mediaDevices?.getUserMedia; // only something you can point has use for its camera
 const KIND = { hills: ['peak', 'volcano', 'island'], houses: ['building', 'bridge'], towns: ['city', 'town', 'water', 'airport'] };
@@ -26,8 +26,8 @@ const app = {
   missing() { const m = app.scene?.miss; if (!m) return ''; const w = [m.names && 'mountains and towns', m.houses && 'buildings', m.known && 'Wikipedia', m.land > 2 && 'parts of the land'].filter(Boolean); return w.length ? `Couldn’t load ${w.join(', ').replace(/, ([^,]*)$/, ' and $1')}.` : ''; },
   learn, face, find: (q) => search(q), gps: () => locate(true), stand, again: () => { app.scene = null; go(app.place); P.paint(); }, visit, climb,
   changed() { D.forget(); chipState(); },
-  forget() { change({ trimUp: 0, fov: 69, wide: false }); look.trimUp = 0; look.reset(); sight?.postMessage({ do: 'clear' }); say('Done. The compass decides again.'); },
-  readings: () => JSON.stringify({ app: 'landmarks', agent: navigator.userAgent, live, kind: look.kind, acc: look.acc, held: look.held, north: look.north && +look.north.toFixed(1), trimUp: +look.trimUp.toFixed(1), decl: +look.decl.toFixed(1), last: last.e, facing: view && [+azOf(view.ahead).toFixed(1), +elOf(view.ahead).toFixed(1)], fov: set.fov, wide: set.wide, fit: last.fit, size: [innerWidth, innerHeight, devicePixelRatio], cam: { on: cam.on, why: cam.why, label: cam.label, w: video.videoWidth, h: video.videoHeight }, gps: app.spot && { acc: Math.round(app.spot.acc ?? 0), alt: app.spot.alt && Math.round(app.spot.alt), altAcc: app.spot.altAcc && Math.round(app.spot.altAcc) }, scene: app.scene && { up: app.scene.spot.up, floor: Math.round(app.scene.spot.floor), things: app.scene.things.length, seen: app.scene.things.filter((t) => t.seen).length, miss: app.scene.miss, ms: app.scene.ms, talk: app.scene.talk }, there: !!app.there }),
+  forget() { change({ trimUp: 0, fov: 69, wide: false, lag: 60 }); look.trimUp = 0; look.reset(); app.fix = null; last.guide = null; sight?.postMessage({ do: 'clear' }); say('Done. The compass decides again.'); },
+  readings: () => JSON.stringify({ app: 'landmarks', agent: navigator.userAgent, live, kind: look.kind, acc: look.acc, held: look.held, north: look.north && +look.north.toFixed(1), trimUp: +look.trimUp.toFixed(1), decl: +look.decl.toFixed(1), last: last.e, facing: view && [+azOf(view.ahead).toFixed(1), +elOf(view.ahead).toFixed(1)], fov: set.fov, wide: set.wide, lag: set.lag, fit: last.fit, size: [innerWidth, innerHeight, devicePixelRatio], cam: { on: cam.on, why: cam.why, label: cam.label, w: video.videoWidth, h: video.videoHeight }, fix: app.fix && [app.fix.e, app.fix.n].map(Math.round), shake: last.shake && +last.shake.toFixed(2), sun: Math.round(sun.el), gps: app.spot && { acc: Math.round(app.spot.acc ?? 0), speed: app.spot.speed, alt: app.spot.alt && Math.round(app.spot.alt), altAcc: app.spot.altAcc && Math.round(app.spot.altAcc) }, scene: app.scene && { up: app.scene.spot.up, floor: Math.round(app.scene.spot.floor), things: app.scene.things.length, seen: app.scene.things.filter((t) => t.seen).length, miss: app.scene.miss, ms: app.scene.ms, talk: app.scene.talk }, there: !!app.there }),
 };
 const last = {}; // when things were last done, and the latest readings
 
@@ -46,29 +46,39 @@ worker.onmessage = ({ data: m }) => {
     const old = app.scene; if (old?.final && !m.final && old.place === app.place) return; // no going back to a half finished one
     m.place = app.place; const had = new Map(old?.things.map((t) => [t.key, t])); for (const t of m.things) { t.key = `${t.kind}:${t.name}:${t.lat.toFixed(3)},${t.lon.toFixed(3)}`; const o = had.get(t.key); if (o) { t.facts = o.facts; t.inside = o.inside; } t.v = [Math.sin(t.az * RAD), Math.cos(t.az * RAD), Math.tan(t.el * RAD)]; }
     app.kept = Object.fromEntries((old?.things ?? []).filter((t) => t.key === P.ui.pick).map((t) => [t.key, t])); app.scene = m; app.trouble = null; if (app.picked) samePlace(app.picked, m); app.byId = new Map(m.things.filter((t) => t.id != null).map((t) => [t.id, t])); app.house = new Map(m.houses.map((h) => [h.i, h]));
-    if (!old || old.place !== m.place) first(m); if (app.there && m.risen !== !!old?.risen) sign(); chipState(); P.paint(); skyline(m); if (m.final) { app.busy = null; keep('spot', { ...app.place, there: app.there }); }
+    if (!old || old.place !== m.place) first(m); if (last.found) { last.found = false; last.auto = performance.now(); } if (app.there && m.risen !== !!old?.risen) sign(); chipState(); P.paint(); skyline(m); if (m.final) { app.busy = null; keep('spot', { ...app.place, there: app.there }); }
   }
 };
 /** A tapped building keeps its page when the view is worked out again, but it can have another number then. */
 function samePlace(t, { spot, houses }) { const x = (t.lon - spot.lon) * 111195 * Math.cos(spot.lat * RAD), y = (t.lat - spot.lat) * 111195; t.id = houses.find((h) => Math.abs(h.e - x) < 3 && Math.abs(h.n - y) < 3)?.i ?? null; }
 const waiting = new Map(); let askNo = 0;
 const shops = (i) => new Promise((ok) => { const n = ++askNo; waiting.set(n, (l) => { waiting.delete(n); ok(l); }); worker.postMessage({ do: 'inside', i, ask: n }); });
-function go(place) { app.place = place; app.trouble = null; app.busy = { done: 0, all: 1 }; look.decl = declination(place.lat, place.lon); worker.postMessage({ do: 'go', id: ++turnNo, latin: !/^(ja|zh|ko)/.test(navigator.language), ...place }); lastSun = -1e9; }
+function go(place) { app.place = place; app.trouble = null; app.busy = { done: 0, all: 1 }; look.decl = declination(place.lat, place.lon); worker.postMessage({ do: 'go', id: ++turnNo, mine: !app.there, latin: !/^(ja|zh|ko)/.test(navigator.language), ...place }); lastSun = -1e9; }
 /** A new place is on the screen: when you're dragging, turn to the best thing first. */
 function first(m) { if (app.live() && !app.there) return; const az = app.place.az; if (az != null) { drag.az = az; drag.el = 10; return; } const best = m.things.filter((t) => t.seen && !t.here)[0]; if (best) { drag.az = best.az; drag.el = clamp(best.el * 0.4 + 8, -4, 18); } }
 
 // ---------- where you are ----------
 let watch = null;
 const heard = ({ coords: c }) => {
-  const p = { lat: c.latitude, lon: c.longitude, alt: c.altitude ?? undefined, altAcc: c.altitudeAccuracy ?? undefined, acc: c.accuracy }; if (app.spot?.hand && p.acc > 150) return; // what you typed is better than that
+  const p = { lat: c.latitude, lon: c.longitude, alt: c.altitude ?? undefined, altAcc: c.altitudeAccuracy ?? undefined, acc: c.accuracy, speed: c.speed >= 0 ? c.speed : null }; if (app.spot?.hand && p.acc > 150) return; // what you typed is better than that
   const old = app.spot?.hand ? null : app.spot; app.spot = p; if (app.there) return; if (!old) { app.trouble = null; sign(); } if (p.acc > 400 && !last.rough) last.rough = setTimeout(() => { if (app.spot?.acc > 400 && !app.there) say('Your phone only gives a rough location. For buildings close by, turn on Precise Location for this app in the Settings app.', 9000); }, 9000);
   // a new view only when you really moved, or when the first guess was much worse
   const moved = old ? metres(old.used?.lat ?? old.lat, old.used?.lon ?? old.lon, p.lat, p.lon) : 1e9, was = old?.used; p.used = was;
-  if (!was || (moved > Math.max(18, Math.min(60, p.acc * 0.8)) && Date.now() - (last.go ?? 0) > 5000) || (was.acc > 80 && p.acc < 30)) { p.used = { lat: p.lat, lon: p.lon, acc: p.acc }; last.go = Date.now(); go({ lat: p.lat, lon: p.lon, alt: p.alt, altAcc: p.altAcc, acc: p.acc, up: app.up }); }
+  if (was && app.fix && still(p)) { p.used = { lat: p.lat, lon: p.lon, acc: p.acc }; return; }
+  if (!was || (moved > Math.max(18, Math.min(60, p.acc * 0.8)) && Date.now() - (last.go ?? 0) > 5000) || (was.acc > 80 && p.acc < 30)) { p.used = { lat: p.lat, lon: p.lon, acc: p.acc }; last.go = Date.now(); const [lat, lon] = better(p); go({ lat, lon, alt: p.alt, altAcc: p.altAcc, acc: p.acc, up: app.up }); }
+  else if (app.fix && metres(app.place.lat, app.place.lon, ...better(p)) > 8) shiftTo(...better(p));
 };
+/** The camera found your exact spot (`fix` = where the location said you were, and how far off that was). Later locations are just as far off, less and less as you walk. */
+function better(p) { const f = app.fix; if (!f) return [p.lat, p.lon]; const k = Math.exp(-metres(f.lat, f.lon, p.lat, p.lon) / 60); return beside(p.lat, p.lon, f.e * k, f.n * k); }
+/** While you stand, a location that wanders around is only the phone's mistake. */
+function still(p) { const [e, n] = apart(p.lat, p.lon, app.place.lat, app.place.lon); if (moving() || Math.hypot(e, n) > (p.speed === 0 || last.shake < 0.5 ? 60 : Math.max(22, p.acc * 1.2))) return false; app.fix = { lat: p.lat, lon: p.lon, e, n }; return true; }
+function shiftTo(lat, lon, more) { Object.assign(app.place, { lat, lon }); worker.postMessage({ do: 'move', id: turnNo, lat, lon, ...more }); }
+/** Walking or standing? The location knows the speed, and the phone shakes with every step. */
+const moving = () => { const v = app.spot?.speed, s = last.shake; return v == null ? s > 1.3 : v > 0.6 && !(s < 0.7); };
+function shaken(e) { const a = e.acceleration?.x != null ? e.acceleration : e.accelerationIncludingGravity; if (a?.x == null) return; const m = Math.hypot(a.x, a.y, a.z), k = Math.min(1, (e.interval > 1 ? e.interval / 1000 : e.interval || 0.016) / 0.8); last.pull = (last.pull ?? m) + (m - (last.pull ?? m)) * k; last.vary = (last.vary ?? 0) + ((m - last.pull) ** 2 - (last.vary ?? 0)) * k; last.shake = Math.sqrt(last.vary); }
 function locate(again) {
   return new Promise((ok) => {
-    app.trouble = null; if (again) { app.spot = null; app.scene = null; if (app.there) visit(null, true); sign(); P.home(); }
+    app.trouble = null; if (again) { app.spot = null; app.fix = null; app.scene = null; if (app.there) visit(null, true); sign(); P.home(); }
     if (!navigator.geolocation) { lost(); ok(false); return; }
     const no = (e) => { if (!app.spot) { app.deny = e.code === 1; lost(); } ok(false); };
     navigator.geolocation.getCurrentPosition((g) => { heard(g); ok(true); }, no, { enableHighAccuracy: true, maximumAge: 60e3, timeout: 15e3 });
@@ -83,12 +93,12 @@ function lost() {
 function visit(p, quiet) {
   app.there = p; app.up = undefined; app.scene = null; app.focus = null; app.trouble = null; zoom = 1; start.hidden = true;
   if (p) { if (cam.on) camOff(video); go({ lat: p.lat, lon: p.lon, up: p.up ?? 0, rise: p.up == null, acc: 1, az: p.az }); }
-  else if (!quiet) { const s = app.spot; if (s) { s.used = { lat: s.lat, lon: s.lon, acc: s.acc }; go({ lat: s.lat, lon: s.lon, alt: s.alt, altAcc: s.altAcc, acc: s.acc }); } if (s && live) { if (set.camera) picture(true); } else begin(); }
+  else if (!quiet) { const s = app.spot; if (s) { s.used = { lat: s.lat, lon: s.lon, acc: s.acc }; const [lat, lon] = better(s); go({ lat, lon, alt: s.alt, altAcc: s.altAcc, acc: s.acc }); } if (s && live) { if (set.camera) picture(true); } else begin(); }
   sign(); tools(); P.paint();
 }
 /** The phone doesn't say where you are, so you typed it. It counts as your own place, with the camera, until the phone finds out after all. */
 function stand(p) {
-  Object.assign(app, { there: null, up: undefined, scene: null, focus: null, trouble: null, spot: { lat: p.lat, lon: p.lon, acc: 40, hand: p.name, used: { lat: p.lat, lon: p.lon, acc: 40 } } }); zoom = 1; go({ lat: p.lat, lon: p.lon, acc: 40 });
+  Object.assign(app, { there: null, up: undefined, scene: null, focus: null, trouble: null, fix: null, spot: { lat: p.lat, lon: p.lon, acc: 40, hand: p.name, used: { lat: p.lat, lon: p.lon, acc: 40 } } }); zoom = 1; go({ lat: p.lat, lon: p.lon, acc: 40 });
   if (!live) begin(); else if (set.camera && !cam.on) picture(true); sign(); tools(); P.paint();
 }
 /** The label at the top: where you're looking from, unless that's simply where you are. */
@@ -138,7 +148,7 @@ function leave() { start.hidden = true; document.body.classList.remove('fresh');
 async function begin() {
   // the question about motion has to come straight from the tap, so it goes first
   const O = window.DeviceOrientationEvent, may = O?.requestPermission ? O.requestPermission().catch(() => 'denied') : 'granted'; opening = phone && set.camera; leave(); P.paint(); const motion = await may;
-  if (motion === 'granted' && O) { if (!live) { live = true; addEventListener('deviceorientation', feel); addEventListener('deviceorientationabsolute', feel); setTimeout(() => { if (!look.kind) { live = false; if (look.acc !== -1) say('This device has no compass, so drag to look around.', 6000); tools(); } }, 2500); } }
+  if (motion === 'granted' && O) { addEventListener('devicemotion', shaken); if (!live) { live = true; addEventListener('deviceorientation', feel); addEventListener('deviceorientationabsolute', feel); setTimeout(() => { if (!look.kind) { live = false; if (look.acc !== -1) say('This device has no compass, so drag to look around.', 6000); tools(); } }, 2500); } }
   else if (O && phone) say('Motion is off, so drag to look around. To turn it on, close the app completely and open it again.', 8000); else say('Drag to look around.');
   const found = app.there || app.spot?.hand ? null : locate(); if (set.camera && live && !app.there) await picture(true); opening = false; tools(); await found; stayAwake(); tools();
 }
@@ -183,29 +193,50 @@ function touch(x, y) {
 function at(v) {
   const S = app.scene; if (!S || !set.houses) return null; const V = S.view, az = azOf(v), s = Math.floor(az * 10) % 3600, tan = v[2] / Math.hypot(v[0], v[1]); let i = -1; for (let k = V.from[s]; k < V.from[s + 1]; k++) if (tan < V.hi[k]) { if (tan >= V.lo[k] - 0.002) i = V.id[k]; break; }
   if (i < 0) return null; const t = app.byId.get(i); if (t) return t; const h = app.house.get(i); if (!h || h.near > 900) return null;
-  return (h.t ??= { key: `house:${i}`, id: i, kind: 'house', name: h.name || (({ house: 'A house', detached: 'A house', apartments: 'Flats', residential: 'Flats', office: 'Offices', hotel: 'A hotel', school: 'A school', hospital: 'A hospital', church: 'A church', retail: 'Shops', commercial: 'Shops or offices', parking: 'A car park', train_station: 'A station' })[h.cls] ?? 'A building'), cls: h.cls, tall: h.h, sure: h.sure, floors: h.floors, d: h.near, az: turn(Math.atan2(h.e, h.n) * DEG), el: 0, seen: true, show: 1, lat: S.spot.lat + h.n / 111195, lon: S.spot.lon + h.e / 111195 / Math.cos(S.spot.lat * RAD) });
+  return (h.t ??= { key: `house:${i}`, id: i, kind: 'house', name: h.name || (({ house: 'A house', detached: 'A house', apartments: 'Flats', residential: 'Flats', office: 'Offices', hotel: 'A hotel', school: 'A school', hospital: 'A hospital', church: 'A church', retail: 'Shops', commercial: 'Shops or offices', parking: 'A car park', train_station: 'A station' })[h.cls] ?? 'A building'), cls: h.cls, tall: h.tall ?? h.h, sure: h.sure, floors: h.floors, d: h.near, az: turn(Math.atan2(h.e, h.n) * DEG), el: 0, seen: true, show: 1, lat: S.spot.lat + h.n / 111195, lon: S.spot.lon + h.e / 111195 / Math.cos(S.spot.lat * RAD) });
 }
 addEventListener('keydown', (e) => { const s = { ArrowLeft: [-4, 0], ArrowRight: [4, 0], ArrowUp: [0, 3], ArrowDown: [0, -3] }[e.key]; if (e.key === 'Escape' && P.ui.page !== 'list') return P.home(); if (!s || (app.live() && !app.there) || /INPUT/.test(e.target.tagName) || e.target.closest?.('#panel') || !start.hidden) return; drag.az = turn(drag.az + s[0] / Math.sqrt(zoom)); drag.el = clamp(drag.el + s[1] / Math.sqrt(zoom), -60, 80); });
 
 // ---------- lining up with the edge of the sky, by itself ----------
 // The camera pictures are compared with the known edge of the land and the buildings. Until that worked, the compass decides.
+// In a street that edge is different after every few steps, so there the camera also finds out where exactly you are.
 function skyline(m) {
-  app.line = Float32Array.from({ length: 1440 }, (_, i) => { let a = -9; for (let k = 0; k < 3; k++) a = Math.max(a, m.sky[Math.min(3599, Math.floor(i * 2.5) + k)]); return Math.atan(a) * DEG; }); if (!sight) return;
-  const p = app.place, w = last.wall; if (!w || metres(w.lat, w.lon, p.lat, p.lon) > 60) { sight.postMessage({ do: 'clear' }); last.wall = { lat: p.lat, lon: p.lon }; } sight.postMessage({ do: 'line', line: app.line });
+  app.line = Float32Array.from({ length: 1440 }, (_, i) => { let a = -9; for (let k = 0; k < 3; k++) a = Math.max(a, m.sky[Math.min(3599, Math.floor(i * 2.5) + k)]); return Math.atan(a) * DEG; }); if (m.walls) app.walls = { houses: m.walls, lat: m.spot.lat, lon: m.spot.lon, no: m.no }; if (!sight || !m.ready) return; // with half of the houses it would find the wrong thing
+  const p = app.place, w = last.wall; if (!w || metres(w.lat, w.lon, p.lat, p.lon) > 60) { sight.postMessage({ do: 'clear' }); last.wall = { lat: p.lat, lon: p.lon }; }
+  if (!m.street) sight.postMessage({ do: 'line', line: app.line }); else if (app.walls && app.walls !== last.walls) { last.walls = app.walls; sight.postMessage({ do: 'houses', ...app.walls }); }
 }
 function eyeOn() {
   if (sight) return; try { sight = new Worker(new URL('./eye.js', import.meta.url), { type: 'module' }); } catch { return; }
   sight.onmessage = ({ data: m }) => {
-    last.busy = false; if (m.is === 'lens') { if (Math.abs(m.fov - set.fov) < 9) change({ fov: m.fov, wide: true }); return; } last.fit = m.last; const r = m.ok; if (!r || !look.kind || pull) return;
-    const by = wrap(r.north - (look.north ?? 0)), up = clamp(r.up, -12, 12) - look.trimUp; last.slide = { by, up }; if (!r.first) return; last.auto = performance.now(); change({ trimUp: clamp(r.up, -12, 12) });
-    if (r.sure && Math.abs(by) > 1.5 && (kept('auto') ?? 0) < 4) { keep('auto', (kept('auto') ?? 0) + 1); say('Lined up with the edge of the sky.', 2600); }
+    last.busy = false; if (m.is === 'lens') { if (Math.abs(m.fov - set.fov) < 9) change({ fov: m.fov, wide: true }); return; } if (m.late) change({ lag: Math.round(clamp(set.lag + m.late * 1000, 0, 260)) }); last.fit = m.last ?? last.fit; const r = m.ok; if (m.is === 'stand' && !r && m.last) turned(m.last.cols / 360); if (!r || !look.kind || pull) return;
+    const by = wrap(r.north - (look.north ?? 0)); if (m.is === 'stand') { found(r, by); return; }
+    const up = clamp(r.up, -12, 12) - look.trimUp; last.slide = { by, up }; if (!r.first) return; last.auto = performance.now(); change({ trimUp: clamp(r.up, -12, 12) }); if (r.sure && Math.abs(by) > 1.5) lined('Lined up with the edge of the sky.');
   };
   if (app.line) skyline(app.scene);
 }
+const lined = (t) => { if ((kept('auto') ?? 0) < 4) { keep('auto', (kept('auto') ?? 0) + 1); say(t, 2600); } };
+/** The camera found your spot in the street: the names turn to where they belong, and everything is seen from there. */
+function found(r, by) {
+  last.slide = { by, up: 0 }; const s = app.spot, [lat, lon] = beside(r.from.lat, r.from.lon, r.e, r.n); if (s && !s.hand) { const [e, n] = apart(s.lat, s.lon, lat, lon); app.fix = { lat: s.lat, lon: s.lon, e, n }; s.used = { lat: s.lat, lon: s.lon, acc: s.acc }; }
+  // the houses' heights come along, as far as the camera could see their roofs
+  const had = last.roofs?.no === r.no ? last.roofs : (last.roofs = { no: r.no, at: 0, f: new Map() }), t = performance.now(), news = r.roofs.filter(([i, f]) => !(Math.abs(Math.log(f / (had.f.get(i) ?? 99))) < 0.12));
+  if (r.first || metres(app.place.lat, app.place.lon, lat, lon) > 1.5 || (news.length > 1 && t - had.at > 4000)) { for (const [i, f] of r.roofs) had.f.set(i, f); had.at = t; shiftTo(lat, lon, { roofs: r.roofs, no: r.no }); last.found = r.first; } if (r.first) lined('Lined up with the roofs around you.'); if (last.guide) last.guide.step = 9;
+}
+/** In a street the app has to see the roofs around you once. It asks for that, and says how far you are. */
+function guide(t) {
+  const S = app.scene; if (!S?.street || !S.final || app.there || !cam.on || look.held || pull) { if (last.guide?.step === 0) last.guide = null; return; } const g = last.guide ??= { t, step: 0 };
+  if (g.step === 0 && t - g.t > 1500) { g.step = 1; say('Turn around once, slowly. Then the names move onto the right buildings.', 9000); }
+}
+function turned(part) { const g = last.guide; if (g?.step !== 1 || look.held) return; if (part > 0.93) { g.full = (g.full ?? 0) + 1; if (g.full > 2) { g.step = 9; say('Couldn’t line up by itself here. Drag the names onto the real thing with one finger.', 7000); } } else if (part > 0.2 && look.speed > 4) say(`Keep turning, slowly. ${Math.round(part * 100)} % seen.`, 2600); }
 /** Passes a small picture on every fifth of a second, but not while the phone is swinging around: then it would be blurred. */
 function peek(t) {
-  if (!sight || last.busy || pull || t - (last.shot ?? 0) < 200 || look.speed > 45 || !look.q || t - (last.hand ?? -9e9) < 600) return; const img = grab(video, 160), view = look.raw(t, screen.orientation?.angle ?? window.orientation ?? 0, LAG); if (!img || !view) return;
-  last.shot = t; last.busy = true; sight.postMessage({ do: 'see', img, view, fov: set.fov, about: look.north ?? 0, doubt: look.doubt }, [img.data.buffer]);
+  if (!sight || last.busy || pull || t - (last.shot ?? 0) < 200 || look.speed > 45 || !look.q || t - (last.hand ?? -9e9) < 600) return; const img = grab(video, 160), view = look.raw(t, screen.orientation?.angle ?? window.orientation ?? 0, set.lag); if (!img || !view) return;
+  last.shot = t; last.busy = true; sight.postMessage({ do: 'see', img, view, fov: set.fov, about: look.north ?? 0, doubt: look.doubt, ...(app.scene.street && last.walls && standing(t)) }, [img.data.buffer]);
+}
+/** What the search in a street needs to know: the compass, where you should be, whether you walk, and whether it's dark. */
+function standing(t) {
+  const { lat, lon } = last.walls, s = app.spot && !app.spot.hand ? app.spot : { ...app.place, acc: 40 }, f = app.fix, far = clamp((s.acc ?? 15) * 1.1, 8, 20), [north, off] = look.compassOnly;
+  return { t: t / 1000, compass: [north, off], held: look.held ? look.north : null, gps: [...apart(lat, lon, s.lat, s.lon), far], at: [...apart(lat, lon, ...better(s)), f ? clamp(3 + metres(f.lat, f.lon, s.lat, s.lon) * 0.25, 3, 12) : far], moving: moving(), turn: look.swing(t, set.lag), night: clamp((-3 - sun.el) / 5, 0, 1) };
 }
 /** Corrections slide in, so nothing jumps. */
 function slide(dt) { const s = last.slide; if (!s) return; const k = 1 - Math.exp(-dt / 130); look.shift(s.by * k, s.up * k); s.by *= 1 - k; s.up *= 1 - k; if (Math.abs(s.by) < 0.01 && Math.abs(s.up) < 0.01) last.slide = null; }
@@ -232,7 +263,7 @@ function draw(t, plain) {
   const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return; D.setup(canvas, w, h);
   const S = app.scene, camera = cam.on && !video.hidden && video.videoWidth > 0 && !app.there; D.frame.top = !where.hidden && !P.isWide() ? Math.max(top(), where.getBoundingClientRect().bottom + 10) : top();
   D.frame.f = (camera ? focal(video, w, h, set.fov) : Math.max(h, w * 0.9) / 2 / Math.tan(26 * RAD)) * zoom; const z = camera && zoom > 1 ? `scale(${zoom.toFixed(3)})` : ''; if (video.style.transform !== z) video.style.transform = z;
-  if (app.turning) turnTo(t); const v = live && !app.there ? look.view(t, screen.orientation?.angle ?? window.orientation ?? 0, camera ? LAG : 0) : null; view = v ?? facing(drag.az, drag.el); if (v) { drag.az = azOf(v.ahead); drag.el = clamp(elOf(v.ahead), -60, 80); } D.frame.v = view;
+  if (app.turning) turnTo(t); const v = live && !app.there ? look.view(t, screen.orientation?.angle ?? window.orientation ?? 0, camera ? set.lag : 0) : null; view = v ?? facing(drag.az, drag.el); if (v) { drag.az = azOf(v.ahead); drag.el = clamp(elOf(v.ahead), -60, 80); } D.frame.v = view;
   if (S && t - lastSun > 60e3) { lastSun = t; sun = app.there ? { az: S.spot.lat >= 0 ? 238 : 302, el: 3.5 } : sunAt(S.spot.lat, S.spot.lon); }
   slide(Math.min(100, t - (last.tick ?? t))); last.tick = t; if (camera && S && live) { eyeOn(); peek(t); }
   D.clear(camera); items = []; app.focus = null;
@@ -246,7 +277,7 @@ const WHEEL = 2 * Math.PI / 1440, BLANK = { spot: { lat: 40, lon: 0, eye: 2, up:
 function names(S, t, w, h, plain) {
   const pick = P.ui.page === 'one' ? P.ui.pick : null, bottom = visible(h), cx = D.frame.cx, cy = D.frame.cy, mid = at(view.ahead), all = [];
   for (const o of S.things) {
-    if (o.here || !(set[group(o)] || o.key === pick)) continue; const sel = o.key === pick; if (!o.seen && !sel && (set.hidden === 'off' || o.rank < (set.hidden === 'on' ? 6 : 12))) continue;
+    if (o.here || !(set[group(o)] || o.key === pick)) continue; const sel = o.key === pick; if (!o.seen && !sel && (set.hidden === 'off' || (S.street && set.hidden !== 'on') || o.rank < (set.hidden === 'on' ? 6 : 12))) continue;
     let p = D.spot(o.v); if (!p || p[0] < -20 || p[0] > w + 20) { continue; }
     // the top of something big can be off the screen while the rest of it is in view: then the dot sits on the wall
     if (p[1] < D.frame.top + 64 && o.low != null) { const q = D.spot([o.v[0], o.v[1], Math.tan(o.low * RAD)]); if (q && q[1] > D.frame.top + 90) p = [p[0] + (q[0] - p[0]) * 0.4, clamp(D.frame.top + 84, p[1], q[1] - 6)]; }
@@ -266,8 +297,8 @@ function names(S, t, w, h, plain) {
 }
 let unsure = 0;
 function checkCompass(t) {
-  if (look.lost) { look.lost = false; say('You were away for a moment. If the names are off, drag them onto the real thing.', 6000); }
-  if (cam.on && !app.there && app.scene?.final && !look.held && !kept('hand') && !last.hint && t - (last.ready ??= t) > 9000) { last.hint = true; say('Names a bit off? Drag them onto the real thing with one finger.', 7000); }
+  if (look.lost) { look.lost = false; last.guide = null; if (!app.scene?.street) say('You were away for a moment. If the names are off, drag them onto the real thing.', 6000); } guide(t);
+  if (cam.on && !app.there && app.scene?.final && !app.scene.street && !look.held && !kept('hand') && !last.hint && t - (last.ready ??= t) > 9000) { last.hint = true; say('Names a bit off? Drag them onto the real thing with one finger.', 7000); }
   if (look.kind !== 'iphone' || look.held) return; if (look.acc == null || look.acc < 0) { if (++unsure === 16) say('No answer from the compass. Check that Location Services is on in Settings, under Privacy & Security.', 9000); } else unsure = 0;
 }
 

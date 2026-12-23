@@ -27,6 +27,9 @@ export function go(lat, lon, az, d) {
   const s2 = sl * cd + cl * sd * Math.cos(a), la = Math.asin(clamp(s2, -1, 1));
   return [la * DEG, wrap(lon + Math.atan2(Math.sin(a) * sd * cl, cd - sl * s2) * DEG)];
 }
+/** How many metres east and north of a place another one close by is, and the way back. */
+export const apart = (lat, lon, la, lo) => [wrap(lo - lon) * RAD * R * Math.cos(lat * RAD), (la - lat) * RAD * R];
+export const beside = (lat, lon, e, n) => [lat + n / R * DEG, wrap(lon + e / (R * Math.cos(lat * RAD)) * DEG)];
 /** The slope (tangent of the angle) you look at something h metres high, d metres away, from a height of eye metres. */
 export const slope = (h, d, eye) => (h - eye - DROP * d * d) / d;
 

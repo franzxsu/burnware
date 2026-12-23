@@ -4,7 +4,7 @@ export function kept(k, other = null) { try { const v = localStorage.getItem(PRE
 export function keep(k, v) { try { localStorage.setItem(PRE + k, JSON.stringify(v)); } catch { /* full or turned off */ } }
 
 const feet = /-(US|LR|MM)$/.test(globalThis.navigator?.language ?? '');
-export const set = { feet, camera: true, hills: true, houses: true, towns: true, hidden: 'auto', fov: 69, wide: false, trimUp: 0, ...kept('settings', {}) };
+export const set = { feet, camera: true, hills: true, houses: true, towns: true, hidden: 'auto', fov: 69, wide: false, lag: 60, trimUp: 0, ...kept('settings', {}) };
 export const change = (o) => { Object.assign(set, o); keep('settings', set); };
 
 const nf = new Intl.NumberFormat('en'), n = (v) => nf.format(Math.round(v)), FT = 0.3048, MILE = 1609.344;
