@@ -74,6 +74,13 @@ function places() {
   const own = ui.own, typed = ui.q.trim().length > 1, hits = ui.hits;
   return `<div class="one"><h1>${own ? 'Where are you?' : 'Look from another place'}</h1><p class="by">${own ? 'Type an address, a station or a building close by. The camera stays on.' : 'Your camera can’t see that far, so the view is drawn from the real hills and buildings there.'}</p><input class="field" id="q" type="search" placeholder="${own ? 'An address, a station, a building' : 'A place, a mountain, a viewpoint'}" autocomplete="off" autocorrect="off" enterkeyhint="search" value="${esc(ui.q)}"><div id="hits">${typed ? (hits === null ? '<p class="note">Couldn’t search. Check your internet.</p>' : hits ? (hits.length ? hits.map((p, i) => `<button class="row" data-hit="${i}"><span class="what"><b>${esc(p.n)}</b><span class="sub">${esc(p.w)}</span></span></button>`).join('') : '<p class="note">Nothing found with that name.</p>') : '<p class="note">Searching…</p>') : own ? '' : `${app.there ? '<button class="row" data-do="home"><span class="what"><b>Where I am</b><span class="sub">Back to your own view</span></span></button>' : ''}<h2>Famous views</h2>${VIEWS.map((v, i) => `<button class="row" data-view="${i}"><span class="what"><b>${v[0]}</b></span></button>`).join('')}`}</div></div>`;
 }
+/** How this page gets to know where you are, step by step, for the phone it runs on. */
+function help() {
+  const ua = navigator.userAgent, ios = /iPhone|iPad/.test(ua), home = matchMedia('(display-mode: standalone)').matches || navigator.standalone, again = home ? 'Close Landmarks completely and open it again. When it asks for your location, allow it.' : 'Come back here and reload the page.';
+  const steps = ios ? ['Open the <b>Settings</b> app, then <b>Privacy &amp; Security</b>, then <b>Location Services</b>. The switch at the top has to be on.', 'Further down, tap <b>Safari Websites</b>. Choose <b>While Using the App</b> and turn on <b>Precise Location</b>.', ...(home ? [] : ['In Safari, tap the icon on the left of the address bar, then <b>Website Settings</b>. If you don’t see it, tap <b>⋯</b> in that menu first. Set <b>Location</b> to <b>Allow</b>.']), again]
+    : ['Turn on the location of your device.', ...(home ? [] : ['Tap the icon on the left of the address bar, open the permissions of this page and allow <b>Location</b>.']), again];
+  return `<div class="one"><h1>Turn your location on</h1><ol class="steps">${steps.map((s) => `<li>${s}</li>`).join('')}</ol><div class="acts"><button class="btn" data-do="gps">Try again</button><button class="btn" data-do="stand">Type where I am</button></div></div>`;
+}
 const two = (k, list, now) => `<span class="two">${list.map(([v, t]) => `<button data-set="${k}:${v}" aria-pressed="${String(now) === String(v)}">${t}</button>`).join('')}</span>`;
 function settings() {
   const S = app.scene, up = S?.spot.up ?? 0;
@@ -93,7 +100,7 @@ export function paint() {
   const page = ui.page, t = page === 'one' ? app.thing(ui.pick) : null; if (page === 'one' && !t) { ui.page = 'list'; ui.pick = null; size('peek'); return paint(); }
   back.hidden = page === 'list'; panel.dataset.page = page;
   if (page === 'places') { if (!$('#q')) { drawn = ''; put(places()); } return; } // typing must not be interrupted
-  put(page === 'settings' ? settings() : page === 'one' ? one(t) : list());
+  put(page === 'settings' ? settings() : page === 'help' ? help() : page === 'one' ? one(t) : list());
 }
 export function hits() { const box = $('#hits'); if (ui.page !== 'places' || !box) return; const t = document.createElement('template'); t.innerHTML = places(); box.replaceChildren(...t.content.querySelector('#hits').childNodes); drawn = ''; }
 export function open(key) { ui.pick = key; ui.page = 'one'; ui.more = false; body.scrollTop = 0; app.learn(key); paint(); size('half'); app.face(key); }
@@ -139,7 +146,7 @@ export function begin(a) {
     if (s.up) return app.climb(+s.up);
     if (s.view) { const v = VIEWS[+s.view]; app.visit({ name: v[0], lat: v[1], lon: v[2], up: v[3], az: v[4] }); return home(); }
     if (s.hit) { const p = ui.hits?.[+s.hit]; if (p) { app[ui.own ? 'stand' : 'visit']({ name: p.n, lat: p.la, lon: p.lo }); home(); } return; }
-    if (s.do === 'home') { app.visit(null); home(); } else if (s.do === 'top') { const t = app.thing(ui.pick); if (t) { app.visit({ name: t.name, lat: t.lat, lon: t.lon, up: HILL.includes(t.kind) ? 0 : t.tall }); home(); } } else if (s.do === 'more') { ui.more = true; paint(); } else if (s.do === 'places') page('places'); else if (s.do === 'stand') page('places', true); else if (s.do === 'gps') app.gps(); else if (s.do === 'again') app.again(); else if (s.do === 'forget') { app.forget(); paint(); }
+    if (s.do === 'home') { app.visit(null); home(); } else if (s.do === 'top') { const t = app.thing(ui.pick); if (t) { app.visit({ name: t.name, lat: t.lat, lon: t.lon, up: HILL.includes(t.kind) ? 0 : t.tall }); home(); } } else if (s.do === 'more') { ui.more = true; paint(); } else if (s.do === 'places') page('places'); else if (s.do === 'stand') page('places', true); else if (s.do === 'help') page('help'); else if (s.do === 'gps') app.gps(); else if (s.do === 'again') app.again(); else if (s.do === 'forget') { app.forget(); paint(); }
     else if (s.do === 'copy') { try { await navigator.clipboard.writeText(app.readings()); app.say('Copied.'); } catch { app.say('Couldn’t copy.'); } }
   });
   body.addEventListener('input', (e) => { if (e.target.id !== 'q') return; ui.q = e.target.value; ui.hits = undefined; hits(); clearTimeout(wait); const q = ui.q.trim(); if (q.length > 1) wait = setTimeout(async () => { const r = await app.find(q).catch(() => null); if (ui.q.trim() === q) { ui.hits = r; hits(); } }, 320); });

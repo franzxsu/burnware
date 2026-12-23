@@ -22,7 +22,7 @@ Point your phone at a skyline, a mountain or an island and it names what you see
 | The sheet, places, settings | `js/panel.js` |
 | Offline: the app is kept on the phone, and so is every place you've been | `sw.js`, `js/load.js` |
 
-The server only hears where you are to about 10 km. The camera picture never leaves the phone.
+The camera picture never leaves the phone. Your place is rounded to about 10 km before it's used to look up names. For buildings, the servers see which 2 km square you're in.
 
 **How well does lining up work?** In 320 tries with made-up pictures (real terrain, clouds, haze, noise, a compass that was up to 25 degrees off) it found the right direction 146 times, usually within 0.5 degrees and after 2 to 3 seconds. It said nothing 167 times and was wrong 7 times, 5 of them in one spot where the picture didn't match the map. With real cameras it hasn't been measured yet.
 

@@ -77,7 +77,7 @@ function locate(again) {
 }
 function lost() {
   if (app.spot || app.there) return; const old = kept('spot'); if (old && !old.there && !app.scene && !app.deny) { say('Couldn’t find where you are, so this is from last time.', 6000); go(old); return; }
-  app.trouble = ['Couldn’t find where you are', app.deny ? 'Location is off for this app. Turn it on in the Settings app, under Privacy & Security, Location Services, Safari Websites. Or type where you are.' : 'Try again near a window or outside, or type where you are.', [['gps', 'Try again'], ['stand', 'Type where I am']]]; P.paint();
+  app.trouble = app.deny ? ['Your location is off', 'The app needs it to know what’s in front of you. Turn it on, or type where you are.', [['help', 'Turn it on'], ['stand', 'Type where I am']]] : ['Couldn’t find where you are', 'Try again near a window or outside, or type where you are.', [['gps', 'Try again'], ['stand', 'Type where I am']]]; P.paint();
 }
 /** Look from another place, or from your own again: then the camera comes back too. */
 function visit(p, quiet) {

@@ -110,6 +110,7 @@ svg { display: block; width: 24px; height: 24px; fill: none; stroke: currentColo
 .shops { list-style: none; padding: 0; }
 .shops li { display: flex; justify-content: space-between; gap: 14px; padding: 9px 0; border-top: 2px solid var(--line); }
 .shops b { font-weight: 700; } .shops span { flex: none; max-width: 45%; color: var(--soft); text-align: right; }
+.steps { margin: 16px 0 6px; padding: 0; list-style: none; counter-reset: n; } .steps li { position: relative; margin-top: 16px; padding-left: 44px; font-size: 17px; line-height: 1.45; counter-increment: n; } .steps li::before { content: counter(n); position: absolute; left: 0; top: -2px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--raise); font-weight: 900; font-size: 16px; }
 .acts { display: flex; flex-wrap: wrap; gap: 10px; padding: 18px 0 4px; }
 .set { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 62px; padding: 10px 0; border-bottom: 2px solid var(--line); font-weight: 700; font-size: 17px; line-height: 1.25; }
 .one h1 + .set { margin-top: 10px; }
