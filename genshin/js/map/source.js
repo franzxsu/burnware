@@ -14,10 +14,12 @@ export async function camera(video, lens = null) {
   const all = (await navigator.mediaDevices.enumerateDevices().catch(() => [])).filter((d) => d.kind === 'videoinput' && !/front|user|face|selfie/i.test(d.label)), id = track.getSettings().deviceId;
   return { track, id, lenses: all.map((d) => ({ id: d.deviceId, name: d.label })) };
 }
+/** The window he shares, for every part of the app that wants to look at it: use a clone of the track. */
+export const shared = { track: null };
 /** Asks for the game's window. */
 export async function share(video) {
   stop(video); let s; try { s = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: { ideal: 8, max: 12 }, width: { max: 3840 } }, audio: false, selfBrowserSurface: 'exclude', surfaceSwitching: 'include', monitorTypeSurfaces: 'include' }); } catch (e) { return { why: why(e) }; }
-  const track = s.getVideoTracks()[0]; try { track.contentHint = 'detail'; } catch { /* not everywhere */ } video.srcObject = s; await video.play().catch(() => {}); return { track };
+  const track = shared.track = s.getVideoTracks()[0]; try { track.contentHint = 'detail'; } catch { /* not everywhere */ } video.srcObject = s; await video.play().catch(() => {}); return { track };
 }
 export function stop(video) { video.srcObject?.getTracks().forEach((t) => t.stop()); video.srcObject = null; }
 /** After coming back to the app the picture can be frozen. Then it has to be started again. */

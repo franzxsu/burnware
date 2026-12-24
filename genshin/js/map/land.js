@@ -5,7 +5,7 @@ import { kept, keep } from '../store.js';
 export const CHESTS = [17, 44, 45, 46, 269], OCULI = [5, 6, 194, 403, 508, 626, 694, 833], WAYS = [2, 3, 154], SHRINES = [8, 9, 212, 411, 509, 577, 703, 835];
 /** Names in plain English, also when only the Chinese map answers. */
 const NAME = { 17: 'Common Chest', 44: 'Exquisite Chest', 45: 'Precious Chest', 46: 'Luxurious Chest', 269: 'Remarkable Chest', 5: 'Anemoculus', 6: 'Geoculus', 194: 'Electroculus', 403: 'Dendroculus', 508: 'Hydroculus', 626: 'Pyroculus', 694: 'Lunoculus', 833: 'Cryoculus', 2: 'Statue of The Seven', 3: 'Teleport Waypoint', 154: 'Domain', 18: 'Seelie', 64: 'Time Trial', 70: 'Elemental Monument' };
-const ONCE = new Set([4, 13, 186, 51, 1]); // groups of things that don't come back once they are taken
+const ONCE = new Set([4, 13, 186, 51]); // groups of things that don't come back once they are taken
 const BACK = 2 * 864e5, CELL = 256;
 
 async function get(o) { const r = await fetch(url(o)); const j = await r.json().catch(() => null); if (!r.ok || !j) throw new Error(j?.error ?? 'No connection to the map'); return j; }

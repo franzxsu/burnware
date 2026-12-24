@@ -25,13 +25,22 @@ export function painter(canvas) {
     }
     if (floor) { pen.fillStyle = 'rgba(4,14,19,.62)'; pen.fillRect(0, 0, canvas.width, canvas.height); let e = icons.get(floor.url); if (!e) icons.set(floor.url, e = load(floor.url, () => url({ do: 'floor', u: floor.url }))); if (e.ok) { const [a, b] = at(floor.box[0], floor.box[1]), [c, d] = at(floor.box[2], floor.box[3]); pen.drawImage(e.i, a * dpr, b * dpr, (c - a) * dpr, (d - b) * dpr); } }
   }
+  /** A plain drawing of our own, when the official icon doesn't load. */
+  function glyph(g, kind, r, colour) {
+    g.fillStyle = colour; g.beginPath();
+    if (kind.group === 13) { g.moveTo(-r, -r * 0.1); g.bezierCurveTo(-r, -r, r, -r, r, -r * 0.1); g.closePath(); g.rect(-r, r * 0.05, 2 * r, r * 0.75); } // a chest
+    else if (kind.way) { g.moveTo(0, -r); g.lineTo(r * 0.72, 0); g.lineTo(0, r); g.lineTo(-r * 0.72, 0); g.closePath(); }
+    else { g.moveTo(0, -r); g.bezierCurveTo(r * 0.3, -r * 0.4, r * 0.8, 0, r * 0.8, r * 0.3); g.arc(0, r * 0.3, r * 0.8, 0, Math.PI); g.bezierCurveTo(-r * 0.8, 0, -r * 0.3, -r * 0.4, 0, -r); }
+    g.fill();
+  }
   /** A kind's marker, drawn once and then copied. style: 'todo' | 'next' | 'way' | 'got' | 'cave' */
   function sprite(kind, style) {
-    let e = icons.get(kind.icon); if (!e) icons.set(kind.icon, e = load(kind.icon)); const key = `${kind.id} ${style} ${e.ok} ${dpr}`; let s = sprites.get(key); if (s) return s;
+    let e = icons.get(kind.icon); if (!e) icons.set(kind.icon, e = load(kind.icon)); const key = `${kind.id} ${style} ${e.ok}${e.bad ?? ''} ${dpr}`; let s = sprites.get(key); if (s) return s;
     const r = style === 'next' ? 25 : style === 'way' ? 15 : 18, c = canvas.ownerDocument.createElement('canvas'), n = Math.ceil((r + 4) * 2 * dpr), g = c.getContext('2d'); c.width = c.height = n; g.scale(dpr, dpr); g.translate(r + 4, r + 4);
     const disc = (R, f) => { g.beginPath(); g.arc(0, 0, R, 0, TAU); g.fillStyle = f; g.fill(); };
     if (style === 'way') { disc(r, '#fff'); disc(r - 2, '#103440'); } else { disc(r + 2, 'rgba(255,255,255,.75)'); disc(r, COURSE); disc(r - (style === 'next' ? 5 : 3), '#fff'); }
     if (e.ok) { const q = r * (style === 'way' ? 1.35 : 1.42), f = q / Math.max(e.i.naturalWidth, e.i.naturalHeight); g.imageSmoothingQuality = 'high'; g.drawImage(e.i, -e.i.naturalWidth * f / 2, -e.i.naturalHeight * f / 2, e.i.naturalWidth * f, e.i.naturalHeight * f); }
+    else if (e.bad) glyph(g, kind, r * (style === 'way' ? 0.5 : 0.52), style === 'way' ? '#fff' : INK);
     if (style === 'cave') { g.beginPath(); g.arc(r * 0.72, r * 0.72, 7, 0, TAU); g.fillStyle = '#103440'; g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 2; g.lineCap = 'round'; g.beginPath(); g.moveTo(r * 0.72 - 3, r * 0.72 - 1.5); g.lineTo(r * 0.72, r * 0.72 + 2); g.lineTo(r * 0.72 + 3, r * 0.72 - 1.5); g.stroke(); }
     s = { c, r: r + 4 }; if (sprites.size > 400) sprites.clear(); sprites.set(key, s); return s;
   }

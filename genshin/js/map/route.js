@@ -10,13 +10,19 @@ export const RULES = {
   swim: 60, // metres of deep water he can cross in one go. More than that is only planned if nothing else is left
   cave: 30, // seconds for finding the way into or out of a cave when its entrance isn't known
   floor: 10, // seconds for getting to another floor of the same cave
-  near: 15, // a run should stay where he is: while planning, a teleport counts as one second longer for so many metres. Not in the times shown
+  near: 15, // a run should stay where he is: while planning, a teleport counts as one second longer for so many metres. Not in the times shown; 0 = doesn't matter
   calm: 20, // a new order has to save so many seconds before he is told about it
 };
-const NEVER = 900, WAY = { 2: 'Statue of The Seven', 3: 'waypoint', 154: 'domain' }, WIDE = 1500, NEAR = 60, PAST = 30;
+const WAY = { 2: 'Statue of The Seven', 3: 'waypoint', 154: 'domain' };
+const NEVER = 900; // seconds that a way over too much water counts for while planning
+const DIVE = 500; // so far from a place under water the sea is no obstacle, he dives there
+const WIDE = 1500; // a "cave" wider than this is none: one of the map's is the whole sea of Fontaine
+const NEAR = 60, PAST = 30; // a landmark counts so close to the stop, or so close to the way there
 const dist = (a, b) => { const x = a.x - b.x, y = a.y - b.y; return Math.sqrt(x * x + y * y); };
 /** A list of ids, a Set of ids or a test function: always a test function. */
 const test = (v, other = false) => { if (typeof v === 'function') return v; if (!v) return () => other; const s = v instanceof Set ? v : new Set(v); return (p) => s.has(p.id); };
+/** What a teleport far away counts for while planning. */
+const away = (a, port, { near }) => (near ? dist(a, port) / near : 0);
 /** Always the same "random" numbers, so that the same question gets the same answer. */
 const dice = (s) => (n) => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return Math.floor((s / 4294967296) * n); };
 
@@ -28,7 +34,7 @@ function place(p, caves) {
 
 /** Seconds on foot from a to b, Infinity if that can't be less than `most`. way: gets the cave entrances on the way, and `extra`: seconds that only count for planning. */
 function walker({ speed, swim, cave, floor }, doors, water) {
-  let extra = 0; const none = [null], sea = (a, b, m) => { extra = 0; if (!water || a.sign === 2 || b.sign === 2) return 0; const w = water(a.x, a.y, b.x, b.y) * m; if (w > swim) extra = NEVER; return w / speed + extra; };
+  let extra = 0; const none = [null], sea = (a, b, m) => { extra = 0; if (!water || ((a.sign === 2 || b.sign === 2) && m < DIVE)) return 0; const w = water(a.x, a.y, b.x, b.y) * m; if (w > swim) extra = NEVER; return w / speed + extra; };
   return (a, b, most = Infinity, way = null) => {
     const m = dist(a, b); if (m / speed >= most) return Infinity;
     if (a.cave === b.cave) { extra = 0; const s = m / speed + (!a.cave ? sea(a, b, m) : a.floor === b.floor ? 0 : floor); if (way) way.extra = extra; return s < most ? s : Infinity; }
@@ -41,7 +47,7 @@ function walker({ speed, swim, cave, floor }, doors, water) {
   };
 }
 
-/** Finds good orders, always beginning with node 0, the start. The points of a cave stay together. Works on what field() gives. */
+/** Finds good orders, always beginning with node 0, the start. The points of a cave stay together. Works on what table() gives. */
 function solver({ c, n, nodes, check }) {
   const cave = nodes.map((p, i) => (i && p.cave) || 0), price = new Float64Array(n), after = new Int32Array(n), inn = new Uint8Array(n), held = new Map(), roll = dice(7);
   const cost = (t) => { let s = 0; for (let i = 1; i < t.length; i++) s += c[t[i - 1] * n + t[i]]; return s; };
@@ -67,28 +73,27 @@ function solver({ c, n, nodes, check }) {
     }
     return time;
   }
-  /** Turns pieces round and moves them elsewhere until nothing gets quicker. */
+  /** Turns pieces round and moves them elsewhere until nothing gets quicker. In long orders only short pieces are moved, or the end to the front. */
   function improve(t) {
-    const m = t.length - 1, F = new Float64Array(m + 1), B = new Float64Array(m + 1), long = m > 90 ? 3 : m;
-    for (let turn = 0; turn < 4 * m; turn++) {
-      for (let i = 2; i <= m; i++) { F[i] = F[i - 1] + leg(t[i - 1], t[i]); B[i] = B[i - 1] + leg(t[i], t[i - 1]); }
-      let best = -1e-6, move = null;
-      for (let i = 1; i <= m; i++) for (let j = i; j <= m; j++) {
-        const o = t[i - 1], a = t[i], b = t[j], e = t[j + 1], fore = F[j] - F[i], back = B[j] - B[i], was = leg(o, a) + leg(b, e);
-        if (j > i) { const d = leg(o, b) + back + leg(a, e) - was - fore; if (d < best && same(o, b) + same(a, e ?? -1) >= same(o, a) + same(b, e ?? -1)) { best = d; move = [i, j, -1, 1]; } }
-        if (j - i >= long) continue;
-        const off = (j < m ? leg(o, e) : 0) - was;
-        for (let p = 0; p <= m; p++) {
+    const m = t.length - 1, F = new Float64Array(m + 1), B = new Float64Array(m + 1), long = m > 90 ? 3 : m; let i = 0, quiet = 0, fresh = true;
+    while (quiet < m) {
+      if (fresh) for (let k = 2; k <= m; k++) { F[k] = F[k - 1] + leg(t[k - 1], t[k]); B[k] = B[k - 1] + leg(t[k], t[k - 1]); }
+      fresh = false; i = (i % m) + 1; let best = -1e-6, move = null; const o = t[i - 1], a = t[i], oa = leg(o, a);
+      for (let j = i; j <= m; j++) {
+        const b = t[j], e = t[j + 1], fore = F[j] - F[i], back = B[j] - B[i], was = oa + leg(b, e);
+        if (j > i) { const d = leg(o, b) + back + leg(a, e) - was - fore; if (d < best && same(o, b) + same(a, e ?? -1) >= same(o, a) + same(b, e ?? -1)) { best = d; move = [j, -1, 1]; } }
+        const big = j - i >= long; if (big && j < m) continue; const off = (j < m ? leg(o, e) : 0) - was;
+        for (let p = 0; p <= (big ? 0 : m); p++) {
           if (p >= i - 1 && p <= j) continue; const x = t[p], y = t[p + 1], gap = leg(x, y);
           for (let r = 0; r < 2; r++) {
             const u = r ? b : a, v = r ? a : b, d = off + leg(x, u) + leg(v, y) - gap + (r ? back - fore : 0);
-            if (d < best && same(o, e ?? -1) + same(x, u) + same(v, y ?? -1) >= same(o, a) + same(b, e ?? -1) + same(x, y ?? -1)) { best = d; move = [i, j, p, r]; }
+            if (d < best && same(o, e ?? -1) + same(x, u) + same(v, y ?? -1) >= same(o, a) + same(b, e ?? -1) + same(x, y ?? -1)) { best = d; move = [j, p, r]; }
           }
         }
       }
-      if (!move) break; const [i, j, p, r] = move, o = t[i - 1], a = t[i], b = t[j], e = t[j + 1], x = t[p], y = t[p + 1];
-      const news = p < 0 ? [[o, b], [a, e]] : [[o, e], [x, r ? b : a], [r ? a : b, y]]; if (news.map((q) => q[1] !== undefined && check(q[0], q[1])).some(Boolean)) continue;
-      const s = t.splice(i, j - i + 1); if (r) s.reverse(); t.splice(p < 0 ? i : p < i ? p + 1 : p + 1 - s.length, 0, ...s);
+      if (!move) { quiet++; continue; } const [j, p, r] = move, b = t[j], e = t[j + 1], x = t[p], y = t[p + 1];
+      const news = p < 0 ? [[o, b], [a, e]] : [[o, e], [x, r ? b : a], [r ? a : b, y]]; if (news.map((q) => q[1] !== undefined && check(q[0], q[1])).some(Boolean)) { i--; continue; }
+      const s = t.splice(i, j - i + 1); if (r) s.reverse(); t.splice(p < 0 ? i : p < i ? p + 1 : p + 1 - s.length, 0, ...s); quiet = 0; fresh = true;
     }
     return t;
   }
@@ -112,32 +117,36 @@ function solver({ c, n, nodes, check }) {
   return { cost, fill, improve, search, crowds };
 }
 
-/**
- * Everything needed to compare ways: the places (first the start, or null), c = n x n seconds, and check(a, b): where there is water the times in c
- * are too short at first; this corrects one pair and says if it changed. So the map is only asked about pairs that are about to be used.
- */
+/** The places (first the start, or null), how long the quickest teleport to each takes, and the way on foot. */
 function field(from, list, ground) {
-  const { rules, doors, water } = ground, walk = walker(rules, doors, water), dry = walker(rules, doors), nodes = [from, ...list], n = nodes.length, c = new Float64Array(n * n), hop = nodes.map((p) => (p?.port ? rules.hop + p.port.seconds + p.port.extra : Infinity));
+  const { rules, doors, water } = ground, nodes = [from, ...list];
+  return { nodes, n: nodes.length, ground, hop: nodes.map((p) => (p?.port ? rules.hop + p.port.seconds + p.port.extra : Infinity)), walk: walker(rules, doors, water) };
+}
+/**
+ * Adds all the times: c = n x n seconds. Where there is water they are too short at first; check(a, b) corrects one pair and says if it changed.
+ * So the map is only asked about pairs that are about to be used.
+ */
+function table(f) {
+  const { nodes, n, hop, walk, ground: { rules, doors, water } } = f, c = new Float64Array(n * n), known = new Uint8Array(water ? n * n : 0), dry = walker(rules, doors);
   function set(i, j, feet) {
-    const a = nodes[i], b = nodes[j], to = hop[j] + (a && b.port ? dist(a, b.port) / rules.near : 0), back = !i ? 0 : a.port ? hop[i] + dist(b, a.port) / rules.near : Infinity, w = a ? feet(a, b, Math.max(to, back)) : b.port ? Infinity : 0;
+    const a = nodes[i], b = nodes[j], to = hop[j] + (a && b.port ? away(a, b.port, rules) : 0), back = !i ? 0 : a.port ? hop[i] + away(b, a.port, rules) : Infinity, w = a ? feet(a, b, Math.max(to, back)) : b.port ? Infinity : 0;
     c[i * n + j] = Math.min(w, to) + b.stay; if (i) c[j * n + i] = Math.min(w, back) + a.stay;
   }
   for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) set(i, j, dry);
-  const known = new Uint8Array(water ? n * n : 0), check = !water ? () => false : (a, b) => { const i = Math.min(a, b), j = Math.max(a, b), k = i * n + j; if (known[k]) return false; known[k] = 1; const x = c[k], y = c[j * n + i]; set(i, j, walk); return c[k] !== x || c[j * n + i] !== y; };
-  return { nodes, n, c, hop, walk, check };
+  return { ...f, c, check: !water ? () => false : (a, b) => { const i = Math.min(a, b), j = Math.max(a, b), k = i * n + j; if (known[k]) return false; known[k] = 1; const x = c[k], y = c[j * n + i]; set(i, j, walk); return c[k] !== x || c[j * n + i] !== y; } };
 }
 
 /** Turns an order into stops with everything he has to know. keep: how he was told to get to the first one. */
 function legs(order, { nodes, hop, walk }, ground, keep = null) {
   const { rules, marks } = ground, stops = []; let seconds = 0;
   for (let i = 1; i < order.length; i++) {
-    const a = nodes[order[i - 1]], b = nodes[order[i]], way = {}, port = b.port, w = a ? walk(a, b, Infinity, way) : port ? Infinity : 0, h = hop[order[i]], more = a && port ? dist(a, port) / rules.near : 0;
+    const a = nodes[order[i - 1]], b = nodes[order[i]], way = {}, port = b.port, w = a ? walk(a, b, Infinity, way) : port ? Infinity : 0, h = hop[order[i]], more = a && port ? away(a, port, rules) : 0;
     const tele = w > h + more + (i > 1 || !keep || keep.id !== b.id ? 0 : keep.by === 'walk' ? rules.calm / 2 : -rules.calm / 2), start = tele ? port : a, inside = {}; if (tele) walk(port, b, Infinity, inside);
     const { out, into } = tele ? inside : way, path = [...(a ? [{ x: a.x, y: a.y }] : []), ...(tele ? [{ x: port.x, y: port.y, id: port.id, tele: port.name, under: port.cave > 0 }] : []), ...(out ? [{ x: out.x, y: out.y, door: 'out' }] : []), ...(into ? [{ x: into.x, y: into.y, door: 'in' }] : []), { x: b.x, y: b.y }];
     let metres = 0; for (let k = path.length - 1; k > 0 && !path[k].tele; k--) metres += dist(path[k], path[k - 1]);
     const s = { ...b, by: tele ? 'teleport' : 'walk', ...(tele ? { via: port.id } : {}), metres: Math.round(metres), seconds: (tele ? h - port.extra : w - (way.extra ?? 0)) + b.stay, path };
     if (b.cave && start && start.cave !== b.cave) s.enter = true; if (start?.cave && start.cave !== b.cave) s.leave = true; if (start && b.cave && start.cave === b.cave && start.floor !== b.floor) s.climb = true;
-    if (ground.water && !tele && a && !a.cave && !b.cave && a.sign !== 2 && b.sign !== 2) { const deep = Math.round(ground.water(a.x, a.y, b.x, b.y) * metres); if (deep > rules.swim) s.deep = deep; }
+    const over = tele ? port.extra : way.extra; if (over) { const [p, q] = path.slice(-2 - (into ? 1 : 0)); s.deep = Math.round(ground.water(p.x, p.y, q.x, q.y) * dist(p, q)); }
     const mark = landmark(path.at(-2), b, marks); if (mark) s.mark = mark; stops.push(s); seconds += s.seconds;
   }
   return { stops, seconds };
@@ -154,7 +163,7 @@ function survey(points, o) {
   const caves = Object.fromEntries((o.floors ?? []).map((f) => [f.id, f.group])), rules = Object.fromEntries(Object.entries(RULES).map(([k, v]) => [k, o[k] ?? v])), shut = test(o.blocked), open = test(o.unlocked, true), stay = typeof rules.stop === 'function' ? rules.stop : () => rules.stop;
   const all = points.filter((p) => !shut(p)).map((p) => { const q = place(p, caves); return { ...q, stay: stay(p) + (q.sign === 1 && !q.cave ? rules.cave : 0) }; }).sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)), list = all.filter((p, i) => !i || p.id !== all[i - 1].id);
   const box = new Map(); for (const p of list) if (p.cave) { const b = box.get(p.cave); if (!b) box.set(p.cave, [p.x, p.y, p.x, p.y]); else { b[0] = Math.min(b[0], p.x); b[1] = Math.min(b[1], p.y); b[2] = Math.max(b[2], p.x); b[3] = Math.max(b[3], p.y); } }
-  const wide = new Set([...box].filter(([, b]) => Math.max(b[2] - b[0], b[3] - b[1]) > WIDE).map(([g]) => g)), fit = (p) => { if (wide.has(p.cave)) p.cave = 0; return p; }; // one "cave" of the map is the whole sea of Fontaine
+  const wide = new Set([...box].filter(([, b]) => Math.max(b[2] - b[0], b[3] - b[1]) > WIDE).map(([g]) => g)), fit = (p) => { if (wide.has(p.cave)) p.cave = 0; return p; };
   const doors = {}; for (const p of o.doors ?? []) { const q = place(p, caves), g = q.cave; if (g && box.has(g)) (doors[g] ??= []).push({ x: q.x, y: q.y }); }
   const named = (p) => { const q = fit(place(p, caves)); return { ...q, name: p.name ?? WAY[q.k] ?? 'teleport point' }; };
   const ways = (o.teleports ?? []).filter((t) => !shut(t) && open(t)).map(named), marks = (o.landmarks ?? o.teleports ?? []).filter((m) => m.name || WAY[m.k ?? m.labelId]).map(named);
@@ -165,8 +174,7 @@ const ground = (g, water) => (water ? Object.defineProperty({ ...g }, 'water', {
 
 /** Finds the quickest teleport for every point. */
 function ports(list, ways, g) {
-  const walk = walker(g.rules, g.doors, g.water);
-  const far = new Float64Array(ways.length);
+  const walk = walker(g.rules, g.doors, g.water), far = new Float64Array(ways.length);
   for (const p of list) {
     let best = Infinity, port = null, extra = 0; const way = {}; ways.forEach((t, i) => { far[i] = dist(t, p); });
     for (;;) { let i = 0; for (let k = 1; k < far.length; k++) if (far[k] < far[i]) i = k; if (!(far[i] / g.rules.speed < best)) break; far[i] = Infinity; const s = walk(ways[i], p, best, way); if (s < best) { best = s; port = ways[i]; extra = way.extra; } } // the nearest ones first
@@ -178,25 +186,25 @@ const around = (marks, ps) => marks.filter((m) => ps.some((p) => p && dist(p, m)
 /**
  * A run through the points, starting at `from`: { x, y } or a point of the map such as the teleport he used (null: anywhere).
  * options: teleports, unlocked and blocked (ids or a test), floors (land.floors), doors (cave mouths), landmarks, budget { count, minutes },
- * water(x0, y0, x1, y1) = share of deep water on the line, and everything in RULES.
+ * water(x0, y0, x1, y1) = share of deep water on the line, and everything in RULES. landmarks: points with a name; without it the teleports are used.
  * Gives { from, stops: [{ id, x, y, by, via, metres, seconds, path, mark ... }], seconds, got, skipped }. A stop's seconds are for getting there and opening it.
  */
 export function route(points, from, options = {}) {
   const { list, ways, marks, caves, fit, ground: g } = survey(points, options), { count = Infinity, minutes = Infinity } = options.budget ?? {}, start = from ? fit(place(from, caves)) : null;
   let some = list; if (some.length > 400 && (count < some.length || minutes < Infinity) && start) some = [...some].sort((a, b) => dist(a, start) - dist(b, start) || (a.id < b.id ? -1 : 1)).slice(0, 400);
-  ports(some, ways, g); let f = field(start, some, g), s = solver(f); const { n } = f, most = Math.min(count, n - 1), limit = minutes * 60;
+  ports(some, ways, g); let f = table(field(start, some, g)), s = solver(f); const { n } = f, most = Math.min(count, n - 1), limit = minutes * 60;
   let best = [0]; s.fill(best, most, limit); const better = (a, b) => a.length > b.length || (a.length === b.length && s.cost(a) < s.cost(b) - 1e-6);
   if (most < n - 1 || limit < Infinity) {
     // begin in the most crowded places too; what these first tries use is all that the long search looks at
     const seen = new Set(best); let tries = 0; for (const u of s.crowds(Math.min(8, most))) { if (seen.has(u)) continue; const t = [0]; s.fill(t, most, limit, u); for (const v of t) seen.add(v); if (better(t, best)) best = t; if (++tries >= 8) break; }
-    const use = [...seen].filter(Boolean).sort((a, b) => a - b), now = new Map(use.map((v, i) => [v, i + 1])); best = best.map((v) => now.get(v) ?? 0); f = field(start, use.map((v) => f.nodes[v]), g); s = solver(f);
+    const use = [...seen].filter(Boolean).sort((a, b) => a - b), now = new Map(use.map((v, i) => [v, i + 1])); best = best.map((v) => now.get(v) ?? 0); f = table(field(start, use.map((v) => f.nodes[v]), g)); s = solver(f);
   }
   if (best.length > 2) { best = s.search(best, most, limit, best.length > 90 ? 900 : 300); s.improve(best); }
   // what was added for teleports far away isn't real time: fill it up
   const real = (t) => legs(t, f, g).seconds;
   if (limit < Infinity) for (let k = 0; k < 4; k++) { const more = [...best]; s.fill(more, most, limit + s.cost(best) - real(best)); if (more.length === best.length) break; const t = s.improve([...more]); best = real(t) <= limit ? t : more; }
   g.marks = around(marks, [start, ...best.slice(1).map((i) => f.nodes[i])]);
-  return { from: start, ...legs(best, f, g), got: [], skipped: [], ground: g };
+  const way = legs(best, f, g); return { from: start, ...way, least: way.seconds, got: [], skipped: [], ground: g };
 }
 
 /**
@@ -204,18 +212,21 @@ export function route(points, from, options = {}) {
  * Always hand in the run that came back the last time: then two nearly equal orders don't take turns. options.water: needed again if the run was kept as JSON.
  */
 export function next(run, here = null, done = null, options = {}) {
-  const gone = test(done), left = run.stops.filter((s) => !gone(s)), g = ground({ ...run.ground, rules: { ...run.ground.rules, ...options.rules } }, options.water ?? run.ground.water), from = here ? place(here, g.floors) : run.from, was = run.stops[0];
-  if (!left.length) return { ...run, from, stops: [], seconds: 0, ground: g };
-  const f = field(from, left, g), s = solver(f), old = [0, ...left.map((_, i) => i + 1)]; for (let i = 1; i < old.length; i++) f.check(old[i - 1], old[i]);
-  const fresh = s.improve([...old]), order = s.cost(fresh) < s.cost(old) - g.rules.calm ? fresh : old;
-  return { ...run, from, ...legs(order, f, g, order === old && left[0] === was && here ? was : null), ground: g };
+  const gone = test(done), left = run.stops.filter((s) => !gone(s)), g = ground(run.ground, options.water ?? run.ground.water), calm = options.calm ?? g.rules.calm, from = here ? place(here, g.floors) : run.from, was = run.stops[0];
+  if (!left.length) return { ...run, from, stops: [], seconds: 0, least: 0, ground: g };
+  // least: the shortest time this order ever had. As long as he stays close to it nothing has to be compared
+  const f = field(from, left, g), old = [0, ...left.map((_, i) => i + 1)], as = legs(old, f, g, left[0] === was && here ? was : null), plan = run.least - run.seconds + left.reduce((a, s) => a + s.seconds, 0), least = Math.min(plan, as.seconds);
+  if (calm && as.seconds < plan + calm / 2) return { ...run, from, ...as, least, ground: g };
+  const w = table(f), s = solver(w); for (let i = 1; i < old.length; i++) w.check(old[i - 1], old[i]); const fresh = s.improve([...old]);
+  if (s.cost(fresh) >= s.cost(old) - calm) return { ...run, from, ...as, least, ground: g };
+  const way = legs(fresh, f, g); return { ...run, from, ...way, least: way.seconds, ground: g };
 }
 /** "Got it": he took the first stop and stands there now. */
 export const got = (run, options) => step(run, run.stops[0], 'got', options);
 /** "Skip": he leaves the first stop out. there: false if he never went to it, so the next words start from the place before. */
 export const skip = (run, there = true, options = undefined) => step(run, there ? run.stops[0] : null, 'skipped', options);
 /** "I'm somewhere else": here is the teleport he tapped. The rest gets the best order from there. */
-export const elsewhere = (run, here, options = {}) => next(run, here, null, { ...options, rules: { ...options.rules, calm: 0 } });
+export const elsewhere = (run, here, options = {}) => next(run, here, null, { ...options, calm: 0 });
 function step(run, here, list, options) { const s = run.stops[0]; return s ? { ...next(run, here, [s.id], options), [list]: [...run[list], s.id] } : run; }
 
 /**
@@ -227,28 +238,30 @@ export function region(points, where, options = {}) {
   if (some.length > 900) { const xs = some.map((p) => p.x), ys = some.map((p) => p.y), lo = [xs, ys].map((v) => v.reduce((a, b) => Math.min(a, b))), hi = [xs, ys].map((v) => v.reduce((a, b) => Math.max(a, b))), k = hi[0] - lo[0] > hi[1] - lo[1] ? 'x' : 'y', cut = some.map((p) => p[k]).sort((a, b) => a - b)[some.length >> 1], a = some.filter((p) => p[k] < cut), b = some.filter((p) => p[k] >= cut); if (a.length && b.length) return [a, b].flatMap((l) => region(l, [-Infinity, -Infinity, Infinity, Infinity], options)); }
   const { list, ways, marks, ground: g } = survey(some, options), aim = (options.minutes ?? 20) * 60; if (!list.length) return []; ports(list, ways, g);
   // one long tour through everything
-  const f = field(null, list, g), { n, c } = f, s = solver(f), first = [0]; s.fill(first, n - 1, Infinity); const t = s.search(first, n - 1, Infinity, 3000), m = t.length - 1;
+  const f = table(field(null, list, g)), { n } = f, s = solver(f), first = [0]; s.fill(first, n - 1, Infinity); const t = s.search(first, n - 1, Infinity, 3000), m = t.length - 1;
   // cut it where that costs least: near the wanted length, and not in the middle of a cave
   const sum = new Float64Array(m + 1), least = new Float64Array(m + 1).fill(Infinity), cut = new Int32Array(m + 1); least[0] = 0; const all = legs(t, f, g).stops; for (let i = 1; i <= m; i++) sum[i] = sum[i - 1] + all[i - 1].seconds;
   for (let j = 1; j <= m; j++) for (let i = j; i > 0; i--) { const p = f.nodes[t[i]], time = (p.port ? g.rules.hop + p.port.seconds : 0) + p.stay + sum[j] - sum[i]; if (time > 2 * aim && i < j) break; const split = i > 1 && p.cave && p.cave === f.nodes[t[i - 1]].cave ? 600 : 0, v = least[i - 1] + time + (time - aim) ** 2 / aim + split; if (v < least[j]) { least[j] = v; cut[j] = i; } }
   const runs = []; for (let j = m; j > 0; j = cut[j] - 1) runs.unshift(t.slice(cut[j], j + 1).map((i) => f.nodes[i]));
-  return runs.map((ps) => { const q = field(null, ps, g), z = solver(q), o = [0, ...ps.map((_, i) => i + 1)]; for (let i = 1; i < o.length; i++) q.check(o[i - 1], o[i]); const own = ground({ ...g, marks: around(marks, ps) }, g.water); return { from: null, ...legs(z.improve(o), q, own), got: [], skipped: [], ground: own }; });
+  return runs.map((ps) => { const q = table(field(null, ps, g)), z = solver(q), o = [0, ...ps.map((_, i) => i + 1)]; for (let i = 1; i < o.length; i++) q.check(o[i - 1], o[i]); const own = ground({ ...g, marks: around(marks, ps) }, g.water); const way = legs(z.improve(o), q, own); return { from: null, ...way, least: way.seconds, got: [], skipped: [], ground: own }; });
 }
 
 const WORDS = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'];
 const word = (a, b) => WORDS[Math.round((Math.atan2(b.x - a.x, a.y - b.y) * 4) / Math.PI + 8) % 8];
-const metres = (m) => (m < 995 ? `${Math.max(10, Math.round(m / 10) * 10)} m` : `${(m / 1000).toFixed(1)} km`), far = (a, b) => `${metres(dist(a, b))} ${word(a, b)}`;
+const span = (m) => (m < 995 ? `${Math.max(10, Math.round(m / 10) * 10)} m` : `${(m / 1000).toFixed(1)} km`), far = (a, b) => `${span(dist(a, b))} ${word(a, b)}`;
 /** A stop in plain words, short. before: where he is (the stop before, or the teleport he used), if it isn't where the run thought. */
 export function say(stop, before = null) {
-  const way = [...stop.path], out = []; if (before && !way[0].tele) way[0] = before; else if (before) way.unshift(before);
+  if (!stop) return '';
+  const way = [...stop.path], out = [], { mark } = stop, more = []; if (before && !way[0].tele) way[0] = before; else if (before) way.unshift(before);
   way.forEach((p, i) => {
-    const a = way[i - 1]; if (p.tele) out.push(`Teleport to the ${p.under ? 'underground ' : ''}${p.tele}${a ? ` ${far(a, p)} of here` : ''}`);
-    else if (a && (dist(a, p) >= 8 || way.length < 3)) out.push(`${dist(a, p) < 8 ? 'Right here' : far(a, p)}${p.door === 'in' ? ' to the cave entrance' : p.door ? ' to the way out of the cave' : ''}`);
+    const a = way[i - 1], m = a ? dist(a, p) : 0;
+    if (p.tele) out.push(`teleport to the ${p.under ? 'underground ' : ''}${p.tele}${a ? ` ${far(a, p)} of here` : ''}`);
+    else if (p.door) out.push(m < 8 ? `${p.door === 'in' ? 'into' : 'out of'} the cave right here` : `${far(a, p)} ${p.door === 'in' ? 'to the cave entrance' : 'to the way out of the cave'}`);
+    else if (m >= 8) out.push(far(a, p)); else if (a?.tele) out[out.length - 1] += ', it is right there'; else if (a && out.length < 1) out.push('right here');
   });
-  if (out.length === 1 && way.length > 2 && way.at(-2).tele) out[0] += ', it is right there';
-  const shown = stop.path.some((p) => p.door === 'in'), { mark } = stop, more = [];
-  if (stop.enter && !shown) more.push('inside a cave'); else if (stop.sign === 1 && !stop.cave) more.push('underground'); else if (stop.climb) more.push('on another floor'); else if (stop.sign === 2) more.push('under water');
-  if (stop.deep) more.push(`over ${metres(stop.deep)} of deep water`);
+  if (!out.length) out.push('start at the point on the map');
+  if (stop.enter && !way.some((p) => p.door === 'in')) more.push('inside a cave'); else if (stop.sign === 1 && !stop.cave) more.push('underground'); else if (stop.climb) more.push('on another floor'); else if (stop.sign === 2) more.push('under water');
+  if (stop.deep) more.push(`over ${span(stop.deep)} of deep water`);
   if (mark && stop.metres >= 40) more.push(mark.how === 'past' ? `past the ${mark.name}` : dist(mark, stop) < 20 ? `right at the ${mark.name}` : `${far(mark, stop)} of the ${mark.name}`);
-  return [out.join(', then '), ...more].join(', ');
+  const text = [out.join(', then '), ...more].join(', '); return text[0].toUpperCase() + text.slice(1);
 }

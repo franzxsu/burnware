@@ -1,0 +1,51 @@
+/* The Today screen. Resin, the next code and the savings are boards; everything else is a plain list on the page. */
+.today { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: calc(16px + var(--top)) calc(16px + var(--right)) calc(32px + var(--bottom)) calc(16px + var(--left)); display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; align-content: start; }
+.today section { display: grid; gap: 10px; min-width: 0; } .today .col { display: grid; gap: 30px; align-content: start; min-width: 0; }
+.today h1 { text-wrap: balance; } .today h3 { margin-top: 8px; } .today p { max-width: 62ch; }
+.today .head { gap: 6px; } .today .when { color: var(--mist); font-size: 15px; } .today .when .link { color: var(--mist); min-height: 32px; font-weight: 600; } .today .soon { color: var(--sand); font-weight: 600; margin-top: 4px; }
+.today .resin, .today .codes, .today .plan { background: var(--sea); border-radius: var(--round); padding: 16px; } .today .links { display: flex; flex-wrap: wrap; gap: 0 22px; margin: -8px 0; } .today .links .link { min-height: 44px; }
+
+/* lists with thin lines, here and in the sheets this screen opens */
+.lines { display: grid; } .lines > li + li { border-top: 1px solid var(--shoal); }
+.lines .line { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 8px 0; text-align: left; } .lines .line b { display: block; font-weight: 700; line-height: 1.25; } .lines .line small { display: block; font-size: 15px; font-weight: 500; line-height: 1.3; color: var(--mist); }
+.lines .line .line { padding: 0; min-height: 44px; min-width: 0; width: auto; } .lines .line > .link { min-height: 44px; font-size: 15px; white-space: nowrap; } .lines .line svg { width: 24px; height: 24px; } .lines .left { flex: none; max-width: 38%; text-align: right; font-size: 15px; color: var(--mist); }
+.today .more { min-height: 44px; justify-self: start; } .today .later { color: var(--mist); } .today .later b { color: var(--foam); }
+
+/* pictures from the game's servers; the letters stay when one doesn't come */
+.pic { position: relative; flex: none; display: grid; place-items: center; overflow: hidden; background: var(--shoal); color: var(--foam); font-weight: 700; font-size: 15px; } .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; } .pic.ok { color: transparent; } .pic.ok img { opacity: 1; }
+.pic.face { width: 40px; height: 40px; border-radius: 50%; } .pic.item { width: 44px; height: 44px; border-radius: 8px; border-bottom: 3px solid var(--reef); } .pic.item img { object-fit: contain; }
+.pic.item[data-stars="3"] { border-color: var(--three); } .pic.item[data-stars="4"] { border-color: var(--four); } .pic.item[data-stars="5"] { border-color: var(--five); }
+.faces { display: flex; } .faces .pic + .pic { margin-left: -10px; } .faces .pic { box-shadow: 0 0 0 2px var(--deep); } .sheet .faces .pic { box-shadow: 0 0 0 2px var(--sea); }
+
+/* resin */
+.today .amount { font-size: 58px; font-weight: 800; line-height: 1; letter-spacing: -.02em; } .today .level, .today .setrow { display: flex; align-items: baseline; justify-content: space-between; } .today .level small, .today .setrow small { font-size: 19px; color: var(--mist); font-weight: 600; } .today .level .link { min-height: 44px; }
+.today .setrow { align-items: center; margin-top: 4px; } .today .setrow .round { font-size: 28px; font-weight: 700; width: 56px; height: 56px; }
+.today .meter { height: 12px; border-radius: 6px; background: var(--deep); overflow: hidden; } .today .meter i { display: block; height: 100%; width: calc(100% * var(--at)); background: var(--course); }
+.today .uses { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; } .today .uses .btn { flex-direction: column; gap: 0; padding: 7px 2px 6px; min-height: 58px; line-height: 1.2; white-space: normal; } .today .uses b { font-size: 20px; font-weight: 800; } .today .uses small { font-size: 13px; font-weight: 600; color: var(--mist); }
+
+/* sliders: a thumb for thumbs, the bar behind it is drawn by hand so that it looks the same everywhere */
+.slide { display: grid; gap: 2px; } .today .resin .slidetop { display: none; } .slidetop { display: flex; justify-content: space-between; gap: 12px; font-weight: 600; } .slidetop output { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.track { position: relative; height: 44px; } .track::before, .track i { content: ""; position: absolute; left: 0; top: 17px; height: 10px; border-radius: 5px; background: var(--deep); width: 100%; } .track i { background: var(--mist); width: calc(16px + (100% - 32px) * var(--at)); } .today .resin .track i { background: var(--course); }
+.track input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; appearance: none; -webkit-appearance: none; background: none; cursor: pointer; touch-action: pan-y; } .track input:focus-visible { outline: 0; }
+.track input::-webkit-slider-runnable-track { height: 44px; background: none; } .track input::-moz-range-track { background: none; }
+.track input::-webkit-slider-thumb { -webkit-appearance: none; width: 32px; height: 32px; margin-top: 6px; border-radius: 50%; border: 0; background: var(--foam); } .track input::-moz-range-thumb { width: 32px; height: 32px; border-radius: 50%; border: 0; background: var(--foam); }
+.track input:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--foam); outline-offset: 3px; } .track input:focus-visible::-moz-range-thumb { outline: 3px solid var(--foam); outline-offset: 3px; }
+
+/* codes */
+.today p.code { font-size: 25px; font-weight: 800; line-height: 1.15; overflow-wrap: anywhere; } .lines b.code { overflow-wrap: anywhere; } .today .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .today a.btn { text-decoration: none; color: var(--foam); }
+.btn.plainlink { background: none; min-height: 44px; padding: 0; color: var(--foam); font-weight: 700; text-decoration: underline; } .today p .btn.plainlink { display: inline; }
+
+/* the checklist */
+.lines .task .box, .lines .tick { flex: none; width: 30px; height: 30px; border-radius: 8px; border: 2px solid var(--reef); display: grid; place-items: center; color: var(--deep); } .lines .task svg, .lines .tick svg { width: 20px; height: 20px; stroke-width: 3; opacity: 0; }
+.lines [aria-checked="true"] .box, .lines .tick[aria-checked="true"] { background: var(--moss); border-color: var(--moss); } .lines [aria-checked="true"] svg, .lines .tick[aria-checked="true"] svg { opacity: 1; } .lines .task[aria-checked="true"] b { color: var(--mist); font-weight: 600; } .lines .tick { position: relative; } .lines .tick::after { content: ""; position: absolute; inset: -10px; }
+
+/* saving, picking */
+.field { display: flex; align-items: center; gap: 14px; min-height: 56px; font-weight: 600; } .field small { display: block; font-size: 14.5px; font-weight: 500; color: var(--mist); } .field input, .field select { width: 116px; min-height: 46px; padding: 0 12px; border: 0; border-radius: var(--round); background: var(--deep); color: var(--foam); font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; } .field select { width: auto; max-width: 60%; text-align: left; } .field input::placeholder { color: var(--mist); } .sums .line { min-height: 44px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 6px; } .tile { display: grid; justify-items: center; align-content: start; gap: 5px; padding: 9px 2px 8px; border-radius: var(--round); font-size: 14px; font-weight: 600; line-height: 1.15; text-align: center; overflow-wrap: anywhere; } .tile .pic.face { width: 56px; height: 56px; } .tile[aria-pressed="true"] { background: var(--foam); color: var(--deep); }
+.todaysheet .foot { position: sticky; bottom: calc(-22px - var(--bottom)); margin: 0 -20px calc(-22px - var(--bottom)); padding: 12px 20px calc(16px + var(--bottom)); background: var(--sea); }
+
+@media (min-width: 1000px) {
+  .today { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 26px 44px; padding: 34px 44px 48px; justify-content: center; } .today .head { grid-column: 1 / -1; } .today h1 { font-size: 38px; }
+  .today .col, .today .head { max-width: 640px; width: 100%; } .today .head { max-width: none; } .today .resin, .today .codes, .today .plan { padding: 20px 22px; }
+}
+@media (min-width: 1500px) { .today { padding-inline: calc((100% - 1320px) / 2); } }

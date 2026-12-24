@@ -1,0 +1,204 @@
+{
+ "_note": "listed and checked: the shape is from the source code of the two services, filled with real codes of December 2026. wiki and copy: real answers, shortened (23 and 24 December 2026).",
+ "checked": {
+  "codes": [
+   {
+    "id": 4101,
+    "code": "GENSHINGIFT",
+    "status": "OK",
+    "game": "genshin",
+    "rewards": "50 Primogems and 3 Hero's Wit"
+   },
+   {
+    "id": 5210,
+    "code": "TSARITSASCALLTOARMS",
+    "status": "OK",
+    "game": "genshin",
+    "rewards": "Primogem*40;Mora*20000;Hero's Wit*3"
+   },
+   {
+    "id": 5188,
+    "code": "QYJWFB784MFL",
+    "status": "OK",
+    "game": "genshin",
+    "rewards": "60 Primogems, 5 Adventurer's Exp"
+   },
+   {
+    "id": 5201,
+    "code": "GS73XIABBB",
+    "status": "OK",
+    "game": "genshin",
+    "rewards": "30,000 Mora, 3 Hero's Wit, 5 Mystic Enhancement Ore"
+   }
+  ],
+  "game": "genshin"
+ },
+ "listed": {
+  "active": [
+   {
+    "code": "TSARITSASCALLTOARMS",
+    "rewards": [
+     "Primogem ×40",
+     "Mora ×20000",
+     "Hero's Wit ×3"
+    ]
+   },
+   {
+    "code": "QYJWFB784MFL",
+    "rewards": [
+     "Primogem ×60",
+     "Adventurer's Exp ×5"
+    ]
+   },
+   {
+    "code": "GS73XIABBB",
+    "rewards": [
+     "Mora ×30000",
+     "Hero's Wit ×3",
+     "Mystic Enhancement Ore ×5"
+    ]
+   },
+   {
+    "code": "GS73XOQOTQ",
+    "rewards": [
+     "Mora ×30000",
+     "Hero's Wit ×3",
+     "Mystic Enhancement Ore ×5"
+    ]
+   },
+   {
+    "code": "THEWORLDSHELOVES",
+    "rewards": [
+     "Primogem ×100",
+     "Mystic Enhancement Ore ×10"
+    ]
+   }
+  ],
+  "inactive": [
+   {
+    "code": "PJ2KEBRAYSRM",
+    "rewards": [
+     "Primogem ×60"
+    ]
+   },
+   {
+    "code": "HOUROFRUIN",
+    "rewards": [
+     "Primogem ×100"
+    ]
+   }
+  ]
+ },
+ "wiki": {
+  "parse": {
+   "title": "Promotional Code",
+   "pageid": 2742,
+   "wikitext": {
+    "*": "==Active Codes==\nAll times listed below are according to UTC.\n{{Code Row/Header}}<!--\n   {{Code Row\n   |code|server|notacode=no\n   |reward\n   |discovery date|expiry\n   }}\n-->\n{{Code Row<!--\n    -->|TsaritsasCallToArms|G<!--\n    -->|Primogem*40;Mora*20000;Hero's Wit*3<!--\n    -->|2026-12-16|unknown<!--\n-->}}\n{{Code Row<!--\n    -->|AmongSnezhnaya|G<!--\n    -->|Mora*20000;Hero's Wit*3;Rimecurrant Ice Cream*1;Mint Jelly*1<!--\n    -->|2026-12-16|unknown<!--\n    -->|ref=<ref>X: [https://x.com/GenshinImpact/status/2133045064356057271]</ref><!--\n-->}}\n{{Code Row<!--\n    -->|GS73XIABBB;GS73XOQOTQ;GS73XANLRT;GS73XANALH;GS73XDGELU|G<!--\n    -->|Mora*30000;Hero's Wit*3;Mystic Enhancement Ore*5<!--\n    -->|2026-12-09|unknown<!--\n    -->|ref=<ref>X: [https://x.com/Paimon2theMoon/status/2130583168268841413 Ella Musk post with Danica]</ref><ref>X: [https://x.com/Paimon2theMoon/status/2131290814093680758 Ella Musk post for V7.3]</ref><ref>X: [https://x.com/Paimon2theMoon/status/2132302029460783201 Ella Musk post with V7.3 summary]</ref><ref>X: [https://x.com/GenshinImpact/status/2133059482553036868 Genshin Impact post with the Tsaritsa]</ref><!--\n-->}}\n{{Code Row<!--\n    -->|QYJWFB784MFL|G<!--\n    -->|Primogem*60;Adventurer's Experience*5<!--\n    -->|2026-11-08|unknown\n       |ref=<ref>X: [https://x.com/pun_rii/status/2119522166664466850]</ref><!--\n-->}}\n{{Code Row<!--\n    -->|PJ2KEBRAYSRM|G<!--\n    -->|Primogem*60;Adventurer's Experience*5<!--\n    -->|2026-10-23|unknown<!--\n-->}}\n{{Code Row<!--\n   -->|YuanShen|CN<!--\n   -->|Primogem*50;Hero's Wit*3<!--\n   -->|2020-11-10|indef<!--\n-->}}\n{{Code Row/Footer}}\n"
+   }
+  }
+ },
+ "copy": {
+  "schema_version": 1,
+  "updated_at": "2026-12-24T12:24:56Z",
+  "codes": [
+   {
+    "id": "ennead_0_tsaritsascalltoarms",
+    "game_type": 0,
+    "code": "TSARITSASCALLTOARMS",
+    "rewards_description_en": "40 Primogems, 20 000 Mora, 20000 Hero's Wit",
+    "reward_types": [
+     "PRIMOGEM",
+     "MORA",
+     "EXP"
+    ],
+    "status": "ACTIVE",
+    "expires_at": null,
+    "expiry_confidence": "unknown",
+    "created_at": "2026-12-16T09:23:41Z",
+    "source_url": "https://api.ennead.cc/mihoyo/genshin/codes",
+    "source_type": "trusted_api",
+    "verification_status": "verified",
+    "verified_at": "2026-12-24T12:23:35Z",
+    "is_stream": false,
+    "is_active": true
+   },
+   {
+    "id": "scraped_0_qyjwfb784mfl",
+    "game_type": 0,
+    "code": "QYJWFB784MFL",
+    "rewards_description_en": "60 Primogems, 5 Adventurer's Exp",
+    "reward_types": [
+     "PRIMOGEM",
+     "EXP"
+    ],
+    "status": "ACTIVE",
+    "expires_at": null,
+    "expiry_confidence": "unknown",
+    "created_at": "2026-12-01T05:55:12Z",
+    "source_url": "https://api.ennead.cc/mihoyo/genshin/codes",
+    "source_type": "trusted_api",
+    "verification_status": "verified",
+    "verified_at": "2026-12-24T12:23:35Z",
+    "is_stream": false,
+    "is_active": true
+   },
+   {
+    "id": "genshin_genshingift",
+    "game_type": 0,
+    "code": "GENSHINGIFT",
+    "status": "PERMANENT",
+    "is_stream": false,
+    "is_active": true,
+    "rewards_description_en": "50 Primogems, 3 Hero's Wit",
+    "reward_types": [
+     "PRIMOGEM",
+     "EXP"
+    ],
+    "created_at": "2020-09-28T00:00:00Z",
+    "expires_at": null,
+    "verification_status": "legacy",
+    "expiry_confidence": "official"
+   },
+   {
+    "id": "genshin_hourofruin",
+    "game_type": 0,
+    "code": "HOUROFRUIN",
+    "status": "EXPIRED",
+    "is_stream": false,
+    "is_active": false,
+    "rewards_description_en": "100 Primogems",
+    "reward_types": [
+     "PRIMOGEM"
+    ],
+    "created_at": "2026-10-23T12:00:00Z",
+    "expires_at": "2026-10-26T23:59:59Z",
+    "verification_status": "verified",
+    "expiry_confidence": "official",
+    "source_url": "https://genshin-impact.fandom.com/wiki/Promotional_Code",
+    "source_type": "community",
+    "verified_at": "2026-11-20T11:25:48Z"
+   },
+   {
+    "id": "ennead_1_starrailzzzero",
+    "game_type": 1,
+    "code": "STARRAILZZZERO",
+    "rewards_description_en": "3 Traveler's Guides, 2 The Fluffy Multi-Functional Fan Glowstick",
+    "reward_types": [
+     "EXP",
+     "ITEM"
+    ],
+    "status": "ACTIVE",
+    "expires_at": null,
+    "expiry_confidence": "unknown",
+    "created_at": "2026-12-23T12:23:39Z",
+    "source_url": "https://api.ennead.cc/mihoyo/starrail/codes",
+    "source_type": "trusted_api",
+    "verification_status": "verified",
+    "verified_at": "2026-12-24T12:23:35Z",
+    "is_stream": false,
+    "is_active": true
+   }
+  ]
+ }
+}

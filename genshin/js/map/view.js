@@ -1,6 +1,6 @@
 // The Map screen: shows what is around him and leads him from one thing to the next. Where he is comes from the shared game window
 // (PC, or an Xbox that streams to Discord), from the camera, or simply from what he taps.
-import { el, icon, sheet, toast, toggle, count } from '../ui.js';
+import { el, icon, sheet, toast, hush, toggle, count } from '../ui.js';
 import { kept, keep, set, change } from '../store.js';
 import { world, compass, CHESTS, OCULI, WAYS, SHRINES } from './land.js';
 import { painter } from './draw.js';
@@ -9,6 +9,7 @@ import { aim } from './aim.js';
 import { float, canFloat } from './float.js';
 import * as source from './source.js';
 import * as routes from './route.js';
+import { waterAround } from './water.js';
 
 const FIRST = { id: 2, x: 330, y: 60 }, now = () => performance.now(), clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const QUICK = [['Chests', CHESTS], ['Oculi', OCULI], ['Shrines of Depths', SHRINES], ['Teleports and statues', WAYS]];
@@ -78,10 +79,14 @@ export async function open(root, app) {
     if (!n) target = null; else if (!target || n.p !== target) { const old = target ? Math.hypot(target.x - x, target.y - y) : Infinity; if (n.d < old - 8) target = n.p; }
   }
   /* ---- a route through the things around ---- */
-  function plan(minutes = set.minutes ?? 25) {
+  const DOORS = [410, 521]; // ways into caves
+  const within = (p, ms) => Promise.race([p.catch(() => null), new Promise((ok) => setTimeout(() => ok(null), ms))]);
+  const ground = (water) => ({ teleports: WAYS.flatMap((k) => L.list(k)), floors: L.floors, doors: DOORS.flatMap((k) => L.list(k)), ...(water ? { water } : {}) });
+  async function plan(minutes = set.minutes ?? 25) {
     if (!L || !me) return; const x = to?.x ?? me.x, y = to?.y ?? me.y, r = 2400, some = []; for (const p of L.inside(x - r, y - r, x + r, y + r)) if (!L.kinds.get(p.k).way && !L.has(p) && !skip.has(p.id) && p.sign < 2) some.push(p);
+    const m = L.m, water = await within(waterAround(m, x, y, r), 3000); if (L.m !== m || !me) return;
     if (some.length < 2) { toast('Too little around here for a route. Show more kinds of things.'); return; } if (target) target.pinned = false;
-    run = routes.route(some, { x, y, floor: floor?.id ?? 0 }, { teleports: WAYS.flatMap((k) => L.list(k)), floors: L.floors, budget: { minutes } }); course = null; run.all = run.stops.length; choose(); drawSign(); wake();
+    run = routes.route(some, { x, y, floor: floor?.id ?? 0 }, { ...ground(water), budget: { minutes } }); course = null; run.all = run.stops.length; choose(); drawSign(); wake();
   }
   /** The route as lines: a new one starts at every teleport. */
   function lines() {
@@ -91,6 +96,17 @@ export async function open(root, app) {
   }
   const endRoute = () => { run = course = null; if (target) target.pinned = false; target = null; choose(); drawSign(); wake(); };
   const long = (s) => (s < 90 ? 'a minute' : `${Math.round(s / 60)} minutes`);
+  /** A whole region, cut into runs of about 20 minutes. */
+  async function regionSheet(a) {
+    const kinds = shownKinds().filter((i) => L.kinds.get(i)?.once), some = kinds.flatMap((i) => L.list(i)).filter((p) => p.area === a.id && !L.has(p) && p.sign < 2); let s;
+    s = sheet(a.name, el('p.soft', `${count(some.length)} things left. Working out the runs.`)); await new Promise((ok) => setTimeout(ok, 260));
+    const xs = some.map((p) => p.x), ys = some.map((p) => p.y), lo = [Math.min(...xs), Math.min(...ys)], hi = [Math.max(...xs), Math.max(...ys)], water = await within(waterAround(L.m, (lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, Math.max(hi[0] - lo[0], hi[1] - lo[1]) / 2 + 200), 4000), runs = routes.region(some, a.id, { ...ground(water), minutes: 20 });
+    s.set(el('p.soft', `${count(some.length)} things left, in ${runs.length} runs of about 20 minutes. Every run starts at a teleport.`), el('ol.stops', runs.map((q) => { const t = q.stops[0].path.find((p) => p.tele); return el('li', el('button.plain', { onclick: () => { s.close(); if (mode === 'idle') mode = 'tap'; run = { ...q, all: q.stops.length }; course = null; if (mode === 'tap' && t) { me = { x: t.x, y: t.y, deg: null }; to = { x: t.x, y: t.y, vx: 0, vy: 0, t: now() }; free = 0; } end.hidden = way.hidden = false; choose(); drawSign(); title(); wake(); } }, el('b', `${q.stops.length} things, ${long(q.seconds)}`), el('small', `Around ${L.place(q.stops[q.stops.length >> 1].x, q.stops[q.stops.length >> 1].y).name}`))); })));
+  }
+  function regions() {
+    const kinds = shownKinds().filter((i) => L.kinds.get(i)?.once), left = new Map(); for (const i of kinds) for (const p of L.list(i)) if (!L.has(p)) left.set(p.area, (left.get(p.area) ?? 0) + 1);
+    const s = sheet('Clear a whole region', el('p.soft', 'Pick one. It gets cut into runs of about 20 minutes, so nothing is forgotten.'), el('div.stack', L.areas.filter((a) => left.has(a.id)).map((a) => el('button.btn.wide.split', { onclick: () => { s.close(); regionSheet(a); } }, a.name, el('span.soft.num', `${count(left.get(a.id))} left`)))));
+  }
   function routeSheet() {
     let s; const pick = (m) => el('button.btn', { 'aria-pressed': String((set.minutes ?? 25) === m), onclick: () => { change({ minutes: m }); s.close(); plan(m); } }, `${m} min`);
     s = sheet(run.stops.length ? `${run.stops.length} stops, about ${long(run.seconds)}` : 'This route is done', el('p.soft', 'How long do you want to run?'), el('div.choice', [10, 25, 45, 90].map(pick)), run.stops.length > 0 && el('ol.stops', run.stops.map((q, i) => el('li', el('button.plain', { onclick: () => { s.close(); lookAway(); P.view.x = q.x; P.view.y = q.y; wake(); } }, el('b', L.kinds.get(q.k)?.name ?? ''), el('small', routes.say(q, i ? null : { x: to?.x ?? me.x, y: to?.y ?? me.y })))))), el('button.btn.wide', { onclick: () => { s.close(); endRoute(); } }, 'No route, only the nearest'));
@@ -142,7 +158,7 @@ export async function open(root, app) {
       const hits = [...L.kinds.values()].filter((k) => k.count && k.name.toLowerCase().includes(w)).slice(0, 40); list.replaceChildren(...(hits.length ? hits.map((k) => row(k.name, [k.id], k.icon)) : [el('p.soft', 'Nothing with that name on this map.')]));
     };
     draw(''); const find = el('input', { type: 'search', placeholder: 'Find a flower, ore, enemy, book', 'aria-label': 'Find something on the map', oninput: () => draw(find.value) });
-    sheet('What to show', el('label.search', icon('search'), find), list, el('h3', 'While you play'), toggle('Tick off what I walk over', set.auto, (v) => change({ auto: v }), 'Stand on a chest for three seconds'), toggle('Sound when something is close', set.sound, (v) => { change({ sound: v }); mute(); }), toggle('Show what I already have', !!set.showGot, (v) => { change({ showGot: v }); wake(); }), L.areas.length > 1 && el('button.btn.wide', { onclick: () => finished() }, 'I have finished a region'));
+    const s = sheet('What to show', el('label.search', icon('search'), find), list, el('h3', 'While you play'), toggle('Tick off what I walk over', set.auto, (v) => change({ auto: v }), 'Stand on a chest for three seconds'), toggle('Sound when something is close', set.sound, (v) => { change({ sound: v }); mute(); }), toggle('Show what I already have', !!set.showGot, (v) => { change({ showGot: v }); wake(); }), L.areas.length > 1 && el('div.stack', el('button.btn.wide', { onclick: () => { s.close(); regions(); } }, 'Clear a whole region'), el('button.btn.wide', { onclick: () => { s.close(); finished(); } }, 'I have finished a region')));
   }
   function finished() {
     const kinds = shownKinds().filter((i) => L.kinds.get(i)?.once), per = new Map(); for (const i of kinds) for (const p of L.list(i)) if (!L.has(p)) { const l = per.get(p.area) ?? []; l.push(p); per.set(p.area, l); }
@@ -217,7 +233,7 @@ export async function open(root, app) {
   }
   function stopLive() { if (mode === 'live') { source.stop(video); T?.stop(); T?.end(); T = null; } track = null; auto = null; aimBox?.close(); aimBox = null; mode = 'idle'; remember(); me = to = target = floor = run = course = null; lensBox.hidden = pop.hidden = back.hidden = end.hidden = way.hidden = true; awake(false); signKey = ''; drawSign(); title(); wake(); }
   function xboxHelp() { sheet('Map for your Xbox, without a camera', el('ol.steps', el('li', 'On the Xbox: press the Xbox button, open Parties & chats, choose Discord and join a voice channel of your own server. Then choose Stream your game.'), el('li', 'On this PC or laptop: open discord.com in another tab, join the same channel with your account and open the stream as big as possible.'), el('li', 'Come back here, press Share game and pick the Discord tab.'), el('li', 'The first time, move and zoom the picture until the small map fills the circle.')), el('p.soft', 'You keep playing on the TV. Free Discord streams are sharp enough.'), el('button.btn.go.wide', { onclick: (e) => { e.target.closest('dialog').querySelector('header button').click(); shareWindow(); } }, 'Share the Discord tab')); }
-  async function floatOut() { if (pip) { pip.close(); return; } pip = await float(box, () => { pip = null; pop.hidden = mode !== 'live'; app.home?.(); P.size(); wake(); }).catch(() => null); if (pip) { pop.hidden = true; raf = 0; P.size(); wake(); app.away?.('The map floats on top of the game now.', () => pip?.close()); } else toast('This browser can\'t float a window. Chrome or Edge on a PC can.'); }
+  async function floatOut() { if (pip) { pip.close(); return; } pip = await float(box, () => { pip = null; pop.hidden = mode !== 'live'; app.home?.(); P.size(); wake(); }).catch(() => null); if (pip) { hush(); pop.hidden = true; raf = 0; P.size(); wake(); app.away?.('The map floats on top of the game now.', () => pip?.close()); } else toast('This browser can\'t float a window. Chrome or Edge on a PC can.'); }
   let lock = null; async function awake(on) { try { if (on) lock = await navigator.wakeLock?.request('screen'); else { await lock?.release(); lock = null; } } catch { /* the screen may go dark then */ } }
   document.addEventListener('visibilitychange', async () => { if (document.hidden || mode !== 'live') return; awake(true); if (kind === 'camera' && source.stuck(video, track)) { const r = await source.camera(video, lensId); if (!r.why) { track = r.track; T.watch(video); } } });
 

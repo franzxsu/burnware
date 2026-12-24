@@ -3,6 +3,8 @@ import { el, icon, toast } from './ui.js';
 
 const PARTS = [
   { id: 'map', name: 'Map', open: () => import('./map/view.js') },
+  { id: 'characters', name: 'Characters', open: () => import('./characters/view.js') },
+  { id: 'today', name: 'Today', open: () => import('./today/view.js') },
 ];
 const views = document.getElementById('views'), tabs = document.getElementById('tabs'), open = new Map(); let now = null;
 const app = {
