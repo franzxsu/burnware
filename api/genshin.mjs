@@ -1797,9 +1797,11 @@ function merge(got, now, server) {
     if (c.added && (!k.added || c.added < k.added)) k.added = c.added;
     k.until ??= c.until ?? null; k.only ??= c.only ?? null; k.group ??= c.group ?? null; k.by.push(from); all.set(c.code, k);
   }
-  return [...all.values()]
+  // The copy keeps codes long after they ended. If nobody else names one, only fresh ones count: a month, and four days for the big ones from livestreams.
+  const primos = (c) => c.rewards.find((r) => r.name === 'Primogem')?.n ?? 0, old = (c) => c.by.join() === 'copy' && !(now - Date.parse(c.added ?? 0) < DAY * (primos(c) >= 100 ? 4 : 30));
+  return [...all.values()].filter((c) => !old(c))
     .filter((c) => (c.until === null || c.until > now) && (c.by.includes('checked') || !ended.has(c.code)) && (!server || !c.only || c.only.includes(server)))
-    .map(({ by, ...c }) => ({ ...c, primos: c.rewards.find((r) => r.name === 'Primogem')?.n ?? 0, sure: by.includes('checked') || (!got.checked && by.includes('wiki') && by.includes('listed')) }))
+    .map(({ by, ...c }) => ({ ...c, primos: primos(c), sure: by.includes('checked') || (!got.checked && by.includes('wiki') && by.includes('listed')) }))
     .sort((a, b) => b.sure - a.sure || (b.added ?? '').localeCompare(a.added ?? '') || a.code.localeCompare(b.code));
 }
 
