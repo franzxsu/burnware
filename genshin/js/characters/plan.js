@@ -149,7 +149,7 @@ export function advise(character, build, data, worldLevel = 8) {
   const arm = (to) => { if (weapon && at.weapon.level < Math.min(to, weapon.stars > 2 ? 90 : 70)) step(`weapon-${to}`, `Weapon to level ${to}`, `Raise the weapon, ${weapon.name}, to level ${to}. More ${stats} with every level.`, { weapon: { level: to } }); };
   const raise = (id, list, to, reason) => { const l = list.filter((k) => at.talents[k] < to); if (l.length) step(`${id}-${to}`, `${cap(both(l))} to ${to}`, `Raise the ${both(l)} to ${to}${reason(l)}`, { talents: Object.fromEntries(l.map((k) => [k, to])) }); };
   const first = (to) => raise('first', main, to, () => `: ${why}.`), others = main.length ? ['skill', 'burst'].filter((k) => !main.includes(k)) : [];
-  const second = (to) => raise('second', others, to, (l) => `. ${l.length > 1 ? 'They come' : 'It comes'} second.`);
+  const second = (to) => raise('second', others, to, (l) => `. ${l.length > 1 ? 'They help' : 'It helps'} less than the ${both(main)}, so ${l.length > 1 ? 'they come' : 'it comes'} after.`);
 
   if (weapon?.stars < 5 && build?.free?.length && !build.guessed?.includes('weapons') && ![...build.weapons, ...build.free].includes(character.weapon.key)) {
     const l = build.free.map((k) => data.weapons.list[k]?.name).filter(Boolean).slice(0, 3);

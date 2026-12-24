@@ -3,6 +3,7 @@ import { el, icon, toast, hush } from './ui.js';
 
 const PARTS = [
   { id: 'map', name: 'Map', open: () => import('./map/view.js') },
+  { id: 'artifacts', name: 'Artifacts', open: () => import('./artifacts/view.js') },
   { id: 'characters', name: 'Characters', open: () => import('./characters/view.js') },
   { id: 'today', name: 'Today', open: () => import('./today/view.js') },
 ];
