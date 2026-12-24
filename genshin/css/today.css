@@ -20,7 +20,7 @@
 /* resin */
 .today .amount { font-size: 58px; font-weight: 800; line-height: 1; letter-spacing: -.02em; } .today .level, .today .setrow { display: flex; align-items: baseline; justify-content: space-between; } .today .level small, .today .setrow small { font-size: 19px; color: var(--mist); font-weight: 600; } .today .level .link { min-height: 44px; }
 .today .setrow { align-items: center; margin-top: 4px; } .today .setrow .round { font-size: 28px; font-weight: 700; width: 56px; height: 56px; }
-.today .meter { height: 12px; border-radius: 6px; background: var(--deep); overflow: hidden; } .today .meter i { display: block; height: 100%; width: calc(100% * var(--at)); background: var(--course); }
+.today .meter { height: 12px; border-radius: 6px; background: var(--deep); overflow: hidden; } .today .meter i { display: block; height: 100%; width: calc(100% * var(--at)); background: var(--foam); }
 .today .uses { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; } .today .uses .btn { flex-direction: column; gap: 0; padding: 7px 2px 6px; min-height: 58px; line-height: 1.2; white-space: normal; } .today .uses b { font-size: 20px; font-weight: 800; } .today .uses small { font-size: 13px; font-weight: 600; color: var(--mist); }
 
 /* sliders: a thumb for thumbs, the bar behind it is drawn by hand so that it looks the same everywhere */

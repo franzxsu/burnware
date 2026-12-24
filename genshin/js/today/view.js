@@ -117,7 +117,7 @@ export async function open(root, app) {
         el('button.btn.wide', { onclick: () => { put(get()); editing = false; resin(); } }, 'That is my number')); parts = null; return;
     }
     const full = r.minutesToNext === null, runs = Math.floor(r.value / 20), head = full ? (r.wasted ? `Resin is full, ${r.wasted} lost so far` : 'Resin is full') : `Resin full ${at(r.fullAt, now)}`;
-    const more = `${runs ? `${runs} ${runs === 1 ? 'domain run' : 'domain runs'} now` : `A domain run in ${day.left(day.when(state, 20) - now)}`}${full ? '' : `, next one in ${r.minutesToNext} min`}`;
+    const more = `${runs ? `${runs} ${runs === 1 ? 'domain run' : 'domain runs'} now` : `Enough for a domain in ${day.left(day.when(state, 20) - now)}`}${full ? '' : `. Next resin in ${r.minutesToNext} min`}.`;
     if (parts) { parts.head.textContent = head; parts.big.textContent = r.value; parts.more.textContent = more; parts.bar.style.setProperty('--at', Math.min(1, r.value / day.RESIN.cap)); return; }
     parts = { head: el('h2', head), big: el('span.amount.num', r.value), more: el('p.soft', more), bar: el('i', { style: { '--at': Math.min(1, r.value / day.RESIN.cap) } }) };
     S.resin.replaceChildren(parts.head, el('div.level', el('span', parts.big, el('small', ` of ${day.RESIN.cap}`)), el('button.link', { onclick: () => { editing = true; resin(); } }, 'Correct it')), el('div.meter', { 'aria-hidden': 'true' }, parts.bar), parts.more,
