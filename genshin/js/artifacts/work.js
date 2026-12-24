@@ -21,6 +21,14 @@ async function take(k, p, d, w, h, box) {
   return { artifact: got.artifact, check, card: check.length ? await snip(p, box) : null };
 }
 
+/** The same picture with black and white where they belong, and the middle brighter or darker. For pictures of HDR screens, which come out pale or dark. */
+const MIDDLE = [1, .67, 1.4];
+function levels(d, g) {
+  const low = new Uint32Array(256), high = new Uint32Array(256); let all = 0; for (let i = 0; i < d.length; i += 52) { high[Math.max(d[i], d[i + 1], d[i + 2])]++; low[Math.min(d[i], d[i + 1], d[i + 2])]++; all++; }
+  let a = 0, b = 255; for (let n = low[0]; a < 90 && n < all * .003;) n += low[++a]; for (let n = high[255]; b > 110 && n < all * .003;) n += high[--b];
+  const to = Uint8ClampedArray.from({ length: 256 }, (_, v) => 250 * Math.min(1, Math.max(0, (v - a) / (b - a))) ** g), out = new Uint8ClampedArray(d.length); for (let i = 0; i < d.length; i += 4) { out[i] = to[d[i]]; out[i + 1] = to[d[i + 1]]; out[i + 2] = to[d[i + 2]]; out[i + 3] = 255; } return out;
+}
+
 const COLS = 170, ROWS = 240;
 /** Brightness of the card in a fixed grid. The picture of the artifact glitters, so its corner is left out. */
 function look(d, w, b) {
@@ -32,9 +40,10 @@ const apart = (a, b) => { if (!a || !b) return 1; let n = 0; for (let i = 0; i <
 
 /** Looks at one frame after the other and reads a card once it is new and stands still. */
 function watcher() {
-  const p = paper(); let was = null, done = null, box = null, last = null, seen = null;
+  const p = paper(); let was = null, done = null, box = null, last = null, seen = null, fix = 0, none = 0;
   return async (pic, w, h) => {
-    const k = await ready(), d = pixels(p, pic, w, h), f = k.r.find(d, w, h)?.box ?? null; pic.close();
+    const k = await ready(); let d = pixels(p, pic, w, h); if (fix) d = levels(d, fix); let f = k.r.find(d, w, h)?.box ?? null; pic.close();
+    if (f) none = 0; else if (!fix && ++none % 6 === 0) { const g = MIDDLE[(none / 6) % 3], other = levels(d, g); f = k.r.find(other, w, h)?.box ?? null; if (f) { fix = g; d = other; } }
     if (!f) { was = box = null; if (seen !== false) say({ do: 'card', on: seen = false }); return; }
     if (!box || ['x0', 'y0', 'x1', 'y1'].some((q) => Math.abs(box[q] - f[q]) > 3)) box = f; // a pixel more or less is no new place
     const now = look(d, w, box), still = apart(now, was) < .001; was = now; if (!still || apart(now, done) < .0003) return;
@@ -60,6 +69,6 @@ onmessage = ({ data: d }) => {
   else if (d.do === 'stop') { live++; frames = null; }
   else if (d.do === 'picture') queue = queue.then(async () => {
     sheets ??= paper(); let got = null, why = ''; const w = d.pic.width, h = d.pic.height;
-    try { const k = await ready(); got = await take(k, sheets, pixels(sheets, d.pic, w, h), w, h, null); } catch (e) { why = String(e?.message ?? e); } d.pic.close(); say({ do: 'read', id: d.id, got, why });
+    try { const k = await ready(), px = pixels(sheets, d.pic, w, h); got = await take(k, sheets, px, w, h, null); if (!got) for (const g of MIDDLE) { const other = levels(px, g); if (k.r.find(other, w, h) && (got = await take(k, sheets, other, w, h, null))) break; } } catch (e) { why = String(e?.message ?? e); } d.pic.close(); say({ do: 'read', id: d.id, got, why });
   });
 };

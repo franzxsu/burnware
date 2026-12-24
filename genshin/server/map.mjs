@@ -1,6 +1,7 @@
 /* The official interactive map, for the live map. Its server doesn't answer other web pages, so this asks for the app and passes on only
    what is needed. Nothing of the map is kept in this project: pictures and places always come from there.
    Three places are tried, one after the other: HoYoLAB (English), the Chinese twin, and a public weekly copy on GitHub. */
+import { NAMES } from './names.mjs';
 const HL = 'https://sg-public-api-static.hoyolab.com/common/map_user/ys_obc', CN = 'https://waf-api-takumi.mihoyo.com/common/map_user/ys_obc', GH = 'https://raw.githubusercontent.com/kxxoling/genshin-map-data/main/data';
 /** The maps of the game. `scale`: map units per metre, where it isn't 1 (measured with teleport points, whose place in the game is known). */
 export const MAPS = [
@@ -58,6 +59,9 @@ export const floorsOf = (list) => list.flatMap((g) => (g.floors ?? []).filter((f
 export const placesOf = (list, area = 0) => list.flatMap((n) => { const a = n.area_id || n.areaId || area, b = n.bounds ?? [n.l_x, n.l_y, n.r_x, n.r_y]; return [...(n.name ? [{ name: n.name, a, box: b.map(Math.round) }] : []), ...placesOf(n.children ?? [], a)]; });
 export const areasOf = (list) => list.map((a) => ({ id: a.id, name: a.name, map: a.map_id ?? a.mapId, box: (a.bounds ?? [a.l_x, a.l_y, a.r_x, a.r_y]).map(Math.round) }));
 
+const HAN = /[\u4e00-\u9fff]/, en = (o) => (HAN.test(o.name ?? '') ? { ...o, name: NAMES[o.name.trim()] ?? NAMES[o.name] ?? o.name } : o);
+/** The Chinese sources with English names. */
+const english = (l) => ({ kinds: l.kinds.map((g) => ({ ...en(g), list: g.list.map(en) })), floors: l.floors.map(en), places: l.places.map(en), areas: l.areas.map(en) });
 const mapFor = (q) => MAPS.find((m) => m.id === Number(q.get('id')));
 async function points(q, fetch) {
   const m = mapFor(q); if (!m) return no(400, 'Which map?');
@@ -68,17 +72,17 @@ async function land(q, fetch) {
   const m = mapFor(q); if (!m) return no(400, 'Which map?');
   const site = (base) => async () => {
     const [t, g, p, a] = await Promise.all([api(fetch, base, 'v2/map/label/tree', m.id), api(fetch, base, 'v2/map/point_group', m.id).catch(() => ({})), api(fetch, base, 'v1/map/map_anchor/list', m.id).catch(() => ({})), api(fetch, base, 'v1/map/get_area_pageLabel', 2).catch(() => ({}))]);
-    if (!t.tree?.length) throw new Error('No list of things'); return { kinds: kindsOf(t.tree), floors: floorsOf(g.list ?? []), places: placesOf(p.list ?? []), areas: areasOf(a.list ?? []) };
+    if (!t.tree?.length) throw new Error('No list of things'); return english({ kinds: kindsOf(t.tree), floors: floorsOf(g.list ?? []), places: placesOf(p.list ?? []), areas: areasOf(a.list ?? []) });
   };
   return ok(await first(q.get('s'), { h: site(HL), m: site(CN), g: async () => {
     const j = async (f) => (await ask(fetch, `${GH}/${f}`)).json(), [t, p, a] = await Promise.all([j(`${m.slug}/labels.json`), j(`${m.slug}/locations.json`).catch(() => []), j('areas.json').catch(() => [])]);
-    const kinds = kindsOf(t); for (const g of kinds) for (const c of g.list) c.icon = `${GH}/${m.slug}/${c.icon}`; return { kinds, floors: [], places: placesOf(p), areas: areasOf(a) };
+    const kinds = kindsOf(t); for (const g of kinds) for (const c of g.list) c.icon = `${GH}/${m.slug}/${c.icon}`; return english({ kinds, floors: [], places: placesOf(p), areas: areasOf(a) });
   } }), keep(6 * HOUR));
 }
 /** The note and the picture that belong to one point: how to get there, what opens it. */
 async function point(q, fetch) {
   const id = Number(q.get('id')), p = Number(q.get('p')); if (!mapFor(q) || !Number.isInteger(p) || p < 1) return no(400, 'Which point?');
-  const site = (base) => async () => { const i = (await api(fetch, base, 'v1/map/point/info', id, `&point_id=${p}`)).info ?? {}; return { text: String(i.content ?? '').slice(0, 1200), img: /^https:\/\//.test(i.img ?? '') ? i.img : '', video: i.video?.detail?.urls?.[0]?.url ?? '' }; };
+  const site = (base) => async () => { const i = (await api(fetch, base, 'v1/map/point/info', id, `&point_id=${p}`)).info ?? {}; const text = String(i.content ?? '').slice(0, 1200); return { text: HAN.test(text) ? '' : text, img: /^https:\/\//.test(i.img ?? '') ? i.img : '', video: i.video?.detail?.urls?.[0]?.url ?? '' }; };
   return ok(await first(q.get('s'), { h: site(HL), m: site(CN) }), keep(7 * DAY));
 }
 

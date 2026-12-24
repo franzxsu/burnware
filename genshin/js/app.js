@@ -20,7 +20,7 @@ const app = {
     const v = await open.get(now); v.show?.(args); return v;
   },
   /** While the map floats in its own window. */
-  away(text, run) { away?.remove(); away = el('div.empty.away', el('h2', text), el('button.btn', { onclick: run }, 'Bring it back here')); views.append(away); }, home() { away?.remove(); away = null; },
+  away(text, run, tip) { away?.remove(); away = el('div.empty.away', el('h2', text), tip && el('p.soft', tip), el('button.btn', { onclick: run }, 'Bring it back here')); views.append(away); }, home() { away?.remove(); away = null; },
 };
 let away = null;
 if (PARTS.length > 1) { tabs.hidden = false; tabs.append(...PARTS.map((p) => el('button', { 'data-id': p.id, onclick: () => app.go(p.id) }, icon(p.id), p.name))); }
