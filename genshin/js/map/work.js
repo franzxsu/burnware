@@ -1,0 +1,43 @@
+// Works beside the page: loads the map for the eye, and says for every picture where the player is.
+import { wake, fast } from './eye.js';
+import { atlas } from './atlas.js';
+import { finder } from './find.js';
+import { tiles } from './tiles.js';
+import { piece, cut } from './crop.js';
+
+const say = (o, move) => postMessage(o, move ?? []), maps = [];
+let eye, fd, ready, room = 1.55;
+const store = tiles((u) => fetch(u), (got) => say({ do: 'loading', got }));
+
+async function start(infos) {
+  const r = await fetch(new URL(fast() ? './eye.wasm' : './eye-plain.wasm', import.meta.url)); eye = await wake(await r.arrayBuffer());
+  const at = atlas(eye, store.pixels); fd = finder(eye, at, maps);
+  for (const i of infos) {
+    for (let again = 0; ; again++) try { const m = await at.rough(i, (part) => i === infos[0] && say({ do: 'loading', part })); maps.push(m); say({ do: 'map', id: m.id }); break; } catch (e) { if (i !== infos[0] && again > 1) break; say({ do: 'trouble', id: i.id, why: String(e?.message ?? e) }); await new Promise((ok) => setTimeout(ok, 3000 * (again + 1))); }
+  }
+}
+async function look(f) { const t = performance.now(), r = await fd.look(f); room = r.state === 'found' ? 1.55 : 2.3; say({ do: 'seen', r, pose: fd.pose, room, ms: performance.now() - t }); return r; }
+
+/** On a PC the shared window's frames come straight here, so a hidden browser tab doesn't slow anything down. */
+async function stream(readable, every) {
+  const c = new OffscreenCanvas(16, 16), pen = c.getContext('2d', { willReadFrequently: true }); let last = 0, small = 0;
+  for (const rd = readable.getReader(); ;) {
+    const { done, value: v } = await rd.read(); if (done) break; const now = performance.now(), W = v.displayWidth, H = v.displayHeight;
+    if (now - small > 4000) { small = now; say({ do: 'size', W, H }); }
+    if (now - last < every || !fd?.pose || !maps.length) { v.close(); continue; }
+    last = now; const p = piece(fd.pose, W, H, room); if (c.width !== p.w) c.width = c.height = p.w; const f = cut(pen, v, p, now); v.close(); if (!f) continue;
+    try { await look(f); } catch (e) { say({ do: 'seen', r: { state: 'look' }, pose: fd.pose, room, why: String(e?.message ?? e) }); }
+  }
+  say({ do: 'ended' });
+}
+
+onmessage = async ({ data: d }) => {
+  if (d.do === 'start') { ready = start(d.maps); return; }
+  if (d.do === 'floors') { await ready; const m = maps.find((q) => q.id === d.id); if (m) m.floors = d.floors; return; }
+  if (!fd) await new Promise((ok) => { const i = setInterval(() => { if (fd) { clearInterval(i); ok(); } }, 30); });
+  if (d.do === 'ring') fd.ring(d.x, d.y, d.r);
+  else if (d.do === 'pose') fd.pose = d.pose;
+  else if (d.do === 'guess') { const m = maps.find((q) => q.id === d.id); if (m) fd.guess(m, d.x, d.y, d.units, m.floors.find((o) => o.id === d.floor) ?? null); }
+  else if (d.do === 'stream') stream(d.readable, d.every);
+  else if (d.do === 'frame') { if (!maps.length) say({ do: 'seen', r: { state: 'wait' }, pose: fd.pose, room }); else try { await look(d.f); } catch (e) { say({ do: 'seen', r: { state: 'look' }, pose: fd.pose, room, why: String(e?.message ?? e) }); } }
+};

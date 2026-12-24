@@ -1,0 +1,85 @@
+/* Genshin Companion. The look comes from two things on every trail: the painted signpost and the orienteering map, where the
+   course is printed in magenta because nothing in a landscape has that colour. Boards have the colour of the sea on the game's map,
+   so they read as part of it. Magenta is only for the course: where to go and the one thing to tap. */
+@font-face { font-family: "National Park"; src: url(../fonts/national-park-ext.woff2) format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+1E00-1E9F, U+1EF2-1EFF, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "National Park"; src: url(../fonts/national-park.woff2) format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+:root {
+  color-scheme: dark;
+  --deep: #0a222b; --sea: #103440; --shoal: #1a4b59; --reef: #2f6b7a; /* boards, from far to near */
+  --foam: #f1f6f2; --mist: #a9c6c8; /* writing */
+  --course: #de0e79; --course-lit: #ff5fae; --on-course: #fff;
+  --sand: #f0c987; --moss: #8fce8a; --clay: #f2a07b; /* careful, good, bad */
+  --five: #e0a04a; --four: #a78bdc; --three: #6aa5d8;
+  --gap: 16px; --round: 10px; --top: env(safe-area-inset-top, 0px); --bottom: env(safe-area-inset-bottom, 0px); --left: env(safe-area-inset-left, 0px); --right: env(safe-area-inset-right, 0px);
+  --type: "National Park", "Avenir Next Condensed", "Segoe UI", system-ui, sans-serif;
+}
+*, ::before, ::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { height: 100%; background: var(--deep); -webkit-text-size-adjust: 100%; }
+body { margin: 0; height: 100%; overflow: hidden; background: var(--deep); color: var(--foam); font: 500 17px/1.4 var(--type); -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; touch-action: manipulation; overscroll-behavior: none; }
+h1, h2, h3, p, ul, ol, figure { margin: 0; padding: 0; } ul, ol { list-style: none; }
+h1 { font-size: 30px; line-height: 1.1; font-weight: 800; letter-spacing: -.01em; } h2 { font-size: 21px; line-height: 1.2; font-weight: 700; } h3 { font-size: 17px; font-weight: 700; }
+button, input, select { font: inherit; color: inherit; } button { background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: var(--course-lit); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--foam); outline-offset: 2px; }
+svg { display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.num { font-variant-numeric: tabular-nums; } .soft { color: var(--mist); } .small { font-size: 15px; } .grow { flex: 1; min-width: 0; }
+
+/* one big thing to tap, everything else is a quiet board */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; border-radius: var(--round); background: var(--shoal); font-weight: 700; white-space: nowrap; }
+.btn.go { background: var(--course); color: var(--on-course); } .btn.big { min-height: 58px; font-size: 20px; } .btn.wide { width: 100%; }
+.btn:active { filter: brightness(1.15); } .btn[disabled] { opacity: .45; }
+.round { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--sea); color: var(--foam); } .round svg { width: 24px; height: 24px; } .round[aria-pressed="true"] { background: var(--foam); color: var(--deep); }
+.board { background: var(--sea); border-radius: var(--round); padding: var(--gap); }
+
+/* tabs */
+#tabs { display: flex; background: var(--deep); padding: 6px calc(8px + var(--right)) calc(6px + var(--bottom)) calc(8px + var(--left)); }
+#tabs button { flex: 1; display: grid; justify-items: center; gap: 3px; padding: 6px 0 4px; font-size: 13px; font-weight: 600; color: var(--mist); border-radius: 8px; } #tabs svg { width: 25px; height: 25px; }
+#tabs [aria-current="page"] { color: var(--foam); } #tabs [aria-current="page"] svg { fill: var(--shoal); }
+
+/* the map */
+#map { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #0b1620; }
+#map > canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+.mapbar { position: absolute; left: calc(12px + var(--left)); right: calc(12px + var(--right)); top: calc(12px + var(--top)); display: flex; align-items: flex-start; gap: 10px; pointer-events: none; } .mapbar > * { pointer-events: auto; }
+.lens { width: 68px; height: 68px; border-radius: 50%; overflow: hidden; border: 3px solid var(--foam); background: var(--deep); flex: none; } .lens.wait { border-color: var(--sand); } .lens img, .lens canvas { display: block; width: 100%; height: 100%; object-fit: cover; position: static !important; }
+.here { background: var(--sea); border-radius: var(--round); padding: 9px 14px 8px; font-weight: 700; line-height: 1.15; } .here small { display: block; font-size: 14px; font-weight: 500; color: var(--mist); }
+
+/* the signpost: its pointed end is on the side where the thing is */
+.sign { --tip: 26px; position: relative; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0 14px; padding: 14px 16px 14px 18px; background: var(--sea); color: var(--foam); }
+.sign.east { clip-path: polygon(0 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, 0 100%); padding-right: calc(var(--tip) + 14px); } .sign.west { clip-path: polygon(var(--tip) 0, 100% 0, 100% 100%, var(--tip) 100%, 0 50%); padding-left: calc(var(--tip) + 12px); }
+.sign .far { font-size: 46px; font-weight: 800; line-height: .95; letter-spacing: -.02em; } .sign .far small { font-size: 24px; font-weight: 700; margin-left: 3px; } .sign .what { font-size: 19px; font-weight: 700; line-height: 1.15; } .sign .what small { display: block; font-size: 15px; font-weight: 500; color: var(--mist); margin-top: 2px; }
+.sign .far { min-width: 0; } .plain { display: block; text-align: left; } .dial { width: 54px; height: 54px; stroke: none; } .dial circle { fill: var(--shoal); } .dial path { fill: var(--foam); }
+.plainsign { grid-template-columns: 1fr auto; border-radius: var(--round); } .plainsign .what { font-size: 20px; } .signmore { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--shoal); }
+.signwrap { position: absolute; left: calc(12px + var(--left)); right: calc(12px + var(--right)); bottom: 12px; max-width: 480px; margin: 0 auto; } #app:has(#tabs[hidden]) .signwrap { bottom: calc(12px + var(--bottom)); }
+.mapside { position: absolute; right: calc(12px + var(--right)); top: calc(76px + var(--top)); display: grid; gap: 10px; }
+.link { color: var(--foam); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--reef); } .round.dim { background: var(--shoal); }
+.lens { padding: 0; }
+
+/* the frame */
+#app { height: 100%; display: flex; flex-direction: column; } #views { flex: 1; min-height: 0; position: relative; } .view { position: absolute; inset: 0; display: flex; flex-direction: column; }
+.empty { margin: auto; padding: 24px; max-width: 420px; text-align: center; display: grid; gap: 14px; justify-items: center; } .away { position: absolute; inset: 0; margin: 0; max-width: none; align-content: center; background: var(--deep); }
+body.floating { height: 100vh; display: flex; } body.floating .mapside .round { width: 40px; height: 40px; } body.floating .here { font-size: 15px; padding: 6px 10px; } body.floating .lens { display: none; }
+
+/* put the small map in the circle */
+.aim { position: absolute; inset: 0; overflow: hidden; background: #000; touch-action: none; cursor: grab; } .aim:active { cursor: grabbing; }
+.aimpic { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; pointer-events: none; }
+.aimring { position: absolute; left: 50%; top: 50%; width: min(62vw, 44vh, 340px); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; border: 4px solid var(--foam); box-shadow: 0 0 0 200vmax rgba(8, 26, 33, .74); pointer-events: none; } .aimring.found { border-color: var(--moss); border-width: 9px; }
+.aimtop { position: absolute; left: calc(20px + var(--left)); right: calc(20px + var(--right)); top: calc(22px + var(--top)); text-align: center; pointer-events: none; } .aimtop h2 { font-size: 25px; font-weight: 800; } .aimtop p { margin-top: 8px; color: var(--mist); min-height: 2.8em; }
+.aimfoot { position: absolute; left: 0; right: 0; bottom: calc(22px + var(--bottom)); display: flex; justify-content: center; gap: 12px; }
+
+/* sheets, lines, switches */
+.sheet { width: 100%; max-width: 560px; max-height: 88dvh; margin: auto auto 0; padding: 0; border: 0; border-radius: 18px 18px 0 0; background: var(--sea); color: var(--foam); overflow: hidden; } .sheet[open] { display: flex; flex-direction: column; animation: rise .2s ease-out; } .sheet.leave { animation: rise .18s ease-in reverse forwards; } .sheet::backdrop { background: rgba(5, 18, 24, .55); }
+@keyframes rise { from { transform: translateY(40px); opacity: 0; } } @media (prefers-reduced-motion: reduce) { .sheet, .sheet.leave { animation: none; } }
+.sheet > header { display: flex; align-items: center; gap: 12px; padding: 14px 12px 6px 20px; } .sheet > header h2 { flex: 1; font-size: 23px; font-weight: 800; } .round.quiet { background: none; width: 44px; height: 44px; } .sheetbody { padding: 4px 20px calc(22px + var(--bottom)); overflow-y: auto; overscroll-behavior: contain; display: grid; gap: 14px; align-content: start; } .sheetbody h3 { margin-top: 8px; }
+.stack { display: grid; gap: 10px; } .split { justify-content: space-between; }
+.toggle { display: flex; align-items: center; gap: 14px; min-height: 52px; font-weight: 600; cursor: pointer; } .toggle small { display: block; font-size: 14.5px; font-weight: 500; color: var(--mist); } .toggle input { position: absolute; opacity: 0; width: 1px; height: 1px; } .toggle i { flex: none; width: 52px; height: 31px; border-radius: 16px; background: var(--shoal); position: relative; transition: background .15s; } .toggle i::after { content: ""; position: absolute; left: 3px; top: 3px; width: 25px; height: 25px; border-radius: 50%; background: var(--mist); transition: transform .15s, background .15s; } .toggle input:checked + i { background: var(--course); } .toggle input:checked + i::after { transform: translateX(21px); background: #fff; } .toggle input:focus-visible + i { outline: 3px solid var(--foam); outline-offset: 2px; }
+.kinds { display: grid; } .kinds .toggle { min-height: 64px; } .kinds .toggle + .toggle { border-top: 1px solid var(--shoal); } .kinds .grow { position: relative; padding-left: 48px; line-height: 1.25; } .kinds img { position: absolute; left: 0; top: 50%; translate: 0 -50%; width: 36px; height: 36px; object-fit: contain; }
+.search { display: flex; align-items: center; gap: 10px; padding: 0 14px; height: 50px; border-radius: var(--round); background: var(--deep); color: var(--mist); } .search svg { width: 22px; height: 22px; flex: none; } .search input { flex: 1; min-width: 0; height: 100%; border: 0; background: none; color: var(--foam); outline: 0; } .search:focus-within { outline: 3px solid var(--foam); } .search input::placeholder { color: var(--mist); }
+.note { display: grid; gap: 12px; } .note p { white-space: pre-line; } .note img { width: 100%; border-radius: var(--round); } .steps { counter-reset: s; display: grid; gap: 14px; } .steps li { counter-increment: s; display: grid; grid-template-columns: 34px 1fr; } .steps li::before { content: counter(s); font-weight: 800; font-size: 21px; line-height: 1.15; color: var(--course-lit); }
+.toast { position: fixed; z-index: 30; left: 50%; translate: -50% 0; top: calc(92px + var(--top)); width: max-content; max-width: min(92vw, 480px); display: flex; align-items: center; gap: 16px; padding: 12px 18px; border-radius: var(--round); background: var(--foam); color: var(--deep); font-weight: 600; } .toast button { font-weight: 800; color: #b30a62; min-height: 32px; }
+
+@media (min-width: 900px) {
+  #app { flex-direction: row-reverse; } #tabs { flex-direction: column; justify-content: flex-start; gap: 6px; padding: 18px 8px; } #tabs button { flex: none; width: 92px; padding: 10px 0 8px; font-size: 14px; }
+  .signwrap { left: 20px; right: auto; bottom: 20px; width: 440px; margin: 0; } .sheet { margin: 0 0 0 auto; height: 100dvh; max-height: none; max-width: 430px; border-radius: 0; } .toast { top: auto; bottom: 28px; }
+}
+@media (orientation: landscape) and (max-height: 520px) { .signwrap { left: calc(12px + var(--left)); right: auto; width: 380px; margin: 0; } .aimring { width: 62vh; } .aimtop p { min-height: 0; } }
