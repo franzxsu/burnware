@@ -1,5 +1,6 @@
 // The link between the picture (camera or shared window), the worker that reads it, and the map.
 import { piece, cut } from './crop.js';
+import { spots } from './spot.js';
 const EVERY = 210; // ms between two looks
 
 export function tracker(on) {
@@ -12,14 +13,20 @@ export function tracker(on) {
     busy = performance.now(); w.postMessage({ do: 'frame', f }, [f.data.buffer]);
   }
   w.onmessage = ({ data: d }) => {
-    if (d.do === 'seen') { busy = 0; room = d.room; if (d.pose && !hold) pose = d.pose; on.seen?.(d.r, d.pose, d.ms); } else if (d.do === 'loading') on.loading?.(d); else if (d.do === 'map') { have.add(d.id); on.map?.(d.id); } else if (d.do === 'trouble') on.trouble?.(d); else if (d.do === 'size') on.size?.(d.W, d.H); else if (d.do === 'ended') { streaming = false; on.ended?.(); }
+    if (d.do === 'seen') { busy = 0; room = d.room; if (d.pose && !hold) pose = d.pose; on.seen?.(d.r, d.pose, d.ms); } else if (d.do === 'loading') on.loading?.(d); else if (d.do === 'map') { have.add(d.id); on.map?.(d.id); } else if (d.do === 'trouble') on.trouble?.(d); else if (d.do === 'spots') on.spots?.(d.list, d.W, d.H); else if (d.do === 'ended') { streaming = false; on.ended?.(); }
   };
   w.onerror = (e) => { e.preventDefault?.(); on.broken?.(e.message ?? 'The map reader did not start'); };
   return {
     start(maps) { w.postMessage({ do: 'start', maps }); }, have,
     floors(id, floors) { w.postMessage({ do: 'floors', id, floors }); },
     /** The circle he put around the small map, in pixels of the whole picture. */
-    ring(x, y, r) { pose = { x, y, S: [r, 0, 0, r] }; room = 2.3; w.postMessage({ do: 'ring', x, y, r }); },
+    ring(x, y, r, rough = false) { pose = { x, y, S: [r, 0, 0, r] }; room = 2.3; w.postMessage({ do: 'ring', x, y, r, rough }); },
+    /** Looks over the whole picture for places where the small map could be. The answer comes to on.spots. */
+    scan() {
+      if (streaming) { w.postMessage({ do: 'scan' }); return; } if (!video?.videoWidth) { on.spots?.([], 0, 0); return; }
+      const W = video.videoWidth, H = video.videoHeight, k = Math.min(1, 1920 / W), a = document.createElement('canvas'), g = a.getContext('2d', { willReadFrequently: true }); a.width = Math.round(W * k); a.height = Math.round(H * k); g.drawImage(video, 0, 0, a.width, a.height);
+      on.spots?.(spots(g.getImageData(0, 0, a.width, a.height).data, a.width, a.height).map((q) => ({ x: q.x / k, y: q.y / k, r: q.r / k })), W, H);
+    },
     get pose() { return pose; }, set pose(p) { pose = p; if (p) w.postMessage({ do: 'pose', pose: p }); },
     guess(g) { w.postMessage({ do: 'guess', ...g }); },
     watch(v) { video = v; send(); }, set hold(v) { hold = v; if (!v) busy = 0; },

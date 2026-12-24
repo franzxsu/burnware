@@ -1,6 +1,6 @@
 // Finds a small round map on a big one, in a made-up land. Run: node --test genshin/tests/find.test.mjs
 import test from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs';
-import { wake } from '../js/map/eye.js'; import { atlas } from '../js/map/atlas.js'; import { finder, TOWN } from '../js/map/find.js'; import { piece } from '../js/map/crop.js'; import { INFO, pixels, picture } from './world.mjs';
+import { wake } from '../js/map/eye.js'; import { atlas } from '../js/map/atlas.js'; import { finder, TOWN } from '../js/map/find.js'; import { piece } from '../js/map/crop.js'; import { spots } from '../js/map/spot.js'; import { INFO, pixels, picture } from './world.mjs';
 
 const both = await Promise.all(['eye.wasm', 'eye-plain.wasm'].map(async (f) => { const eye = await wake(readFileSync(new URL(`../js/map/${f}`, import.meta.url))), at = atlas(eye, pixels); return { eye, at, maps: [await at.rough(INFO)] }; })), w = both[0];
 const fresh = (o = w) => { const f = finder(o.eye, o.at, o.maps); f.ring(133, 127, 65); return f; };
@@ -19,3 +19,4 @@ test('a town, where the small map shows less', async () => { const r = await pla
 test('the small map is hidden for a while: keeps the place, says so, goes on', async () => { const a = walk(2600, 900, 30, 0.3, 0.2).map((p, i) => ({ ...p, hidden: i >= 12 && i < 20 })), r = await play(fresh(), a); assert.ok(r.slice(12, 20).every((q) => q.state !== 'found')); assert.equal(r.at(-1).state, 'found'); assert.ok(r.at(-1).off < 9); });
 test('never claims a place when there is no map in the circle', async () => { const r = await play(fresh(), walk(2600, 900, 16).map((p) => ({ ...p, hidden: true }))); assert.ok(r.every((q) => q.state !== 'found')); });
 test('the piece that is cut out never gets bigger than needed', () => { const p = piece({ x: 700, y: 400, S: [300, 0, 0, 300] }, 3840, 2160); assert.ok(p.w < 350 && Math.abs(p.size - 930) < 3 && Math.abs(p.size / p.w - p.k) < 1e-9); });
+test('finds the small map by its arrow, wherever it is on the screen', () => { const f = picture({ x: 2600, y: 900, size: 420, cx: 300, cy: 140, r: 58, haze: 0, gain: 1 }), s = spots(f.data, 420, 420)[0]; assert.ok(Math.hypot(s.x - 300, s.y - 140) < 2.5, `${s.x} ${s.y}`); assert.ok(Math.abs(s.r / 58 - 1) < 0.15, `${s.r}`); assert.ok(spots(picture({ x: 2600, y: 900, hidden: true, noise: 0 }).data, 260, 260).length === 0); });

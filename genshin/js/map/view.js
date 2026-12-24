@@ -8,6 +8,7 @@ import { tracker } from './track.js';
 import { aim } from './aim.js';
 import { float, canFloat } from './float.js';
 import * as source from './source.js';
+import * as routes from './route.js';
 
 const FIRST = { id: 2, x: 330, y: 60 }, now = () => performance.now(), clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const QUICK = [['Chests', CHESTS], ['Oculi', OCULI], ['Shrines of Depths', SHRINES], ['Teleports and statues', WAYS]];
@@ -17,10 +18,11 @@ export async function open(root, app) {
   const lens = el('canvas', { width: 136, height: 136 }), lensBox = el('button.lens', { hidden: true, 'aria-label': 'Set the circle again', onclick: () => openAim() }, lens), hereName = el('span', 'Genshin'), hereMore = el('small', 'Getting the map'), here = el('div.here', hereName, hereMore);
   const sound = el('button.round', { onclick: () => { change({ sound: !set.sound }); mute(); if (set.sound) ping(); } }), mute = () => { sound.replaceChildren(icon(set.sound ? 'sound' : 'mute')); sound.setAttribute('aria-label', set.sound ? 'Sound on' : 'Sound off'); };
   const back = el('button.round', { hidden: true, 'aria-label': 'Back to me', onclick: () => { free = 0; wake(); } }, icon('me')), pop = el('button.round', { hidden: true, 'aria-label': 'Float on top of the game', onclick: () => floatOut() }, icon('float')), end = el('button.round', { hidden: true, 'aria-label': 'Stop following', onclick: () => stopLive() }, icon('close'));
-  const sign = el('div.signwrap'), box = el('div', { id: 'map' }, canvas, el('div.mapbar', lensBox, here, el('div.grow'), sound, el('button.round', { 'aria-label': 'What to show', onclick: () => layers() }, icon('layers'))), el('div.mapside', pop, back, end), sign, store);
+  const way = el('button.round', { hidden: true, 'aria-label': 'Route', onclick: () => (run ? routeSheet() : plan()) }, icon('route'));
+  const sign = el('div.signwrap'), box = el('div', { id: 'map' }, canvas, el('div.mapbar', lensBox, here, el('div.grow'), sound, el('button.round', { 'aria-label': 'What to show', onclick: () => layers() }, icon('layers'))), el('div.mapside', pop, way, back, end), sign, store);
   root.append(box); mute();
 
-  let W, L, T, mode = 'idle', me = null, to = null, target = null, floor = null, free = 0, raf = 0, last = 0, aimBox = null, auto = null, track = null, lenses = [], lensId = null, kind = '', seenAt = 0, lastKeep = 0, pip = null, plan = null, looked = 0;
+  let W, L, T, mode = 'idle', me = null, to = null, target = null, floor = null, free = 0, raf = 0, last = 0, aimBox = null, auto = null, track = null, lenses = [], lensId = null, kind = '', seenAt = 0, lastKeep = 0, pip = null, run = null, course = null, stepAt = 0, looked = 0;
   const skip = new Set(), near = new Map(), pinged = new Set();
   const shownKinds = () => kept('map.show', [...CHESTS, ...OCULI, ...WAYS]);
   const win = () => canvas.ownerDocument.defaultView ?? window;
@@ -38,7 +40,7 @@ export async function open(root, app) {
     }
     if (me && t > free) { const f = 1 - Math.exp(-dt * 7), dx = me.x - P.view.x, dy = me.y - P.view.y; if (Math.hypot(dx, dy) * P.view.z > 0.3) { if (Math.hypot(dx, dy) * P.view.z > 1600) { P.view.x = me.x; P.view.y = me.y; } else { P.view.x += dx * f; P.view.y += dy * f; } more = true; } }
     if (free && t > free) { free = 0; back.hidden = true; }
-    P.paint({ land: L, me, target, route: plan, floor, showGot: set.showGot }); if (more || (free && me)) wake();
+    P.paint({ land: L, me, target, route: lines(), floor, showGot: set.showGot }); if (more || (free && me)) wake();
   }
   /* ---- moving the map by hand ---- */
   const fingers = new Map(); let moved = 0, downAt = 0;
@@ -66,14 +68,37 @@ export async function open(root, app) {
   const metres = (d) => Math.round(d / (L?.m.scale ?? 1));
   function choose() {
     if (!L || !me) { target = null; return; } const x = to?.x ?? me.x, y = to?.y ?? me.y;
+    if (run) { // the route says what comes next; what was ticked off meanwhile falls out of it
+      const gone = (q) => { const p = L.point(q.id); return !p || L.has(p) || skip.has(q.id); }; if (run.stops.some(gone)) { run = routes.next(run, { x, y, floor: floor?.id ?? 0 }, gone); course = null; }
+      else if (mode === 'live' && now() - stepAt > 2500) { stepAt = now(); run = routes.next(run, { x, y, floor: floor?.id ?? 0 }); course = null; }
+      if (run.stops.length) { target = L.point(run.stops[0].id); return; } if (target && !target.pinned) target = null; return;
+    }
     if (target && (L.has(target) || skip.has(target.id) || !L.shown.includes(target.k))) target = null;
     if (target?.pinned) return; const n = L.nearest(x, y, floor?.id ?? 0, skip);
     if (!n) target = null; else if (!target || n.p !== target) { const old = target ? Math.hypot(target.x - x, target.y - y) : Infinity; if (n.d < old - 8) target = n.p; }
   }
-  const go = (p) => { if (target) target.pinned = false; target = p; p.pinned = true; skip.delete(p.id); drawSign(); wake(); };
+  /* ---- a route through the things around ---- */
+  function plan(minutes = set.minutes ?? 25) {
+    if (!L || !me) return; const x = to?.x ?? me.x, y = to?.y ?? me.y, r = 2400, some = []; for (const p of L.inside(x - r, y - r, x + r, y + r)) if (!L.kinds.get(p.k).way && !L.has(p) && !skip.has(p.id) && p.sign < 2) some.push(p);
+    if (some.length < 2) { toast('Too little around here for a route. Show more kinds of things.'); return; } if (target) target.pinned = false;
+    run = routes.route(some, { x, y, floor: floor?.id ?? 0 }, { teleports: WAYS.flatMap((k) => L.list(k)), floors: L.floors, budget: { minutes } }); course = null; run.all = run.stops.length; choose(); drawSign(); wake();
+  }
+  /** The route as lines: a new one starts at every teleport. */
+  function lines() {
+    if (!run?.stops.length || !me) return null;
+    if (!course) { const out = []; let l = null; run.stops.forEach((s) => { for (const p of s.path) if (p.tele || !l) out.push(l = [p]); else l.push(p); if (!s.path.length) l?.push(s); }); course = { lines: out, stops: run.stops.map((s, i) => ({ x: s.x, y: s.y, n: (run.all ?? run.stops.length) - run.stops.length + i + 1 })) }; }
+    if (mode === 'live' && run.stops[0].by === 'walk' && course.lines[0]?.length) course.lines[0][0] = me; return course;
+  }
+  const endRoute = () => { run = course = null; if (target) target.pinned = false; target = null; choose(); drawSign(); wake(); };
+  const long = (s) => (s < 90 ? 'a minute' : `${Math.round(s / 60)} minutes`);
+  function routeSheet() {
+    let s; const pick = (m) => el('button.btn', { 'aria-pressed': String((set.minutes ?? 25) === m), onclick: () => { change({ minutes: m }); s.close(); plan(m); } }, `${m} min`);
+    s = sheet(run.stops.length ? `${run.stops.length} stops, about ${long(run.seconds)}` : 'This route is done', el('p.soft', 'How long do you want to run?'), el('div.choice', [10, 25, 45, 90].map(pick)), run.stops.length > 0 && el('ol.stops', run.stops.map((q, i) => el('li', el('button.plain', { onclick: () => { s.close(); lookAway(); P.view.x = q.x; P.view.y = q.y; wake(); } }, el('b', L.kinds.get(q.k)?.name ?? ''), el('small', routes.say(q, i ? null : { x: to?.x ?? me.x, y: to?.y ?? me.y })))))), el('button.btn.wide', { onclick: () => { s.close(); endRoute(); } }, 'No route, only the nearest'));
+  }
+  const go = (p) => { if (target) target.pinned = false; run = course = null; target = p; p.pinned = true; skip.delete(p.id); drawSign(); wake(); };
   function take(p) {
-    L.take(p); if (target === p) { p.pinned = false; target = null; } if (mode === 'tap') { me = { x: p.x, y: p.y, deg: null }; to = { x: p.x, y: p.y, vx: 0, vy: 0, t: now() }; remember(); }
-    choose(); drawSign(); wake(); toast(`Got it: ${L.kinds.get(p.k).name}`, { text: 'Undo', run: () => { L.take(p, false); choose(); drawSign(); wake(); } });
+    L.take(p); if (target === p) { p.pinned = false; target = null; } if (run?.stops[0]?.id === p.id) { run = { ...routes.got(run), all: run.all }; course = null; } if (mode === 'tap') { me = { x: p.x, y: p.y, deg: null }; to = { x: p.x, y: p.y, vx: 0, vy: 0, t: now() }; remember(); }
+    choose(); drawSign(); wake(); toast(`Got it: ${L.kinds.get(p.k).name}`, { text: 'Undo', run: () => { L.take(p, false); choose(); drawSign(); wake(); } }, 4500);
   }
   /** Things he stood on for a moment are ticked off by themselves: either he opened it now, or it was gone already. */
   function walkedOver(dt) {
@@ -86,8 +111,10 @@ export async function open(root, app) {
   function drawSign() {
     if (!L) return; let key, make;
     if (target && me) {
-      const x = to?.x ?? me.x, y = to?.y ?? me.y, dx = target.x - x, dy = target.y - y, d = metres(Math.hypot(dx, dy)), c = compass(dx, dy), k = L.kinds.get(target.k), p = target, where = [c.word, p.floor ? 'in a cave' : '', p.sign === 2 ? 'under water' : ''].filter(Boolean).join(', ');
-      key = `t${p.id} ${d} ${Math.round(c.deg / 4)}`; make = () => { const s = el(`div.sign.${dx >= 0 ? 'east' : 'west'}`, arrow(c.deg), el('button.grow.plain', { onclick: () => pointSheet(p) }, el('div.far.num', count(d), el('small', 'm')), el('div.what', k.name, el('small', mode === 'tap' ? `${where} of here` : where))), el('button.btn.go', { onclick: () => take(p) }, 'Got it')); return s; };
+      const x = to?.x ?? me.x, y = to?.y ?? me.y, dx = target.x - x, dy = target.y - y, d = metres(Math.hypot(dx, dy)), c = compass(dx, dy), k = L.kinds.get(target.k), p = target, stop = run?.stops[0]?.id === p.id ? run.stops[0] : null, tele = stop?.by === 'teleport', where = [c.word, p.floor ? 'in a cave' : '', p.sign === 2 ? 'under water' : ''].filter(Boolean).join(', ');
+      const words = stop ? routes.say(stop, mode === 'live' ? { x, y } : null).replace(tele ? /^$/ : /^[\d.]+ k?m /, '') : mode === 'tap' ? `${where} of here` : where;
+      key = `t${p.id} ${d} ${Math.round(c.deg / 4)} ${words}`; make = () => { const s = el(`div.sign.${tele ? 'plainsign.teleport' : dx >= 0 ? 'east' : 'west'}`, tele ? el('div.dial', icon('jump')) : arrow(c.deg), el('button.grow.plain', { onclick: () => pointSheet(p) }, !tele && el('div.far.num', count(d), el('small', 'm')), el('div.what', k.name, el('small', words))), el('button.btn.go', { onclick: () => take(p) }, 'Got it')); return s; };
+    } else if (run && me) { key = `done ${run.got.length}`; make = () => el('div.sign.plainsign', el('div.grow', el('div.what', 'Route done', el('small', `${count(run.got.length)} picked up${run.skipped.length ? `, ${count(run.skipped.length)} skipped` : ''}`))), el('button.btn.go', { onclick: () => plan() }, 'Next route'));
     } else if (mode !== 'idle') { key = `none ${mode} ${!!me}`; make = () => el('div.sign.plainsign', el('div.grow', el('div.what', me ? 'Nothing left around here' : 'Looking for you', el('small', me ? 'Show more kinds of things, or go somewhere else.' : 'Keep the small map in the picture.'))), me && el('button.btn', { onclick: () => layers() }, 'Show more')); }
     else { key = 'idle'; make = startSign; }
     if (key !== signKey) { signKey = key; sign.replaceChildren(make()); }
@@ -101,7 +128,7 @@ export async function open(root, app) {
   function pointSheet(p) {
     const k = L.kinds.get(p.k), had = L.has(p), d = me ? metres(Math.hypot(p.x - (to?.x ?? me.x), p.y - (to?.y ?? me.y))) : null, note = el('div.note', el('p.soft', 'Looking up how to get it')); let s;
     const act = (text, run, cls = '') => el(`button.btn.wide${cls}`, { onclick: () => { s.close(); run(); } }, text);
-    const more = k.way ? [act('I am here', () => startAt(p), '.go'), me && act('Go here', () => go(p))] : [had ? act('I don\'t have it', () => { L.take(p, false); choose(); drawSign(); wake(); }, '.go') : act('Got it', () => take(p), '.go'), !had && act('Go here', () => go(p)), !had && target === p && act('Skip for now', () => { skip.add(p.id); p.pinned = false; target = null; choose(); drawSign(); wake(); })];
+    const more = k.way ? [act('I am here', () => startAt(p), '.go'), me && act('Go here', () => go(p))] : [had ? act('I don\'t have it', () => { L.take(p, false); choose(); drawSign(); wake(); }, '.go') : act('Got it', () => take(p), '.go'), !had && act('Go here', () => go(p)), !had && target === p && act('Skip for now', () => { skip.add(p.id); p.pinned = false; target = null; if (run?.stops[0]?.id === p.id) { run = { ...routes.skip(run, mode === 'tap'), all: run.all }; course = null; if (mode === 'tap') { me = { x: p.x, y: p.y, deg: null }; to = { x: p.x, y: p.y, vx: 0, vy: 0, t: now() }; } } choose(); drawSign(); wake(); })];
     s = sheet(k.name, el('p.soft', [L.place(p.x, p.y).name, d != null && `${count(d)} m away`, p.floor && 'in a cave', p.sign === 2 && 'under water'].filter(Boolean).join(', ')), el('div.stack', more), note);
     W.note(L.id, p.id).then((n) => { const t = (n.text ?? '').trim(); note.replaceChildren(...(t || n.img ? [t && el('p', t), n.img && el('img', { src: n.img, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer', onerror: (e) => e.target.remove() })].filter(Boolean) : [el('p.soft.small', 'The official map has no note for this one.')])); }).catch(() => note.replaceChildren(el('p.soft.small', 'No note right now.')));
   }
@@ -126,7 +153,7 @@ export async function open(root, app) {
   async function show(id) { if (L?.id === id) return L; const l = await W.open(id); L = l; L.show(shownKinds()); P.view.m = l.m; T?.floors(id, l.floors.map((f) => ({ ...f, box: f.box.map((v, i) => v + l.m.origin[i % 2]) }))); target = null; floor = null; return l; }
   function remember() { if (me && L) keep('map.last', { id: L.id, x: Math.round(to?.x ?? me.x), y: Math.round(to?.y ?? me.y), floor: floor?.id ?? 0 }); }
   const title = (more) => { if (!L) return; const c = me && now() > free ? [to?.x ?? me.x, to?.y ?? me.y] : [P.view.x, P.view.y], p = L.place(...c); hereName.textContent = p.name; hereMore.textContent = more ?? (floor?.name || (p.region === p.name ? 'Teyvat' : p.region)); };
-  function startAt(p) { unlock(); if (mode === 'idle') mode = 'tap'; me = { x: p.x, y: p.y, deg: null }; to = { x: p.x, y: p.y, vx: 0, vy: 0, t: now() }; free = 0; back.hidden = true; if (P.view.z < 0.7) P.view.z = 1.35; if (target) target.pinned = false; target = null; choose(); drawSign(); title(); remember(); end.hidden = false; wake(); }
+  function startAt(p) { unlock(); if (mode === 'idle') mode = 'tap'; me = { x: p.x, y: p.y, deg: null }; to = { x: p.x, y: p.y, vx: 0, vy: 0, t: now() }; free = 0; back.hidden = true; if (P.view.z < 0.7) P.view.z = 1.35; if (target) target.pinned = false; target = null; end.hidden = way.hidden = false; if (run && mode === 'tap') { run = { ...routes.elsewhere(run, { x: p.x, y: p.y, k: p.k, floor: p.floor }), all: run.all }; course = null; } else if (mode === 'tap') plan(); choose(); drawSign(); title(); remember(); wake(); }
 
   async function seen(r, pose, ms) {
     looked = now(); if (mode !== 'live') return;
@@ -140,7 +167,8 @@ export async function open(root, app) {
       drawSign(); title(); wake(); lensBox.classList.remove('wait'); if (now() - lastKeep > 8000) { lastKeep = now(); remember(); keep(`pose.${kind}`, { W: video.videoWidth, H: video.videoHeight, pose }); }
     } else {
       const gone = now() - seenAt; if (gone > 2500) { lensBox.classList.add('wait'); if (me) { title(gone > 15000 ? 'Can\'t see the small map' : 'Small map is hidden'); wake(); } }
-      if (auto && r.state === 'look' && (r.tries >= 2 || r.near)) { if (!r.near) nextGuess(); }
+      if (auto === 'try' && r.state === 'look' && !r.near && r.tries >= ((r.lead ?? 0) > 0.045 ? 3 : 1)) nextGuess();
+      if (kind === 'share' && !auto && !aimBox?.open && gone > 14000 && now() - scanAt > 14000 && r.state === 'look') { scans = 1; scan(); } // the window was moved or its size changed
       if (aimBox?.open) aimBox.say(r.state === 'wait' ? loadText : aimBox.radius < 20 ? 'Too small in the picture. Zoom in, or make it bigger.' : r.near ? 'Nearly there' : now() - aimSince > 15000 ? 'Not found yet. The small map must fill the circle, with north at its top.' : 'Looking for this place');
     }
     if (now() - lensAt > 900 && pose && video.videoWidth && !document.hidden) { lensAt = now(); const S = Math.sqrt(Math.abs(pose.S[0] * pose.S[3] - pose.S[1] * pose.S[2])); try { lens.getContext('2d').drawImage(video, pose.x - S, pose.y - S, 2 * S, 2 * S, 0, 0, 136, 136); } catch { /* not ready */ } }
@@ -151,23 +179,32 @@ export async function open(root, app) {
     T = tracker({
       seen, loading: (d) => { loadText = d.part ? `Preparing the map, ${Math.round(100 * d.part)} %` : d.got > 1e5 ? `Getting the map, ${(d.got / 1e6).toFixed(1)} MB` : 'Getting the map'; if (mode === 'live' && !me) { hereMore.textContent = loadText; aimBox?.say(loadText); } },
       map: (id) => { W.open(id).then((l) => T.floors(id, l.floors.map((f) => ({ ...f, box: f.box.map((v, i) => v + l.m.origin[i % 2]) })))).catch(() => {}); if (id === (kept('map.last')?.id ?? 2)) hint(); }, trouble: () => { loadText = 'The map does not load. Checking again.'; if (!me) hereMore.textContent = loadText; },
-      size: (w, h) => { if (auto === 'size') firstGuess(w, h); }, ended: () => stopLive(), broken: () => { toast('This browser can\'t read the picture. Use Chrome, Edge or Safari from 2023 or newer.'); stopLive(); },
+      spots: found, ended: () => stopLive(), broken: () => { toast('This browser can\'t read the picture. Use Chrome, Edge or Safari from 2023 or newer.'); stopLive(); },
     });
     const all = [...W.maps].sort((a, b) => (b.id === lastId) - (a.id === lastId) || (b.id === 2) - (a.id === 2)); T.start(all); return T;
   }
   /** He probably goes on where he was the last time. */
   const hint = () => { const l = kept('map.last'), m = l && W.maps.find((q) => q.id === l.id); if (m && !me) T.guess({ id: l.id, x: l.x + m.origin[0], y: l.y + m.origin[1], units: 348 * (m.scale ?? 1), floor: l.floor || null }); };
-  let guesses = [];
+  /* ---- where the small map sits in the shared picture: found by itself, by the bright arrow in its middle ---- */
+  let guesses = [], scans = 0, scanAt = 0, size = '';
   const old = () => { const k = kept(`pose.${kind}`); return k && k.pose && k.W === video.videoWidth && k.H === video.videoHeight ? k.pose : null; };
-  function firstGuess(w, h) { const p = old(); guesses = [...(p ? [p] : []), ...source.guesses(w, h)]; auto = 'try'; nextGuess(); }
-  function nextGuess() { const g = guesses.shift(); if (!g) { auto = null; openAim(); return; } if (Array.isArray(g)) T.ring(...g); else T.pose = g; }
+  function scan() { auto = 'scan'; scanAt = now(); scans++; T.scan(); }
+  function found(list, w, h) {
+    if (auto !== 'scan') return; const p = scans === 1 ? old() : null; size = `${w} ${h}`; guesses = [...(p ? [{ pose: p }] : []), ...list.map((q) => ({ ring: [q.x, q.y, q.r, true] })), ...(scans % 3 === 1 && w ? source.guesses(w, h).map((g) => ({ ring: g })) : [])]; auto = 'try'; nextGuess();
+  }
+  function nextGuess() {
+    const g = guesses.shift(); if (g) { if (g.pose) T.pose = g.pose; else T.ring(...g.ring); return; }
+    auto = null; if (!me) { hereMore.textContent = 'Open the game, so the small map shows'; if (scans === 3) toast('Is the small map on the shared picture?', { text: 'Show it', run: () => openAim() }, 12000); }
+    clearTimeout(rescan); rescan = setTimeout(() => { if (mode === 'live' && kind === 'share' && !aimBox?.open && now() - seenAt > 2500) scan(); }, 1800);
+  }
+  let rescan = 0;
 
   function live(tr, k) {
-    unlock(); mode = 'live'; kind = k; track = tr; me = to = target = null; free = 0; back.hidden = true; seenAt = now() - 3000; lensBox.hidden = end.hidden = false; pop.hidden = !canFloat || source.phone || !!pip; tr.addEventListener('ended', () => track === tr && stopLive()); reader(); awake(true); hereName.textContent = 'Looking for you'; hereMore.textContent = loadText; signKey = ''; drawSign();
+    unlock(); mode = 'live'; kind = k; track = tr; me = to = target = run = course = null; free = 0; back.hidden = true; way.hidden = false; seenAt = now() - 3000; lensBox.hidden = end.hidden = false; pop.hidden = !canFloat || source.phone || !!pip; tr.addEventListener('ended', () => track === tr && stopLive()); reader(); awake(true); hereName.textContent = 'Looking for you'; hereMore.textContent = loadText; signKey = ''; drawSign();
   }
   async function shareWindow() {
     const r = await source.share(video); if (r.why) { if (r.why !== 'denied') toast('This browser can\'t share a window. Chrome or Edge on a PC can.'); return; }
-    live(r.track, 'share'); auto = 'size'; if (!T.stream(r.track)) T.watch(video); const w = () => auto === 'size' && video.videoWidth && firstGuess(video.videoWidth, video.videoHeight); video.addEventListener('loadedmetadata', w, { once: true }); setTimeout(w, 700); if (canFloat) toast('Want the map on top of the game?', { text: 'Float it', run: () => floatOut() }, 12000);
+    live(r.track, 'share'); scans = 0; if (!T.stream(r.track)) T.watch(video); setTimeout(() => track === r.track && scan(), 500); if (canFloat) toast('Want the map on top of the game?', { text: 'Float it', run: () => floatOut() }, 12000);
   }
   async function useCamera(lens = null) {
     const r = await source.camera(video, lens); if (r.why) { toast(r.why === 'denied' ? 'The camera is off for this app. Turn it on in the settings of your phone.' : 'No camera found.'); return; }
@@ -178,7 +215,7 @@ export async function open(root, app) {
     aimBox = aim(box, { video, keep: store, title: 'Put the small map in the circle', onring: (x, y, r) => { aimSince = now(); T.ring(x, y, r); }, onhold: (v) => { T.hold = v; }, onclose: () => { aimBox = null; if (!me) stopLive(); }, lens: kind === 'camera' && lenses.length > 1 ? async () => { const i = lenses.findIndex((q) => q.id === lensId), n = lenses[(i + 1) % lenses.length]; const r = await source.camera(video, n.id); if (!r.why) { track = r.track; lensId = r.id; T.watch(video); aimBox?.fit(); } } : null });
     aimBox.say(T.have.size ? 'Move and zoom the picture' : loadText); const go = () => aimBox?.fit(old() ?? (me ? T.pose : null)); if (video.videoWidth) go(); else video.addEventListener('loadedmetadata', go, { once: true });
   }
-  function stopLive() { if (mode === 'live') { source.stop(video); T?.stop(); T?.end(); T = null; } track = null; auto = null; aimBox?.close(); aimBox = null; mode = 'idle'; remember(); me = to = target = floor = null; lensBox.hidden = pop.hidden = back.hidden = end.hidden = true; awake(false); signKey = ''; drawSign(); title(); wake(); }
+  function stopLive() { if (mode === 'live') { source.stop(video); T?.stop(); T?.end(); T = null; } track = null; auto = null; aimBox?.close(); aimBox = null; mode = 'idle'; remember(); me = to = target = floor = run = course = null; lensBox.hidden = pop.hidden = back.hidden = end.hidden = way.hidden = true; awake(false); signKey = ''; drawSign(); title(); wake(); }
   function xboxHelp() { sheet('Map for your Xbox, without a camera', el('ol.steps', el('li', 'On the Xbox: press the Xbox button, open Parties & chats, choose Discord and join a voice channel of your own server. Then choose Stream your game.'), el('li', 'On this PC or laptop: open discord.com in another tab, join the same channel with your account and open the stream as big as possible.'), el('li', 'Come back here, press Share game and pick the Discord tab.'), el('li', 'The first time, move and zoom the picture until the small map fills the circle.')), el('p.soft', 'You keep playing on the TV. Free Discord streams are sharp enough.'), el('button.btn.go.wide', { onclick: (e) => { e.target.closest('dialog').querySelector('header button').click(); shareWindow(); } }, 'Share the Discord tab')); }
   async function floatOut() { if (pip) { pip.close(); return; } pip = await float(box, () => { pip = null; pop.hidden = mode !== 'live'; app.home?.(); P.size(); wake(); }).catch(() => null); if (pip) { pop.hidden = true; raf = 0; P.size(); wake(); app.away?.('The map floats on top of the game now.', () => pip?.close()); } else toast('This browser can\'t float a window. Chrome or Edge on a PC can.'); }
   let lock = null; async function awake(on) { try { if (on) lock = await navigator.wakeLock?.request('screen'); else { await lock?.release(); lock = null; } } catch { /* the screen may go dark then */ } }

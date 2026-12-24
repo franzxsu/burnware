@@ -8,7 +8,7 @@ export const MAPS = [
   { id: 34, slug: 'sea-of-bygone-eras', name: 'Sea of Bygone Eras' }, { id: 36, slug: 'ancient-sacred-mountain', name: 'Ancient Sacred Mountain' },
   { id: 37, slug: 'temple-of-space', name: 'Temple of Space', scale: 0.944 }, { id: 40, slug: 'frostmoon', name: 'Frostmoon', scale: 0.574 },
 ];
-const UA = 'Mozilla/5.0 (compatible; GenshinCompanion/1.0; +https://github.com/franzxsu/burnware)';
+const UA = 'Mozilla/5.0 (compatible; GenshinCompanion/1.0)';
 const TILE = { h: (id, v, n) => `https://act-webstatic.hoyoverse.com/map_manage/map/${id}/${v}/${n}.webp`, m: (id, v, n) => `https://act-webstatic.mihoyo.com/ys-map-op/map/${id}/${v}/${n}.webp`, g: (id, v, n) => `${GH}/${MAPS.find((m) => m.id === id)?.slug}/tiles/${n}.webp` };
 const HOUR = 3600, DAY = 24 * HOUR;
 const keep = (s, stale = 14 * DAY) => `public, max-age=${Math.min(s, HOUR)}, s-maxage=${s}, stale-while-revalidate=${stale}`, FOREVER = 'public, max-age=31536000, s-maxage=31536000, immutable';

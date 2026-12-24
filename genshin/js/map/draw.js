@@ -39,11 +39,16 @@ export function painter(canvas) {
     if (points.length < 2) return; pen.lineJoin = pen.lineCap = 'round';
     for (const [c, l] of [['rgba(255,255,255,.92)', 9], [COURSE, 5]]) { pen.strokeStyle = c; pen.lineWidth = l * dpr; pen.beginPath(); points.forEach(([x, y], i) => (i ? pen.lineTo(x * dpr, y * dpr) : pen.moveTo(x * dpr, y * dpr))); pen.stroke(); }
   }
-  /** o: { land, me: { x, y, deg, sure }, target, route: [points], floor, showGot } */
+  /** The numbers of a route, like the controls on an orienteering map. */
+  function numbers(stops) {
+    pen.font = `800 ${17 * dpr}px "National Park", sans-serif`; pen.textAlign = 'left'; pen.textBaseline = 'middle'; pen.lineJoin = 'round';
+    stops.forEach((p, i) => { const [x, y] = at(p.x, p.y); if (x < -40 || y < -40 || x > w + 40 || y > h + 40) return; const X = (x + (i ? 19 : 27)) * dpr, Y = (y - 15) * dpr, t = String(p.n); pen.lineWidth = 5 * dpr; pen.strokeStyle = '#fff'; pen.strokeText(t, X, Y); pen.fillStyle = COURSE; pen.fillText(t, X, Y); });
+  }
+  /** o: { land, me: { x, y, deg, sure }, target, route: { lines: [[{ x, y }]], stops: [{ x, y, n }] }, floor, showGot } */
   function paint(o) {
     if (!view.m || !w) return; pen.setTransform(1, 0, 0, 1, 0, 0); pen.fillStyle = VOID; pen.fillRect(0, 0, canvas.width, canvas.height); pen.imageSmoothingQuality = 'high'; ground(o.floor);
     const { land, me, target, route } = o, hw = w / 2 / view.z + 30, hh = h / 2 / view.z + 30;
-    if (route?.length) course([...(me ? [at(me.x, me.y)] : []), ...route.map((p) => at(p.x, p.y))]);
+    if (route) for (const l of route.lines) course(l.map((p) => at(p.x, p.y)));
     else if (me && target) { const [ax, ay] = at(me.x, me.y), [bx, by] = at(target.x, target.y), d = Math.hypot(bx - ax, by - ay); if (d > 46) { const ux = (bx - ax) / d, uy = (by - ay) / d; course([[ax + ux * 20, ay + uy * 20], [bx - ux * 28, by - uy * 28]]); } }
     if (land) {
       const small = view.z < 0.42, ways = [], got = [], todo = [];
@@ -52,7 +57,7 @@ export function painter(canvas) {
       const dot = (p, f, r) => { const [x, y] = at(p.x, p.y); pen.beginPath(); pen.arc(x * dpr, y * dpr, (r + 1.5) * dpr, 0, TAU); pen.fillStyle = '#fff'; pen.fill(); pen.beginPath(); pen.arc(x * dpr, y * dpr, r * dpr, 0, TAU); pen.fillStyle = f; pen.fill(); };
       if (small) { if (view.z > 0.16) for (const [p] of ways) dot(p, '#103440', 2.5); for (const [p] of todo) dot(p, COURSE, view.z > 0.16 ? 4 : 2.5); }
       else { for (const [p, k] of ways) put(p, k, 'way'); for (const [p, k] of got) put(p, k, 'got', 0.4); for (const [p, k] of todo) put(p, k, p.floor || p.sign === 1 ? 'cave' : 'todo', !p.floor || o.floor?.id === p.floor ? 1 : 0.72); }
-      if (target) put(target, land.kinds.get(target.k), 'next');
+      if (target) put(target, land.kinds.get(target.k), 'next'); if (route && view.z > 0.3) numbers(route.stops);
     }
     if (me) {
       const [x, y] = at(me.x, me.y); pen.setTransform(dpr, 0, 0, dpr, x * dpr, y * dpr); pen.globalAlpha = me.sure === false ? 0.6 : 1; pen.beginPath(); pen.arc(0, 0, 15.5, 0, TAU); pen.fillStyle = '#fff'; pen.fill(); pen.beginPath(); pen.arc(0, 0, 13, 0, TAU); pen.fillStyle = INK; pen.fill(); pen.fillStyle = '#fff';

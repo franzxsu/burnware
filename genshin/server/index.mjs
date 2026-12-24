@@ -1,8 +1,11 @@
 /* Genshin Companion's helper on the server (a Vercel Function). This file is made by genshin/tools/build-api.mjs, change the parts in
    genshin/server/ instead. What it does is chosen with ?do=...  Nothing about the person is stored. */
 import { PARTS as mapParts } from './map.mjs';
+import { uid } from './uid.mjs';
+import { codes } from './codes.mjs';
+import { news } from './news.mjs';
 
-const PARTS = { ...mapParts };
+const PARTS = { ...mapParts, uid, codes, news };
 export async function GET(req) {
   if (req.headers.get('sec-fetch-site') === 'cross-site') return Response.json({ error: 'Only for the app itself' }, { status: 403 });
   const q = new URL(req.url, 'http://x').searchParams, part = Object.hasOwn(PARTS, q.get('do') ?? '') ? PARTS[q.get('do')] : null;

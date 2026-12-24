@@ -4,9 +4,10 @@ import { atlas } from './atlas.js';
 import { finder } from './find.js';
 import { tiles } from './tiles.js';
 import { piece, cut } from './crop.js';
+import { spots } from './spot.js';
 
 const say = (o, move) => postMessage(o, move ?? []), maps = [];
-let eye, fd, ready, room = 1.55;
+let eye, fd, ready, room = 1.55, scan = false;
 const store = tiles((u) => fetch(u), (got) => say({ do: 'loading', got }));
 
 async function start(infos) {
@@ -20,10 +21,13 @@ async function look(f) { const t = performance.now(), r = await fd.look(f); room
 
 /** On a PC the shared window's frames come straight here, so a hidden browser tab doesn't slow anything down. */
 async function stream(readable, every) {
-  const c = new OffscreenCanvas(16, 16), pen = c.getContext('2d', { willReadFrequently: true }); let last = 0, small = 0;
+  const c = new OffscreenCanvas(16, 16), pen = c.getContext('2d', { willReadFrequently: true }); let last = 0;
   for (const rd = readable.getReader(); ;) {
     const { done, value: v } = await rd.read(); if (done) break; const now = performance.now(), W = v.displayWidth, H = v.displayHeight;
-    if (now - small > 4000) { small = now; say({ do: 'size', W, H }); }
+    if (scan) { // look over the whole picture for the small map
+      scan = false; const k = Math.min(1, 1920 / W), a = new OffscreenCanvas(Math.round(W * k), Math.round(H * k)), g = a.getContext('2d', { willReadFrequently: true }); g.drawImage(v, 0, 0, a.width, a.height);
+      say({ do: 'spots', W, H, list: spots(g.getImageData(0, 0, a.width, a.height).data, a.width, a.height).map((q) => ({ x: q.x / k, y: q.y / k, r: q.r / k })) });
+    }
     if (now - last < every || !fd?.pose || !maps.length) { v.close(); continue; }
     last = now; const p = piece(fd.pose, W, H, room); if (c.width !== p.w) c.width = c.height = p.w; const f = cut(pen, v, p, now); v.close(); if (!f) continue;
     try { await look(f); } catch (e) { say({ do: 'seen', r: { state: 'look' }, pose: fd.pose, room, why: String(e?.message ?? e) }); }
@@ -35,7 +39,9 @@ onmessage = async ({ data: d }) => {
   if (d.do === 'start') { ready = start(d.maps); return; }
   if (d.do === 'floors') { await ready; const m = maps.find((q) => q.id === d.id); if (m) m.floors = d.floors; return; }
   if (!fd) await new Promise((ok) => { const i = setInterval(() => { if (fd) { clearInterval(i); ok(); } }, 30); });
-  if (d.do === 'ring') fd.ring(d.x, d.y, d.r);
+  if (d.do === 'ring') fd.ring(d.x, d.y, d.r, d.rough);
+  else if (d.do === 'scan') scan = true;
+  else if (d.do === 'rest') fd.rest();
   else if (d.do === 'pose') fd.pose = d.pose;
   else if (d.do === 'guess') { const m = maps.find((q) => q.id === d.id); if (m) fd.guess(m, d.x, d.y, d.units, m.floors.find((o) => o.id === d.floor) ?? null); }
   else if (d.do === 'stream') stream(d.readable, d.every);

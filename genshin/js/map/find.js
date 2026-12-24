@@ -13,7 +13,7 @@ export function finder(eye, atlas, maps) {
   let at = null; // where the player is: { m, x, y, units, vx, vy }
   let first = 1; // size of the ring the person drew
   let anchor = null; const trail = eye.floats(64 * 64); // where the arrow's average picture sits, and that picture
-  let ideas = [], tries = 0, good = 0, miss = 0, last = 0, seen = 0, turn = 0, steady = 0, blind = 0, peek = 0;
+  let ideas = [], tries = 0, good = 0, miss = 0, last = 0, seen = 0, turn = 0, steady = 0, blind = 0, peek = 0, loose = false;
 
   const put = (f, s = 1) => ({ x: (pose.x - f.ox) / f.k, y: (pose.y - f.oy) / f.k, S: pose.S.map((v) => v / f.k / s) });
   /** Compares the small map with the piece of map around x,y. dx,dy: pretend it sits elsewhere in the picture (parts of its half width). */
@@ -117,8 +117,8 @@ export function finder(eye, atlas, maps) {
   }
 
   return {
-    /** The person put a ring around the small map: middle and half width, in pixels of the whole camera picture. */
-    ring(x, y, r) { pose = { x, y, S: [r, 0, 0, r] }; first = r; at = anchor = null; ideas = []; tries = good = miss = steady = 0; },
+    /** A ring around the small map: middle and half width, in pixels of the whole picture. rough: its size is only a guess. */
+    ring(x, y, r, rough = false) { pose = { x, y, S: [r, 0, 0, r] }; first = r; loose = rough;  at = anchor = null; ideas = []; tries = good = miss = steady = 0; },
     get pose() { return pose && { ...pose, S: [...pose.S] }; },
     set pose(p) { if (p) { pose = { x: p.x, y: p.y, S: [...p.S] }; first = Math.sqrt(Math.abs(p.S[0] * p.S[3] - p.S[1] * p.S[2])); steady = 0; anchor = null; } },
     /** Tells it where the player probably is, for example where he was yesterday. */
@@ -132,11 +132,13 @@ export function finder(eye, atlas, maps) {
         miss++; if (good < 3 && miss > 2) { at = null; good = 0; }
         if (at && (f.t - seen) / 1000 < 2.5) return { state: good < 3 ? 'look' : 'hold', ...(good >= 3 ? this.place : {}) };
       }
-      turn++; const known = steady > 6, w = weigh(everywhere(f, known ? [1] : [0.92, 1, 1.09], turn % 3 === 0), dt);
+      turn++; const known = steady > 6, w = weigh(everywhere(f, known ? [1] : loose && turn % 2 ? [0.78, 0.85, 1.18] : [0.92, 1, 1.09], turn % 3 === 0), dt);
       if (w?.sure) { if (!known) pose.S = pose.S.map((v) => v / w.size); at = { m: w.m, floor: null, x: w.x, y: w.y, units: w.units, vx: 0, vy: 0 }; good = 0; miss = 0; seen = f.t; ideas = []; tries = 0; }
       else if (tries > 12) { ideas = []; tries = 0; }
       return { state: 'look', best: w?.mean, lead: w?.lead, tries };
     },
+    /** Forgets where he is, but not where the small map sits. */
+    rest() { at = null; good = miss = tries = 0; ideas = []; },
     get place() { return at && { map: at.m.id, floor: at.floor?.id ?? null, x: at.x, y: at.y, units: at.units, vx: at.vx, vy: at.vy, s: at.s, lead: at.lead }; },
   };
 }
