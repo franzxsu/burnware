@@ -1,7 +1,7 @@
 {
   "name": "Genshin Companion",
-  "short_name": "Genshin Map",
-  "description": "A Genshin Impact map that follows you and leads you to the next chest.",
+  "short_name": "Genshin",
+  "description": "A map that follows you, your artifacts, your characters and what to do today in Genshin Impact.",
   "id": "/genshin/",
   "start_url": "./",
   "scope": "./",
@@ -9,8 +9,35 @@
   "background_color": "#0a222b",
   "theme_color": "#0a222b",
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Today",
+      "url": "./#today"
+    },
+    {
+      "name": "Artifacts",
+      "url": "./#artifacts"
+    },
+    {
+      "name": "Characters",
+      "url": "./#characters"
+    }
   ]
 }

@@ -1,0 +1,4 @@
+# The app checks its files byte by byte, so they must be the same on every computer.
+genshin/** text=auto eol=lf
+api/genshin.mjs text eol=lf
+genshin/tools/update.bat text eol=crlf

@@ -1,5 +1,5 @@
 // The frame around the parts: tabs, updates, and what parts tell each other.
-import { el, icon, toast } from './ui.js';
+import { el, icon, toast, hush } from './ui.js';
 
 const PARTS = [
   { id: 'map', name: 'Map', open: () => import('./map/view.js') },
@@ -10,7 +10,7 @@ const views = document.getElementById('views'), tabs = document.getElementById('
 const app = {
   /** Opens a part. args go to its show(). */
   async go(id, args) {
-    const part = PARTS.find((p) => p.id === id) ?? PARTS[0]; if (now && now !== part.id) open.get(now)?.then((v) => v.hide?.());
+    const part = PARTS.find((p) => p.id === id) ?? PARTS[0]; if (now && now !== part.id) { hush(); open.get(now)?.then((v) => v.hide?.()); }
     now = part.id; if (location.hash.slice(1) !== now) history.replaceState(null, '', `#${now}`);
     for (const b of tabs.children) if (b.dataset.id === now) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     let box = document.getElementById(`view-${now}`); if (!box) { box = el('section.view', { id: `view-${now}`, 'aria-label': part.name }); views.append(box); }
@@ -23,12 +23,15 @@ const app = {
 };
 let away = null;
 if (PARTS.length > 1) { tabs.hidden = false; tabs.append(...PARTS.map((p) => el('button', { 'data-id': p.id, onclick: () => app.go(p.id) }, icon(p.id), p.name))); }
+// As a program with its own window (Chrome and Edge on a PC say when that is possible)
+let ask = null; const install = el('button.install', { hidden: true, onclick: async () => { install.hidden = true; await ask?.prompt(); ask = null; } }, icon('install'), 'Install'); tabs.append(install);
+addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); ask = e; install.hidden = false; }); addEventListener('appinstalled', () => { install.hidden = true; });
 addEventListener('hashchange', () => app.go(location.hash.slice(1)));
 app.go(location.hash.slice(1) || 'map').catch((e) => console.error(e));
 window.companion = { app, open };
 
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.controller?.postMessage('check')).catch(() => {});
-  navigator.serviceWorker.addEventListener('message', (e) => { if (e.data === 'updated') toast('There is a new version.', { text: 'Load it', run: () => location.reload() }, 15000); });
+  navigator.serviceWorker.addEventListener('message', (e) => { if (e.data === 'updated') toast('There is a new version.', { text: 'Load it', run: () => location.reload() }, 15000).stay = true; });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) navigator.serviceWorker.controller?.postMessage('check'); });
 }

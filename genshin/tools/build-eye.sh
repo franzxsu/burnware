@@ -7,4 +7,4 @@ F="--target=wasm32 -nostdlib -O3 -ffast-math -fno-builtin -fvisibility=hidden -m
 E="-Wl,--export=grab,--export=mark,--export=release,--export=feats,--export=cut,--export=search,--export=align,--export=arrow,--export=slices"
 clang $F -msimd128 $E -o ../js/map/eye.wasm eye.c
 clang $F $E -o ../js/map/eye-plain.wasm eye.c
-ls -l ../js/*.wasm
+ls -l ../js/map/*.wasm

@@ -9,7 +9,7 @@ const root = fileURLToPath(new URL('../', import.meta.url)).replaceAll('\\', '/'
 // --git: only files that git knows, so half-finished parts stay out
 const known = process.argv.includes('--git') ? new Set(execSync('git ls-files', { cwd: root }).toString().split('\n')) : null;
 const names = readdirSync(root, { recursive: true, withFileTypes: true }).filter((f) => f.isFile())
-  .map((f) => `${f.parentPath}/${f.name}`.replaceAll('\\', '/').replace(/\/+/g, '/').slice(root.length)).filter((f) => !skip.test(f)).filter((f) => !known || known.has(f)).sort();
+  .map((f) => `${f.parentPath ?? f.path}/${f.name}`.replaceAll('\\', '/').replace(/\/+/g, '/').slice(root.length)).filter((f) => !skip.test(f)).filter((f) => !known || known.has(f)).sort();
 const print = (data) => createHash('sha256').update(data).digest('hex').slice(0, 16);
 const files = Object.fromEntries(names.map((f) => [`/genshin/${f === 'index.html' ? '' : f}`, print(readFileSync(root + f))]));
 const version = print(JSON.stringify(files)).slice(0, 12), size = names.reduce((n, f) => n + readFileSync(root + f).length, 0);

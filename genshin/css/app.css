@@ -36,6 +36,7 @@ svg { display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-
 #tabs { display: flex; background: var(--deep); padding: 6px calc(8px + var(--right)) calc(6px + var(--bottom)) calc(8px + var(--left)); }
 #tabs button { flex: 1; display: grid; justify-items: center; gap: 3px; padding: 6px 0 4px; font-size: 13px; font-weight: 600; color: var(--mist); border-radius: 8px; } #tabs svg { width: 25px; height: 25px; }
 #tabs [aria-current="page"] { color: var(--foam); } #tabs [aria-current="page"] svg { fill: var(--shoal); }
+#tabs .install { display: none; }
 
 /* the map */
 #map { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #0b1620; }
@@ -84,7 +85,7 @@ body.floating { height: 100vh; display: flex; } body.floating .mapside .round { 
 body:has(#view-map:not([hidden])) .toast { top: calc(92px + var(--top)); bottom: auto; } /* the signpost is at the bottom there */
 
 @media (min-width: 900px) {
-  #app { flex-direction: row-reverse; } #tabs { flex-direction: column; justify-content: flex-start; gap: 6px; padding: 18px 8px; } #tabs button { flex: none; width: 92px; padding: 10px 0 8px; font-size: 14px; }
+  #app { flex-direction: row-reverse; } #tabs { flex-direction: column; justify-content: flex-start; gap: 6px; padding: 18px 8px; } #tabs button { flex: none; width: 92px; padding: 10px 0 8px; font-size: 14px; } #tabs .install { display: grid; margin-top: auto; }
   .signwrap { left: 20px; right: auto; bottom: 20px; width: 440px; margin: 0; } .sheet { margin: 0 0 0 auto; height: 100dvh; max-height: none; max-width: 430px; border-radius: 0; } .toast, body:has(#view-map:not([hidden])) .toast { top: auto; bottom: 28px; }
 }
 @media (orientation: landscape) and (max-height: 520px) { .signwrap { left: calc(12px + var(--left)); right: auto; width: 380px; margin: 0; } .aimring { width: 62vh; } .aimtop p { min-height: 0; } }
