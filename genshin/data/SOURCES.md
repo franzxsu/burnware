@@ -56,7 +56,7 @@ Genshin Impact and its names belong to HoYoverse. This is a private fan project.
 
 ## builds.json (what characters want from artifacts)
 
-Made by `node genshin/tools/builds.mjs <sources folder>`; roles, scaling and all sentences are our own (tables `WHO` and `HIS` in that file).
+Made by `node genshin/tools/builds.mjs <sources folder>`; roles, scaling and all sentences are our own (tables `WHO` and `HIS` in that file). The first set is the one the app tells you to look for: it follows the order of the guide's text; for twelve characters the guide is about another way to play, and their order (table `ORDER`) was compared by hand with Icy Veins, Game8, Sportskeeda and Destructoid in December 2026.
 
 | What | From | Licence |
 |---|---|---|

@@ -30,7 +30,7 @@ const WHO = {
   Albedo: 'side def skill', Alhaitham: 'main atk+2eleMas skill', Aloy: 'side atk burst', Amber: 'support atk burst', AratakiItto: 'main atk+0.98def charged',
   Arlecchino: 'main atk normal', Baizhu: 'heal hp -', Barbara: 'heal hp -', Beidou: 'side atk burst', Bennett: 'heal hp -', Candace: 'support hp burst',
   Charlotte: 'heal atk -', Chasca: 'main atk charged', Chevreuse: 'heal hp -', Chiori: 'side atk+1.25def skill', Chongyun: 'side atk burst', Citlali: 'shield eleMas -',
-  Clorinde: 'main atk normal', Collei: 'side atk burst', Cyno: 'main atk normal', Dehya: 'main atk+0.015hp burst', Diluc: 'main atk normal', Diona: 'heal hp -',
+  Clorinde: 'main atk normal', Collei: 'side atk burst', Cyno: 'main atk normal', Dehya: 'support hp burst', Diluc: 'main atk normal', Diona: 'heal hp -',
   Dori: 'heal hp -', Emilie: 'side atk skill', Escoffier: 'side atk skill', Eula: 'main atk burst', Faruzan: 'support atk burst', Fischl: 'side atk skill',
   Freminet: 'main atk skill', Furina: 'side hp skill', Gaming: 'main atk plunge', Ganyu: 'main atk charged', Gorou: 'support def -', HuTao: 'main atk+0.06hp charged',
   Iansan: 'support atk -', Ifa: 'heal eleMas react', Jean: 'heal atk -', Kachina: 'side def skill', KaedeharaKazuha: 'support eleMas react', Kaeya: 'side atk burst',
@@ -77,6 +77,16 @@ const HIS = {
   Lynette: { energy: [150, 200] },
   Noelle: { main: { sands: ['def_', 'atk_'], goblet: ['geo_dmg_', 'def_'], circlet: ['critRate_', 'critDMG_'] }, energy: [180, 200], note: 'Her Elemental Burst turns DEF into ATK. CRIT, then DEF %.' },
   Barbara: { note: 'Heals with HP. HP % on every piece, healing bonus on the circlet.' },
+};
+
+// The order of sets where the guide is about another way to play than the role above, or has none. Checked by hand against several guides.
+const ORDER = {
+  Amber: ['Instructor', 'ScrollOfTheHeroOfCinderCity', 'NoblesseOblige'], Dehya: ['TenacityOfTheMillelith', 'ScrollOfTheHeroOfCinderCity', 'Instructor', 'SilkenMoonsSerenade', 'DeepwoodMemories'],
+  Kirara: ['TenacityOfTheMillelith', 'DeepwoodMemories', 'Instructor', 'NoblesseOblige'], KujouSara: ['NoblesseOblige', 'TenacityOfTheMillelith', 'EmblemOfSeveredFate', 'ScrollOfTheHeroOfCinderCity'],
+  Mavuika: ['ObsidianCodex', 'ScrollOfTheHeroOfCinderCity', 'MarechausseeHunter', 'TenacityOfTheMillelith', 'ArchaicPetra'], Rosaria: ['EmblemOfSeveredFate', 'GildedDreams', 'Lavawalker', 'NoblesseOblige', 'UnfinishedReverie'],
+  Skirk: ['FinaleOfTheDeepGalleries', 'MarechausseeHunter', 'BlizzardStrayer', 'GladiatorsFinale'], Thoma: ['NoblesseOblige', 'TenacityOfTheMillelith', 'GildedDreams'],
+  Wriothesley: ['MarechausseeHunter', 'DisenchantmentInDeepShadow', 'BlizzardStrayer', 'GildedDreams'], YaeMiko: ['GoldenTroupe', 'DisenchantmentInDeepShadow', 'GildedDreams', 'HeartOfTheFurnace'],
+  Yanfei: ['CrimsonWitchOfFlames', 'MarechausseeHunter', 'WanderersTroupe', 'ShimenawasReminiscence', 'GildedDreams', 'EmblemOfSeveredFate'], YumemizukiMizuki: ['ViridescentVenerer', 'GildedDreams', 'ScarletProof'],
 };
 
 // ---- readers -------------------------------------------------------------------------------------------------
@@ -195,7 +205,9 @@ for (const [key, c] of Object.entries(chars.list)) {
   const baseOf = { hp: c.base.hp, atk: c.base.atk + 540, def: c.base.def }, roll = { hp: 298.75, atk: 19.45, def: 23.15 }, rollPct = { hp: .0583, atk: .0583, def: .0729 };
   for (const k of ['hp', 'atk', 'def']) if (subs[k + '_']) subs[k] = +(subs[k + '_'] * roll[k] / (rollPct[k] * baseOf[k])).toFixed(2); // a flat roll, measured in % rolls
 
-  const setList = his.sets || uniq([...(g ? g.sets : []), ...(tip ? tip.sets : [])]);
+  const place = k => { const i = g.named.indexOf(k); return i < 0 ? 99 : i; }; // the list of sets has no order, the guide's text has
+  const setList = his.sets || ORDER[key] || uniq([...(g ? [...g.sets].sort((a, b) => place(a) - place(b)) : []), ...(tip ? tip.sets : [])]);
+  for (const k of setList) if (!sets.list[k]) throw new Error(`${key}: no set ${k}`);
   if (!setList.length && g && g.named) setList.push(...g.named);
   if (!setList.length) guess.push('sets');
   if (!setList.length) setList.push(...({ damage: [{ anemo: 'ViridescentVenerer', geo: 'ArchaicPetra', dendro: 'DeepwoodMemories' }[c.element] || 'EmblemOfSeveredFate', 'GildedDreams'], support: ['NoblesseOblige'], heal: ['NoblesseOblige', 'OceanHuedClam'], shield: ['TenacityOfTheMillelith', 'NoblesseOblige'] })[kind]);

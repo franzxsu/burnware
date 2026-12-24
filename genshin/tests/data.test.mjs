@@ -183,3 +183,8 @@ test('the update refuses broken or much smaller data', () => {
   assert.ok(shrinks(older, files).some(r => r.includes('7.2')));
   assert.deepEqual(JSON.parse(toText(files.sets)), files.sets);
 });
+
+test('the first set is the one the guides put first', () => {
+  const list = read('builds').list;
+  for (const [who, set] of Object.entries({ Varesa: 'LongNightsOath', Furina: 'GoldenTroupe', Fischl: 'GoldenTroupe', Charlotte: 'NoblesseOblige', RaidenShogun: 'EmblemOfSeveredFate', Mavuika: 'ObsidianCodex', Neuvillette: 'MarechausseeHunter', HuTao: 'CrimsonWitchOfFlames', Escoffier: 'GoldenTroupe', Wanderer: 'DesertPavilionChronicle', SangonomiyaKokomi: 'OceanHuedClam', KukiShinobu: 'FlowerOfParadiseLost', Nahida: 'DeepwoodMemories', Yelan: 'EmblemOfSeveredFate', Xilonen: 'ScrollOfTheHeroOfCinderCity', KaedeharaKazuha: 'ViridescentVenerer', Zhongli: 'TenacityOfTheMillelith' })) assert.equal(list[who][0].sets[0][0], set, who);
+});
