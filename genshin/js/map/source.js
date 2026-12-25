@@ -34,5 +34,5 @@ export async function closer(track, video, pose) {
 }
 /** Where the small map can be in a shared game window. The first ones fit a 16:9 picture, then with a title bar above, then smaller menus. */
 export function guesses(W, H) {
-  const u = Math.min(W / 1920, H / 1080), out = []; for (const [x, y, r] of [[168, 125, 106], [108, 79, 64]]) for (const top of [0, 32, 60]) out.push([x * u, y * u + top, r * u]); const f = (H - 32) / 1080; out.push([168 * f, 125 * f + 32, 106 * f]); return out;
+  const u = Math.min(W / 1920, H / 1080), out = []; for (const [x, y, r] of [[168, 125, 106], [108, 79, 64]]) for (const top of [0, 32, 60]) out.push([x * u, y * u + top, r * u, true]); const f = (H - 32) / 1080; out.push([168 * f, 125 * f + 32, 106 * f, true]); return out;
 }

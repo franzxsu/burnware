@@ -11,9 +11,10 @@ const px = (units) => Math.round(units / 4);
 export function finder(eye, atlas, maps) {
   let pose = null; // the small map in the camera picture: its middle x,y and S, the half width across and down (4 numbers)
   let at = null; // where the player is: { m, x, y, units, vx, vy }
+  let before = null; // the last place that was sure, also after he was lost
   let first = 1; // size of the ring the person drew
-  let anchor = null; const trail = eye.floats(64 * 64); // where the arrow's average picture sits, and that picture
-  let ideas = [], tries = 0, good = 0, miss = 0, last = 0, seen = 0, turn = 0, steady = 0, blind = 0, peek = 0, loose = false;
+  let anchor = null; const trail = eye.floats(64 * 64), once = eye.floats(64 * 64); // where the arrow's average picture sits, that picture, and one for a single look
+  let ideas = [], tries = 0, good = 0, miss = 0, last = 0, seen = 0, turn = 0, steady = 0, blind = 0, peek = 0, loose = false, exact = false, arrows = 0, quiet = 0; // loose: nobody drew the circle, it is a guess. exact: its size is known. arrows: how often the arrow was seen in its middle since this place was found. quiet: pictures without any result
 
   const put = (f, s = 1) => ({ x: (pose.x - f.ox) / f.k, y: (pose.y - f.oy) / f.k, S: pose.S.map((v) => v / f.k / s) });
   /** Compares the small map with the piece of map around x,y. dx,dy: pretend it sits elsewhere in the picture (parts of its half width). */
@@ -46,11 +47,13 @@ export function finder(eye, atlas, maps) {
     if (!w || w.spread > 0.24 || w.area > 0.07) { if (++blind > 3) { blind = steady = 0; anchor = null; } } else {
       blind = 0;
       const { S } = anchor, wx = anchor.x + (S[0] * w.x + S[1] * w.y) / 2, wy = anchor.y + (S[2] * w.x + S[3] * w.y) / 2, k = steady < 3 ? 0.7 : 0.3, gx = (wx - pose.x) * k, gy = (wy - pose.y) * k, P = pose.S, D = P[0] * P[3] - P[1] * P[2];
-      pose.x += gx; pose.y += gy; x += (P[3] * gx - P[1] * gy) / D * half; y += (P[0] * gy - P[2] * gx) / D * half; steady++;
+      pose.x += gx; pose.y += gy; x += (P[3] * gx - P[1] * gy) / D * half; y += (P[0] * gy - P[2] * gx) / D * half; steady++; if (w.clear > 0.32) arrows++;
     }
     if (at && at.m === win.m && dt > 0 && dt < 1.5 && good > 1) { const k = 0.35; at.vx += ((x - at.x) / dt - at.vx) * k; at.vy += ((y - at.y) / dt - at.vy) * k; const v = hypot(at.vx, at.vy); if (v > 60) { at.vx *= 60 / v; at.vy *= 60 / v; } } else if (at) { at.vx = at.vy = 0; }
     at = { m: win.m, floor: win.floor, x, y, units: b.units, vx: at?.vx ?? 0, vy: at?.vy ?? 0, s: b.s, lead: b.lead };
   }
+  /** Is there a bright arrow in the middle of the circle? This costs almost nothing, a search on the whole map does. */
+  const marked = (f) => eye.job(() => { const p = put(f, 2), w = eye.arrow(eye.cut(eye.picture(f.data, f.w, f.h), p.x, p.y, p.S, 64), once, 0, { x: 0, y: 0 }, 0.6); return !!w && w.spread < 0.24 && w.area < 0.07 && w.clear > 0.16; });
   const inside = (m, x, y, more) => m.floors.filter((f) => x > f.box[0] - more && y > f.box[1] - more && x < f.box[2] + more && y < f.box[3] + more);
 
   /** The player was here a moment ago: look around there. */
@@ -118,22 +121,31 @@ export function finder(eye, atlas, maps) {
 
   return {
     /** A ring around the small map: middle and half width, in pixels of the whole picture. rough: its size is only a guess. */
-    ring(x, y, r, rough = false) { pose = { x, y, S: [r, 0, 0, r] }; first = r; loose = rough;  at = anchor = null; ideas = []; tries = good = miss = steady = 0; },
+    ring(x, y, r, rough = false) { pose = { x, y, S: [r, 0, 0, r] }; first = r; loose = rough; exact = false; at = anchor = null; ideas = []; tries = good = miss = steady = arrows = quiet = 0; },
     get pose() { return pose && { ...pose, S: [...pose.S] }; },
-    set pose(p) { if (p) { pose = { x: p.x, y: p.y, S: [...p.S] }; first = Math.sqrt(Math.abs(p.S[0] * p.S[3] - p.S[1] * p.S[2])); steady = 0; anchor = null; } },
+    set pose(p) { if (p) { loose = !!p.rough; exact = !!p.exact; arrows = quiet = tries = 0; ideas = []; pose = { x: p.x, y: p.y, S: [...p.S] }; first = Math.sqrt(Math.abs(p.S[0] * p.S[3] - p.S[1] * p.S[2])); steady = 0; anchor = null; } },
     /** Tells it where the player probably is, for example where he was yesterday. */
-    guess(m, x, y, units = OUTSIDE, floor = null) { at = { m, floor, x, y, units, vx: 0, vy: 0 }; good = 0; miss = 0; seen = 0; },
+    guess(m, x, y, units = OUTSIDE, floor = null) { at = before = { m, floor, x, y, units, vx: 0, vy: 0 }; good = 0; miss = 0; seen = 0; arrows = 0; },
     /** One picture: f = { data (rgba), w, h, ox, oy, k (where the piece lies in the whole picture), t (ms) }.
         Gives { state: 'found' | 'hold' | 'look', x, y, map, ... }. */
     async look(f) {
       const dt = last ? clamp((f.t - last) / 1000, 0.01, 5) : 0.2; last = f.t; if (!pose) return { state: 'none' };
       if (at) {
-        if (await follow(f, seen ? (f.t - seen) / 1000 : 0.2)) { good++; miss = 0; seen = f.t; ideas = []; tries = 0; return good < 3 ? { state: 'look', near: true, s: at.s } : { state: 'found', ...this.place }; }
+        if (await follow(f, seen ? (f.t - seen) / 1000 : 0.2)) {
+          good++; miss = quiet = 0; seen = f.t; ideas = []; tries = 0;
+          // Nobody drew this circle, so it may lie on anything, and a piece of scenery can look like some place. Only with the arrow in its middle it is the small map.
+          if (loose && (arrows < 2 || at.s < 0.5)) { if (good < 7) return { state: 'look', near: true, s: at.s }; at = null; good = 0; return { state: 'look', best: 0, lead: 0, tries: 13 }; }
+          if (good < 3) return { state: 'look', near: true, s: at.s }; before = at; return { state: 'found', ...this.place }; }
         miss++; if (good < 3 && miss > 2) { at = null; good = 0; }
         if (at && (f.t - seen) / 1000 < 2.5) return { state: good < 3 ? 'look' : 'hold', ...(good >= 3 ? this.place : {}) };
       }
-      turn++; const known = steady > 6, w = weigh(everywhere(f, known ? [1] : loose && turn % 2 ? [0.78, 0.85, 1.18] : [0.92, 1, 1.09], turn % 3 === 0), dt);
-      if (w?.sure) { if (!known) pose.S = pose.S.map((v) => v / w.size); at = { m: w.m, floor: null, x: w.x, y: w.y, units: w.units, vx: 0, vy: 0 }; good = 0; miss = 0; seen = f.t; ideas = []; tries = 0; }
+      if (loose) { // a menu, a film, or not the small map at all: then nothing has to be searched
+        if (!marked(f)) { quiet = tries = 0; ideas = []; return { state: 'look', none: true, best: 0, lead: 0, tries: 13 }; }
+        if (++quiet === 1 && before) { at = { ...before, vx: 0, vy: 0 }; good = 0; if (await follow(f, 0.2)) { good = 1; seen = f.t; return { state: 'look', near: true, s: at.s }; } at = null; } // probably still there
+        if (quiet > 20 && quiet % (quiet > 100 ? 12 : 5)) return { state: 'look', best: 0, lead: 0, tries: 0 }; // a domain is not on the map, so it searches only now and then
+      }
+      turn++; const known = steady > 6 || exact, w = weigh(everywhere(f, known ? [1] : loose && turn % 2 ? [0.78, 0.85, 1.18] : [0.92, 1, 1.09], turn % 3 === 0), dt);
+      if (w?.sure) { arrows = 0; if (!known) pose.S = pose.S.map((v) => v / w.size); at = { m: w.m, floor: null, x: w.x, y: w.y, units: w.units, vx: 0, vy: 0 }; good = 0; miss = 0; seen = f.t; ideas = []; tries = 0; }
       else if (tries > 12) { ideas = []; tries = 0; }
       return { state: 'look', best: w?.mean, lead: w?.lead, tries };
     },

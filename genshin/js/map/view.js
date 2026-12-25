@@ -200,7 +200,7 @@ export async function open(root, app) {
   async function seen(r, pose, ms) {
     looked = now(); if (mode !== 'live') return;
     if (r.state === 'found' && r.map != null) {
-      const fresh = now() - seenAt > 6000, dt = Math.min(0.6, (now() - seenAt) / 1000); seenAt = now(); auto = null; if (aimBox?.open) { aimBox.found(); const a = aimBox; aimBox = null; setTimeout(() => a.close(), 420); }
+      was = { W: video.videoWidth, H: video.videoHeight, pose }; const fresh = now() - seenAt > 6000, dt = Math.min(0.6, (now() - seenAt) / 1000); seenAt = now(); auto = null; if (aimBox?.open) { aimBox.found(); const a = aimBox; aimBox = null; setTimeout(() => a.close(), 420); }
       if (L.id !== r.map) await show(r.map).catch(() => {}); if (L.id !== r.map) return; const { origin } = L.m; let x = r.x - origin[0], y = r.y - origin[1], vx = r.vx, vy = r.vy;
       if (to && Math.hypot(vx, vy) < 1.2 && Math.hypot(x - to.x, y - to.y) < 1.8) { x = to.x; y = to.y; vx = vy = 0; }
       const f = r.floor ? L.floors.find((q) => q.id === r.floor) ?? null : null; if (f !== floor) { floor = f; target = target?.pinned ? target : null; }
@@ -209,8 +209,8 @@ export async function open(root, app) {
       drawSign(); title(); wake(); lensBox.classList.remove('wait'); if (now() - lastKeep > 8000) { lastKeep = now(); remember(); keep(`pose.${kind}`, { W: video.videoWidth, H: video.videoHeight, pose }); }
     } else {
       const gone = now() - seenAt; if (gone > 2500) { lensBox.classList.add('wait'); if (me) { title(gone > 15000 ? 'Can\'t see the small map' : 'Small map is hidden'); wake(); } }
-      if (auto === 'try' && r.state === 'look' && !r.near && r.tries >= ((r.lead ?? 0) > 0.045 ? 3 : 1)) nextGuess();
-      if (kind === 'share' && !auto && !aimBox?.open && gone > 14000 && now() - scanAt > 14000 && r.state === 'look') { scans = 1; scan(); } // the window was moved or its size changed
+      if (auto === 'try' && r.state === 'look' && !r.near && (r.none || r.tries >= patience + ((r.lead ?? 0) > 0.045 ? 1 : 0))) nextGuess();
+      if (kind === 'share' && !auto && !aimBox?.open && r.state === 'look') { const wait = r.none ? 3000 : 60000; if (gone > wait && now() - scanAt > wait) scan(); } // a menu is open, or the window was moved
       if (aimBox?.open) aimBox.say(r.state === 'wait' ? loadText : aimBox.radius < 20 ? 'Too small in the picture. Zoom in, or make it bigger.' : r.near ? 'Nearly there' : now() - aimSince > 15000 ? 'Not found yet. The small map must fill the circle, with north at its top.' : 'Looking for this place');
     }
     if (now() - lensAt > 900 && pose && video.videoWidth && !document.hidden) { lensAt = now(); const S = Math.sqrt(Math.abs(pose.S[0] * pose.S[3] - pose.S[1] * pose.S[2])); try { lens.getContext('2d').drawImage(video, pose.x - S, pose.y - S, 2 * S, 2 * S, 0, 0, 136, 136); } catch { /* not ready */ } }
@@ -228,16 +228,18 @@ export async function open(root, app) {
   /** He probably goes on where he was the last time. */
   const hint = () => { const l = kept('map.last'), m = l && W.maps.find((q) => q.id === l.id); if (m && !me) T.guess({ id: l.id, x: l.x + m.origin[0], y: l.y + m.origin[1], units: 348 * (m.scale ?? 1), floor: l.floor || null }); };
   /* ---- where the small map sits in the shared picture: found by itself, by the bright arrow in its middle ---- */
-  let guesses = [], scans = 0, scanAt = 0, size = '';
+  let guesses = [], patience = 2, scans = 0, scanAt = 0, size = '', was = null; // was: the circle where the small map was a moment ago
   const old = () => { const k = kept(`pose.${kind}`); return k && k.pose && k.W === video.videoWidth && k.H === video.videoHeight ? k.pose : null; };
   function scan() { auto = 'scan'; scanAt = now(); scans++; T.scan(); }
   function found(list, w, h) {
-    if (auto !== 'scan') return; const p = scans === 1 ? old() : null; size = `${w} ${h}`; guesses = [...(p ? [{ pose: p }] : []), ...list.map((q) => ({ ring: [q.x, q.y, q.r, true] })), ...(scans % 3 === 1 && w ? source.guesses(w, h).map((g) => ({ ring: g })) : [])]; auto = 'try'; nextGuess();
+    if (auto !== 'scan') return; const p = was?.W === w && was.H === h ? was.pose : scans === 1 ? old() : null, all = [...list.map((q) => [q.x, q.y, q.r, true]), ...(scans % 3 === 1 && w ? source.guesses(w, h) : [])].map((ring) => ({ ring }));
+    size = `${w} ${h}`; guesses = p ? [{ pose: p }, ...all.flatMap((g) => [g, { pose: p }])] : all; auto = 'try'; nextGuess(); // where it was gets a look again and again, because menus close
   }
+  const backTo = (p) => { T.pose = { ...p, rough: true, exact: true }; };
   function nextGuess() {
-    const g = guesses.shift(); if (g) { if (g.pose) T.pose = g.pose; else T.ring(...g.ring); return; }
+    const g = guesses.shift(); if (g) { patience = g.pose ? 6 : 2; if (g.pose) backTo(g.pose); else T.ring(...g.ring); return; }
     auto = null; if (!me) { hereMore.textContent = 'Open the game, so the small map shows'; if (scans === 3) toast('Is the small map on the shared picture?', { text: 'Show it', run: () => openAim() }, 12000); }
-    clearTimeout(rescan); rescan = setTimeout(() => { if (mode === 'live' && kind === 'share' && !aimBox?.open && now() - seenAt > 2500) scan(); }, 1800);
+    clearTimeout(rescan); rescan = setTimeout(() => { if (mode === 'live' && kind === 'share' && !auto && !aimBox?.open && now() - seenAt > 2500) scan(); }, 1800);
   }
   let rescan = 0;
 
@@ -246,7 +248,7 @@ export async function open(root, app) {
   }
   async function shareWindow() {
     const r = await source.share(video); if (r.why) { if (r.why !== 'denied') toast('This browser can\'t share a window. Chrome or Edge on a PC can.'); return; }
-    live(r.track, 'share'); scans = 0; if (!T.stream(r.track)) T.watch(video); setTimeout(() => track === r.track && scan(), 500); if (canFloat) toast('Want the map on top of the game?', { text: 'Float it', run: () => floatOut() }, 12000);
+    live(r.track, 'share'); scans = 0; was = null; if (!T.stream(r.track)) T.watch(video); setTimeout(() => track === r.track && scan(), 500); if (canFloat) toast('Want the map on top of the game?', { text: 'Float it', run: () => floatOut() }, 12000);
   }
   async function useCamera(lens = null) {
     const r = await source.camera(video, lens); if (r.why) { toast(r.why === 'denied' ? 'The camera is off for this app. Turn it on in the settings of your phone.' : 'No camera found.'); return; }
