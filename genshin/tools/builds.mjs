@@ -59,7 +59,7 @@ const KIND = { main: 'damage', side: 'damage', dealer: 'damage', support: 'suppo
 // Energy Recharge row that fits his team (Varesa, Furina, Fischl, Charlotte) was taken.
 const HIS = {
   Varesa: { sets: ['LongNightsOath', 'ObsidianCodex', 'MarechausseeHunter'], energy: [100, 120], note: 'Her plunging attacks do the damage. CRIT first, then ATK %.' },
-  Furina: { energy: [180, 200], note: 'Her Elemental Skill hits while others fight and grows with HP. As the only Hydro she needs about 200 % Energy Recharge.' },
+  Furina: { energy: [180, 200], note: 'Her Elemental Skill hits while others fight and grows with HP. As the only Hydro she needs 180 to 200% Energy Recharge.' },
   Fischl: { sets: ['GoldenTroupe', 'ThunderingFury', 'Thundersoother', 'GildedDreams', 'TenacityOfTheMillelith'], subs: { enerRech_: .4 }, energy: [100, 120], note: 'Her Elemental Skill (Oz) hits while others fight. CRIT first, then ATK %.' },
   Charlotte: { energy: [185, 230], note: 'Heals the team with her Elemental Burst. Energy Recharge first, then ATK %.' },
   Mona: { sets: ['NoblesseOblige', 'CelestialGift', 'TenacityOfTheMillelith', 'EmblemOfSeveredFate'], energy: [200, 250], note: 'Her Elemental Burst makes the whole team hit harder. Energy Recharge first.' },

@@ -64,7 +64,7 @@ export function painter(canvas) {
       for (const p of land.inside(view.x - hw, view.y - hh, view.x + hw, view.y + hh)) { const k = land.kinds.get(p.k); if (k.way) ways.push([p, k]); else if (land.has(p)) { if (o.showGot) got.push([p, k]); } else if (p !== target) todo.push([p, k]); }
       const put = (p, k, style, alpha = 1) => { const [x, y] = at(p.x, p.y), s = sprite(k, style); pen.globalAlpha = alpha; pen.drawImage(s.c, Math.round((x - s.r) * dpr), Math.round((y - s.r) * dpr)); pen.globalAlpha = 1; };
       const dot = (p, f, r) => { const [x, y] = at(p.x, p.y); pen.beginPath(); pen.arc(x * dpr, y * dpr, (r + 1.5) * dpr, 0, TAU); pen.fillStyle = '#fff'; pen.fill(); pen.beginPath(); pen.arc(x * dpr, y * dpr, r * dpr, 0, TAU); pen.fillStyle = f; pen.fill(); };
-      if (small) { if (view.z > 0.16) for (const [p] of ways) dot(p, '#103440', 2.5); for (const [p] of todo) dot(p, COURSE, view.z > 0.16 ? 4 : 2.5); }
+      if (small) { if (view.z > 0.16) for (const [p] of ways) dot(p, '#103440', 2.5); if (view.z > 0.16) for (const [p] of todo) dot(p, COURSE, 4); else { const r = clamp(view.z * 15, 1.1, 2.4); pen.fillStyle = COURSE; for (const [p] of todo) { const [x, y] = at(p.x, p.y); pen.beginPath(); pen.arc(x * dpr, y * dpr, r * dpr, 0, TAU); pen.fill(); } } }
       else { for (const [p, k] of ways) put(p, k, 'way'); for (const [p, k] of got) put(p, k, 'got', 0.4); for (const [p, k] of todo) put(p, k, p.floor || p.sign === 1 ? 'cave' : 'todo', !p.floor || o.floor?.id === p.floor ? 1 : 0.72); }
       if (target) put(target, land.kinds.get(target.k), 'next'); if (route && view.z > 0.3) numbers(route.stops);
     }

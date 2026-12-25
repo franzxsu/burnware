@@ -21,18 +21,30 @@ const ICONS = {
 /** An icon as an element. */
 export function icon(name) { const t = document.createElement('template'); t.innerHTML = svg(ICONS[name] ?? ''); return t.content.firstChild; }
 
+/* The back button (or a swipe from the edge) closes what is open on top instead of leaving the app. One extra step in the history stands for that. */
+const tops = []; let guard = false, quiet = 0;
+const mark = () => { if (!guard) { guard = true; history.pushState({ top: true }, ''); } };
+/** Call when something opens over the page, with the way to close it. Gives a function to call when it has closed. */
+export function onBack(close) {
+  let over = false; tops.push(close); mark();
+  return () => { if (over) return; over = true; const i = tops.indexOf(close); if (i >= 0) tops.splice(i, 1); setTimeout(() => { if (tops.length || !guard) return; guard = false; quiet++; history.back(); }, 80); };
+}
+/** True if the extra step isn't needed any more, so that a change of tabs can use it. */
+export const spare = () => { if (!guard || tops.length) return false; guard = false; return true; };
+addEventListener('popstate', () => { if (quiet) { quiet--; if (tops.length) mark(); return; } if (!guard) return; guard = false; tops.pop()?.(); if (tops.length) mark(); });
+
 /** A sheet from below (on a wide screen: at the side). Gives { root, close }. Goes away with a swipe down, the cross, Escape or a tap beside it. */
 export function sheet(title, ...kids) {
   const body = el('div.sheetbody', kids), box = el('dialog.sheet', { 'aria-label': title }, el('header', el('h2', title), el('button.round.quiet', { onclick: () => close(), 'aria-label': 'Close' }, icon('close'))), body);
-  let gone = false; const close = () => { if (gone) return; gone = true; box.classList.add('leave'); setTimeout(() => { box.close(); box.remove(); box.dispatchEvent(new Event('gone')); }, 180); };
+  let gone = false; const close = () => { if (gone) return; gone = true; done(); box.classList.add('leave'); setTimeout(() => { box.close(); box.remove(); box.dispatchEvent(new Event('gone')); }, 180); };
   box.addEventListener('cancel', (e) => { e.preventDefault(); close(); }); const born = performance.now(); box.addEventListener('click', (e) => { if (e.target === box && performance.now() - born > 400) close(); }); // the tap that opened it still ends in a click
   let y0 = null; box.addEventListener('touchstart', (e) => { y0 = body.scrollTop <= 0 || !body.contains(e.target) ? e.touches[0].clientY : null; }, { passive: true }); box.addEventListener('touchmove', (e) => { if (y0 != null && e.touches[0].clientY - y0 > 90) close(); }, { passive: true });
-  document.body.append(box); box.showModal(); return { root: box, body, close, set: (...n) => body.replaceChildren(...n.flat(9).filter(Boolean)) };
+  document.body.append(box); box.showModal(); const done = onBack(() => close()); return { root: box, body, close, set: (...n) => body.replaceChildren(...n.flat(9).filter(Boolean)) };
 }
 let last = null;
 /** One short line above the tabs. act: { text, run } adds a button. */
 export function toast(text, act, ms = act ? 7000 : 3200) {
-  last?.remove(); const t = el('div.toast', { role: 'status' }, el('span', text), act && el('button', { onclick: () => { act.run(); t.remove(); } }, act.text)); document.body.append(t); last = t; setTimeout(() => t.remove(), ms); return t;
+  last?.remove(); const t = el('div.toast', { role: 'status' }, el('span', text), act && el('button', { onclick: () => { act.run(); t.remove(); } }, act.text)); t.addEventListener('click', () => t.remove()); document.body.append(t); last = t; setTimeout(() => t.remove(), ms); return t;
 }
 /** Takes the line away, unless it must stay (a new version). */
 export const hush = () => { if (!last?.stay) last?.remove(); };
@@ -40,3 +52,5 @@ export const hush = () => { if (!last?.stay) last?.remove(); };
 export function toggle(label, on, set, more) { const b = el('input', { type: 'checkbox', checked: on, onchange: () => set(b.checked) }); return el('label.toggle', el('span.grow', label, more && el('small', more)), b, el('i')); }
 const nf = new Intl.NumberFormat('en');
 export const count = (n) => nf.format(n);
+/** many(1, 'stop') is '1 stop', many(3, 'stop') is '3 stops'. */
+export const many = (n, one, all = `${one}s`) => `${count(n)} ${n === 1 ? one : all}`;

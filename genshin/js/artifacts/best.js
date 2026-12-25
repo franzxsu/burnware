@@ -335,7 +335,7 @@ function reasons(f, pieces, stats) {
     const r = Math.round(100 * fight[CR]), d = Math.round(100 * fight[CD]);
     out.push(r > 102 ? 'CRIT Rate is over 100% in a fight, the rest is wasted.' : r < 40 ? `CRIT Rate is low (${r}%): look for more of it.` : d < r ? `CRIT Rate ${r}%, CRIT DMG ${d}%: now CRIT DMG helps most.` : `CRIT Rate ${r}%, CRIT DMG ${d}%: a good mix.`);
   } else if (f.heals && stats.heal_) out.push(`Healing Bonus ${Math.round(stats.heal_)}%.`);
-  if (f.low) { const e = Math.round(stats.enerRech_), low = Math.round(f.low * 100); out.push(e >= low ? `Energy Recharge ${e}% is enough.` : `Energy Recharge ${e}%: ${low - e} short of ${low}%.`); }
+  if (f.low) { const e = Math.round(stats.enerRech_), low = Math.round(f.low * 100); out.push(e >= low ? `Energy Recharge ${e}% is enough.` : `Energy Recharge ${e}%: it takes at least ${low}%.`); }
   return out.slice(0, 3);
 }
 

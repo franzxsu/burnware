@@ -37,7 +37,7 @@ export async function open(root, app) {
 
   /** The characters this page is about: the ones he picked, or the eight highest he has. With levels if the Characters part knows them. */
   function team() {
-    const roster = kept('roster')?.characters ?? [], play = kept('play'), keys = play?.length ? play : [...roster].sort((a, b) => b.level - a.level).slice(0, 8).map((c) => c.key);
+    const roster = kept('roster')?.characters ?? [], play = kept('play'), keys = play ? play : [...roster].sort((a, b) => b.level - a.level).slice(0, 8).map((c) => c.key);
     return keys.filter((k) => who[k]).map((key) => roster.find((c) => c.key === key) ?? { key });
   }
   const S = Object.fromEntries(['head', 'farm', 'resin', 'codes', 'tasks', 'news', 'plan'].map((n) => [n, el(`section.${n}`)])), page = el('div.today');
@@ -112,7 +112,7 @@ export async function open(root, app) {
     if (editing) {
       const put = (v) => { const value = Math.min(day.RESIN.cap, Math.max(0, v)); keep('resin', { value, at: Date.now() }); big.textContent = value; bar.put(value); }, big = el('span.amount.num', r.value), get = () => kept('resin')?.value ?? r.value;
       const bar = slide('Resin', { max: day.RESIN.cap, value: Math.min(r.value, day.RESIN.cap), run: put });
-      S.resin.replaceChildren(el('h2', 'How much resin do you have?'), el('p.soft', 'In the game, open the map: it is the number at the top right. From then on it counts by itself.'),
+      S.resin.replaceChildren(el('h2', 'How much resin do you have?'), el('p.soft', 'Resin is the energy that rewards from domains and bosses cost. In the game, open the map: it is the number at the top right. From then on it counts by itself.'),
         el('div.setrow', el('button.round.dim', { onclick: () => put(get() - 1), 'aria-label': 'One less' }, '−'), el('span', big, el('small', ` of ${day.RESIN.cap}`)), el('button.round.dim', { onclick: () => put(get() + 1), 'aria-label': 'One more' }, icon('plus'))), bar,
         el('button.btn.wide', { onclick: () => { put(get()); editing = false; resin(); } }, 'That is my number')); parts = null; return;
     }
@@ -143,7 +143,7 @@ export async function open(root, app) {
   function everyCode() {
     const u = spent(), boxes = [], line = (c) => { const b = el('button.tick', { role: 'checkbox', 'aria-checked': String(!!u[c.code]), 'aria-label': `${c.code} used`, onclick: () => { mark(c, b.getAttribute('aria-checked') !== 'true' || null); const now = spent(); for (const [x, y] of boxes) y.setAttribute('aria-checked', String(!!now[x.code])); codes(); } }, icon('check')); boxes.push([c, b]); return el('li.line', b, el('span.grow', el('b.code', c.code), el('small', [gives(c) || 'Rewards not known', c.group && `Only one of the codes that start with ${c.group.slice(0, 4)} works`].filter(Boolean).join('. '))), go(c, '.link.plainlink', 'Open', () => codes())); };
     const good = gifts.codes.filter((c) => c.sure), rest = gifts.codes.filter((c) => !c.sure);
-    sheet('All codes', el('p.soft', 'Tick what you have used.'), good.length > 0 && el('ul.lines', good.map(line)), rest.length > 0 && [el('h3', 'May have ended'), el('ul.lines', rest.map(line))]);
+    sheet('All codes', el('p.soft', 'Tick what you have used.'), good.length > 0 && el('ul.lines', good.map(line)), rest.length > 0 && [el('h3', good.length ? 'May have ended' : 'Nobody has checked these yet'), el('ul.lines', rest.map(line))]);
   }
 
   /* 4. checklist */
@@ -179,7 +179,7 @@ export async function open(root, app) {
   function saving() {
     const now = Date.now(), p = plan(), put = (o) => { keep('save', { ...plan(), ...o }); say(); }, on = (news?.banners ?? []).some((b) => b.until > now && b.five.some((x) => x.name === called(p.who)));
     result = { head: el('h2'), text: el('p') }; const say = () => {
-      const q = plan(), r = worth(q, Date.now()), range = r.low === r.high ? `${r.low} %` : `${r.low} to ${r.high} %`;
+      const q = plan(), r = worth(q, Date.now()), range = r.low === r.high ? `${r.low}%` : `${r.low} to ${r.high}%`;
       result.head.textContent = r.low >= 100 ? `${called(q.who)} is certain by then` : `${range} chance for ${called(q.who)}`; result.text.textContent = `You will have about ${r.m.pulls.low === r.m.pulls.high ? r.m.pulls.low : `${r.m.pulls.low} to ${r.m.pulls.high}`} wishes until that banner ends.`;
     }; say();
     S.plan.replaceChildren(result.head, result.text, slide('The banner that starts around', { max: 9, value: p.step, text: (n) => date.format(banner(n, now)), run: (step) => put({ step }) }), slide('Wishes since your last 5-star', { max: 89, value: p.pity, run: (pity) => put({ pity }) }),

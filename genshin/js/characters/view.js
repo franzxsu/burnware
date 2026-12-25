@@ -1,5 +1,5 @@
 // His characters on the screen: who he has, what to do next for one of them, and what that takes. The sums are in plan.js, reading and writing in import.js.
-import { el, icon, sheet, toast, count } from '../ui.js';
+import { el, icon, sheet, toast, count, onBack } from '../ui.js';
 import { kept, keep, set, change } from '../store.js';
 import { SERVERS, clock } from '../today/day.js';
 import { NAMES, SLOTS, mainValue } from '../artifacts/stats.js';
@@ -7,7 +7,7 @@ import { fromGOOD, fromShowcase, merge, toGOOD } from './import.js';
 import { RESIN_A_DAY, advise, aim, days, goal, needs, onMap, resin } from './plan.js';
 
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-const TALENTS = [['auto', 'Normal attack'], ['skill', 'Elemental Skill'], ['burst', 'Elemental Burst']];
+const TALENTS = [['auto', 'Normal Attack'], ['skill', 'Elemental Skill'], ['burst', 'Elemental Burst']];
 const PIECES = { flower: 'Flower', plume: 'Feather', sands: 'Sands', goblet: 'Goblet', circlet: 'Circlet' };
 const cap = (t) => t[0].toUpperCase() + t.slice(1), many = (n, one, more = `${one}s`) => `${count(n)} ${n === 1 ? one : more}`;
 const pin = () => { const t = document.createElement('template'); t.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3.500h6M10 3.500v6.200L6.500 14h11L14 9.700V3.500M12 14v6.500"/></svg>'; return t.content.firstChild; };
@@ -73,8 +73,9 @@ export async function open(root, app) {
   }
 
   // ---------- one character ----------
-  const pick = (key) => { now = key; whole = false; draw(); main.scrollTop = 0; if (!wide.matches) main.querySelector('h1')?.focus(); };
-  const back = () => { const key = now; now = null; draw(); [...side.querySelectorAll('.opens')].find((b) => b.textContent.includes(people[key].name))?.focus(); };
+  let free = null; const over = () => { free ??= wide.matches ? null : onBack(() => back()); }; // on the phone a character covers the list
+  const pick = (key) => { now = key; whole = false; over(); draw(); main.scrollTop = 0; if (!wide.matches) main.querySelector('h1')?.focus(); };
+  const back = () => { const key = now; free?.(); free = null; now = null; draw(); [...side.querySelectorAll('.opens')].find((b) => b.textContent.includes(people[key].name))?.focus(); };
   const mainPart = el('section.do'), needPart = el('section.need'), haveBar = el('div.way');
   function drawOne() {
     const c = find(now); if (!c) { main.replaceChildren(); return; }
@@ -98,7 +99,7 @@ export async function open(root, app) {
   }
   function drawWay(c) {
     const g = goalOf(c), w = c.weapon && { ...c.weapon, level: 1, ascension: 0 }, all = resin(needs({ ...c, level: 1, ascension: 0, talents: { auto: 1, skill: 1, burst: 1 }, weapon: w }, g, data), wl()).resin, rest = resin(needs(c, g, data), wl()).resin, part = all ? Math.floor(100 * (1 - rest / all)) : 100;
-    haveBar.replaceChildren(el('div.waytext', el('h2', part >= 100 ? 'Goal reached' : `${part} % of the way`), el('button.link', { onclick: () => aimSheet(c) }, 'Change the goal')), el('div.bar', { style: { '--part': `${part}%` } }), el('p.soft', `Goal: level ${g.level}, talents ${g.talents.auto}, ${g.talents.skill} and ${g.talents.burst}${g.weapon ? `, weapon ${g.weapon.level}` : ''}`));
+    haveBar.replaceChildren(el('div.waytext', el('h2', part >= 100 ? 'Goal reached' : `${part}% of the way`), el('button.link', { onclick: () => aimSheet(c) }, 'Change the goal')), el('div.bar', { style: { '--part': `${part}%` } }), el('p.soft', `Goal: level ${g.level}, talents ${g.talents.auto}, ${g.talents.skill} and ${g.talents.burst}${g.weapon ? `, weapon ${g.weapon.level}` : ''}`));
   }
 
   /** Items of one family on one line, the runs next to them. */
@@ -117,7 +118,7 @@ export async function open(root, app) {
     const dated = split.today.length + split.later.length > 0;
     needPart.replaceChildren(...[el('h2', 'What it takes'), first && el('div.pair', { role: 'group', 'aria-label': 'What to count' }, tab('Next step', false), tab('Whole goal', true)),
       el('p', !whole && first ? `${first.title}: ` : '', r.resin ? `${!whole && first ? 'about' : 'About'} ${count(r.resin)} resin, ${r.days > 1 ? `that is ${r.days} days` : 'less than a day'}.` : `${!whole && first ? 'no' : 'No'} resin needed.`, r.weeks > 1 && ` The weekly boss takes about ${r.weeks} weeks, one fight a week.`),
-      ids.length > 0 && el('button.btn.go.wide', { onclick: async () => { (await app.go('map')).look(ids, `What ${name} needs`); } }, 'Show it on the map'),
+      ids.length > 0 && el('button.btn.go.wide', { onclick: async () => { (await app.go('map')).look(ids, `what ${name} needs`); } }, 'Show it on the map'),
       group(`Open today, ${DAYS[day]}`, split.today), group(dated ? 'Any day' : '', split.always), group('Closed today', split.later)].flat().filter(Boolean));
   }
 
@@ -206,7 +207,7 @@ export async function open(root, app) {
   load(); draw(); let fresh = true;
   return {
     /** key: opens that character. */
-    show(key) { if (!fresh) { load(); draw(); } fresh = false; if (typeof key === 'string' && find(key)) pick(key); },
-    hide() { if (soon) { clearTimeout(soon); soon = 0; save(); } },
+    show(key) { if (!fresh) { load(); draw(); } fresh = false; if (typeof key === 'string' && find(key)) pick(key); else if (now) over(); },
+    hide() { free?.(); free = null; if (soon) { clearTimeout(soon); soon = 0; save(); } },
   };
 }

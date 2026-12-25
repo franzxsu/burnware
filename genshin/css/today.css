@@ -36,7 +36,7 @@
 .btn.plainlink { background: none; min-height: 44px; padding: 0; color: var(--foam); font-weight: 700; text-decoration: underline; } .today p .btn.plainlink { display: inline; }
 
 /* the checklist */
-.lines .task .box, .lines .tick { flex: none; width: 30px; height: 30px; border-radius: 8px; border: 2px solid var(--reef); display: grid; place-items: center; color: var(--deep); } .lines .task svg, .lines .tick svg { width: 20px; height: 20px; stroke-width: 3; opacity: 0; }
+.lines .tick { position: relative; } .lines .tick::after { content: ""; position: absolute; inset: -9px; } .lines .task .box, .lines .tick { flex: none; width: 30px; height: 30px; border-radius: 8px; border: 2px solid var(--reef); display: grid; place-items: center; color: var(--deep); } .lines .task svg, .lines .tick svg { width: 20px; height: 20px; stroke-width: 3; opacity: 0; }
 .lines [aria-checked="true"] .box, .lines .tick[aria-checked="true"] { background: var(--moss); border-color: var(--moss); } .lines [aria-checked="true"] svg, .lines .tick[aria-checked="true"] svg { opacity: 1; } .lines .task[aria-checked="true"] b { color: var(--mist); font-weight: 600; } .lines .tick { position: relative; } .lines .tick::after { content: ""; position: absolute; inset: -10px; }
 
 /* saving, picking */

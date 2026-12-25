@@ -1,6 +1,6 @@
 // What a character still needs, how much resin that is, where and when to get it, and what to do first. Pure functions, no screen.
 // data: { characters, weapons, materials, costs }, the files in data/.
-const TALENTS = { auto: 'normal attack', skill: 'Elemental Skill', burst: 'Elemental Burst' };
+const TALENTS = { auto: 'Normal Attack', skill: 'Elemental Skill', burst: 'Elemental Burst' };
 const KINDS = ['mora', 'exp', 'gem', 'boss', 'local', 'common', 'book', 'weekly', 'crown', 'weaponDomain', 'elite', 'weaponExp'];
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 /** The lowest ascension that allows this talent level (breakLevel in the game's ProudSkillExcelConfigData). */
@@ -163,7 +163,7 @@ export function advise(character, build, data, worldLevel = 8) {
   if (build?.hit === 'react') top();
   first(8); second(6); arm(90); first(9); second(8);
   if (build?.hit !== 'react') top();
-  if (main.length && !main.includes('auto') && at.talents.auto < 6) step('auto', `Leave the normal attack at ${at.talents.auto}`, `Leave the normal attack at ${at.talents.auto}. This role does not need it.`);
+  if (main.length && !main.includes('auto') && at.talents.auto < 6) step('auto', `Leave the Normal Attack at ${at.talents.auto}`, `Leave the Normal Attack at ${at.talents.auto}. This role does not need it.`);
   return out;
 }
 const share = (exp) => { const sum = (l) => l.reduce((a, b) => a + b, 0); return Math.round(100 * sum(exp.slice(79)) / sum(exp)); };

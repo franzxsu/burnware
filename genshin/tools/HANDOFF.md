@@ -47,3 +47,13 @@ A new behaviour gets a test. Never make a test easier just so that it passes.
 - **Codes or events are missing:** `server/codes.mjs` and `server/news.mjs` ask several places. If one has changed its format, fix how it is read and add an example to `tests/fixtures/`.
 - **The map doesn't find the player:** `js/map/spot.js` looks for the arrow in the middle of the small map, `js/map/find.js` compares the picture with the map (the fast part is `tools/eye.c`, built with `tools/build-eye.sh`). Ask for a screenshot and try with that.
 - **An artifact is read wrong:** ask for the screenshot, add it as a test after covering the UID in the corner, then fix `js/artifacts/read.js`.
+
+## Open jobs
+
+Nothing here is broken. Do them only if the owner asks for "the next job":
+
+1. 67 five-star weapons have no short note yet: add them to `tools/notes.json` (what the weapon does, in one plain sentence), then run `tools/update-data.mjs`.
+2. 32 characters have a build with a derived part (`guessed` in `data/builds.json`): replace it with a checked one, with the source in `data/SOURCES.md`.
+3. Whether an artifact is locked is read wrong on about 1 of 150 pictures, and that is never marked as doubtful.
+4. The public copy of the map has no cave floors. They only show when HoYoLAB or its Chinese twin answers.
+5. The live map can't see cliffs and doors: it shows the direction, not the path.

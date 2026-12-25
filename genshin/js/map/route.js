@@ -262,6 +262,6 @@ export function say(stop, before = null) {
   if (!out.length) out.push('start at the point on the map');
   if (stop.enter && !way.some((p) => p.door === 'in')) more.push('inside a cave'); else if (stop.sign === 1 && !stop.cave) more.push('underground'); else if (stop.climb) more.push('on another floor'); else if (stop.sign === 2) more.push('under water');
   if (stop.deep) more.push(`over ${span(stop.deep)} of deep water`);
-  if (mark && stop.metres >= 40) more.push(mark.how === 'past' ? `past the ${mark.name}` : dist(mark, stop) < 20 ? `right at the ${mark.name}` : `${far(mark, stop)} of the ${mark.name}`);
+  if (mark && stop.metres >= 40 && !way.some((p) => p.tele && dist(p, mark) < 5)) more.push(mark.how === 'past' ? `past the ${mark.name}` : dist(mark, stop) < 20 ? `right at the ${mark.name}` : `${far(mark, stop)} of the ${mark.name}`);
   const text = [out.join(', then '), ...more].join(', '); return text[0].toUpperCase() + text.slice(1);
 }

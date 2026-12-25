@@ -39,7 +39,7 @@ svg { display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-
 #tabs .install { display: none; }
 
 /* the map */
-#map { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #0b1620; }
+#map { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #0b1620; user-select: none; -webkit-user-select: none; }
 #map > canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
 .mapbar { position: absolute; left: calc(12px + var(--left)); right: calc(12px + var(--right)); top: calc(12px + var(--top)); display: flex; align-items: flex-start; gap: 10px; pointer-events: none; } .mapbar > * { pointer-events: auto; }
 .lens { width: 68px; height: 68px; border-radius: 50%; overflow: hidden; border: 3px solid var(--foam); background: var(--deep); flex: none; } .lens.wait { border-color: var(--sand); } .lens img, .lens canvas { display: block; width: 100%; height: 100%; object-fit: cover; position: static !important; }
@@ -56,12 +56,13 @@ svg { display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-
 .stops { counter-reset: n; } .stops li { counter-increment: n; border-top: 1px solid var(--shoal); } .stops button { width: 100%; padding: 10px 0 10px 42px; position: relative; line-height: 1.25; } .stops button::before { content: counter(n); position: absolute; left: 4px; top: 9px; font-size: 21px; font-weight: 800; color: var(--course-lit); } .stops small { display: block; font-size: 14.5px; color: var(--mist); }
 .signwrap { position: absolute; left: calc(12px + var(--left)); right: calc(12px + var(--right)); bottom: 12px; max-width: 480px; margin: 0 auto; } #app:has(#tabs[hidden]) .signwrap { bottom: calc(12px + var(--bottom)); }
 .mapside { position: absolute; right: calc(12px + var(--right)); top: calc(76px + var(--top)); display: grid; gap: 10px; }
-.link { color: var(--foam); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--reef); } .round.dim { background: var(--shoal); }
+.link { position: relative; color: var(--foam); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--reef); } .link::after { content: ""; position: absolute; inset: 50% -6px auto; height: 44px; translate: 0 -50%; } /* easy to hit with a thumb */ .round.dim { background: var(--shoal); }
 .lens { padding: 0; }
 
 /* the frame */
 #app { height: 100%; display: flex; flex-direction: column; } #views { flex: 1; min-height: 0; position: relative; } .view { position: absolute; inset: 0; display: flex; flex-direction: column; }
-.empty { margin: auto; padding: 24px; max-width: 420px; text-align: center; display: grid; gap: 14px; justify-items: center; } .away { position: absolute; inset: 0; margin: 0; max-width: none; align-content: center; background: var(--deep); } .away p { max-width: 380px; margin: 0; }
+.empty { margin: auto; padding: 24px; max-width: 420px; text-align: center; display: grid; gap: 14px; justify-items: center; } .away { position: absolute; inset: 0; margin: 0; max-width: none; align-content: center; background: var(--deep); } /* one kind of thing only */ .chip { position: absolute; left: calc(12px + var(--left)); top: calc(76px + var(--top)); max-width: calc(100% - 100px); min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 14px; border-radius: 22px; background: var(--foam); color: var(--deep); font-weight: 700; text-align: left; line-height: 1.15; } .chip svg { width: 20px; height: 20px; flex: none; }
+.away p { max-width: 380px; margin: 0; }
 body.floating { height: 100vh; display: flex; } body.floating .mapside .round { width: 40px; height: 40px; } body.floating .here { font-size: 15px; padding: 6px 10px; } body.floating .lens { display: none; }
 
 /* put the small map in the circle */
@@ -82,10 +83,10 @@ body.floating { height: 100vh; display: flex; } body.floating .mapside .round { 
 .note { display: grid; gap: 12px; } .note p { white-space: pre-line; } .note img { width: 100%; border-radius: var(--round); } .steps { counter-reset: s; display: grid; gap: 14px; } .steps li { counter-increment: s; display: grid; grid-template-columns: 34px 1fr; } .steps li::before { content: counter(s); font-weight: 800; font-size: 21px; line-height: 1.15; color: var(--course-lit); }
 .toast { position: fixed; z-index: 30; left: 50%; translate: -50% 0; bottom: calc(84px + var(--bottom)); width: max-content; max-width: min(92vw, 480px); display: flex; align-items: center; gap: 16px; padding: 12px 18px; border-radius: var(--round); background: var(--foam); color: var(--deep); font-weight: 600; } .toast button { font-weight: 800; color: #b30a62; min-height: 32px; }
 
-body:has(#view-map:not([hidden])) .toast { top: calc(92px + var(--top)); bottom: auto; } /* the signpost is at the bottom there */
+body:has(#view-map:not([hidden])) .toast { top: calc(92px + var(--top)); bottom: auto; } /* the signpost is at the bottom there */ body:has(#view-map:not([hidden]) .chip:not([hidden])) .toast { top: calc(132px + var(--top)); }
 
 @media (min-width: 900px) {
   #app { flex-direction: row-reverse; } #tabs { flex-direction: column; justify-content: flex-start; gap: 6px; padding: 18px 8px; } #tabs button { flex: none; width: 92px; padding: 10px 0 8px; font-size: 14px; } #tabs .install { display: grid; margin-top: auto; }
-  .signwrap { left: 20px; right: auto; bottom: 20px; width: 440px; margin: 0; } .sheet { margin: 0 0 0 auto; height: 100dvh; max-height: none; max-width: 430px; border-radius: 0; } .toast, body:has(#view-map:not([hidden])) .toast { top: auto; bottom: 28px; }
+  .signwrap { left: 20px; right: auto; bottom: 20px; width: 440px; margin: 0; } .sheet { margin: 0 0 0 auto; height: 100dvh; max-height: none; max-width: 430px; border-radius: 0; } .toast { top: auto; bottom: 28px; } body:has(#view-map:not([hidden])) .toast { top: 22px; bottom: auto; }
 }
 @media (orientation: landscape) and (max-height: 520px) { .signwrap { left: calc(12px + var(--left)); right: auto; width: 380px; margin: 0; } .aimring { width: 62vh; } .aimtop p { min-height: 0; } }

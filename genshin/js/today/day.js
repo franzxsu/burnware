@@ -8,7 +8,7 @@ export const SERVERS = {
   asia: { name: 'Asia', offset: 8, region: 'os_asia' },
   europe: { name: 'Europe', offset: 1, region: 'os_euro' },
   america: { name: 'America', offset: -5, region: 'os_usa' },
-  tw: { name: 'TW, HK, MO', offset: 8, region: 'os_cht' },
+  tw: { name: 'Taiwan, Hong Kong, Macau', offset: 8, region: 'os_cht' },
 };
 const off = (server) => (SERVERS[server] ?? SERVERS.asia).offset * HOUR;
 

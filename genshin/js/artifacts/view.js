@@ -38,12 +38,13 @@ export async function open(root, app) {
   const title = (a) => `${setList[a.set]?.name ?? a.set} ${SLOT_WORD[a.slot]}`, mainText = (a) => `${inText(a.main).replace('%', '').replace(/^Flat /, '')} ${val(a.main, mainValue(a.main, a.stars, a.level))}, level ${a.level}`;
 
   /* ---- who he plays, and what a piece is worth to them ---- */
-  let team = [], lost = [], epoch = 0; const cache = new Map();
+  let team = [], lost = [], loose = false, epoch = 0; const cache = new Map();
   function crew() {
     const own = (kept('roster')?.characters ?? []).filter((c) => people[c.key] && buildOf(c.key)), play = kept('play', []).filter((k) => people[k] && buildOf(k)), levels = [...own].sort((a, b) => b.level - a.level); lost = kept('play', []).filter((k) => people[k] && !buildOf(k)); // too new: nobody has checked yet what they need
-    team = [...play.map((k) => own.find((c) => c.key === k) ?? { key: k, level: 90, ascension: 6 }), ...levels.filter((c) => !play.includes(c.key))]; epoch++; cache.clear();
+    team = [...play.map((k) => own.find((c) => c.key === k) ?? { key: k, level: 90, ascension: 6 }), ...levels.filter((c) => !play.includes(c.key))]; epoch++; cache.clear(); loose = !team.length;
+    if (loose) { const n = new Map(); for (const a of B.list) if (a.on && people[a.on] && buildOf(a.on)) n.set(a.on, (n.get(a.on) ?? 0) + 1); team = [...n].sort((a, b) => b[1] - a[1]).map(([key]) => ({ key, level: 90, ascension: 6 })); } // nobody picked: whoever wears something is his
   }
-  const changed = () => { epoch++; cache.clear(); };
+  const changed = () => { if (loose) crew(); else { epoch++; cache.clear(); } };
   /** What to do with a piece, for whom, and how good it is for them. */
   function judge(a) {
     const old = cache.get(a.id); if (old?.a === a && old.level === a.level) return old;
@@ -66,7 +67,7 @@ export async function open(root, app) {
     const odd = ['set', 'slot', 'stars', 'level', 'main'].filter((k) => doubt.has(k)), word = { set: 'the set', slot: 'the kind', stars: 'the stars', level: 'the level', main: 'the main stat' };
     const stronger = !j.guess && ['wear', 'level'].includes(j.what) && n >= 2 ? ` About ${n}% stronger${j.what === 'level' ? ' then' : ''}.` : '', later = a.level < top && j.what !== 'feed' && r.later.expected > r.score + 4 ? `${r.score} now, about ${r.later.expected} at level ${top}.` : '';
     return el('article.answer',
-      el('header.strip', { 'data-stars': a.stars }, el('h2', title(a)), el('p', mainText(a), a.on ? `, on ${called(a.on)}` : '')),
+      el('header.strip', { 'data-stars': a.stars }, el('h2', doubt.has('set') ? `${cap(SLOT_WORD[a.slot])}, which set?` : title(a)), el('p', mainText(a), a.on ? `, on ${called(a.on)}` : '')),
       odd.length > 0 && el('button.odd', { onclick: fix }, el('span.grow', `Please check ${either(odd.map((k) => word[k])).replace(' or ', ' and ')}.`), el('b', 'Check')),
       el('div.stats', r.subs.map((s, i) => { const bad = doubt.has(`sub${i}`); return el(bad ? 'button.stat.doubt' : 'div.stat', bad ? { onclick: fix, 'aria-label': `Check ${STAT[s.key]} ${val(s.key, s.value)}` } : {}, el('span.grow', STAT[s.key], bad && el('small', 'Is this right?')), bars(s), el('b.num', val(s.key, s.value))); }),
         a.pending && el('div.stat.later', el('span.grow', STAT[a.pending.key], el('small', 'from level 4')), el('b.num', val(a.pending.key, a.pending.value))),
@@ -103,6 +104,7 @@ export async function open(root, app) {
       const used = lines.filter((l) => l.key), size = ROLL_SIZE[x.stars]; for (const l of used) l.value = Number(l.value);
       const wrong = used.find((l) => !(l.value >= ROLL[l.key] * size * .6)) ?? used.find((l) => l.value > ROLL[l.key] * size * 6.1);
       if (wrong) { says.textContent = wrong.value > 0 ? `${STAT[wrong.key]} ${wrong.value} is too ${wrong.value > ROLL[wrong.key] * size * 6.1 ? 'high' : 'low'}. Is the dot in the right place?` : `The number for ${STAT[wrong.key]} is missing.`; return; }
+      const few = Math.max(0, x.stars - 2); if (used.length < few) { says.textContent = `A ${x.stars}-star artifact has at least ${many(few, 'small stat')}.`; return; }
       if (new Set(used.map((l) => l.key)).size < used.length) { says.textContent = 'The same small stat is there twice.'; return; }
       delete x.pending; delete x.check; if (gray && x.level < 4 && used.length === 4) x.pending = used.pop(); x.subs = used;
       if (a && !fresh) { const at = B.list.findIndex((o) => o.id === a.id); if (at >= 0) B.list[at] = x; else B.list.unshift(x); if (trip) trip.list = trip.list.map((o) => (o.id === a.id ? x : o)); if (x.on) wear(B.list, x, x.on); } else { const { piece } = put(B.list, x); if (x.on) wear(B.list, piece, x.on); trip = { from: 'typed', list: [...(trip?.from === 'typed' ? trip.list : []), piece], at: trip?.from === 'typed' ? trip.list.length : 0, total: 0, done: 0, missed: [] }; tab = 'check'; }
@@ -123,7 +125,7 @@ export async function open(root, app) {
   const beep = (f = 880) => { if (!set.sound) return; try { ear ??= new AudioContext(); const t = ear.currentTime, o = ear.createOscillator(), g = ear.createGain(); o.frequency.value = f; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.14, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + .17); o.connect(g).connect(ear.destination); o.start(t); o.stop(t + .18); } catch { /* no sound then */ } };
   function take(got) {
     const a = { ...got.artifact }; if (got.check.length) a.check = got.check; if (a.on && !people[a.on]) a.on = '';
-    const { piece, how } = put(B.list, a); if (a.on) wear(B.list, piece, a.on); if (got.card) cards.set(piece.id, got.card); if (!trip.list.includes(piece)) trip.list.push(piece); trip.how = how; store(); changed(); return piece;
+    const { piece, how } = put(B.list, a); if (a.on) wear(B.list, piece, a.on); if (got.card) cards.set(piece.id, got.card); if (!trip.list.includes(piece)) trip.list.push(piece); else trip.twice = (trip.twice ?? 0) + 1; trip.how = how; store(); changed(); return piece;
   }
   const R = reader({ sets: setList, characters: people }, (e) => {
     if (e.do === 'loading' && trip) { trip.loading = e.part ?? 0; if (!trip.list.length) drawCheck(); } else if (e.do === 'ready' && trip) { trip.loading = null; if (!trip.list.length) drawCheck(); }
@@ -182,7 +184,7 @@ export async function open(root, app) {
   /** What came out of this round, each line leads to those pieces. */
   function tally(end) {
     const n = {}; for (const a of trip.list) (n[judge(a).what] ??= []).push(a); const doubtful = trip.list.filter((a) => a.check).length, go = (f) => { filter = { ...none, new: new Set(trip.list.map((a) => a.id)), ...f }; tab = 'all'; draw(); };
-    return el('div.tally', el('h2', end ? `${many(trip.list.length, 'artifact')} read` : 'This time'), el('ul.rows', Object.keys(TODO).filter((k) => n[k]).map((k) => el('li', el('button.row.flat', { onclick: () => go({ what: k }) }, el('b', { wear: 'Better than what someone wears', level: 'Worth levelling up', keep: 'Keep for later', feed: 'Fine to feed' }[k]), el('span.num', count(n[k].length))))), doubtful > 0 && el('li', el('button.row.flat', { onclick: () => go({ what: 'check' }) }, el('b', 'With a value to check'), el('span.num', count(doubtful))))));
+    return el('div.tally', el('h2', end ? `${many(trip.list.length, 'artifact')} read` : 'This time'), end && trip.twice > 0 && el('p.soft', `${many(trip.twice, 'picture')} showed one of them again.`), el('ul.rows', Object.keys(TODO).filter((k) => n[k]).map((k) => el('li', el('button.row.flat', { onclick: () => go({ what: k }) }, el('b', { wear: 'Better than what someone wears', level: 'Worth levelling up', keep: 'Keep for later', feed: 'Fine to feed' }[k]), el('span.num', count(n[k].length))))), doubtful > 0 && el('li', el('button.row.flat', { onclick: () => go({ what: 'check' }) }, el('b', 'With a value to check'), el('span.num', count(doubtful))))));
   }
   function missed() { const s = sheet('No artifact found', el('p', 'These pictures need the whole artifact card with all numbers on them.'), el('div.missed', trip.missed.map((f) => { const u = URL.createObjectURL(f); return el('img', { src: u, alt: f.name, onload: () => URL.revokeObjectURL(u) }); }))); s.root.classList.add('artifacts'); }
   /** PC: the answer in a small window that stays on top of the game. */
@@ -201,7 +203,7 @@ export async function open(root, app) {
     function fill({ r, tips }) {
       if (!r || SLOTS.every((s) => !r.pieces[s])) { out.replaceChildren(el('p', `There are no free artifacts in your list yet, so there is nothing to choose from for ${name}.`), el('button.btn', { onclick: ways }, 'Add artifacts')); return; }
       const g = Math.round(r.gain ?? 0), farm = tips.find((t) => t.kind === 'farm'), level = tips.filter((t) => t.kind === 'level'), empty = SLOTS.filter((s) => !r.pieces[s]);
-      const text = r.gain == null ? `The best set you own for ${name}` : r.changes.length && g >= 1 ? `${g}% stronger than now` : `${name} wears the best you own`, more = r.gain != null && r.changes.length && g >= 1 ? `${name} gets better with ${r.changes.length === 5 ? 'five new pieces' : many(r.changes.length, 'new piece')}.` : '';
+      const text = r.gain == null ? `The best set you own for ${name}` : r.changes.length && g >= 1 ? `${g}% stronger than now` : `${name} wears the best you own`, more = r.gain != null && r.changes.length && g >= 1 ? `${name} gets better with ${many(r.changes.length, 'new piece')}.` : '';
       out.replaceChildren(...[el('h2.big', text), more && el('p', more),
         el('ul.rows.five', SLOTS.map((s) => { const a = r.pieces[s]; if (!a) return el('li', el('div.row.flat', el('span.thing', { 'data-stars': 0 }, sign(s)), el('span.grow', el('b', `No ${SLOT_WORD[s]} yet`)))); const isNew = r.changes.includes(s);
           return el('li', el('button.row.flat', { onclick: () => detail(a) }, thing(a), el('span.grow', el('b', title(a)), el('small', mainText(a))), isNew && el('span.tag', a.on && a.on !== who ? `from ${called(a.on)}` : 'New'))); })),
