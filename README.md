@@ -26,7 +26,7 @@ Everything you make (files, paintings, high scores) is saved in your own browser
 
 ## Apps that live next to it
 
-These are separate web apps for a phone's home screen: [Genshin Companion](genshin/) (a Genshin map that follows you by reading the small map on your screen), [Shiori](shiori/) (manga reader), [Hanasou](nihongo/) (Japanese practice), [Sky](sky/) (point your phone at the sky and it names the planes, satellites, planets and stars), [Subs](subs/) (YouTube without sponsor ads, clickbait and Shorts, in a list that ends), [Floor Plan](floorplan/) (tap the corners of a room with your phone or scan it with a Quest 3, get its plan, and see which furniture fits) and [Landmarks](landmarks/) (point your phone at a skyline or a mountain and it names what you see).
+These are separate web apps for a phone's home screen: [Shiori](shiori/) (manga reader), [Hanasou](nihongo/) (Japanese practice), [Sky](sky/) (point your phone at the sky and it names the planes, satellites, planets and stars), [Subs](subs/) (YouTube without sponsor ads, clickbait and Shorts, in a list that ends), [Floor Plan](floorplan/) (tap the corners of a room with your phone or scan it with a Quest 3, get its plan, and see which furniture fits) and [Landmarks](landmarks/) (point your phone at a skyline or a mountain and it names what you see).
 
 ## How it's put together
 
