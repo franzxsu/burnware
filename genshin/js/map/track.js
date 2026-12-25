@@ -1,6 +1,5 @@
 // The link between the picture (camera or shared window), the worker that reads it, and the map.
 import { piece, cut } from './crop.js';
-import { spots } from './spot.js';
 const EVERY = 210; // ms between two looks
 
 export function tracker(on) {
@@ -25,7 +24,7 @@ export function tracker(on) {
     scan() {
       if (streaming) { w.postMessage({ do: 'scan' }); return; } if (!video?.videoWidth) { on.spots?.([], 0, 0); return; }
       const W = video.videoWidth, H = video.videoHeight, k = Math.min(1, 1920 / W), a = document.createElement('canvas'), g = a.getContext('2d', { willReadFrequently: true }); a.width = Math.round(W * k); a.height = Math.round(H * k); g.drawImage(video, 0, 0, a.width, a.height);
-      on.spots?.(spots(g.getImageData(0, 0, a.width, a.height).data, a.width, a.height).map((q) => ({ x: q.x / k, y: q.y / k, r: q.r / k })), W, H);
+      const { data } = g.getImageData(0, 0, a.width, a.height); w.postMessage({ do: 'places', data, w: a.width, h: a.height, k, W, H }, [data.buffer]);
     },
     get pose() { return pose; }, set pose(p) { pose = p; if (p) w.postMessage({ do: 'pose', pose: p, no: ++no }); },
     guess(g) { w.postMessage({ do: 'guess', ...g }); },

@@ -23,11 +23,11 @@ export function pixels(m, k, x, y, w, h) {
   return o;
 }
 /** A camera picture of a screen with the round map in it. at: place in units, cx, cy, r: where the round map is, S: how it is slanted. */
-export function picture({ x, y, units = 348, size = 260, cx = 130, cy = 130, r = 62, S = [1, 0, 0, 1], seed = 1, noise = 9, gain = 1.1, haze = 12, hidden = false }) {
+export function picture({ x, y, units = 348, size = 260, cx = 130, cy = 130, r = 62, S = [1, 0, 0, 1], seed = 1, noise = 9, gain = 1.1, haze = 12, hidden = false, arrow = true }) {
   const o = new Uint8Array(4 * size * size), n = rand(seed * 7919), c = [0, 0, 0], det = S[0] * S[3] - S[1] * S[2];
   for (let j = 0; j < size; j++) for (let i = 0; i < size; i++) {
     const X = (i - cx) / r, Y = (j - cy) / r, u = (S[3] * X - S[1] * Y) / det, v = (S[0] * Y - S[2] * X) / det, d = Math.hypot(u, v), t = 4 * (j * size + i), scene = [96 + 40 * Math.sin(i / 23 + seed), 110 + 30 * Math.cos(j / 31), 128 + 26 * Math.sin((i + j) / 41)];
-    if (d < 1 && !hidden) { colour(x + u * units / 2, y + v * units / 2, c); const a = Math.min(1, (1 - d) / .08); if (Math.abs(u) + Math.abs(v) < .116) { c[0] = 20; c[1] = 220; c[2] = 255; } for (let q = 0; q < 3; q++) c[q] = c[q] * a + scene[q] * (1 - a); } else { c[0] = scene[0]; c[1] = scene[1]; c[2] = scene[2]; }
+    if (d < 1 && !hidden) { colour(x + u * units / 2, y + v * units / 2, c); const a = Math.min(1, (1 - d) / .08); if (arrow && v > -.145 && v < .075 && Math.abs(u) < (v + .145) * .47) { c[0] = 5; c[1] = 212; c[2] = 255; } for (let q = 0; q < 3; q++) c[q] = c[q] * a + scene[q] * (1 - a); } else { c[0] = scene[0]; c[1] = scene[1]; c[2] = scene[2]; }
     for (let q = 0; q < 3; q++) o[t + q] = Math.max(0, Math.min(255, c[q] * gain + haze + (n() + n() - 1) * noise)); o[t + 3] = 255;
   }
   return { data: o, w: size, h: size, ox: 0, oy: 0, k: 1 };

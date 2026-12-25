@@ -6,6 +6,8 @@ import { blurOf } from './atlas.js';
 export const OUTSIDE = 348, TOWN = 116, CAVE = 174;
 const GOOD = 0.3, LEAD = 0.08, hypot = Math.hypot, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const px = (units) => Math.round(units / 4);
+// How a circle that was found by its arrow is searched, look by look: [sizes, is it a town?]. Its size is nearly right, so one size does it most of the time.
+const PLAN = [[[1], false], [[1], true], [[0.92, 1.09], false], [[1], false], [[0.84, 1.18], false], [[0.92, 1.09], true]];
 
 /** maps: a list from atlas.rough(), it may grow while this runs. */
 export function finder(eye, atlas, maps) {
@@ -144,7 +146,7 @@ export function finder(eye, atlas, maps) {
         if (++quiet === 1 && before) { at = { ...before, vx: 0, vy: 0 }; good = 0; if (await follow(f, 0.2)) { good = 1; seen = f.t; return { state: 'look', near: true, s: at.s }; } at = null; } // probably still there
         if (quiet > 20 && quiet % (quiet > 100 ? 12 : 5)) return { state: 'look', best: 0, lead: 0, tries: 0 }; // a domain is not on the map, so it searches only now and then
       }
-      turn++; const known = steady > 6 || exact, w = weigh(everywhere(f, known ? [1] : loose && turn % 2 ? [0.78, 0.85, 1.18] : [0.92, 1, 1.09], turn % 3 === 0), dt);
+      turn++; const known = steady > 6 || exact, [sizes, town] = loose ? PLAN[(quiet - 1) % (known ? 2 : PLAN.length)] : [known ? [1] : [0.92, 1, 1.09], turn % 3 === 0], w = weigh(everywhere(f, sizes, town), dt);
       if (w?.sure) { arrows = 0; if (!known) pose.S = pose.S.map((v) => v / w.size); at = { m: w.m, floor: null, x: w.x, y: w.y, units: w.units, vx: 0, vy: 0 }; good = 0; miss = 0; seen = f.t; ideas = []; tries = 0; }
       else if (tries > 12) { ideas = []; tries = 0; }
       return { state: 'look', best: w?.mean, lead: w?.lead, tries };
